@@ -311,6 +311,30 @@ Check your Browserslist config to be sure that your targets are set up correctly
     </style>
 </head>
 <body>
+    <div id="start-mode-modal" class="fixed inset-0 z-[200] bg-slate-950/98 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl bg-slate-900 border border-amber-500/70 rounded-2xl p-5 shadow-2xl">
+            <div class="text-center mb-4">
+                <div class="text-3xl mb-1">🏛️</div>
+                <h1 class="text-2xl font-bold text-amber-300">丸宝导师的地球</h1>
+                <p class="text-xs text-gray-400 mt-1">选择开局模式</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button id="start-normal-btn" onclick="startNewGame('normal')" class="text-left bg-slate-800 hover:bg-slate-700 border border-emerald-600 rounded-xl p-4 transition">
+                    <div class="text-lg font-bold text-emerald-300 mb-1">🌱 正常模式</div>
+                    <div class="text-xs text-gray-300 leading-relaxed">标准开局，适合正常游玩。</div>
+                    <div class="text-sm font-bold text-amber-300 mt-3">200🔨 · 100🎭 · 200💰</div>
+                </button>
+                <button id="start-test-btn" onclick="startNewGame('test')" class="text-left bg-slate-800 hover:bg-slate-700 border border-purple-500 rounded-xl p-4 transition">
+                    <div class="text-lg font-bold text-purple-300 mb-1">🧪 测试专用</div>
+                    <div class="text-xs text-gray-300 leading-relaxed">资源充足，快速测试各种系统。</div>
+                    <div class="text-sm font-bold text-amber-300 mt-3">5000🔨 · 5000🎭 · 10000💰</div>
+                </button>
+            </div>
+            <button id="start-continue-btn" onclick="startContinueGame()" class="hidden w-full mt-3 py-2.5 rounded-lg bg-cyan-800 hover:bg-cyan-700 text-white font-bold border border-cyan-500">继续上次存档</button>
+        </div>
+    </div>
+
+
 
     <canvas id="gameCanvas"></canvas>
 
@@ -375,6 +399,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </div>
 
         <div id="side-rail" class="contents">
+        <div class="absolute bottom-[30rem] left-4 pointer-events-auto w-max z-20">
+            <button id="btn-shop" onclick="openShopModal()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="墨丘利的神秘商店">
+                <span>🛒</span>
+            </button>
+        </div>
+
         <div class="absolute bottom-[27rem] left-4 pointer-events-auto w-max z-20">
             <button id="btn-faith" onclick="toggleFaith()" class="relative bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="神灵">
                 <span>⚡</span>
@@ -538,6 +568,66 @@ Check your Browserslist config to be sure that your targets are set up correctly
     </div>
 
     <!-- 存档管理 -->
+    <div id="shop-modal" class="hidden absolute inset-0 bg-black/85 z-[65] flex items-center justify-center pointer-events-auto pop-in px-4" onclick="if(event.target===this) closeShopModal()">
+        <div class="bg-slate-900 border border-amber-500 rounded-2xl p-5 w-full max-w-5xl shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+            <div class="shrink-0 -mx-5 px-5 pb-2 bg-slate-900/95 relative z-20">
+            <div class="flex items-center justify-between border-b border-gray-700 pb-3 mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🛒</span>
+                    <div>
+                        <h2 class="text-xl font-bold text-amber-300">墨丘利的神秘商店</h2>
+                        <div id="shop-price-legend" class="text-[11px] text-gray-400">精良 150💰 / 史诗 300💰 / 传说 500💰 / 神话 1000💰 · 刷新 100💰</div>
+                    </div>
+                </div>
+                <button onclick="closeShopModal()" class="text-gray-400 hover:text-white text-xl leading-none px-1" title="关闭">✕</button>
+            </div>
+            <div class="flex items-center justify-between mb-3">
+                <div class="flex gap-2">
+                    <button id="shop-tab-store" onclick="switchShopTab('store')" class="py-1.5 px-3 rounded-lg text-xs font-bold border">🛒 商店</button>
+                    <button id="shop-tab-owned" onclick="switchShopTab('owned')" class="py-1.5 px-3 rounded-lg text-xs font-bold border">🎒 已拥有</button>
+                    <button id="shop-tab-inventory" onclick="switchShopTab('inventory')" class="py-1.5 px-3 rounded-lg text-xs font-bold border">📦 库存</button>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="shop-pay-toggle" onclick="toggleShopPayCurrency()" class="hidden px-2 py-1 rounded-lg text-[10px] font-bold border border-cyan-600 bg-cyan-900/50 text-cyan-200">💰 金币支付</button>
+                    <div id="shop-balance" class="text-sm text-yellow-300 font-bold">持有金币：<span id="shop-gold" class="ml-1">0 💰</span></div>
+                </div>
+            </div>
+            <div class="mt-2">
+                <div class="flex items-center justify-between text-[10px]">
+                    <span class="text-cyan-300 font-bold">商店好感</span>
+                    <span id="shop-favor-count" class="text-gray-400">好感度 0 点</span>
+                </div>
+                <div class="relative h-2 bg-slate-800 rounded-full overflow-hidden mt-1">
+                    <div id="shop-favor-fill" class="h-full bg-gradient-to-r from-cyan-500 to-amber-400 transition-all" style="width:0%"></div>
+                </div>
+                <div class="relative h-[14px] mt-1 text-[9px]">
+                    <span id="shop-favor-5" class="absolute -translate-x-1/2 text-gray-500 whitespace-nowrap" style="left:25%">5点 · 精良</span>
+                    <span id="shop-favor-10" class="absolute -translate-x-1/2 text-gray-500 whitespace-nowrap" style="left:50%">10点 · 史诗</span>
+                    <span id="shop-favor-20" class="absolute right-0 text-gray-500 whitespace-nowrap">20点 · 传说</span>
+                </div>
+            </div>
+            </div>
+            <div class="flex-1 overflow-y-auto min-h-0 -mx-5 px-5">
+            <div id="shop-store-pane">
+                <div id="shop-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2"></div>
+                <div class="flex gap-2 mt-4 sticky bottom-0 z-10 bg-slate-900/95 pt-2 pb-1">
+                    <button id="shop-refresh-btn" onclick="refreshShop()" class="flex-1 py-2.5 bg-amber-700 hover:bg-amber-600 text-white font-bold rounded-lg text-sm">🔄 刷新商店 (-100💰)</button>
+                    <button id="shop-buy-all-btn" onclick="buyAllShopStock()" class="flex-1 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-lg text-sm">全部购买 (0💰)</button>
+                </div>
+            </div>
+            <div id="shop-owned-pane" class="hidden">
+                <div id="shop-furnace" class="hidden mb-2 p-2 rounded-lg border border-amber-800/70 bg-slate-800/70"></div>
+                <div id="shop-owned-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <button onclick="closeShopModal()" class="w-full mt-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-lg text-sm">关闭</button>
+            </div>
+            <div id="shop-inventory-pane" class="hidden">
+                <div id="shop-inventory-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <button onclick="closeShopModal()" class="w-full mt-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-lg text-sm">关闭</button>
+            </div>
+            </div>
+        </div>
+    </div>
+
     <div id="music-modal" class="hidden absolute inset-0 bg-black/85 z-[65] flex items-center justify-center pointer-events-auto backdrop-blur-sm pop-in px-4" onclick="if(event.target===this) closeMusicPanel()">
         <div class="bg-slate-900 border border-sky-600 rounded-2xl p-5 w-full max-w-md shadow-2xl">
             <div class="flex items-center justify-between border-b border-gray-700 pb-3 mb-3">
@@ -659,7 +749,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </div>
     </div>
 
-    <div id="notification-area" class="absolute top-24 right-4 flex flex-col gap-2 pointer-events-none w-72 z-50"></div>
+    <div id="notification-area" class="absolute top-24 right-4 flex flex-col gap-2 pointer-events-none w-72 z-[70]"></div>
 
     <div id="encyclopedia-modal" class="hidden absolute inset-0 bg-black/85 z-50 flex items-center justify-center pointer-events-auto backdrop-blur-sm pop-in p-4">
         <div class="bg-slate-900 border border-blue-500 rounded-2xl w-full max-w-5xl shadow-2xl relative flex flex-col max-h-[85vh] overflow-hidden text-gray-200">
@@ -813,7 +903,7 @@ const CONFIG = {
     minZoom: 0.3,
     maxZoom: 3
   },
-  start: { food: 0, industry: 300, science: 0, gold: 200, culture: 100, population: 0 },
+  start: { food: 0, industry: 300, science: 0, gold: 10000, culture: 100, population: 0 },
   population: {
     baseCost: 20,
     costStep: 5,
@@ -1348,7 +1438,7 @@ const ENGINEERING_ACTIONS = ['make_terrace', 'build_mine', 'make_tunnel', 'make_
 const GODS = {
     'osiris': { 
         name: '丰饶之神——奥西里斯', 
-        desc: '【冥界恩典】：每3回合复活1名亡者\n【泛滥沃土】：农业区获得等级双倍的额外🌾', 
+        desc: '【冥界恩典】：每个季节开启时复活1名亡者\n【泛滥沃土】：农业区获得等级双倍的额外🌾', 
         icon: '⚖️',
         effects: {
             yield: (t, y, list) => { if(t.improvement==='farm') { let v=(t.level||1)*2; y.food+=v; list.push(`奥西里斯: +${v}🌾`); } }
@@ -1792,7 +1882,7 @@ const GODS = {
 
 
 // ==================== src/03-data-buildings.js：建筑/行动/政策/季节等数据 ====================
-﻿// ==================== src/03-data-buildings.js：建筑/行动/政策/季节等数据 ====================
+// ==================== src/03-data-buildings.js：建筑/行动/政策/季节等数据 ====================
 const MAMA_SARA_CROPS = {
     'corn': { name: '玉米', yield: { food: 6 }, icon: '🌽' },
     'potato': { name: '马铃薯', yield: { industry: 6 }, icon: '🥔' },
@@ -1870,7 +1960,7 @@ const ACTIONS = {   'make_ocean_manannan': { name: '深海隐匿', icon: '🌊',
     'make_oasis_desert': { name: '人造绿洲(沙)', icon: ICONS.oasis, tooltip: '<b>人造绿洲</b><br>消耗: 30🔨 30💰<br>效果: 沙漠变绿洲<br>为农业区提供相邻收益', cost: { industry: 30, gold: 30 }, reqTerrain: [TERRAIN.DESERT], toTerrain: TERRAIN.OASIS },
     'make_oasis_dry': { name: '人造绿洲(干)', icon: ICONS.oasis, tooltip: '<b>人造绿洲</b><br>消耗: 30🔨 30💰<br>效果: 干草地(热)变绿洲<br>为农业区提供相邻收益', cost: { industry: 30, gold: 30 }, reqTerrain: [TERRAIN.DRY_GRASS_TROP], toTerrain: TERRAIN.OASIS }, 
     'scorch': { name: '收割', icon: HARVEST_ICON_SVG, tooltip: '<b>收割</b><br>消耗: 10💰<br>效果: +5🌾, 变干草地', cost: { gold: 10 }, gain: { food: 5 }, reqTerrain: [TERRAIN.GRASS, TERRAIN.BRUSH], toTerrain: TERRAIN.DRY_GRASS_TEMP }, 
-    'chop': { name: '伐木', icon: ICONS.act_chop, tooltip: '<b>伐木</b><br>消耗: 30💰<br>效果: +10🔨, 变干草地', cost: { gold: 30 }, gain: { industry: 10 }, reqTerrain: [TERRAIN.FOREST, TERRAIN.JUNGLE, TERRAIN.TAIGA], toTerrain: TERRAIN.DRY_GRASS_TEMP },
+    'chop': { name: '伐木', icon: ICONS.act_chop, tooltip: '<b>伐木</b><br>消耗: 25💰<br>效果: +10🔨, 变干草地', cost: { gold: 25 }, gain: { industry: 10 }, reqTerrain: [TERRAIN.FOREST, TERRAIN.JUNGLE, TERRAIN.TAIGA], toTerrain: TERRAIN.DRY_GRASS_TEMP },
     'burn_forest': { name: '放火烧林', icon: ICONS.act_fire, tooltip: '<b>放火烧林</b><br>消耗: 10💰<br>效果: 点燃森林/针叶林，2-3回合后变荒地并留下草木灰<br>之后建农业区可获永久 +1🌾<br>火势不会蔓延', cost: { gold: 10 }, reqTerrain: [TERRAIN.FOREST, TERRAIN.TAIGA] },
     'make_wetland_grass': { name: '人造湿地', icon: WETLAND_ICON_SVG, tooltip: '<b>人造湿地</b><br>消耗: 20🔨 20💰<br>效果: 温带草地变湿地', cost: { industry: 20, gold: 20 }, reqTerrain: [TERRAIN.GRASS], toTerrain: TERRAIN.WETLAND },
     'make_shrub_temp': { name: '种植灌木', icon: SHRUB_TEMP_ICON_SVG, tooltip: '<b>种植灌木</b><br>消耗: 5🌾 10💰<br>效果: 温带草地/干草地变灌木丛（温带）', cost: { food: 5, gold: 10 }, reqTerrain: [TERRAIN.GRASS, TERRAIN.DRY_GRASS_TEMP], toTerrain: TERRAIN.SHRUB_TEMP },
@@ -2446,17 +2536,10 @@ GODS.hephaestus.events = {
 
 // === 回合 / 时代钩子 ===
 GODS.osiris.events = {
-  onTurnOsiris() {
-    if ((state.deadPopulation || 0) <= 0) {
-      state.osirisReviveTurns = 0;
-      return;
-    }
-    state.osirisReviveTurns = (state.osirisReviveTurns || 0) + 1;
-    if (state.osirisReviveTurns < 3) return;
-    state.osirisReviveTurns = 0;
-    state.deadPopulation--;
-    state.resources.population++;
-    showMsg(`⚖️ 奥西里斯：1 名亡者复活（亡者 ${state.deadPopulation}，人口 ${state.resources.population}）。`, "success");
+  onSeasonStart() {
+    if ((state.deadPopulation || 0) <= 0) return;
+    reviveDeadPopulation(1);
+    showMsg(`⚖️ 奥西里斯：1 名亡者在季节开启时复活（亡者 ${state.deadPopulation}，人口 ${state.resources.population}）。`, "success");
   }
 };
 
@@ -2603,8 +2686,7 @@ GODS.xipe_totec.events = {
     const dead = state.deadPopulation || 0;
     const amount = Math.min(3, dead);
     if (amount <= 0) return;
-    state.deadPopulation -= amount;
-    state.resources.population += amount;
+    reviveDeadPopulation(amount);
     showMsg(`🌱 剥皮重生：${amount} 名亡者转化为 ${amount} 人口。`, "success");
   },
   onBuyPopulation(ctx) {
@@ -2663,7 +2745,7 @@ GODS.mama_quilla.events = {
 
 GODS.hestia.events = {
   onBuildRules(ctx) {
-    if (ctx.isPlaza) ctx.plazaLimit = CONFIG.economy.maxPlazasHestia;
+    if (ctx.isPlaza) ctx.plazaLimit = Math.max(CONFIG.economy.maxPlazasHestia, (state.plazaCount || 0) + 2);
   }
 };
 
@@ -2719,7 +2801,7 @@ function getUiRules(tile, key, itemType, activeGods = null) {
 function getPlazaLimit(activeGods = null) {
   const ctx = { activeGods: activeGods || getActiveGods(), isPlaza: true, plazaLimit: CONFIG.economy.maxPlazas };
   fireGodEvent('onBuildRules', ctx);
-  return ctx.plazaLimit;
+  return ctx.plazaLimit + (state.shopExtraPlaza ? 1 : 0);
 }
 
 GODS.tezcatlipoca.events.onUiRules = function (ctx) {
@@ -3051,7 +3133,7 @@ function createInitialState() {
         showYields: true,
         plazaCount: 0,
         industrialCount: 0,
-        goldenAge: { active: false, turnCount: 0, cost: CONFIG.goldenAge.cost, level: 1, popCost: CONFIG.goldenAge.popCost, foodCost: CONFIG.goldenAge.foodCost, cumulativeTurns: 0 },
+        goldenAge: { active: false, name: '黄金时代', turnCount: 0, cost: CONFIG.goldenAge.cost, level: 1, popCost: CONFIG.goldenAge.popCost, foodCost: CONFIG.goldenAge.foodCost, cumulativeTurns: 0 },
         darkAge: { count: 0, cooldown: 0, bonus: 0 },
         tlalocCooldown: 0,
         tonatiuhCooldown: 0,
@@ -3065,8 +3147,113 @@ function createInitialState() {
         animals: [],
         plants: [],
         explorerAssignments: [],
+        explorerVialisAssignments: {},
         convertedExplorers: 0,
         autoExplore: false,
+        shopStock: null,
+        shopInitialized: false,
+        shopDiscountIndex: -1,
+        shopPurchased: [],
+        shopAcquired: {},
+        shopCornucopia: false,
+        shopCornucopiaPopulation: 0,
+        shopRefreshHalf: false,
+        shopRefreshGold: false,
+        shopFarmImmune: false,
+        shopExtraPlaza: false,
+        shopFreePlaza: false,
+        shopFreeCampusBuilds: 0,
+        shopFreeRefreshes: 0,
+        shopCodexScience: 0,
+        shopAbacusGold: 0,
+        shopShearsRevived: 0,
+        shopLaurelCulture: 0,
+        shopFortuneGoldTotal: 0,
+        shopFortuneRefreshes: 0,
+        shopSundialFreeGoldenAge: false,
+        shopCeresFood: 0,
+        shopLiberJar: false,
+        shopLiberCulture: 0,
+        shopLiberaWreath: false,
+        shopLiberaFood: 0,
+        shopPomonaKnife: false,
+        shopFreeHarborBuilds: 0,
+        shopFidesVillages: 0,
+        shopFidesPact: false,
+        shopNeptuneCoasts: 0,
+        shopLaviniaCloak: false,
+        shopLaviniaYear: 0,
+        shopLaviniaRareStolen: 0,
+        shopLaviniaEpicStolen: 0,
+        shopCardeaLatch: false,
+        shopLockedId: null,
+        shopLockedIds: [],
+        shopLockDiscounts: {},
+        shopBellonaIndustry: 0,
+        shopRhadamanthusScale: false,
+        shopRhadamanthusGold: 0,
+        shopRhadamanthusIncome: 0,
+        shopOpsFood: 0,
+        shopAuroraHorn: false,
+        shopAuroraCulture: 0,
+        shopSalusBowl: false,
+        shopSalusFood: 0,
+        shopFloraCrown: false,
+        shopFloraCulture: 0,
+        shopPalesBell: false,
+        shopSilvanusAxe: false,
+        shopSilvanusChops: 0,
+        shopFaunusFlute: false,
+        shopProserpinaRevived: 0,
+        shopProserpinaFood: 0,
+        shopProserpinaSeeds: false,
+        shopVenusOil: false,
+        shopApolloNoRareNext: false,
+        shopApolloFirstDiscount: false,
+        shopApolloFirstDiscountPending: false,
+        shopMarsBanner: false,
+        shopAesculapiusStaff: false,
+        shopAesculapiusScience: 0,
+        shopDiscordiaApple: false,
+        shopLunaMirror: false,
+        shopLunaScience: 0,
+        shopFelicitasGold: 0,
+        shopLaviniaGloves: false,
+        shopLaviniaGlovesYear: 0,
+        shopLaviniaRareStolen: 0,
+        shopAbundantiaVault: false,
+        shopAbundantiaGold: 0,
+        shopLaviniaBootsStolen: '',
+        shopJanusGate: false,
+        shopJanusJumps: 0,
+        shopYearOffset: 0,
+        shopFavorClaimed: [],
+        shopSixthShopSlot: false,
+        shopFortunaJackpot: false,
+        shopFortunaJackpotPending: false,
+        shopMercurySeal: false,
+        shopMercuryRefreshCount: 0,
+        shopVulcanFurnace: false,
+        shopVulcanCrafts: 0,
+        shopMonetaMold: false,
+        shopPayWithCulture: false,
+        shopEtnaFire: false,
+        shopFortunaRareCount: 0,
+        shopQuirinusScepter: false,
+        shopConsusCellar: false,
+        shopVertumnusBadge: false,
+        shopVertumnusSeasonDiscount: false,
+        shopVertumnusFreeRefresh: false,
+        shopVialisStone: false,
+        shopFontusBell: false,
+        shopVulcanUpgraded: 0,
+        shopVulcanHammer: false,
+        shopDianaProgress: 0,
+        shopPlutoGold: 0,
+        shopJupiterSpear: false,
+        shopJupiterGold: 0,
+        shopJunoFan: false,
+        shopSaturnFreezePending: false,
         zooCompleteFaithRewarded: false,
         eponaLastRacecourseTurn: null,
         absorbedVillages: 0
@@ -3204,6 +3391,10 @@ function absorbVillage(q, r) {
     return;
   }
   const absorbCost = getVillageAbsorbCost();
+  if (v.absorbed) {
+    showMsg('该村庄已经吸纳，但因金印盟约仍然存在。', 'warning');
+    return;
+  }
   if (state.resources.culture < absorbCost) {
     showMsg(`文化不足（需 ${absorbCost}🎭）`, "err");
     return;
@@ -3213,6 +3404,23 @@ function absorbVillage(q, r) {
   state.resources.population += CONFIG.village.absorbPopulation;
   state.absorbedVillages = (state.absorbedVillages || 0) + 1;
   const name = v.name;
+  if (state.shopFidesPact) {
+    v.absorbed = true;
+    v.activeTrade = false;
+    t.type = getVillageDryGrassType(t);
+    t.owner = null;
+    state.selectedTile = null;
+    showMsg(`🤝 已吸纳 ${name}：人口 +${CONFIG.village.absorbPopulation}；金印盟约使村庄继续存在。`, "success");
+    createParticles(t.q, t.r, '#fbbf24');
+    if (villageOverviewOpen) renderVillageOverview();
+    else closeVillageModal();
+    resetBuildMenu();
+    calculateIncome();
+    updateUI();
+    draw();
+    autoSave();
+    return;
+  }
   t.type = getVillageDryGrassType(t);
   t.village = null;
   t.owner = null;
@@ -3327,7 +3535,8 @@ function renderVillageModal(t) {
   const friendship = Math.min(CONFIG.village.maxFriendship, v.friendship || 0);
   const active = !!v.activeTrade;
   const spec = getVillageSpecialty(v);
-  const canAbsorb = friendship >= CONFIG.village.maxFriendship && state.resources.culture >= getVillageAbsorbCost();
+  const canAbsorb = !v.absorbed && friendship >= CONFIG.village.maxFriendship && state.resources.culture >= getVillageAbsorbCost();
+  const canBuildCity = state.shopQuirinusScepter && friendship >= CONFIG.village.maxFriendship && state.resources.culture >= 100;
 
   body.innerHTML = `
     <div class="flex items-start gap-3 border-b border-gray-700 pb-3 mb-4 pr-8">
@@ -3363,8 +3572,9 @@ function renderVillageModal(t) {
 
     <div class="mt-4 pt-3 border-t border-gray-700 flex flex-wrap items-center gap-2">
       ${active ? `<button onclick="cancelVillageTrade(${t.q},${t.r})" class="px-3 py-2 rounded bg-red-800 hover:bg-red-700 text-white text-sm font-bold">取消交换 (-10友好度)</button>` : ''}
-      <button onclick="absorbVillage(${t.q},${t.r})" class="px-3 py-2 rounded border text-sm font-bold ${canAbsorb ? 'bg-amber-600 hover:bg-amber-500 text-black border-amber-300' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAbsorb ? '' : 'disabled'}>吸纳村庄 (${getVillageAbsorbCost()}🎭 / +${CONFIG.village.absorbPopulation}人口)</button>
-      <span class="text-xs text-gray-500">${canAbsorb ? `友好度已满，可以吸纳（人口 +${CONFIG.village.absorbPopulation}）。` : `需友好度 ${CONFIG.village.maxFriendship} 且文化 ${getVillageAbsorbCost()}。`}</span>
+      ${v.absorbed ? '' : `<button onclick="absorbVillage(${t.q},${t.r})" class="px-3 py-2 rounded border text-sm font-bold ${canAbsorb ? 'bg-amber-600 hover:bg-amber-500 text-black border-amber-300' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAbsorb ? '' : 'disabled'}>吸纳村庄 (${getVillageAbsorbCost()}🎭 / +${CONFIG.village.absorbPopulation}人口)</button>
+      <span class="text-xs text-gray-500">${canAbsorb ? `友好度已满，可以吸纳（人口 +${CONFIG.village.absorbPopulation}）。` : `需友好度 ${CONFIG.village.maxFriendship} 且文化 ${getVillageAbsorbCost()}。`}</span>`}
+      ${state.shopQuirinusScepter ? `<button onclick="upgradeVillageToPlaza(${t.q},${t.r})" class="px-3 py-2 rounded border text-sm font-bold ${canBuildCity ? 'bg-purple-700 hover:bg-purple-600 text-white border-purple-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canBuildCity ? '' : 'disabled'}>建城 100🎭</button>` : ''}
     </div>
   `;
 }
@@ -3424,7 +3634,8 @@ function renderVillageOverview() {
       const active = !!v.activeTrade;
       const gold = getVillageTradeGold(v);
       const amount = getVillageTradeAmount(v);
-      const canAbsorb = friendship >= CONFIG.village.maxFriendship && state.resources.culture >= absorbCost;
+      const canAbsorb = !t.village.absorbed && friendship >= CONFIG.village.maxFriendship && state.resources.culture >= absorbCost;
+      const canBuildCity = state.shopQuirinusScepter && friendship >= CONFIG.village.maxFriendship && state.resources.culture >= 100;
       return `<div data-village-row class="bg-slate-800/80 border ${active ? 'border-emerald-600' : 'border-slate-700'} rounded-lg p-2.5 mb-2">
         <div class="flex items-center gap-2">
           <span class="text-2xl leading-none">${spec.icon}</span>
@@ -3444,7 +3655,8 @@ function renderVillageOverview() {
         <div class="flex items-center gap-1.5 mt-2">
           <button onclick="selectVillageTrade(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ${active ? 'bg-emerald-800 text-emerald-200 border-emerald-600 cursor-default' : 'bg-indigo-700 hover:bg-indigo-600 text-white border-indigo-500'}" ${active ? 'disabled' : ''}>${active ? `交换中 ${gold}💰→${amount}${spec.icon}` : '建立交换'}</button>
           ${active ? `<button onclick="cancelVillageTrade(${t.q},${t.r})" class="px-2 py-1 rounded bg-red-800 hover:bg-red-700 text-white border border-red-600 text-[11px] font-bold whitespace-nowrap">取消</button>` : ''}
-          <button onclick="absorbVillage(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ml-auto ${canAbsorb ? 'bg-amber-600 hover:bg-amber-500 text-black border-amber-300' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAbsorb ? '' : 'disabled'}>吸纳 ${absorbCost}🎭</button>
+          ${t.village.absorbed ? '' : `<button onclick="absorbVillage(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ml-auto ${canAbsorb ? 'bg-amber-600 hover:bg-amber-500 text-black border-amber-300' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAbsorb ? '' : 'disabled'}>吸纳 ${absorbCost}🎭</button>`}
+          ${state.shopQuirinusScepter ? `<button onclick="upgradeVillageToPlaza(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ${canBuildCity ? 'bg-purple-700 hover:bg-purple-600 text-white border-purple-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canBuildCity ? '' : 'disabled'}>建城 100🎭</button>` : ''}
         </div>
         <div class="text-[10px] text-gray-500 mt-1">${active ? `每回合 ${gold}💰 → ${amount}${spec.icon}` : `建立后每回合 ${gold}💰 → ${amount}${spec.icon}`} · ${friendship >= CONFIG.village.maxFriendship ? `好感已满（${VILLAGE_TRADE_GOLD_MAX}💰 → ${VILLAGE_TRADE_AMOUNT_MAX}${spec.icon}）` : `满好感 ${VILLAGE_TRADE_GOLD_MAX}💰 → ${VILLAGE_TRADE_AMOUNT_MAX}${spec.icon}`}</div>
       </div>`;
@@ -3781,16 +3993,29 @@ function getAssignedExplorers() {
   return state.explorerAssignments || [];
 }
 
+function getVialisExtraTotal() {
+  if (!state.explorerVialisAssignments || typeof state.explorerVialisAssignments !== 'object') return 0;
+  return Object.values(state.explorerVialisAssignments).reduce((sum, n) => sum + Math.max(0, Number(n) || 0), 0);
+}
+
 function getIdleExplorers() {
-  return Math.max(0, getExplorerCapacity() - getAssignedExplorers().length);
+  return Math.max(0, getExplorerCapacity() - getAssignedExplorers().length - getVialisExtraTotal());
 }
 
 function syncExplorerAssignments() {
   if (!Array.isArray(state.explorerAssignments)) state.explorerAssignments = [];
   if (!Array.isArray(state.animals)) state.animals = [];
   if (!Array.isArray(state.plants)) state.plants = [];
+  if (!state.explorerVialisAssignments || typeof state.explorerVialisAssignments !== 'object') state.explorerVialisAssignments = {};
   state.explorerAssignments = [...new Set(state.explorerAssignments)].filter(c => ZOO_CONTINENTS.includes(c));
-  while (state.explorerAssignments.length > getExplorerCapacity()) state.explorerAssignments.pop();
+  Object.keys(state.explorerVialisAssignments).forEach(c => {
+    if (!state.explorerAssignments.includes(c)) delete state.explorerVialisAssignments[c];
+  });
+  while (state.explorerAssignments.length + getVialisExtraTotal() > getExplorerCapacity()) {
+    const last = state.explorerAssignments[state.explorerAssignments.length - 1];
+    if (state.explorerVialisAssignments[last] > 0) state.explorerVialisAssignments[last]--;
+    else state.explorerAssignments.pop();
+  }
 }
 
 function getContinentTargets(continent) {
@@ -3925,6 +4150,7 @@ function recallExplorer(continent) {
   const idx = state.explorerAssignments.indexOf(continent);
   if (idx < 0) return;
   state.explorerAssignments.splice(idx, 1);
+  if (state.explorerVialisAssignments) delete state.explorerVialisAssignments[continent];
   showMsg(`🧭 探险家已从${continent}返回，可以重新分配。`, "warning");
   renderExpeditionModal();
   renderZooModal();
@@ -3942,6 +4168,7 @@ function processExplorers() {
     const pool = getContinentRemaining(continent);
     if (pool.length === 0) {
       completed.push(continent);
+      if (state.explorerVialisAssignments) delete state.explorerVialisAssignments[continent];
       continue;
     }
     const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -3988,7 +4215,20 @@ function processExplorers() {
   const availableSlots = ZOO_CONTINENTS.filter(c => !isContinentComplete(c) && !state.explorerAssignments.includes(c)).length;
   const idle = getIdleExplorers();
   const excess = Math.max(0, idle - availableSlots);
-  if (excess > 0) {
+  if (excess > 0 && state.shopVialisStone && state.explorerAssignments.length > 0) {
+    let joined = 0;
+    for (let i = 0; i < excess; i++) {
+      const continent = state.explorerAssignments[Math.floor(Math.random() * state.explorerAssignments.length)];
+      const pool = getContinentRemaining(continent);
+      if (pool.length === 0) break;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      if (target.kind === 'plant') state.plants.push(target.id);
+      else state.animals.push(target.id);
+      state.explorerVialisAssignments[continent] = (state.explorerVialisAssignments[continent] || 0) + 1;
+      joined++;
+    }
+    if (joined > 0) showMsg(`🧭 维亚利斯里程石：${joined} 名多余探险家加入了现有探索。`, 'success');
+  } else if (excess > 0) {
     state.resources.population += excess;
     state.convertedExplorers = (state.convertedExplorers || 0) + excess;
     showMsg(`🎉 ${excess} 名多余探险家已转为 ${excess} 人口。`, "success");
@@ -4256,12 +4496,14 @@ function renderExpeditionRows() {
   return ZOO_CONTINENTS.map(continent => {
     const p = getContinentProgress(continent);
     const isAssigned = (state.explorerAssignments || []).includes(continent);
+    const vialisExtra = isAssigned ? (state.explorerVialisAssignments && state.explorerVialisAssignments[continent] || 0) : 0;
+    const onContinent = isAssigned ? 1 + vialisExtra : 0;
     const idle = getIdleExplorers();
     let action = '';
     if (p.left === 0) {
       action = `<span class="px-2 py-1 rounded bg-emerald-900/60 border border-emerald-700 text-emerald-300 text-xs font-bold">已完成</span>`;
     } else if (isAssigned) {
-      action = `<div class="flex items-center gap-2"><span class="text-xs text-sky-300 font-bold">探险中</span><button onclick="recallExplorer('${continent}')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold border border-slate-500">召回</button></div>`;
+      action = `<div class="flex items-center gap-2"><span class="text-xs text-sky-300 font-bold">探险中${onContinent > 1 ? ` ×${onContinent}` : ''}</span><button onclick="recallExplorer('${continent}')" class="px-2 py-1 rounded bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold border border-slate-500">召回</button></div>`;
     } else {
       const disabled = idle <= 0;
       action = `<button onclick="assignExplorer('${continent}')" class="px-3 py-1.5 rounded text-xs font-bold whitespace-nowrap ${disabled ? 'bg-gray-800 text-gray-500 border border-gray-700 cursor-not-allowed' : 'bg-sky-700 hover:bg-sky-600 text-white border border-sky-500'}" ${disabled ? 'disabled' : ''}>${disabled ? '无空闲' : '派出'}</button>`;
@@ -4269,7 +4511,7 @@ function renderExpeditionRows() {
     return `<div class="bg-slate-800 border border-slate-700 rounded-lg p-3 flex items-center justify-between gap-3">
       <div>
         <div class="font-bold text-slate-100">${continent}</div>
-        <div class="text-[11px] text-gray-400">动物 ${p.animals.got}/${p.animals.all} · 植物 ${p.plants.got}/${p.plants.all} · 剩余 ${p.left} 个目标${isAssigned ? ' · 每回合 +1' : ''}</div>
+        <div class="text-[11px] text-gray-400">动物 ${p.animals.got}/${p.animals.all} · 植物 ${p.plants.got}/${p.plants.all} · 剩余 ${p.left} 个目标${isAssigned ? ` · 每回合 +${onContinent}` : ''}</div>
       </div>
       ${action}
     </div>`;
@@ -4292,12 +4534,12 @@ function renderExpeditionModal() {
       <span class="text-4xl">🧭</span>
       <div class="flex-1">
         <h2 class="text-xl font-bold text-sky-300">探险队</h2>
-        <p class="text-xs text-gray-400 mt-1">探险家每回合在指定大洲随机发现 1 个未收集的动物或植物；每个大洲最多 1 名，动物与植物全部收集后自动回归；没有可派位置时，所有多余探险家都会转为人口。</p>
+        <p class="text-xs text-gray-400 mt-1">探险家每回合在指定大洲随机发现 1 个未收集的动物或植物；通常每个大洲 1 名，里程石可让多余探险家加入；动物与植物全部收集后自动回归；没有可派位置时，多余探险家转为人口。</p>
       </div>
     </div>
     <div class="grid grid-cols-3 gap-2 mb-2">
       <div class="bg-slate-800 rounded-lg border border-slate-700 p-2"><div class="text-[10px] text-gray-400">探险家</div><div class="text-lg font-bold text-sky-300">${capacity}</div></div>
-      <div class="bg-slate-800 rounded-lg border border-slate-700 p-2"><div class="text-[10px] text-gray-400">已派出</div><div class="text-lg font-bold text-amber-300">${assigned.length}</div></div>
+      <div class="bg-slate-800 rounded-lg border border-slate-700 p-2"><div class="text-[10px] text-gray-400">已派出</div><div class="text-lg font-bold text-amber-300">${assigned.length + getVialisExtraTotal()}</div></div>
       <div class="bg-slate-800 rounded-lg border border-slate-700 p-2"><div class="text-[10px] text-gray-400">空闲</div><div class="text-lg font-bold ${idle > 0 ? 'text-emerald-300' : 'text-gray-400'}">${idle}</div></div>
     </div>
     <div class="flex justify-end mb-2">
@@ -4358,8 +4600,13 @@ function getGoldenAgeOpportunity() {
 function getAbsorbableVillages() {
   if (state.resources.culture < getVillageAbsorbCost()) return [];
   return Array.from(state.map.values()).filter(t =>
-    t.village && t.village.friendship >= CONFIG.village.maxFriendship
+    t.village && !t.village.absorbed && t.village.friendship >= CONFIG.village.maxFriendship
   );
+}
+
+function getBuildCityVillages() {
+  if (!state.shopQuirinusScepter || state.resources.culture < 100) return [];
+  return Array.from(state.map.values()).filter(t => t.village && t.village.friendship >= CONFIG.village.maxFriendship);
 }
 
 function getTradableVillages() {
@@ -4404,6 +4651,7 @@ function updateAdvisorBox() {
 
   const faith = getFaithSpendInfo();
   const villages = getAbsorbableVillages();
+  const buildCityVillages = getBuildCityVillages();
   const tradableVillages = getTradableVillages();
   const goldenAge = getGoldenAgeOpportunity();
   const plazaOpportunity = getPlazaBuildOpportunity();
@@ -4451,6 +4699,14 @@ function updateAdvisorBox() {
       action: 'advisorOpenVillage()'
     });
   }
+  if (buildCityVillages.length > 0) {
+    rows.push({
+      icon: '🏛️',
+      title: '可用建城权杖',
+      detail: `${buildCityVillages.length} 个村庄 · 100🎭 升级为主广场`,
+      action: 'advisorOpenVillage()'
+    });
+  }
   if (tradableVillages.length > 0) {
     rows.push({
       icon: '🤝',
@@ -4476,14 +4732,16 @@ function updateAdvisorBox() {
 
   box.classList.remove('hidden');
   content.innerHTML = `<div class="text-[10px] uppercase tracking-wider text-cyan-400 font-bold px-1 mb-1">顾问提示</div>` +
-    rows.map(row => `<button onclick="${row.action}" class="w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-800 border border-transparent hover:border-slate-600 transition">
+    `<div class="overflow-y-auto pr-1" data-advisor-scroll style="max-height:135px;">` +
+    rows.map(row => `<button onclick="${row.action}" class="w-full min-h-[44px] text-left flex items-center gap-2 px-2 py-1.5 rounded-lg hover:bg-slate-800 border border-transparent hover:border-slate-600 transition">
       <span class="text-lg">${row.icon}</span>
       <span class="flex-1 min-w-0">
         <span class="block text-xs font-bold text-slate-100">${row.title}</span>
         <span class="block text-[10px] text-gray-400 truncate">${row.detail}</span>
       </span>
       <span class="text-cyan-400 text-xs">›</span>
-    </button>`).join('');
+    </button>`).join('') +
+    `</div>`;
 }
 
 function advisorOpenFaith() {
@@ -4520,6 +4778,1470 @@ function advisorOpenVillageTrade() {
 
 function advisorOpenExplorers() {
   openExpeditionModal();
+}
+
+
+// ==================== src/04f-shop.js：墨丘利的神秘商店 ====================
+// ==================== src/04f-shop.js：墨丘利的神秘商店 ====================
+const SHOP_MAX_STOCK = 5;
+const SHOP_BASE_REFRESH_COST = 100;
+const SHOP_RARITIES = {
+  rare: { label: '精良', price: 150, color: '#3b82f6', bg: 'rgba(59,130,246,0.14)', border: '#3b82f6' },
+  epic: { label: '史诗', price: 300, color: '#a855f7', bg: 'rgba(168,85,247,0.14)', border: '#a855f7' },
+  legendary: { label: '传说', price: 500, color: '#f59e0b', bg: 'rgba(245,158,11,0.14)', border: '#f59e0b' },
+  mythic: { label: '神话', price: 1000, color: '#ef4444', bg: 'rgba(239,68,68,0.14)', border: '#ef4444' }
+};
+
+const SHOP_ITEMS = [
+  { id: 'cornucopia', name: '阿布恩丹提亚的丰裕之角', image: '阿布恩丹提亚的丰裕之角.png', rarity: 'legendary', desc: '人口增长时，有 50% 几率额外 +1 人口' },
+  { id: 'minerva_codex', name: '密涅瓦的猫头鹰法典', image: '密涅瓦的猫头鹰法典.png', rarity: 'legendary', desc: '立即获得 300–500🔬，并免费建造 3 座科研区' },
+  { id: 'mercury_abacus', name: '墨丘利的双蛇金算盘', image: '墨丘利的双蛇金算盘.png', rarity: 'legendary', desc: '每次刷新随机 1 件道具 8 折；商店刷新永久半价' },
+  { id: 'parca_shears', name: '帕尔卡的三重纺线剪', image: '帕尔卡的三重纺线剪.png', rarity: 'legendary', desc: '立即复活 50% 亡者为人口' },
+  { id: 'sol_sundial', name: '索尔·因维克图斯的日晷圣盘', image: '索尔·因维克图斯的日晷圣盘.png', rarity: 'legendary', desc: '下一次开启「不灭之日」黄金时代免费' },
+  { id: 'fortune_coin', name: '福尔图娜的命运转盘币', image: '福尔图娜的命运转盘币.png', rarity: 'epic', desc: '每次刷新商店获得 30–60💰' },
+  { id: 'robigus_dagger', name: '罗比古斯的红犬献祭匕首', image: '罗比古斯的红犬献祭匕首.png', rarity: 'rare', desc: '农业区免疫自然灾害造成的损害' },
+  { id: 'victoria_laurel', name: '维多利亚的凯旋金桂冠', image: '维多利亚的凯旋金桂冠.png', rarity: 'epic', desc: '立即获得 250–350🎭' },
+  { id: 'vesta_flame', name: '维斯塔的永恒灶火种', image: '维斯塔的永恒灶火种.png', rarity: 'epic', desc: '可免费再额外建造一个主广场' },
+  { id: 'janus_key', name: '雅努斯的双面青铜钥匙', image: '雅努斯的双面青铜钥匙.png', rarity: 'rare', desc: '免费刷新 3 次商店' },
+  { id: 'ceres_sickle', name: '刻瑞斯的燧石镰刀', image: '刻瑞斯的燧石镰刀.png', rarity: 'rare', desc: '立即获得 5 × 所有农业区等级之和🌾' },
+  { id: 'liber_jar', name: '利伯尔的陈年双耳酒罐', image: '利伯尔的陈年双耳酒罐.png', rarity: 'rare', desc: '开启黄金时代时，获得 50🎭' },
+  { id: 'libera_wreath', name: '利伯拉的常春藤花环', image: '利伯拉的常春藤花环.png', rarity: 'rare', desc: '春季时，农业区获得等同等级的额外🌾' },
+  { id: 'vulcan_hammer', name: '伏尔甘的熔火锻锤', image: '伏尔甘的熔火锻锤.png', rarity: 'epic', desc: '火山旁的所属区域升至 Lv2' },
+  { id: 'diana_bow', name: '狄安娜的银月之弓', image: '狄安娜的银月之弓.png', rarity: 'rare', desc: '立即让每位探险家额外获得 1 收藏进度' },
+  { id: 'pluto_bag', name: '普鲁托的死灵金币袋', image: '普鲁托的死灵金币袋.png', rarity: 'rare', desc: '立即获得 10 × 当前亡者数量💰' },
+  { id: 'jupiter_spear', name: '朱庇特的裁决闪电矛', image: '朱庇特的裁决闪电矛.png', rarity: 'legendary', desc: '黄金时代期间抵御自然灾害，每次被庇护 +100💰' },
+  { id: 'juno_fan', name: '朱诺的孔雀金羽扇', image: '朱诺的孔雀金羽扇.png', rarity: 'legendary', desc: '每座主广场额外 +10💰' },
+  { id: 'saturn_hourglass', name: '萨图尔努斯的黄金时停沙漏', image: '萨图尔努斯的黄金时停沙漏.png', rarity: 'mythic', desc: '下一次「下一回合」时间冻结：不推进回合、季节与黄金时代，不触发灾害；产出照常结算' },
+  { id: 'portunus_key', name: '波尔图努斯的第六泊位', image: '波尔图努斯的第六泊位.png', rarity: 'epic', desc: '商店永久增加第 6 格，只出现史诗及以上道具' },
+  { id: 'pomona_knife', name: '波莫娜的银刃修枝刀', image: '波莫娜的银刃修枝刀.png', rarity: 'rare', desc: '果园提供的毗邻加成翻倍' },
+  { id: 'fides_pact', name: '菲德斯的金印盟约', image: '菲德斯的金印盟约.png', rarity: 'epic', desc: '吸纳村庄后，村庄将继续存在' },
+  { id: 'neptune_trident', name: '涅普顿的三叉戟', image: '涅普顿的三叉戟.png', rarity: 'epic', desc: '将地图上的沿海地块变为对应的干草地' },
+  { id: 'lavinia_cloak', name: '拉维娜的暗夜斗篷', image: '拉维娜的暗夜斗篷.png', rarity: 'legendary', desc: '每年从库存中偷取 1 件史诗道具' },
+  { id: 'cardea_latch', name: '卡迪亚的蔚蓝门闩', image: '卡迪亚的青铜门闩.png', rarity: 'rare', desc: '锁定 1 件商店道具，刷新不会替换' },
+  { id: 'cardea_purple', name: '卡迪亚的紫晶门闩', image: '卡迪亚的青铜门闩.png', rarity: 'epic', desc: '锁定 1 件商店道具，刷新不会替换；每刷新 1 次，锁定道具价格 -50💰' },
+  { id: 'cardea_gold', name: '卡迪亚的黄金门闩', image: '卡迪亚的青铜门闩.png', rarity: 'legendary', desc: '锁定 2 件商店道具，刷新不会替换；每刷新 1 次，每件价格 -50💰' },
+  { id: 'etna_fire', name: '伏尔甘的埃特纳火种', image: '伏尔甘的埃特纳火种.png', rarity: 'rare', desc: '可主动引发一次火山喷发，视为自然灾害' },
+  { id: 'fortuna_dice', name: '福尔图娜的盲眼骰盅', image: '福尔图娜的盲眼骰盅.png', rarity: 'epic', desc: '随机获得 3 件尚未获得的精良道具' },
+  { id: 'quirinus_scepter', name: '夸里努斯的建城权杖', image: '夸里努斯的建城权杖.png', rarity: 'mythic', desc: '村庄可花费 100🎭 升级为主广场' },
+  { id: 'consus_cellar', name: '康苏斯的封土陶窖', image: '康苏斯的封土陶窖.png', rarity: 'rare', desc: '人口不再因食物短缺而损失' },
+  { id: 'bellona_horn', name: '贝罗娜的战鼓号角', image: '贝罗娜的战鼓号角.png', rarity: 'rare', desc: '立即获得 100–200🔨' },
+  { id: 'vertumnus_badge', name: '维尔图努斯的千面商徽', image: '维尔图努斯的千面商徽.png', rarity: 'epic', desc: '每个季节开启时，免费刷新一次，本次全部道具 8 折' },
+  { id: 'vialis_stone', name: '维亚利斯的里程石碎片', image: '维亚利斯的里程石碎片.png', rarity: 'rare', desc: '多余的探险家将加入正在探索的地区' },
+  { id: 'fontus_bell', name: '丰图斯的井口铜铃', image: '丰图斯的井口铜铃.png', rarity: 'rare', desc: '毗邻湖泊的区域获得毗邻加成' },
+  { id: 'rhadamanthus_scale', name: '乌尔托尔的赤铜天平', image: '乌尔托尔的赤铜天平.png', rarity: 'rare', desc: '记录触发灾害次数，每一被记录的自然灾害 +1金钱' },
+  { id: 'egeria_flask', name: '埃格里亚的圣泉水瓶', image: '埃格里亚的圣泉水瓶.png', rarity: 'rare', desc: '立即获得 1 信仰点' },
+  { id: 'ops_basket', name: '欧庇斯的编织粮筐', image: '欧庇斯的编织粮筐.png', rarity: 'rare', desc: '立即获得 100–200🌾' },
+  { id: 'aurora_horn', name: '奥罗拉的晨露号角', image: '奥罗拉的晨露号角.png', rarity: 'rare', desc: '奇数回合（昼）获得 10🎭' },
+  { id: 'salus_bowl', name: '萨卢斯的灵蛇药钵', image: '萨卢斯的灵蛇药钵.png', rarity: 'rare', desc: '人口增长时获得 5🌾' },
+  { id: 'concordia_olive', name: '孔科尔迪亚的和解橄榄枝', image: '孔科尔迪亚的和解橄榄枝.png', rarity: 'rare', desc: '解锁神恩「归化」1阶段；若已解锁则获得 100🎭' },
+  { id: 'flora_crown', name: '芙罗拉的春日花冠', image: '芙罗拉的春日花冠.png', rarity: 'rare', desc: '每次春季到来时 +100🎭' },
+  { id: 'pales_bell', name: '帕莱斯的牧草铃', image: '帕莱斯的牧草铃.png', rarity: 'rare', desc: '牧场提供的毗邻加成翻倍' },
+  { id: 'silvanus_axe', name: '西尔瓦努斯的林间柴斧', image: '西尔瓦努斯的林间柴斧.png', rarity: 'rare', desc: '免费砍伐 10 次森林，砍伐完的森林变为灌木丛' },
+  { id: 'faunus_flute', name: '法乌努斯的牧神芦笛', image: '法乌努斯的牧神芦笛.png', rarity: 'rare', desc: '温带的农业区额外 +1🌾' },
+  { id: 'proserpina_seeds', name: '普洛塞庇娜的石榴籽', image: '普洛塞庇娜的石榴籽.png', rarity: 'rare', desc: '立即复活 3 名亡者；之后每复活 1 名亡者 +10🌾' },
+  { id: 'venus_oil', name: '维纳斯的玫瑰香油', image: '维纳斯的玫瑰香油.png', rarity: 'epic', desc: '娱乐区获得等级双倍的额外💰' },
+  { id: 'apollo_lyre', name: '阿波罗的月桂琴弦', image: '阿波罗的月桂琴弦.png', rarity: 'rare', desc: '获得 1 次免费刷新；下一批不含精良，且首件购买 8 折' },
+  { id: 'mars_banner', name: '玛尔斯的狼皮战旗', image: '玛尔斯的狼皮战旗.png', rarity: 'rare', desc: '使一座工业区升至 Lv3' },
+  { id: 'felicitas_coin', name: '费利西塔斯的幸运硬币', image: '费利西塔斯的幸运硬币.png', rarity: 'rare', desc: '获得 1 次免费刷新，并立即获得 50–150💰' },
+  { id: 'aesculapius_staff', name: '阿埃斯库拉庇乌斯的蛇杖', image: '阿埃斯库拉庇乌斯的蛇杖.png', rarity: 'rare', desc: '每个亡者每回合 +2🔬' },
+  { id: 'hercules_lion', name: '赫拉克勒斯的狮皮', image: '赫拉克勒斯的狮皮.png', rarity: 'rare', desc: '立即清除全图兽潮，并获得 300🔨' },
+  { id: 'discordia_apple', name: '狄斯科耳狄亚的金苹果', image: '狄斯科耳狄亚的金苹果.png', rarity: 'epic', desc: '下一次开启「纷争之宴」黄金时代免费，但 50% 人口死亡' },
+  { id: 'luna_mirror', name: '卢娜的月银镜', image: '卢娜的月银镜.png', rarity: 'rare', desc: '偶数回合（夜）获得 10🔬' },
+  { id: 'lavinia_gloves', name: '拉维娜的夜行手套', image: '拉维娜的夜行手套.png', rarity: 'rare', desc: '每年从库存中偷取 1 件精良道具' },
+  { id: 'abundantia_vault', name: '阿布恩丹提亚的丰裕宝库', image: '阿布恩丹提亚的丰裕宝库.png', rarity: 'legendary', desc: '每回合根据已拥有道具提供金币：精良 +1、史诗 +2、传说 +3、神话 +5' },
+  { id: 'lavinia_boots', name: '拉维娜的无声软靴', image: '拉维娜的无声软靴.png', rarity: 'epic', desc: '从库存中偷取 1 件非精良道具' },
+  { id: 'janus_gate', name: '雅努斯的岁首之门', image: '雅努斯的岁首之门.png', rarity: 'legendary', desc: '立即进入下一年春季，并算作一年' },
+  { id: 'mercury_seal', name: '墨丘利的常客印章', image: '墨丘利的常客印章.png', rarity: 'epic', desc: '每刷新 3 次商店，获得 1 件随机精良道具' },
+  { id: 'fortuna_jackpot', name: '福尔图娜的满仓金骰', image: '福尔图娜的满仓金骰.png', rarity: 'epic', desc: '使用「全部购买」后，下一次刷新出现 5 件传说道具；若已有第 6 格，则第 6 格出现神话道具' },
+  { id: 'vulcan_furnace', name: '伏尔甘的升阶熔炉', image: '伏尔甘的升阶熔炉.png', rarity: 'epic', desc: '消耗 3 件同稀有度已拥有道具，随机获得 1 件下一级道具' },
+  { id: 'moneta_mold', name: '莫涅塔的银币模具', image: '莫涅塔的银币模具.png', rarity: 'epic', desc: '购买与刷新商店时，可使用文化代替金币（1🎭 = 1💰）' }
+];
+
+let shopActiveTab = 'store';
+let shopFurnaceMode = null;
+let shopFurnaceSelection = [];
+
+function getShopItem(id) {
+  return SHOP_ITEMS.find(item => item.id === id) || null;
+}
+
+function applyVertumnusSeasonRefresh() {
+  if (!state.shopVertumnusBadge) return;
+  state.shopVertumnusFreeRefresh = true;
+  showMsg('🎭 维尔图努斯商徽：本季获得一次主动免费刷新，本次全店 8 折（不可囤积）。', 'success');
+  const modal = document.getElementById('shop-modal');
+  if (modal && !modal.classList.contains('hidden')) renderShopModal();
+}
+
+function getShopPrice(item, index = -1) {
+  const rarity = SHOP_RARITIES[item.rarity] || SHOP_RARITIES.legendary;
+  let price = rarity.price;
+  if (index >= 0 && state.shopDiscountIndex === index) price *= 0.8;
+  if (state.shopVertumnusSeasonDiscount) price *= 0.8;
+  if (state.shopApolloFirstDiscount) price *= 0.8;
+  const lockDiscount = (state.shopLockDiscounts && state.shopLockDiscounts[item.id]) || 0;
+  price = Math.max(0, price - lockDiscount);
+  const upgradeCredit = getShopLockUpgradeCredit(item.id);
+  return Math.max(0, Math.round(price) - upgradeCredit);
+}
+
+function getOwnedLockTier() {
+  if (isShopPurchased('cardea_gold')) return 3;
+  if (isShopPurchased('cardea_purple')) return 2;
+  if (isShopPurchased('cardea_latch')) return 1;
+  return 0;
+}
+
+function getShopLockCapacity() {
+  const tier = getOwnedLockTier();
+  return tier === 3 ? 2 : tier > 0 ? 1 : 0;
+}
+
+function getShopLockColor() {
+  const tier = getOwnedLockTier();
+  return tier === 3 ? '🟡' : tier === 2 ? '🟣' : tier === 1 ? '🔵' : '';
+}
+
+function getShopLockUpgradeCredit(id) {
+  if (id === 'cardea_purple') {
+    if (isShopPurchased('cardea_purple')) return 0;
+    return isShopPurchased('cardea_latch') ? 150 : 0;
+  }
+  if (id === 'cardea_gold') {
+    if (isShopPurchased('cardea_gold')) return 0;
+    if (isShopPurchased('cardea_purple')) return 300;
+    return isShopPurchased('cardea_latch') ? 150 : 0;
+  }
+  return 0;
+}
+
+function getActiveShopLockedIds() {
+  if (!Array.isArray(state.shopLockedIds)) state.shopLockedIds = [];
+  const capacity = getShopLockCapacity();
+  return state.shopLockedIds.filter(id => {
+    const item = getShopItem(id);
+    return item && !isShopPurchased(id) && (state.shopStock || []).includes(id);
+  }).slice(0, capacity);
+}
+
+function syncShopLocks() {
+  if (!Array.isArray(state.shopLockedIds)) state.shopLockedIds = [];
+  if (!state.shopLockDiscounts || typeof state.shopLockDiscounts !== 'object') state.shopLockDiscounts = {};
+  if (state.shopLockedIds.length === 0 && state.shopLockedId) state.shopLockedIds = [state.shopLockedId];
+  state.shopLockedIds = [...new Set(state.shopLockedIds)].filter(id => {
+    const item = getShopItem(id);
+    return item && !isShopPurchased(id);
+  }).slice(0, getShopLockCapacity());
+  Object.keys(state.shopLockDiscounts).forEach(id => {
+    if (!state.shopLockedIds.includes(id)) delete state.shopLockDiscounts[id];
+  });
+  state.shopLockedId = state.shopLockedIds[0] || null;
+}
+
+function isShopCulturePayment() {
+  return !!state.shopMonetaMold && !!state.shopPayWithCulture;
+}
+
+function getShopPayIcon() {
+  return isShopCulturePayment() ? '🎭' : '💰';
+}
+
+function canAffordShopPrice(price) {
+  return isShopCulturePayment()
+    ? state.resources.culture >= price
+    : state.resources.gold >= price;
+}
+
+function deductShopPrice(price) {
+  if (isShopCulturePayment()) state.resources.culture -= price;
+  else state.resources.gold -= price;
+}
+
+function toggleShopPayCurrency() {
+  if (!state.shopMonetaMold) return;
+  state.shopPayWithCulture = !state.shopPayWithCulture;
+  renderShopModal();
+  autoSave();
+}
+
+function isShopPurchased(id) {
+  return Array.isArray(state.shopPurchased) && state.shopPurchased.includes(id);
+}
+
+const SHOP_RARITY_ORDER = { mythic: 0, legendary: 1, epic: 2, rare: 3 };
+
+function setShopAcquired(id, source) {
+  if (!state.shopAcquired || typeof state.shopAcquired !== 'object') state.shopAcquired = {};
+  state.shopAcquired[id] = source;
+}
+
+function getShopFavorPoints() {
+  if (!state.shopAcquired || typeof state.shopAcquired !== 'object') return 0;
+  const values = { rare: 1, epic: 2, legendary: 3, mythic: 5 };
+  let points = 0;
+  Object.entries(state.shopAcquired).forEach(([id, source]) => {
+    if (source !== 'bought') return;
+    const item = getShopItem(id);
+    if (item) points += values[item.rarity] || 0;
+  });
+  return points;
+}
+
+function grantShopFavorReward(rarity) {
+  const stock = new Set(state.shopStock || []);
+  const available = SHOP_ITEMS.filter(item => item.rarity === rarity && !isShopPurchased(item.id) && !stock.has(item.id));
+  if (available.length === 0) return null;
+  const item = available[Math.floor(Math.random() * available.length)];
+  if (!Array.isArray(state.shopPurchased)) state.shopPurchased = [];
+  state.shopPurchased.push(item.id);
+  setShopAcquired(item.id, 'granted');
+  const slot = state.shopStock.indexOf(item.id);
+  if (slot >= 0) state.shopStock[slot] = null;
+  applyShopItem(item);
+  return item;
+}
+
+function checkShopFavorRewards() {
+  if (!Array.isArray(state.shopFavorClaimed)) state.shopFavorClaimed = [];
+  const points = getShopFavorPoints();
+  const stages = [
+    { threshold: 5, rarity: 'rare', label: '精良' },
+    { threshold: 10, rarity: 'epic', label: '史诗' },
+    { threshold: 20, rarity: 'legendary', label: '传说' }
+  ];
+  stages.forEach(stage => {
+    if (points < stage.threshold || state.shopFavorClaimed.includes(stage.threshold)) return;
+    state.shopFavorClaimed.push(stage.threshold);
+    const reward = grantShopFavorReward(stage.rarity);
+    if (reward) showMsg(`🎁 商店好感 ${stage.threshold} 点：获得${stage.label}道具「${reward.name}」。`, 'success');
+  });
+}
+
+function getOwnedShopItemsByRarity(rarity) {
+  return (state.shopPurchased || []).map(id => getShopItem(id)).filter(item => item && item.rarity === rarity);
+}
+
+function startVulcanSelection(rarity) {
+  if (!state.shopVulcanFurnace || !['rare', 'epic'].includes(rarity)) return;
+  shopFurnaceMode = rarity;
+  shopFurnaceSelection = [];
+  renderShopOwned();
+}
+
+function toggleVulcanMaterial(id) {
+  if (!shopFurnaceMode) return;
+  const item = getShopItem(id);
+  if (!item || item.rarity !== shopFurnaceMode) return;
+  if (shopFurnaceSelection.includes(id)) {
+    shopFurnaceSelection = shopFurnaceSelection.filter(itemId => itemId !== id);
+  } else if (shopFurnaceSelection.length < 3) {
+    shopFurnaceSelection.push(id);
+  }
+  renderShopOwned();
+}
+
+function cancelVulcanSelection() {
+  shopFurnaceMode = null;
+  shopFurnaceSelection = [];
+  renderShopOwned();
+}
+
+function confirmVulcanFurnace() {
+  if (!shopFurnaceMode || shopFurnaceSelection.length !== 3) return;
+  const rarity = shopFurnaceMode;
+  const nextRarity = { rare: 'epic', epic: 'legendary' }[rarity];
+  if (!nextRarity) return showMsg('传说道具不再参与熔炼', 'err');
+  const valid = shopFurnaceSelection.every(id => {
+    const item = getShopItem(id);
+    return item && item.rarity === rarity && state.shopPurchased.includes(id);
+  });
+  if (!valid) return showMsg('材料状态已变化，请重新选择', 'err');
+  shopFurnaceSelection.forEach(id => {
+    state.shopPurchased = state.shopPurchased.filter(itemId => itemId !== id);
+    if (state.shopAcquired) delete state.shopAcquired[id];
+  });
+  const reward = grantShopFavorReward(nextRarity);
+  state.shopVulcanCrafts = (state.shopVulcanCrafts || 0) + 1;
+  syncShopLocks();
+  shopFurnaceMode = null;
+  shopFurnaceSelection = [];
+  if (reward) showMsg(`⚒️ 熔炉：消耗 3 件，获得「${reward.name}」。`, 'success');
+  else showMsg('⚒️ 熔炉：已消耗 3 件，但没有可获得的下一级道具。', 'warning');
+  calculateIncome();
+  updateUI();
+  draw();
+  renderShopModal();
+  autoSave();
+}
+
+function renderShopFurnace() {
+  const box = document.getElementById('shop-furnace');
+  if (!box) return;
+  if (!state.shopVulcanFurnace) {
+    box.classList.add('hidden');
+    box.innerHTML = '';
+    return;
+  }
+  box.classList.remove('hidden');
+  if (shopFurnaceMode) {
+    const rarityName = shopFurnaceMode === 'rare' ? '精良' : '史诗';
+    const nextName = shopFurnaceMode === 'rare' ? '史诗' : '传说';
+    box.innerHTML = `<div class="flex items-center justify-between gap-2">
+      <div class="text-[10px] text-amber-300 font-bold">⚒️ 选择 3 件${rarityName}道具（${shopFurnaceSelection.length}/3）→ ${nextName}</div>
+      <div class="flex gap-1">
+        <button onclick="confirmVulcanFurnace()" class="px-2 py-1 rounded text-[10px] font-bold ${shopFurnaceSelection.length === 3 ? 'bg-emerald-700 hover:bg-emerald-600 text-white' : 'bg-gray-800 text-gray-500 cursor-not-allowed'}" ${shopFurnaceSelection.length === 3 ? '' : 'disabled'}>确认熔炼</button>
+        <button onclick="cancelVulcanSelection()" class="px-2 py-1 rounded text-[10px] font-bold bg-slate-700 hover:bg-slate-600 text-white">取消</button>
+      </div>
+    </div>`;
+    return;
+  }
+  const rarities = [
+    { key: 'rare', name: '精良', next: '史诗' },
+    { key: 'epic', name: '史诗', next: '传说' }
+  ];
+  box.innerHTML = `<div class="text-[10px] text-amber-300 font-bold mb-1">⚒️ 升阶熔炉：选择 3 件同稀有度消耗</div>
+    <div class="flex gap-1.5">
+      ${rarities.map(r => {
+        const count = getOwnedShopItemsByRarity(r.key).length;
+        const canUse = count >= 3;
+        return `<button onclick="startVulcanSelection('${r.key}')" class="flex-1 px-2 py-1 rounded border text-[10px] font-bold ${canUse ? 'bg-orange-800 hover:bg-orange-700 text-white border-orange-500' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canUse ? '' : 'disabled'}>${r.name} ${count}/3 → ${r.next}</button>`;
+      }).join('')}
+    </div>`;
+}
+function renderShopFavorBar() {
+  const countEl = document.getElementById('shop-favor-count');
+  const fillEl = document.getElementById('shop-favor-fill');
+  if (!countEl || !fillEl) return;
+  const count = getShopFavorPoints();
+  countEl.textContent = `好感度 ${count} 点`;
+  fillEl.style.width = `${Math.min(100, (count / 20) * 100)}%`;
+  [5, 10, 20].forEach(threshold => {
+    const label = document.getElementById(`shop-favor-${threshold}`);
+    if (label) {
+      const claimed = (state.shopFavorClaimed || []).includes(threshold);
+      const positionClass = threshold === 20 ? 'absolute right-0' : 'absolute -translate-x-1/2';
+      label.className = `${positionClass} whitespace-nowrap ${claimed ? 'text-emerald-300 font-bold' : count >= threshold ? 'text-amber-300 font-bold' : 'text-gray-500'}`;
+    }
+  });
+}
+function getShopAcquisitionLabel(id) {
+  const source = state.shopAcquired && state.shopAcquired[id];
+  if (source === 'stolen') return '偷取';
+  if (source === 'granted') return '获得';
+  return '购买';
+}
+
+function sortShopItems(items) {
+  return items.slice().sort((a, b) => {
+    const ra = SHOP_RARITY_ORDER[a.rarity] ?? 9;
+    const rb = SHOP_RARITY_ORDER[b.rarity] ?? 9;
+    return ra - rb || a.name.localeCompare(b.name, 'zh-CN');
+  });
+}
+
+function getShopInventoryItems() {
+  const stock = new Set(state.shopStock || []);
+  return sortShopItems(SHOP_ITEMS.filter(item => !isShopPurchased(item.id) && !stock.has(item.id)));
+}
+
+function getShopAvailablePool() {
+  return SHOP_ITEMS.filter(item => !isShopPurchased(item.id));
+}
+
+function randomShopInt(min, max) {
+  return min + Math.floor(Math.random() * (max - min + 1));
+}
+
+function getShopStockSize() {
+  return SHOP_MAX_STOCK + (state.shopSixthShopSlot ? 1 : 0);
+}
+
+function shuffleShopIds(ids) {
+  for (let i = ids.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+  }
+  return ids;
+}
+
+function fillShopSixthSlot(stock) {
+  if (stock.length < 6) return stock;
+  const used = new Set(stock.filter(Boolean));
+  const candidates = getShopAvailablePool().filter(item => item.rarity !== 'rare' && !used.has(item.id));
+  stock[5] = candidates.length > 0 ? candidates[Math.floor(Math.random() * candidates.length)].id : null;
+  return stock;
+}
+
+function rollShopStock() {
+  if (state.shopFortunaJackpotPending) {
+    state.shopFortunaJackpotPending = false;
+    const size = getShopStockSize();
+    const stock = Array(size).fill(null);
+    const legendaries = shuffleShopIds(getShopAvailablePool().filter(item => item.rarity === 'legendary').map(item => item.id));
+    for (let i = 0; i < Math.min(5, legendaries.length); i++) stock[i] = legendaries[i];
+    if (size > 5) {
+      const mythics = shuffleShopIds(getShopAvailablePool().filter(item => item.rarity === 'mythic' && !stock.includes(item.id)).map(item => item.id));
+      if (mythics.length > 0) stock[5] = mythics[0];
+    }
+    state.shopApolloNoRareNext = false;
+    return stock;
+  }
+  const noRare = state.shopApolloNoRareNext === true;
+  const pool = shuffleShopIds(getShopAvailablePool()
+    .filter(item => !noRare || item.rarity !== 'rare')
+    .map(item => item.id));
+  if (noRare) state.shopApolloNoRareNext = false;
+  if (state.shopApolloFirstDiscountPending) {
+    state.shopApolloFirstDiscount = true;
+    state.shopApolloFirstDiscountPending = false;
+  }
+  const size = getShopStockSize();
+  const stock = Array(size).fill(null);
+  for (let i = 0; i < Math.min(SHOP_MAX_STOCK, pool.length); i++) stock[i] = pool[i];
+  if (size > 5) fillShopSixthSlot(stock);
+  return stock;
+}
+
+function ensureShopStock() {
+  if (!Array.isArray(state.shopPurchased)) state.shopPurchased = [];
+  if (!state.shopInitialized || !Array.isArray(state.shopStock)) {
+    state.shopStock = rollShopStock();
+    state.shopInitialized = true;
+  }
+  const size = getShopStockSize();
+  state.shopStock = state.shopStock.slice(0, size).map(id => {
+    const item = getShopItem(id);
+    return item && !isShopPurchased(id) ? id : null;
+  });
+  while (state.shopStock.length < size) state.shopStock.push(null);
+  if (size > 5) {
+    const sixthId = state.shopStock[5];
+    if (sixthId && getShopItem(sixthId) && getShopItem(sixthId).rarity === 'rare') {
+      state.shopLockedIds = (state.shopLockedIds || []).filter(id => id !== sixthId);
+      if (state.shopLockDiscounts) delete state.shopLockDiscounts[sixthId];
+      state.shopStock[5] = null;
+    }
+    if (!state.shopStock[5]) fillShopSixthSlot(state.shopStock);
+  }
+  if (!Number.isInteger(state.shopDiscountIndex) || state.shopDiscountIndex < 0 || !state.shopStock[state.shopDiscountIndex]) {
+    state.shopDiscountIndex = -1;
+  }
+  if (!state.shopRefreshHalf) state.shopDiscountIndex = -1;
+  syncShopLocks();
+}
+
+function getShopRefreshCost() {
+  return state.shopRefreshHalf ? 50 : SHOP_BASE_REFRESH_COST;
+}
+
+function openShopModal() {
+  ensureShopStock();
+  shopActiveTab = 'store';
+  shopFurnaceMode = null;
+  shopFurnaceSelection = [];
+  renderShopModal();
+  const modal = document.getElementById('shop-modal');
+  if (modal) {
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+}
+
+function closeShopModal() {
+  shopFurnaceMode = null;
+  shopFurnaceSelection = [];
+  const modal = document.getElementById('shop-modal');
+  if (!modal) return;
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function switchShopTab(tab) {
+  shopActiveTab = ['owned', 'inventory'].includes(tab) ? tab : 'store';
+  if (shopActiveTab !== 'owned') {
+    shopFurnaceMode = null;
+    shopFurnaceSelection = [];
+  }
+  renderShopModal();
+}
+
+function getShopOwnedStatus(item) {
+  switch (item.id) {
+    case 'cornucopia': return `持续生效：已额外获得 ${state.shopCornucopiaPopulation || 0} 人口`;
+    case 'minerva_codex': {
+      const science = state.shopCodexScience || 0;
+      return state.shopFreeCampusBuilds > 0
+        ? `已获得 ${science}🔬；剩余免费科研区 ${state.shopFreeCampusBuilds} 座`
+        : `已获得 ${science}🔬；免费科研区已用完`;
+    }
+    case 'mercury_abacus': return '持续生效：每次刷新随机 1 件 8 折；刷新费用永久 50💰';
+    case 'parca_shears': return `已复活 ${state.shopShearsRevived || 0} 名亡者`;
+    case 'sol_sundial': return state.shopSundialFreeGoldenAge ? '待触发：下一次「不灭之日」黄金时代免费' : '已使用：不灭之日的免费次数已用完';
+    case 'fortune_coin': {
+      const total = state.shopFortuneGoldTotal || 0;
+      const refreshes = state.shopFortuneRefreshes || 0;
+      return refreshes > 0
+        ? `累计获得 ${total}💰（已刷新 ${refreshes} 次）`
+        : '持续生效：每次刷新 +30–60💰';
+    }
+    case 'robigus_dagger': return '持续生效：农业区免疫灾害损害';
+    case 'victoria_laurel': return `已获得 ${state.shopLaurelCulture || 0}🎭`;
+    case 'vesta_flame': return state.shopFreePlaza ? '持续生效：主广场上限 +1；下一次主广场免费' : '持续生效：主广场上限 +1（免费主广场已使用）';
+    case 'janus_key': return state.shopFreeRefreshes > 0 ? `生效中：剩余免费刷新 ${state.shopFreeRefreshes} 次` : '已使用：免费刷新额度已用完';
+    case 'portunus_key': return state.shopSixthShopSlot ? '持续生效：商店第 6 格（史诗及以上）' : '未生效';
+    case 'pomona_knife': return '持续生效：果园毗邻加成翻倍';
+    case 'fides_pact': return state.shopFidesPact ? '持续生效：吸纳村庄后村庄继续存在' : '已生效';
+    case 'neptune_trident': return `已转化 ${state.shopNeptuneCoasts || 0} 个沿海地块`;
+    case 'lavinia_cloak': return `持续生效：每年从库存偷取 1 件史诗（累计 ${state.shopLaviniaEpicStolen || 0} 史诗）`;
+    case 'lavinia_gloves': return `持续生效：每年从库存偷取 1 件精良（累计 ${state.shopLaviniaRareStolen || 0} 精良）`;
+    case 'abundantia_vault': return `持续生效：每回合 +${getAbundantiaVaultGold()}💰（累计 ${state.shopAbundantiaGold || 0}💰）`;
+    case 'lavinia_boots': return state.shopLaviniaBootsStolen ? `已偷取：${state.shopLaviniaBootsStolen}` : '未偷取到非精良道具';
+    case 'janus_gate': return `已使用：跳跃 ${state.shopJanusJumps || 0} 次`;
+    case 'mercury_seal': return `持续生效：刷新进度 ${state.shopMercuryRefreshCount || 0}/3`;
+    case 'fortuna_jackpot': return state.shopFortunaJackpotPending ? '待触发：下一次刷新满仓传说' : '已拥有：全部购买后触发满仓';
+    case 'vulcan_furnace': return `可使用：已熔炼 ${state.shopVulcanCrafts || 0} 次`;
+    case 'moneta_mold': return state.shopPayWithCulture ? '生效中：正在使用文化支付' : '可使用：切换为文化支付';
+    case 'cardea_latch': {
+      const tier = getOwnedLockTier();
+      return tier === 1 ? `生效中：蓝色锁（${getActiveShopLockedIds().length}/1）` : tier > 1 ? '已被更高阶门闩覆盖' : '可锁定 1 件商店道具';
+    }
+    case 'cardea_purple': {
+      const tier = getOwnedLockTier();
+      return tier === 2 ? `生效中：紫色锁（${getActiveShopLockedIds().length}/1）` : tier === 3 ? '已被黄金门闩覆盖' : '可锁定 1 件并逐步降价';
+    }
+    case 'cardea_gold': return getOwnedLockTier() === 3 ? `生效中：金色锁（${getActiveShopLockedIds().length}/2）` : '可锁定 2 件并逐步降价';
+    case 'etna_fire': return state.shopEtnaFire ? '可使用：选择火山引发一次喷发' : '已使用：埃特纳火种已消耗';
+    case 'fortuna_dice': return `已获得 ${state.shopFortunaRareCount || 0} 件精良道具`;
+    case 'quirinus_scepter': return '持续生效：村庄可花费100🎭升级为主广场';
+    case 'consus_cellar': return '持续生效：食物短缺不再损失人口';
+    case 'bellona_horn': return `已获得 ${state.shopBellonaIndustry || 0}🔨`;
+    case 'vertumnus_badge': return '持续生效：每季1次主动免费刷新，本次全店8折（不可囤积）';
+    case 'vialis_stone': return '持续生效：多余探险家加入探索';
+    case 'fontus_bell': return '持续生效：毗邻湖泊的区域获得毗邻加成';
+    case 'rhadamanthus_scale': return `持续生效：已记录 ${state.shopRhadamanthusGold || 0} 次灾害，每回合 +${state.shopRhadamanthusGold || 0}💰（累计 ${state.shopRhadamanthusIncome || 0}💰）`;
+    case 'egeria_flask': return '已获得 1 信仰点';
+    case 'ops_basket': return `已获得 ${state.shopOpsFood || 0}🌾`;
+    case 'aurora_horn': return `持续生效：奇数回合 +10🎭（累计 ${state.shopAuroraCulture || 0}🎭）`;
+    case 'salus_bowl': return `持续生效：人口增长 +5🌾（累计 ${state.shopSalusFood || 0}🌾）`;
+    case 'concordia_olive': return '已解锁「归化」1阶段';
+    case 'flora_crown': return `持续生效：春季到来 +100🎭（累计 ${state.shopFloraCulture || 0}🎭）`;
+    case 'pales_bell': return '持续生效：牧场毗邻加成翻倍';
+    case 'silvanus_axe': return `持续生效：砍伐完的森林变为灌木丛；剩余免费砍伐 ${state.shopSilvanusChops || 0} 次`;
+    case 'faunus_flute': return '持续生效：温带农业区 +1🌾';
+    case 'proserpina_seeds': return `已复活 ${state.shopProserpinaRevived || 0} 名亡者（累计 +${state.shopProserpinaFood || 0}🌾）`;
+    case 'venus_oil': return '持续生效：娱乐区获得等级双倍额外💰';
+    case 'apollo_lyre': return `${state.shopFreeRefreshes > 0 ? `剩余免费刷新 ${state.shopFreeRefreshes} 次` : '免费刷新已用完'}${state.shopApolloNoRareNext ? '；下一批不含精良' : ''}${state.shopApolloFirstDiscountPending ? '；刷新后首件8折' : state.shopApolloFirstDiscount ? '；本批首件8折' : ''}`;
+    case 'mars_banner': return state.shopMarsBanner ? '可使用：选择一座工业区升至 Lv3' : '已使用：工业区已升至 Lv3';
+    case 'felicitas_coin': return `已获得 ${state.shopFelicitasGold || 0}💰，并获得 1 次免费刷新`;
+    case 'aesculapius_staff': return `持续生效：每个亡者每回合 +2🔬（累计 ${state.shopAesculapiusScience || 0}🔬）`;
+    case 'hercules_lion': return '已清除全图兽潮，并获得 300🔨';
+    case 'discordia_apple': return state.shopDiscordiaApple ? '待触发：下一次「纷争之宴」黄金时代免费' : '已使用：纷争之宴已开启';
+    case 'luna_mirror': return `持续生效：偶数回合 +10🔬（累计 ${state.shopLunaScience || 0}🔬）`;
+    case 'ceres_sickle': return `已获得 ${state.shopCeresFood || 0}🌾`;
+    case 'liber_jar': return `持续生效：开启黄金时代 +50🎭（累计 ${state.shopLiberCulture || 0}🎭）`;
+    case 'libera_wreath': return `持续生效：春季农业区等级同额🌾（累计 ${state.shopLiberaFood || 0}🌾）`;
+    case 'vulcan_hammer': return `持续生效：火山旁区域升至 Lv2（已升级 ${state.shopVulcanUpgraded || 0} 座）`;
+    case 'diana_bow': return `已额外获得 ${state.shopDianaProgress || 0} 收藏进度`;
+    case 'pluto_bag': return `已获得 ${state.shopPlutoGold || 0}💰`;
+    case 'jupiter_spear': return `持续生效：黄金时代期间抵御灾害，每次 +100💰（累计 ${state.shopJupiterGold || 0}💰）`;
+    case 'juno_fan': return '持续生效：每座主广场 +10💰';
+    case 'saturn_hourglass': return state.shopSaturnFreezePending ? '待触发：下一次「下一回合」时停' : '已使用：时间冻结已结束';
+    default: return '已生效';
+  }
+}
+
+function getPlayerFarmLevelSum() {
+  let sum = 0;
+  state.map.forEach(t => {
+    if (t.owner === 'player' && t.improvement === 'farm') sum += (t.level || 1);
+  });
+  return sum;
+}
+
+function getLiberaWreathFoodBonus() {
+  if (!state.shopLiberaWreath || state.season !== 0) return 0;
+  return getPlayerFarmLevelSum();
+}
+
+function upgradeVolcanoAdjacentDistricts() {
+  let upgraded = 0;
+  state.map.forEach(t => {
+    if (t.owner !== 'player' || !t.improvement || t.improvement === 'plaza') return;
+    if (!DISTRICT_BUILDINGS.includes(t.improvement)) return;
+    if ((t.level || 1) >= 2) return;
+    const nearVolcano = getNeighbors(t.q, t.r).some(n => n && n.type === TERRAIN.VOLCANO);
+    if (!nearVolcano) return;
+    t.level = 2;
+    upgraded++;
+  });
+  return upgraded;
+}
+
+function grantShopExplorerProgress(perExplorer) {
+  const assignments = [...new Set(state.explorerAssignments || [])];
+  if (!Array.isArray(state.animals)) state.animals = [];
+  if (!Array.isArray(state.plants)) state.plants = [];
+  let found = 0;
+  assignments.forEach(continent => {
+    for (let i = 0; i < perExplorer; i++) {
+      const pool = getContinentRemaining(continent);
+      if (pool.length === 0) break;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      if (target.kind === 'plant') state.plants.push(target.id);
+      else state.animals.push(target.id);
+      found++;
+    }
+  });
+  return found;
+}
+
+function getShopYear() {
+  const turns = getTurnsPerYear(getActiveGods());
+  return Math.floor((state.turn - 1) / turns) + 1 + (state.shopYearOffset || 0);
+}
+
+function grantLaviniaSteal(kind) {
+  const stock = new Set(state.shopStock || []);
+  const available = SHOP_ITEMS.filter(item => item.rarity === kind && !isShopPurchased(item.id) && !stock.has(item.id));
+  if (available.length === 0) return null;
+  const item = available[Math.floor(Math.random() * available.length)];
+  if (!Array.isArray(state.shopPurchased)) state.shopPurchased = [];
+  state.shopPurchased.push(item.id);
+  setShopAcquired(item.id, 'stolen');
+  const slot = state.shopStock.indexOf(item.id);
+  if (slot >= 0) state.shopStock[slot] = null;
+  applyShopItem(item);
+  return item;
+}
+
+function grantLaviniaYearly(force = false) {
+  const year = getShopYear();
+  if (state.shopLaviniaCloak && (force || state.shopLaviniaYear !== year)) {
+    state.shopLaviniaYear = year;
+    const epic = grantLaviniaSteal('epic');
+    if (epic) state.shopLaviniaEpicStolen = (state.shopLaviniaEpicStolen || 0) + 1;
+    if (epic) showMsg(`🌑 拉维娜斗篷：本年度从库存偷取 ${epic.name}。`, 'success');
+  }
+  if (state.shopLaviniaGloves && (force || state.shopLaviniaGlovesYear !== year)) {
+    state.shopLaviniaGlovesYear = year;
+    const rare = grantLaviniaSteal('rare');
+    if (rare) state.shopLaviniaRareStolen = (state.shopLaviniaRareStolen || 0) + 1;
+    if (rare) showMsg(`🧤 拉维娜手套：本年度从库存偷取 ${rare.name}。`, 'success');
+  }
+}
+
+function grantLaviniaNonRareSteal() {
+  const stock = new Set(state.shopStock || []);
+  const available = SHOP_ITEMS.filter(item => item.rarity !== 'rare' && !isShopPurchased(item.id) && !stock.has(item.id));
+  if (available.length === 0) return null;
+  const item = available[Math.floor(Math.random() * available.length)];
+  if (!Array.isArray(state.shopPurchased)) state.shopPurchased = [];
+  state.shopPurchased.push(item.id);
+  setShopAcquired(item.id, 'stolen');
+  const slot = state.shopStock.indexOf(item.id);
+  if (slot >= 0) state.shopStock[slot] = null;
+  applyShopItem(item);
+  return item;
+}
+
+function getAbundantiaVaultGold() {
+  if (!state.shopAbundantiaVault) return 0;
+  const values = { rare: 1, epic: 2, legendary: 3, mythic: 5 };
+  let total = 0;
+  new Set(state.shopPurchased || []).forEach(id => {
+    const item = getShopItem(id);
+    if (item) total += values[item.rarity] || 0;
+  });
+  return total;
+}
+
+function jumpToNextSpring() {
+  const activeGods = getActiveGods();
+  const nextYear = getShopYear() + 1;
+  state.shopYearOffset = (state.shopYearOffset || 0) + 1;
+  state.season = 0;
+  state.seasonTurn = 1;
+  fireGodEvent('onSeasonStart', { activeGods });
+  fireGodEvent('onTurnSpring', { activeGods });
+  if (typeof grantLaviniaYearly === 'function') grantLaviniaYearly(true);
+  showMsg(`🚪 雅努斯之门：已进入第 ${nextYear} 年春季（不增加回合数）。`, 'success');
+}
+
+function transformCoastToDryGrass() {
+  let count = 0;
+  state.map.forEach(t => {
+    if (t.type !== TERRAIN.COAST) return;
+    const lat = (t.r + 25) / 50;
+    if (lat < 0.27 || lat > 0.86) t.type = TERRAIN.DRY_GRASS_COLD;
+    else if (lat >= 0.44 && lat <= 0.72) t.type = TERRAIN.DRY_GRASS_TROP;
+    else t.type = TERRAIN.DRY_GRASS_TEMP;
+    count++;
+  });
+  return count;
+}
+
+function grantFortunaRareItems() {
+  const stock = new Set(state.shopStock || []);
+  const pool = SHOP_ITEMS.filter(item => item.rarity === 'rare' && !isShopPurchased(item.id) && !stock.has(item.id));
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const picks = pool.slice(0, 3);
+  picks.forEach(item => {
+    state.shopPurchased.push(item.id);
+    setShopAcquired(item.id, 'granted');
+    const slot = state.shopStock.indexOf(item.id);
+    if (slot >= 0) state.shopStock[slot] = null;
+    applyShopItem(item);
+  });
+  return picks;
+}
+
+function applyShopItem(item) {
+  switch (item.id) {
+    case 'cornucopia':
+      state.shopCornucopia = true;
+      return '人口增长时，有 50% 几率额外 +1 人口';
+    case 'minerva_codex': {
+      const science = randomShopInt(300, 500);
+      state.resources.science += science;
+      state.shopCodexScience = science;
+      state.shopFreeCampusBuilds = (state.shopFreeCampusBuilds || 0) + 3;
+      return `获得 ${science}🔬，免费科研区 +3 座`;
+    }
+    case 'mercury_abacus':
+      state.shopRefreshHalf = true;
+      return '商店刷新永久半价；每次刷新随机 1 件 8 折';
+    case 'parca_shears': {
+      const dead = Math.max(0, state.deadPopulation || 0);
+      const revived = Math.floor(dead * 0.5);
+      reviveDeadPopulation(revived);
+      state.shopShearsRevived = revived;
+      return `复活 ${revived} 名亡者为人口`;
+    }
+    case 'sol_sundial':
+      state.shopSundialFreeGoldenAge = true;
+      return '下一次开启黄金时代免费';
+    case 'fortune_coin':
+      state.shopRefreshGold = true;
+      return '每次刷新商店获得 10~50💰';
+    case 'robigus_dagger':
+      state.shopFarmImmune = true;
+      return '农业区免疫自然灾害造成的损害';
+    case 'victoria_laurel': {
+      const culture = randomShopInt(250, 350);
+      state.resources.culture += culture;
+      state.shopLaurelCulture = culture;
+      return `获得 ${culture}🎭`;
+    }
+    case 'vesta_flame':
+      state.shopExtraPlaza = true;
+      state.shopFreePlaza = true;
+      return '主广场上限 +1，并获得一次免费主广场';
+    case 'janus_key':
+      state.shopFreeRefreshes = (state.shopFreeRefreshes || 0) + 3;
+      return '免费刷新商店 +3 次';
+    case 'ceres_sickle': {
+      const food = 5 * getPlayerFarmLevelSum();
+      state.resources.food += food;
+      state.shopCeresFood = food;
+      return `获得 ${food}🌾`;
+    }
+    case 'liber_jar':
+      state.shopLiberJar = true;
+      return '开启黄金时代时获得 50🎭';
+    case 'libera_wreath':
+      state.shopLiberaWreath = true;
+      return '春季农业区获得等级同额🌾';
+    case 'vulcan_hammer': {
+      const upgraded = upgradeVolcanoAdjacentDistricts();
+      state.shopVulcanHammer = true;
+      state.shopVulcanUpgraded = upgraded;
+      return upgraded > 0 ? `升级 ${upgraded} 座火山旁区域至 Lv2` : '火山旁新建区域将升至 Lv2';
+    }
+    case 'diana_bow': {
+      const progress = grantShopExplorerProgress(1);
+      state.shopDianaProgress = progress;
+      return `额外获得 ${progress} 收藏进度`;
+    }
+    case 'pluto_bag': {
+      const gold = 10 * Math.max(0, state.deadPopulation || 0);
+      state.resources.gold += gold;
+      state.shopPlutoGold = gold;
+      return `获得 ${gold}💰`;
+    }
+    case 'jupiter_spear':
+      state.shopJupiterSpear = true;
+      return '黄金时代期间抵御自然灾害，每次 +100💰';
+    case 'juno_fan':
+      state.shopJunoFan = true;
+      return '每座主广场额外 +10💰';
+    case 'saturn_hourglass':
+      state.shopSaturnFreezePending = true;
+      return '下一次「下一回合」时间冻结';
+    case 'portunus_key':
+      state.shopSixthShopSlot = true;
+      if (!Array.isArray(state.shopStock)) state.shopStock = [];
+      while (state.shopStock.length < 6) state.shopStock.push(null);
+      fillShopSixthSlot(state.shopStock);
+      return '商店永久增加第 6 格（史诗及以上）';
+    case 'pomona_knife':
+      state.shopPomonaKnife = true;
+      return '果园毗邻加成翻倍';
+    case 'neptune_trident': {
+      const coasts = transformCoastToDryGrass();
+      state.shopNeptuneCoasts = coasts;
+      return `转化 ${coasts} 个沿海地块为干草地`;
+    }
+    case 'lavinia_cloak':
+      state.shopLaviniaCloak = true;
+      state.shopLaviniaYear = getShopYear();
+      if (grantLaviniaSteal('epic')) state.shopLaviniaEpicStolen = (state.shopLaviniaEpicStolen || 0) + 1;
+      return '每年从库存中偷取 1 件史诗道具';
+    case 'lavinia_gloves':
+      state.shopLaviniaGloves = true;
+      state.shopLaviniaGlovesYear = getShopYear();
+      if (grantLaviniaSteal('rare')) state.shopLaviniaRareStolen = (state.shopLaviniaRareStolen || 0) + 1;
+      return '每年从库存中偷取 1 件精良道具';
+    case 'abundantia_vault':
+      state.shopAbundantiaVault = true;
+      return '每回合根据已拥有道具提供金币';
+    case 'lavinia_boots': {
+      const stolen = grantLaviniaNonRareSteal();
+      state.shopLaviniaBootsStolen = stolen ? stolen.name : '';
+      return stolen ? `偷取「${stolen.name}」` : '库存中没有可偷取的非精良道具';
+    }
+    case 'janus_gate':
+      state.shopJanusGate = true;
+      state.shopJanusJumps = (state.shopJanusJumps || 0) + 1;
+      jumpToNextSpring();
+      return '立即进入下一年春季，并算作一年';
+    case 'mercury_seal':
+      state.shopMercurySeal = true;
+      return '每刷新 3 次获得 1 件精良道具';
+    case 'fortuna_jackpot':
+      state.shopFortunaJackpot = true;
+      return '全部购买后，下次刷新满仓传说';
+    case 'vulcan_furnace':
+      state.shopVulcanFurnace = true;
+      return '可在已拥有页熔炼 3 件同稀有度道具';
+    case 'moneta_mold':
+      state.shopMonetaMold = true;
+      state.shopPayWithCulture = false;
+      return '购买与刷新商店时可使用文化支付';
+    case 'cardea_latch':
+      state.shopCardeaLatch = true;
+      syncShopLocks();
+      return '可锁定 1 件商店道具';
+    case 'cardea_purple':
+      state.shopCardeaLatch = true;
+      grantLowerCardeaLocks(2);
+      syncShopLocks();
+      return '紫色锁：锁定 1 件，刷新逐步降价';
+    case 'cardea_gold':
+      state.shopCardeaLatch = true;
+      grantLowerCardeaLocks(3);
+      syncShopLocks();
+      return '金色锁：锁定 2 件，刷新逐步降价';
+    case 'etna_fire':
+      state.shopEtnaFire = true;
+      return '可选择一座火山引发喷发';
+    case 'fides_pact':
+      state.shopFidesPact = true;
+      return '吸纳村庄后村庄将继续存在';
+    case 'quirinus_scepter':
+      state.shopQuirinusScepter = true;
+      return '村庄可花费 100🎭 升级为主广场';
+    case 'consus_cellar':
+      state.shopConsusCellar = true;
+      return '人口不再因食物短缺而损失';
+    case 'bellona_horn': {
+      const industry = randomShopInt(100, 200);
+      state.resources.industry += industry;
+      state.shopBellonaIndustry = industry;
+      return `获得 ${industry}🔨`;
+    }
+    case 'vertumnus_badge':
+      state.shopVertumnusBadge = true;
+      return '每季免费刷新一次，并让本次全部商品 8 折';
+    case 'vialis_stone':
+      state.shopVialisStone = true;
+      return '多余探险家将加入正在探索的地区';
+    case 'fontus_bell':
+      state.shopFontusBell = true;
+      return '毗邻湖泊的区域获得毗邻加成';
+    case 'rhadamanthus_scale':
+      state.shopRhadamanthusScale = true;
+      return '每次自然灾害获得 1💰';
+    case 'egeria_flask':
+      state.faithPoints = (state.faithPoints || 0) + 1;
+      return '获得 1 信仰点';
+    case 'ops_basket': {
+      const food = randomShopInt(100, 200);
+      state.resources.food += food;
+      state.shopOpsFood = food;
+      return `获得 ${food}🌾`;
+    }
+    case 'aurora_horn':
+      state.shopAuroraHorn = true;
+      return '奇数回合获得 10🎭';
+    case 'salus_bowl':
+      state.shopSalusBowl = true;
+      return '人口增长时获得 5🌾';
+    case 'concordia_olive':
+      if (state.miracleVillageFriendship) {
+        state.resources.culture += 100;
+        return '「归化」已解锁，获得 100🎭';
+      }
+      state.miracleVillageFriendship = true;
+      return '解锁神恩「归化」1阶段';
+    case 'flora_crown':
+      state.shopFloraCrown = true;
+      return '每次春季到来 +100🎭';
+    case 'pales_bell':
+      state.shopPalesBell = true;
+      return '牧场毗邻加成翻倍';
+    case 'silvanus_axe':
+      state.shopSilvanusAxe = true;
+      state.shopSilvanusChops = (state.shopSilvanusChops || 0) + 10;
+      return '免费砍伐森林 10 次';
+    case 'faunus_flute':
+      state.shopFaunusFlute = true;
+      return '温带农业区 +1🌾';
+    case 'proserpina_seeds': {
+      state.shopProserpinaSeeds = true;
+      const revived = reviveDeadPopulation(3, false);
+      return `立即复活 ${revived} 名亡者；之后每次复活额外 +10🌾`;
+    }
+    case 'venus_oil':
+      state.shopVenusOil = true;
+      return '娱乐区获得等级双倍额外💰';
+    case 'apollo_lyre':
+      state.shopFreeRefreshes = (state.shopFreeRefreshes || 0) + 1;
+      state.shopApolloNoRareNext = true;
+      state.shopApolloFirstDiscount = false;
+      state.shopApolloFirstDiscountPending = true;
+      return '获得 1 次免费刷新；刷新后那批首件8折，且不含精良';
+    case 'mars_banner':
+      state.shopMarsBanner = true;
+      return '选择一座工业区升至 Lv3';
+    case 'felicitas_coin': {
+      const gold = randomShopInt(50, 150);
+      state.resources.gold += gold;
+      state.shopFelicitasGold = gold;
+      state.shopFreeRefreshes = (state.shopFreeRefreshes || 0) + 1;
+      return `获得 ${gold}💰，并获 1 次免费刷新`;
+    }
+    case 'aesculapius_staff':
+      state.shopAesculapiusStaff = true;
+      return '每个亡者每回合 +2🔬';
+    case 'hercules_lion': {
+      let cleared = 0;
+      state.map.forEach(t => {
+        if (t.stampedeTurns > 0) { t.stampedeTurns = 0; cleared++; }
+        if (t.pendingDisasterType === 'stampede') { t.pendingDisasterType = null; t.pendingDisasterTimer = null; }
+      });
+      state.resources.industry += 300;
+      return `清除 ${cleared} 处兽潮，获得 300🔨`;
+    }
+    case 'discordia_apple':
+      state.shopDiscordiaApple = true;
+      return '下一次「纷争之宴」免费，但 50% 人口死亡';
+    case 'luna_mirror':
+      state.shopLunaMirror = true;
+      return '偶数回合获得 10🔬';
+    case 'fortuna_dice': {
+      const picks = grantFortunaRareItems();
+      state.shopFortunaRareCount = picks.length;
+      return `随机获得 ${picks.length} 件精良道具`;
+    }
+    default:
+      return '已获得';
+  }
+}
+
+function grantLowerCardeaLocks(tier) {
+  const lower = tier === 3 ? ['cardea_latch', 'cardea_purple'] : tier === 2 ? ['cardea_latch'] : [];
+  lower.forEach(id => {
+    if (!isShopPurchased(id)) {
+      state.shopPurchased.push(id);
+      setShopAcquired(id, 'granted');
+    }
+    const slot = state.shopStock.indexOf(id);
+    if (slot >= 0) state.shopStock[slot] = null;
+  });
+}
+
+function toggleShopLock(id) {
+  const capacity = getShopLockCapacity();
+  if (capacity <= 0) return;
+  syncShopLocks();
+  if (state.shopLockedIds.includes(id)) {
+    state.shopLockedIds = state.shopLockedIds.filter(lockId => lockId !== id);
+    delete state.shopLockDiscounts[id];
+  } else {
+    if (state.shopLockedIds.length >= capacity) {
+      const removed = state.shopLockedIds.shift();
+      delete state.shopLockDiscounts[removed];
+    }
+    state.shopLockedIds.push(id);
+  }
+  syncShopLocks();
+  renderShopModal();
+  autoSave();
+}
+
+function upgradeVillageToPlaza(q, r) {
+  const t = getVillageTile(q, r);
+  if (!t || !t.village) return;
+  if (!state.shopQuirinusScepter) return showMsg('需要夸里努斯的建城权杖', 'err');
+  if ((t.village.friendship || 0) < CONFIG.village.maxFriendship) return showMsg(`友好度不足（需 ${CONFIG.village.maxFriendship}）`, 'err');
+  if (state.resources.culture < 100) return showMsg('文化不足（需 100🎭）', 'err');
+  state.resources.culture -= 100;
+  const name = t.village.name;
+  t.village = null;
+  t.improvement = 'plaza';
+  t.level = 1;
+  t.owner = 'player';
+  t.activePolicy = null;
+  t.activePolicies = null;
+  t.isCapital = false;
+  state.plazaCount++;
+  state.faithPoints = (state.faithPoints || 0) + CONFIG.faith.plazaGain;
+  showMsg(`🏛️ 建城权杖：${name} 已升级为主广场。`, 'success');
+  calculateIncome();
+  updateUI();
+  draw();
+  autoSave();
+  if (typeof closeVillageModal === 'function') closeVillageModal();
+  state.selectedTile = null;
+}
+
+function eruptSelectedVolcano() {
+  const t = state.selectedTile;
+  if (!t || t.type !== TERRAIN.VOLCANO || !state.shopEtnaFire) return;
+  state.shopEtnaFire = false;
+  triggerVolcanicEruption(t);
+  grantDisasterMiracleCulture('triggered');
+  fireGodEvent('onDisaster', { activeGods: getActiveGods() });
+  calculateIncome();
+  updateUI();
+  draw();
+  if (state.selectedTile) updateSelectionUI(state.selectedTile);
+  autoSave();
+  showMsg('🌋 埃特纳火种：火山喷发，视为一次自然灾害。', 'warning');
+}
+
+function getShopAllBuyOriginalTotal() {
+  let total = 0;
+  state.shopStock.forEach((id, index) => {
+    const item = getShopItem(id);
+    if (item) total += getShopPrice(item, index);
+  });
+  return total;
+}
+
+function getShopAllBuyTotal() {
+  return Math.round(getShopAllBuyOriginalTotal() * 0.8);
+}
+
+function upgradeSelectedMineBanner() {
+  const t = state.selectedTile;
+  if (!t || t.improvement !== 'mine' || !state.shopMarsBanner) return;
+  if ((t.level || 1) >= 3) return showMsg('该工业区已达 Lv3', 'warning');
+  t.level = 3;
+  state.shopMarsBanner = false;
+  showMsg('🐺 玛尔斯战旗：工业区升至 Lv3。', 'success');
+  calculateIncome();
+  updateUI();
+  draw();
+  if (state.selectedTile) updateSelectionUI(state.selectedTile);
+  autoSave();
+}
+
+function buyAllShopStock() {
+  ensureShopStock();
+  if (state.shopApolloFirstDiscount || state.shopVertumnusSeasonDiscount) {
+    showMsg('折扣期间不能全部购买，请先单件购买。', 'err');
+    return;
+  }
+  const entries = state.shopStock
+    .map((id, index) => ({ item: getShopItem(id), index }))
+    .filter(entry => !!entry.item);
+  if (entries.length === 0) return;
+  const total = getShopAllBuyTotal();
+  const saved = getShopAllBuyOriginalTotal() - total;
+  if (!canAffordShopPrice(total)) {
+    showMsg(`${isShopCulturePayment() ? '文化' : '金币'}不足（全部购买需 ${total}${getShopPayIcon()}）`, 'err');
+    return;
+  }
+  deductShopPrice(total);
+  const names = [];
+  entries.forEach(({ item, index }) => {
+    state.shopPurchased.push(item.id);
+    setShopAcquired(item.id, 'bought');
+    state.shopStock[index] = null;
+    applyShopItem(item);
+    names.push(item.name);
+  });
+  state.shopDiscountIndex = -1;
+  state.shopLockedId = null;
+  state.shopLockedIds = [];
+  state.shopLockDiscounts = {};
+  state.shopApolloFirstDiscount = false;
+  checkShopFavorRewards();
+  if (state.shopFortunaJackpot) state.shopFortunaJackpotPending = true;
+  state.shopStock = rollShopStock();
+  state.shopInitialized = true;
+  state.shopVertumnusSeasonDiscount = false;
+  showMsg(`🛒 全部购买：${names.length} 件，共省 ${saved}${getShopPayIcon()}（8折合计 ${total}${getShopPayIcon()}），已免费刷新。`, 'success');
+  calculateIncome();
+  updateUI();
+  draw();
+  renderShopModal();
+  autoSave();
+}
+
+function buyShopItem(index) {
+  ensureShopStock();
+  const id = state.shopStock[index];
+  const item = getShopItem(id);
+  if (!item) return;
+  if (isShopPurchased(id)) return;
+  const price = getShopPrice(item, index);
+  if (!canAffordShopPrice(price)) {
+    showMsg(`${isShopCulturePayment() ? '文化' : '金币'}不足（需 ${price}${getShopPayIcon()}）`, 'err');
+    return;
+  }
+  deductShopPrice(price);
+  if (!Array.isArray(state.shopPurchased)) state.shopPurchased = [];
+  state.shopPurchased.push(item.id);
+  setShopAcquired(item.id, 'bought');
+  state.shopStock[index] = null;
+  if (state.shopDiscountIndex === index) state.shopDiscountIndex = -1;
+  if (state.shopLockedIds.includes(item.id)) {
+    state.shopLockedIds = state.shopLockedIds.filter(lockId => lockId !== item.id);
+    delete state.shopLockDiscounts[item.id];
+    state.shopLockedId = state.shopLockedIds[0] || null;
+  }
+  state.shopApolloFirstDiscount = false;
+  const detail = applyShopItem(item);
+  syncShopLocks();
+  checkShopFavorRewards();
+  showMsg(`🛒 获得「${item.name}」：${detail}`, 'success');
+  calculateIncome();
+  updateUI();
+  draw();
+  renderShopModal();
+  autoSave();
+}
+
+function refreshShop() {
+  ensureShopStock();
+  const pool = getShopAvailablePool();
+  if (pool.length === 0) {
+    showMsg('所有道具都已购买，商店暂时没有新货。', 'warning');
+    return;
+  }
+  const vertumnusFree = state.shopVertumnusFreeRefresh === true;
+  const keyFree = !vertumnusFree && (state.shopFreeRefreshes || 0) > 0;
+  const free = vertumnusFree || keyFree;
+  const cost = free ? 0 : getShopRefreshCost();
+  if (!free && !canAffordShopPrice(cost)) {
+    showMsg(`刷新${isShopCulturePayment() ? '文化' : '金币'}不足（需 ${cost}${getShopPayIcon()}）`, 'err');
+    return;
+  }
+  if (vertumnusFree) {
+    state.shopVertumnusFreeRefresh = false;
+  } else if (keyFree) {
+    state.shopFreeRefreshes--;
+  } else {
+    deductShopPrice(cost);
+  }
+  let activeLockedIds = getActiveShopLockedIds();
+  const activeLockTier = getOwnedLockTier();
+  if (activeLockedIds.length > 0) {
+    const size = getShopStockSize();
+    const nextStock = Array(size).fill(null);
+    activeLockedIds.forEach(id => {
+      const oldIndex = state.shopStock.indexOf(id);
+      if (oldIndex >= 0 && oldIndex < size) nextStock[oldIndex] = id;
+    });
+    const lockedSet = new Set(activeLockedIds);
+    const freshPool = shuffleShopIds(getShopAvailablePool().filter(item => !lockedSet.has(item.id)).map(item => item.id));
+    let poolIndex = 0;
+    for (let i = 0; i < size; i++) {
+      if (nextStock[i]) continue;
+      if (poolIndex < freshPool.length) nextStock[i] = freshPool[poolIndex++];
+    }
+    if (size > 5) {
+      const sixthId = nextStock[5];
+      if (sixthId && getShopItem(sixthId) && getShopItem(sixthId).rarity === 'rare') {
+        activeLockedIds = activeLockedIds.filter(id => id !== sixthId);
+        state.shopLockedIds = (state.shopLockedIds || []).filter(id => id !== sixthId);
+        if (state.shopLockDiscounts) delete state.shopLockDiscounts[sixthId];
+        nextStock[5] = null;
+      }
+      if (!nextStock[5]) fillShopSixthSlot(nextStock);
+    }
+    state.shopStock = nextStock;
+    if (activeLockTier >= 2) {
+      activeLockedIds.forEach(id => {
+        state.shopLockDiscounts[id] = (state.shopLockDiscounts[id] || 0) + 50;
+      });
+    }
+  } else {
+    state.shopStock = rollShopStock();
+  }
+  state.shopInitialized = true;
+  state.shopDiscountIndex = -1;
+  state.shopVertumnusSeasonDiscount = vertumnusFree;
+  if (state.shopRefreshHalf) {
+    const candidates = state.shopStock.map((id, i) => id ? i : -1).filter(i => i >= 0);
+    if (candidates.length > 0) state.shopDiscountIndex = candidates[Math.floor(Math.random() * candidates.length)];
+  }
+  let extra = '';
+  if (state.shopRefreshGold) {
+    const gain = randomShopInt(30, 60);
+    state.resources.gold += gain;
+    state.shopFortuneGoldTotal = (state.shopFortuneGoldTotal || 0) + gain;
+    state.shopFortuneRefreshes = (state.shopFortuneRefreshes || 0) + 1;
+    extra = `，命运转盘币 +${gain}💰`;
+  }
+  if (state.shopMercurySeal) {
+    state.shopMercuryRefreshCount = (state.shopMercuryRefreshCount || 0) + 1;
+    if (state.shopMercuryRefreshCount >= 3) {
+      state.shopMercuryRefreshCount = 0;
+      const reward = grantShopFavorReward('rare');
+      if (reward) extra += `，常客印章赠送「${reward.name}」`;
+    }
+  }
+  if (activeLockedIds.length > 0 && activeLockTier >= 2) extra += `，锁定道具每件 -50${getShopPayIcon()}`;
+  showMsg(`🔄 商店已刷新${vertumnusFree ? '（商徽免费）' : free ? '（免费）' : ` (-${cost}${getShopPayIcon()})`}${extra}`, 'success');
+  calculateIncome();
+  updateUI();
+  renderShopModal();
+  autoSave();
+}
+
+function renderShopModal() {
+  ensureShopStock();
+  const payIcon = getShopPayIcon();
+  const balanceEl = document.getElementById('shop-balance');
+  if (balanceEl) {
+    balanceEl.innerHTML = isShopCulturePayment()
+      ? `持有文化：<span id="shop-gold" class="ml-1">${state.resources.culture} 🎭</span>`
+      : `持有金币：<span id="shop-gold" class="ml-1">${state.resources.gold} 💰</span>`;
+  }
+  const legendEl = document.getElementById('shop-price-legend');
+  if (legendEl) {
+    legendEl.textContent = isShopCulturePayment()
+      ? '精良 150🎭 / 史诗 300🎭 / 传说 500🎭 / 神话 1000🎭 · 刷新 100🎭'
+      : '精良 150💰 / 史诗 300💰 / 传说 500💰 / 神话 1000💰 · 刷新 100💰';
+  }
+  const payToggle = document.getElementById('shop-pay-toggle');
+  if (payToggle) {
+    payToggle.classList.toggle('hidden', !state.shopMonetaMold);
+    payToggle.textContent = isShopCulturePayment() ? '🎭 文化支付' : '💰 金币支付';
+    payToggle.className = `px-2 py-1 rounded-lg text-[10px] font-bold border ${isShopCulturePayment() ? 'border-amber-500 bg-amber-900/50 text-amber-200' : 'border-cyan-600 bg-cyan-900/50 text-cyan-200'} ${state.shopMonetaMold ? '' : 'hidden'}`;
+  }
+  renderShopFavorBar();
+  const buyAllBtn = document.getElementById('shop-buy-all-btn');
+  if (buyAllBtn) {
+    const total = getShopAllBuyTotal();
+    const saved = getShopAllBuyOriginalTotal() - total;
+    const count = (state.shopStock || []).filter(id => !!getShopItem(id)).length;
+    const discountLocked = state.shopApolloFirstDiscount || state.shopVertumnusSeasonDiscount;
+    buyAllBtn.textContent = discountLocked ? '折扣期间不可全部购买' : `${total}${payIcon} 全部购买（节省${saved}${payIcon}）`;
+    const canBuy = count > 0 && canAffordShopPrice(total) && !discountLocked;
+    buyAllBtn.disabled = !canBuy;
+    buyAllBtn.className = `flex-1 py-2.5 font-bold rounded-lg text-sm ${canBuy ? 'bg-emerald-700 hover:bg-emerald-600 text-white' : 'bg-gray-800 text-gray-500 cursor-not-allowed'}`;
+  }
+  const storePane = document.getElementById('shop-store-pane');
+  const ownedPane = document.getElementById('shop-owned-pane');
+  const inventoryPane = document.getElementById('shop-inventory-pane');
+  const tabStore = document.getElementById('shop-tab-store');
+  const tabOwned = document.getElementById('shop-tab-owned');
+  const tabInventory = document.getElementById('shop-tab-inventory');
+  const activeClass = 'bg-amber-700 text-white border-amber-400';
+  const inactiveClass = 'bg-slate-800 text-gray-300 border-slate-600';
+  if (tabStore) tabStore.className = `py-1.5 px-3 rounded-lg text-xs font-bold border ${shopActiveTab === 'store' ? activeClass : inactiveClass}`;
+  if (tabOwned) tabOwned.className = `py-1.5 px-3 rounded-lg text-xs font-bold border ${shopActiveTab === 'owned' ? activeClass : inactiveClass}`;
+  if (tabInventory) tabInventory.className = `py-1.5 px-3 rounded-lg text-xs font-bold border ${shopActiveTab === 'inventory' ? activeClass : inactiveClass}`;
+  if (storePane) storePane.classList.toggle('hidden', shopActiveTab !== 'store');
+  if (ownedPane) ownedPane.classList.toggle('hidden', shopActiveTab !== 'owned');
+  if (inventoryPane) inventoryPane.classList.toggle('hidden', shopActiveTab !== 'inventory');
+  if (shopActiveTab === 'owned') {
+    renderShopOwned();
+    return;
+  }
+  if (shopActiveTab === 'inventory') {
+    renderShopInventory();
+    return;
+  }
+  const refreshBtn = document.getElementById('shop-refresh-btn');
+  if (refreshBtn) {
+    const free = (state.shopFreeRefreshes || 0) > 0;
+    refreshBtn.textContent = state.shopVertumnusFreeRefresh
+      ? '🔄 免费刷新（商徽 · 全店8折）'
+      : free ? `🔄 刷新商店（免费，剩 ${state.shopFreeRefreshes} 次）` : `🔄 刷新商店 (-${getShopRefreshCost()}${getShopPayIcon()})`;
+  }
+  renderShopStore();
+}
+
+function renderShopStore() {
+  const grid = document.getElementById('shop-grid');
+  if (!grid) return;
+  grid.className = `grid grid-cols-2 sm:grid-cols-3 ${state.shopStock.length > 5 ? 'md:grid-cols-6' : 'md:grid-cols-5'} gap-2`;
+  grid.innerHTML = '';
+  state.shopStock.forEach((id, index) => {
+    const item = getShopItem(id);
+    const card = document.createElement('div');
+    if (!item) {
+      card.className = 'relative bg-slate-800/60 border border-slate-700 rounded-xl p-2 flex flex-col items-center justify-center min-h-[260px] text-gray-500 text-xs';
+      card.innerHTML = `<div class="absolute top-1 left-1 text-[11px] font-black ${index === 5 ? 'text-red-400' : 'text-amber-300'}">${['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'][index] || index + 1}</div><div class="text-3xl mb-2 opacity-40">📦</div><div>已售罄</div><div class="text-[10px] mt-1">刷新补货</div>`;
+      grid.appendChild(card);
+      return;
+    }
+    const rarity = SHOP_RARITIES[item.rarity] || SHOP_RARITIES.legendary;
+    const basePrice = rarity.price;
+    const price = getShopPrice(item, index);
+    const discounted = price < basePrice;
+    const affordable = canAffordShopPrice(price);
+    const payIcon = getShopPayIcon();
+    const lockTier = getOwnedLockTier();
+    const lockColor = lockTier === 3 ? '🟡' : lockTier === 2 ? '🟣' : lockTier === 1 ? '🔵' : '';
+    const isLocked = (state.shopLockedIds || []).includes(item.id);
+    const lockDiscount = (state.shopLockDiscounts && state.shopLockDiscounts[item.id]) || 0;
+    const lockBtn = lockTier > 0
+      ? `<button onclick="toggleShopLock('${item.id}')" class="mt-1 text-[10px] font-bold ${isLocked ? 'text-amber-300' : 'text-gray-400 hover:text-white'}">${isLocked ? `${lockColor} 已锁定` : `${lockColor} 锁定`}</button>`
+      : '';
+    const visual = item.image
+      ? `<img src="assets/shop/${item.image}" alt="${item.name}" class="w-28 h-28 object-contain drop-shadow-lg">`
+      : `<div class="w-28 h-28 flex items-center justify-center text-6xl drop-shadow-lg">${item.icon || '🎁'}</div>`;
+    card.className = 'relative bg-slate-800 border rounded-xl p-2 flex flex-col items-center text-center';
+    card.style.borderColor = rarity.border;
+    card.style.boxShadow = `inset 0 0 24px ${rarity.bg}`;
+    card.innerHTML = `
+      <div class="absolute top-1 left-1 text-[11px] font-black ${index === 5 ? 'text-red-400' : 'text-amber-300'}">${['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'][index] || index + 1}</div>
+      <div class="w-full h-32 flex items-center justify-center mb-1">
+        ${visual}
+      </div>
+      <div class="text-[10px] font-bold px-2 py-0.5 rounded-full mb-1" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}${discounted ? ' · 优惠' : ''}</div>
+      <div class="text-[11px] font-bold leading-tight h-[34px] flex items-center justify-center overflow-hidden text-center" style="color:${rarity.color}">${item.name}</div>
+      <div class="text-[10px] text-emerald-300 mt-1 leading-snug h-[54px] overflow-hidden">${item.desc}</div>
+      <div class="h-[46px] flex flex-col items-center justify-center text-xs font-bold text-yellow-300 mt-1">
+        <div>
+          ${discounted ? `<span class="line-through text-gray-500 mr-1">${basePrice}${payIcon}</span>` : ''}
+          <span class="${discounted ? 'text-emerald-300' : ''}">${price}${payIcon}</span>
+        </div>
+        <div class="h-[13px] text-[9px] text-cyan-300 leading-none">${lockDiscount > 0 ? `锁降价 -${lockDiscount}${payIcon}` : ''}</div>
+      </div>
+      <button onclick="buyShopItem(${index})" class="mt-2 w-full py-1.5 rounded text-[11px] font-bold border ${affordable ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${affordable ? '' : 'disabled'}>${affordable ? '购买' : `${isShopCulturePayment() ? '文化' : '金币'}不足`}</button>
+      ${lockBtn || '<div class="h-[18px] mt-1"></div>'}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function buyInventoryItem(id) {
+  ensureShopStock();
+  const item = getShopItem(id);
+  if (!item || isShopPurchased(id) || state.shopStock.includes(id)) return;
+  const price = getShopPrice(item);
+  if (!canAffordShopPrice(price)) {
+    showMsg(`${isShopCulturePayment() ? '文化' : '金币'}不足（需 ${price}${getShopPayIcon()}）`, 'err');
+    return;
+  }
+  deductShopPrice(price);
+  state.shopPurchased.push(item.id);
+  setShopAcquired(item.id, 'bought');
+  state.shopApolloFirstDiscount = false;
+  const detail = applyShopItem(item);
+  checkShopFavorRewards();
+  showMsg(`🛒 获得「${item.name}」：${detail}`, 'success');
+  calculateIncome();
+  updateUI();
+  draw();
+  renderShopModal();
+  autoSave();
+}
+
+function renderShopInventory() {
+  const grid = document.getElementById('shop-inventory-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  const items = getShopInventoryItems();
+  if (items.length === 0) {
+    grid.innerHTML = '<div class="col-span-full text-center text-gray-400 text-sm py-8">库存为空。<br><span class="text-xs">当前所有可售道具都已经在商店 5 格中。</span></div>';
+    return;
+  }
+  items.forEach(item => {
+    const rarity = SHOP_RARITIES[item.rarity] || SHOP_RARITIES.legendary;
+    const price = getShopPrice(item);
+    const card = document.createElement('div');
+    card.className = 'bg-slate-800 border rounded-xl p-3 flex gap-3 items-center';
+    card.style.borderColor = rarity.border;
+    const visual = item.image
+      ? `<img src="assets/shop/${item.image}" alt="${item.name}" class="w-16 h-16 object-contain shrink-0">`
+      : `<div class="w-16 h-16 flex items-center justify-center text-4xl shrink-0">${item.icon || '🎁'}</div>`;
+    card.innerHTML = `
+      ${visual}
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</span>
+          <span class="text-[12px] font-bold truncate" style="color:${rarity.color}">${item.name}</span>
+        </div>
+        <div class="text-[10px] text-emerald-300 mt-1 leading-snug">${item.desc}</div>
+      </div>
+      <div class="shrink-0 text-right">
+        <div class="text-xs font-bold text-yellow-300">${price}${getShopPayIcon()}</div>
+        <button onclick="buyInventoryItem('${item.id}')" class="mt-1 px-2 py-1 rounded text-[11px] font-bold border ${canAffordShopPrice(price) ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAffordShopPrice(price) ? '' : 'disabled'}>${canAffordShopPrice(price) ? '购买' : '不足'}</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function renderShopOwned() {
+  const grid = document.getElementById('shop-owned-grid');
+  if (!grid) return;
+  renderShopFurnace();
+  grid.innerHTML = '';
+  const owned = sortShopItems((state.shopPurchased || []).map(id => getShopItem(id)).filter(Boolean));
+  if (owned.length === 0) {
+    grid.innerHTML = '<div class="col-span-full text-center text-gray-400 text-sm py-8">还没有拥有任何道具。<br><span class="text-xs">商店中的被动增益购买后会在这里持续显示。</span></div>';
+    return;
+  }
+  owned.forEach(item => {
+    const rarity = SHOP_RARITIES[item.rarity] || SHOP_RARITIES.legendary;
+    const source = getShopAcquisitionLabel(item.id);
+    const sourceColor = source === '偷取' ? 'text-purple-300 border-purple-500' : source === '获得' ? 'text-emerald-300 border-emerald-500' : 'text-sky-300 border-sky-500';
+    const selectable = shopFurnaceMode && item.rarity === shopFurnaceMode;
+    const selected = shopFurnaceSelection.includes(item.id);
+    const card = document.createElement('div');
+    card.className = `bg-slate-800 border rounded-xl p-3 flex gap-3 items-center ${selectable ? 'cursor-pointer ring-2 ' + (selected ? 'ring-amber-400' : 'ring-amber-800/50 hover:ring-amber-500') : shopFurnaceMode ? 'opacity-35' : ''}`;
+    card.style.borderColor = rarity.border;
+    if (selectable) card.onclick = () => toggleVulcanMaterial(item.id);
+    const visual = item.image
+      ? `<img src="assets/shop/${item.image}" alt="${item.name}" class="w-16 h-16 object-contain shrink-0">`
+      : `<div class="w-16 h-16 flex items-center justify-center text-4xl shrink-0">${item.icon || '🎁'}</div>`;
+    card.innerHTML = `
+      ${visual}
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</span>
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full border ${sourceColor}">${source}</span>
+          <span class="text-[12px] font-bold truncate" style="color:${rarity.color}">${item.name}</span>
+          ${selectable ? `<span class="text-[10px] font-bold ${selected ? 'text-amber-300' : 'text-gray-400'}">${selected ? '✓ 已选' : '点击选择'}</span>` : ''}
+        </div>
+        <div class="text-[11px] text-emerald-300 mt-1 leading-snug">${getShopOwnedStatus(item)}</div>
+        <div class="text-[10px] text-gray-400 mt-0.5 leading-snug">${item.desc}</div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
 }
 
 
@@ -4609,6 +6331,9 @@ function calculateIncome() {
     });
 
     if (state.permanentGold > 0) state.income.gold += state.permanentGold;
+    if (state.shopRhadamanthusScale) state.income.gold += (state.shopRhadamanthusGold || 0);
+    if (state.shopAesculapiusStaff) state.income.science += (state.deadPopulation || 0) * 2;
+    if (state.shopAbundantiaVault) state.income.gold += getAbundantiaVaultGold();
     if (state.darkAge.bonus > 0) { 
         ['food','industry','gold','science','culture'].forEach(k => state.income[k] += state.darkAge.bonus);
     }
@@ -4818,8 +6543,113 @@ function buildSaveData() {
         animals: [...(state.animals || [])],
         plants: [...(state.plants || [])],
         explorerAssignments: [...(state.explorerAssignments || [])],
+        explorerVialisAssignments: state.explorerVialisAssignments && typeof state.explorerVialisAssignments === 'object' ? { ...state.explorerVialisAssignments } : {},
         convertedExplorers: state.convertedExplorers || 0,
         autoExplore: !!state.autoExplore,
+        shopStock: Array.isArray(state.shopStock) ? [...state.shopStock] : null,
+        shopInitialized: !!state.shopInitialized,
+        shopDiscountIndex: Number.isInteger(state.shopDiscountIndex) ? state.shopDiscountIndex : -1,
+        shopPurchased: Array.isArray(state.shopPurchased) ? [...state.shopPurchased] : [],
+        shopAcquired: state.shopAcquired && typeof state.shopAcquired === 'object' ? { ...state.shopAcquired } : {},
+        shopCornucopia: !!state.shopCornucopia,
+        shopCornucopiaPopulation: state.shopCornucopiaPopulation || 0,
+        shopRefreshHalf: !!state.shopRefreshHalf,
+        shopRefreshGold: !!state.shopRefreshGold,
+        shopFarmImmune: !!state.shopFarmImmune,
+        shopExtraPlaza: !!state.shopExtraPlaza,
+        shopFreePlaza: !!state.shopFreePlaza,
+        shopFreeCampusBuilds: state.shopFreeCampusBuilds || 0,
+        shopFreeRefreshes: state.shopFreeRefreshes || 0,
+        shopCodexScience: state.shopCodexScience || 0,
+        shopAbacusGold: state.shopAbacusGold || 0,
+        shopShearsRevived: state.shopShearsRevived || 0,
+        shopLaurelCulture: state.shopLaurelCulture || 0,
+        shopFortuneGoldTotal: state.shopFortuneGoldTotal || 0,
+        shopFortuneRefreshes: state.shopFortuneRefreshes || 0,
+        shopSundialFreeGoldenAge: !!state.shopSundialFreeGoldenAge,
+        shopCeresFood: state.shopCeresFood || 0,
+        shopLiberJar: !!state.shopLiberJar,
+        shopLiberCulture: state.shopLiberCulture || 0,
+        shopLiberaWreath: !!state.shopLiberaWreath,
+        shopLiberaFood: state.shopLiberaFood || 0,
+        shopPomonaKnife: !!state.shopPomonaKnife,
+        shopFreeHarborBuilds: state.shopFreeHarborBuilds || 0,
+        shopFidesVillages: state.shopFidesVillages || 0,
+        shopFidesPact: !!state.shopFidesPact,
+        shopNeptuneCoasts: state.shopNeptuneCoasts || 0,
+        shopLaviniaCloak: !!state.shopLaviniaCloak,
+        shopLaviniaYear: state.shopLaviniaYear || 0,
+        shopLaviniaRareStolen: state.shopLaviniaRareStolen || 0,
+        shopLaviniaEpicStolen: state.shopLaviniaEpicStolen || 0,
+        shopCardeaLatch: !!state.shopCardeaLatch,
+        shopLockedId: state.shopLockedId || null,
+        shopLockedIds: [...(state.shopLockedIds || [])],
+        shopLockDiscounts: { ...(state.shopLockDiscounts || {}) },
+        shopEtnaFire: !!state.shopEtnaFire,
+        shopBellonaIndustry: state.shopBellonaIndustry || 0,
+        shopRhadamanthusScale: !!state.shopRhadamanthusScale,
+        shopRhadamanthusGold: state.shopRhadamanthusGold || 0,
+        shopRhadamanthusIncome: state.shopRhadamanthusIncome || 0,
+        shopOpsFood: state.shopOpsFood || 0,
+        shopAuroraHorn: !!state.shopAuroraHorn,
+        shopAuroraCulture: state.shopAuroraCulture || 0,
+        shopSalusBowl: !!state.shopSalusBowl,
+        shopSalusFood: state.shopSalusFood || 0,
+        shopFloraCrown: !!state.shopFloraCrown,
+        shopFloraCulture: state.shopFloraCulture || 0,
+        shopPalesBell: !!state.shopPalesBell,
+        shopSilvanusAxe: !!state.shopSilvanusAxe,
+        shopSilvanusChops: state.shopSilvanusChops || 0,
+        shopFaunusFlute: !!state.shopFaunusFlute,
+        shopProserpinaRevived: state.shopProserpinaRevived || 0,
+        shopProserpinaFood: state.shopProserpinaFood || 0,
+        shopProserpinaSeeds: !!state.shopProserpinaSeeds,
+        shopVenusOil: !!state.shopVenusOil,
+        shopApolloNoRareNext: !!state.shopApolloNoRareNext,
+        shopApolloFirstDiscount: !!state.shopApolloFirstDiscount,
+        shopApolloFirstDiscountPending: !!state.shopApolloFirstDiscountPending,
+        shopMarsBanner: !!state.shopMarsBanner,
+        shopAesculapiusStaff: !!state.shopAesculapiusStaff,
+        shopAesculapiusScience: state.shopAesculapiusScience || 0,
+        shopDiscordiaApple: !!state.shopDiscordiaApple,
+        shopLunaMirror: !!state.shopLunaMirror,
+        shopLunaScience: state.shopLunaScience || 0,
+        shopFelicitasGold: state.shopFelicitasGold || 0,
+        shopLaviniaGloves: !!state.shopLaviniaGloves,
+        shopLaviniaGlovesYear: state.shopLaviniaGlovesYear || 0,
+        shopLaviniaRareStolen: state.shopLaviniaRareStolen || 0,
+        shopAbundantiaVault: !!state.shopAbundantiaVault,
+        shopAbundantiaGold: state.shopAbundantiaGold || 0,
+        shopLaviniaBootsStolen: state.shopLaviniaBootsStolen || '',
+        shopJanusGate: !!state.shopJanusGate,
+        shopJanusJumps: state.shopJanusJumps || 0,
+        shopYearOffset: state.shopYearOffset || 0,
+        shopFavorClaimed: [...(state.shopFavorClaimed || [])],
+        shopSixthShopSlot: !!state.shopSixthShopSlot,
+        shopFortunaJackpot: !!state.shopFortunaJackpot,
+        shopFortunaJackpotPending: !!state.shopFortunaJackpotPending,
+        shopMercurySeal: !!state.shopMercurySeal,
+        shopMercuryRefreshCount: state.shopMercuryRefreshCount || 0,
+        shopVulcanFurnace: !!state.shopVulcanFurnace,
+        shopVulcanCrafts: state.shopVulcanCrafts || 0,
+        shopMonetaMold: !!state.shopMonetaMold,
+        shopPayWithCulture: !!state.shopPayWithCulture,
+        shopFortunaRareCount: state.shopFortunaRareCount || 0,
+        shopQuirinusScepter: !!state.shopQuirinusScepter,
+        shopConsusCellar: !!state.shopConsusCellar,
+        shopVertumnusBadge: !!state.shopVertumnusBadge,
+        shopVertumnusSeasonDiscount: !!state.shopVertumnusSeasonDiscount,
+        shopVertumnusFreeRefresh: !!state.shopVertumnusFreeRefresh,
+        shopVialisStone: !!state.shopVialisStone,
+        shopFontusBell: !!state.shopFontusBell,
+        shopVulcanUpgraded: state.shopVulcanUpgraded || 0,
+        shopVulcanHammer: !!state.shopVulcanHammer,
+        shopDianaProgress: state.shopDianaProgress || 0,
+        shopPlutoGold: state.shopPlutoGold || 0,
+        shopJupiterSpear: !!state.shopJupiterSpear,
+        shopJupiterGold: state.shopJupiterGold || 0,
+        shopJunoFan: !!state.shopJunoFan,
+        shopSaturnFreezePending: !!state.shopSaturnFreezePending,
         zooCompleteFaithRewarded: !!state.zooCompleteFaithRewarded,
         eponaLastRacecourseTurn: state.eponaLastRacecourseTurn ?? null,
         faithPoints: state.faithPoints || 0,
@@ -4900,6 +6730,9 @@ function applySaveData(data) {
     next.explorerAssignments = Array.isArray(data.explorerAssignments)
         ? [...new Set(data.explorerAssignments.filter(c => ZOO_CONTINENTS.includes(c)))]
         : [];
+    next.explorerVialisAssignments = data.explorerVialisAssignments && typeof data.explorerVialisAssignments === 'object'
+        ? Object.fromEntries(Object.entries(data.explorerVialisAssignments).filter(([c, n]) => ZOO_CONTINENTS.includes(c) && Number(n) > 0).map(([c, n]) => [c, Math.floor(Number(n))]))
+        : {};
     const validPlants = new Set(PLANTS.map(p => p.id));
     next.plants = Array.isArray(data.plants)
         ? [...new Set(data.plants.filter(id => validPlants.has(id)))]
@@ -4907,6 +6740,123 @@ function applySaveData(data) {
     next.absorbedVillages = data.absorbedVillages || 0;
     next.convertedExplorers = data.convertedExplorers || 0;
     next.autoExplore = !!data.autoExplore;
+    next.shopPurchased = Array.isArray(data.shopPurchased)
+        ? [...new Set(data.shopPurchased.filter(id => !!getShopItem(id)))]
+        : [];
+    next.shopAcquired = data.shopAcquired && typeof data.shopAcquired === 'object'
+        ? Object.fromEntries(Object.entries(data.shopAcquired).filter(([id, source]) => !!getShopItem(id) && ['bought', 'stolen', 'granted'].includes(source)))
+        : {};
+    next.shopStock = Array.isArray(data.shopStock)
+        ? data.shopStock.slice(0, 6).map(id => getShopItem(id) && !next.shopPurchased.includes(id) ? id : null)
+        : null;
+    next.shopInitialized = !!data.shopInitialized;
+    next.shopDiscountIndex = Number.isInteger(data.shopDiscountIndex) ? data.shopDiscountIndex : -1;
+    next.shopCornucopia = !!data.shopCornucopia;
+    next.shopCornucopiaPopulation = Math.max(0, Math.floor(Number(data.shopCornucopiaPopulation) || 0));
+    next.shopRefreshHalf = !!data.shopRefreshHalf;
+    next.shopRefreshGold = !!data.shopRefreshGold;
+    next.shopFarmImmune = !!data.shopFarmImmune;
+    next.shopExtraPlaza = !!data.shopExtraPlaza;
+    next.shopFreePlaza = !!data.shopFreePlaza;
+    next.shopFreeCampusBuilds = Math.max(0, Math.floor(Number(data.shopFreeCampusBuilds) || 0));
+    next.shopFreeRefreshes = Math.max(0, Math.floor(Number(data.shopFreeRefreshes) || 0));
+    next.shopCodexScience = Math.max(0, Math.floor(Number(data.shopCodexScience) || 0));
+    next.shopAbacusGold = Math.max(0, Math.floor(Number(data.shopAbacusGold) || 0));
+    next.shopShearsRevived = Math.max(0, Math.floor(Number(data.shopShearsRevived) || 0));
+    next.shopLaurelCulture = Math.max(0, Math.floor(Number(data.shopLaurelCulture) || 0));
+    next.shopFortuneGoldTotal = Math.max(0, Math.floor(Number(data.shopFortuneGoldTotal) || 0));
+    next.shopFortuneRefreshes = Math.max(0, Math.floor(Number(data.shopFortuneRefreshes) || 0));
+    next.shopSundialFreeGoldenAge = !!data.shopSundialFreeGoldenAge;
+    next.shopCeresFood = Math.max(0, Math.floor(Number(data.shopCeresFood) || 0));
+    next.shopLiberJar = !!data.shopLiberJar;
+    next.shopLiberCulture = Math.max(0, Math.floor(Number(data.shopLiberCulture) || 0));
+    next.shopLiberaWreath = !!data.shopLiberaWreath;
+    next.shopLiberaFood = Math.max(0, Math.floor(Number(data.shopLiberaFood) || 0));
+    next.shopPomonaKnife = !!data.shopPomonaKnife;
+    next.shopFreeHarborBuilds = Math.max(0, Math.floor(Number(data.shopFreeHarborBuilds) || 0));
+    next.shopFidesVillages = Math.max(0, Math.floor(Number(data.shopFidesVillages) || 0));
+    next.shopFidesPact = !!data.shopFidesPact;
+    next.shopNeptuneCoasts = Math.max(0, Math.floor(Number(data.shopNeptuneCoasts) || 0));
+    next.shopLaviniaCloak = !!data.shopLaviniaCloak;
+    next.shopLaviniaYear = Math.max(0, Math.floor(Number(data.shopLaviniaYear) || 0));
+    next.shopLaviniaRareStolen = Math.max(0, Math.floor(Number(data.shopLaviniaRareStolen) || 0));
+    next.shopLaviniaEpicStolen = Math.max(0, Math.floor(Number(data.shopLaviniaEpicStolen) || 0));
+    next.shopCardeaLatch = !!data.shopCardeaLatch;
+    next.shopLockedId = data.shopLockedId && getShopItem(data.shopLockedId) ? data.shopLockedId : null;
+    next.shopLockedIds = Array.isArray(data.shopLockedIds)
+        ? [...new Set(data.shopLockedIds.filter(id => !!getShopItem(id)))]
+        : (next.shopLockedId ? [next.shopLockedId] : []);
+    next.shopLockDiscounts = data.shopLockDiscounts && typeof data.shopLockDiscounts === 'object'
+        ? Object.fromEntries(Object.entries(data.shopLockDiscounts).filter(([id]) => !!getShopItem(id)).map(([id, n]) => [id, Math.max(0, Math.floor(Number(n) || 0))]))
+        : {};
+    next.shopEtnaFire = !!data.shopEtnaFire;
+    next.shopBellonaIndustry = Math.max(0, Math.floor(Number(data.shopBellonaIndustry) || 0));
+    next.shopRhadamanthusScale = !!data.shopRhadamanthusScale;
+    next.shopRhadamanthusGold = Math.max(0, Math.floor(Number(data.shopRhadamanthusGold) || 0));
+    next.shopRhadamanthusIncome = Math.max(0, Math.floor(Number(data.shopRhadamanthusIncome) || 0));
+    next.shopOpsFood = Math.max(0, Math.floor(Number(data.shopOpsFood) || 0));
+    next.shopAuroraHorn = !!data.shopAuroraHorn;
+    next.shopAuroraCulture = Math.max(0, Math.floor(Number(data.shopAuroraCulture) || 0));
+    next.shopSalusBowl = !!data.shopSalusBowl;
+    next.shopSalusFood = Math.max(0, Math.floor(Number(data.shopSalusFood) || 0));
+    next.shopFloraCrown = !!data.shopFloraCrown;
+    next.shopFloraCulture = Math.max(0, Math.floor(Number(data.shopFloraCulture) || 0));
+    next.shopPalesBell = !!data.shopPalesBell;
+    next.shopSilvanusAxe = !!data.shopSilvanusAxe;
+    next.shopSilvanusChops = Math.max(0, Math.floor(Number(data.shopSilvanusChops) || 0));
+    next.shopFaunusFlute = !!data.shopFaunusFlute;
+    next.shopProserpinaRevived = Math.max(0, Math.floor(Number(data.shopProserpinaRevived) || 0));
+    next.shopProserpinaFood = Math.max(0, Math.floor(Number(data.shopProserpinaFood) || 0));
+    next.shopProserpinaSeeds = !!data.shopProserpinaSeeds;
+    next.shopVenusOil = !!data.shopVenusOil;
+    next.shopApolloNoRareNext = !!data.shopApolloNoRareNext;
+    next.shopApolloFirstDiscount = !!data.shopApolloFirstDiscount;
+    next.shopApolloFirstDiscountPending = !!data.shopApolloFirstDiscountPending;
+    next.shopMarsBanner = !!data.shopMarsBanner;
+    next.shopAesculapiusStaff = !!data.shopAesculapiusStaff;
+    next.shopAesculapiusScience = Math.max(0, Math.floor(Number(data.shopAesculapiusScience) || 0));
+    next.shopDiscordiaApple = !!data.shopDiscordiaApple;
+    next.shopLunaMirror = !!data.shopLunaMirror;
+    next.shopLunaScience = Math.max(0, Math.floor(Number(data.shopLunaScience) || 0));
+    next.shopFelicitasGold = Math.max(0, Math.floor(Number(data.shopFelicitasGold) || 0));
+    next.shopLaviniaGloves = !!data.shopLaviniaGloves;
+    next.shopLaviniaGlovesYear = Math.max(0, Math.floor(Number(data.shopLaviniaGlovesYear) || 0));
+    next.shopLaviniaRareStolen = Math.max(0, Math.floor(Number(data.shopLaviniaRareStolen) || 0));
+    next.shopAbundantiaVault = !!data.shopAbundantiaVault;
+    next.shopAbundantiaGold = Math.max(0, Math.floor(Number(data.shopAbundantiaGold) || 0));
+    next.shopLaviniaBootsStolen = typeof data.shopLaviniaBootsStolen === 'string' ? data.shopLaviniaBootsStolen : '';
+    next.shopJanusGate = !!data.shopJanusGate;
+    next.shopJanusJumps = Math.max(0, Math.floor(Number(data.shopJanusJumps) || 0));
+    next.shopYearOffset = Math.max(0, Math.floor(Number(data.shopYearOffset) || 0));
+    next.shopFavorClaimed = Array.isArray(data.shopFavorClaimed)
+        ? [...new Set(data.shopFavorClaimed.map(Number).filter(n => [5, 10, 20].includes(n)))]
+        : [];
+    next.shopSixthShopSlot = !!data.shopSixthShopSlot;
+    next.shopFortunaJackpot = !!data.shopFortunaJackpot;
+    next.shopFortunaJackpotPending = !!data.shopFortunaJackpotPending;
+    next.shopMercurySeal = !!data.shopMercurySeal;
+    next.shopMercuryRefreshCount = Math.max(0, Math.floor(Number(data.shopMercuryRefreshCount) || 0));
+    next.shopVulcanFurnace = !!data.shopVulcanFurnace;
+    next.shopVulcanCrafts = Math.max(0, Math.floor(Number(data.shopVulcanCrafts) || 0));
+    next.shopMonetaMold = !!data.shopMonetaMold;
+    next.shopPayWithCulture = !!data.shopPayWithCulture;
+    next.shopFortunaRareCount = Math.max(0, Math.floor(Number(data.shopFortunaRareCount) || 0));
+    next.shopQuirinusScepter = !!data.shopQuirinusScepter;
+    next.shopConsusCellar = !!data.shopConsusCellar;
+    next.shopVertumnusBadge = !!data.shopVertumnusBadge;
+    next.shopVertumnusSeasonDiscount = !!data.shopVertumnusSeasonDiscount;
+    next.shopVertumnusFreeRefresh = !!data.shopVertumnusFreeRefresh;
+    next.shopVialisStone = !!data.shopVialisStone;
+    next.shopFontusBell = !!data.shopFontusBell;
+    next.shopLiberaFood = Math.max(0, Math.floor(Number(data.shopLiberaFood) || 0));
+    next.shopVulcanUpgraded = Math.max(0, Math.floor(Number(data.shopVulcanUpgraded) || 0));
+    next.shopVulcanHammer = !!data.shopVulcanHammer;
+    next.shopDianaProgress = Math.max(0, Math.floor(Number(data.shopDianaProgress) || 0));
+    next.shopPlutoGold = Math.max(0, Math.floor(Number(data.shopPlutoGold) || 0));
+    next.shopJupiterSpear = !!data.shopJupiterSpear;
+    next.shopJupiterGold = Math.max(0, Math.floor(Number(data.shopJupiterGold) || 0));
+    next.shopJunoFan = !!data.shopJunoFan;
+    next.shopSaturnFreezePending = !!data.shopSaturnFreezePending;
     next.zooCompleteFaithRewarded = !!data.zooCompleteFaithRewarded;
     next.eponaLastRacecourseTurn = data.eponaLastRacecourseTurn ?? null;
     next.faithPoints = data.faithPoints != null ? data.faithPoints : CONFIG.faith.start;
@@ -5436,6 +7386,7 @@ function build(key) {
         blockMsg: null
     };
     fireGodEvent('onBuildRules', buildRules);
+    if (state.shopExtraPlaza) buildRules.plazaLimit += 1;
     if (buildRules.blockMsg) return showMsg(buildRules.blockMsg, "err");
 
     const baseCost = getBuildCost(key);
@@ -5447,8 +7398,10 @@ function build(key) {
         if (t.improvement) return showMsg("此处已有建筑", "err");
         if (t.isRuin) return showMsg("无法在遗迹上建造主广场", "err");
         if (!b.reqTerrain.includes(t.type)) return showMsg("地形不符", "err");
-        if (!canPayCost(baseCost)) return showMsg(`文化不足 (需${CONFIG.economy.plazaCost}🎭)`, "err");
-        payCost(baseCost);
+        const freeByShopPlaza = state.shopFreePlaza === true;
+        const plazaCost = freeByShopPlaza ? emptyCost() : baseCost;
+        if (!canPayCost(plazaCost)) return showMsg(`文化不足 (需${CONFIG.economy.plazaCost}🎭)`, "err");
+        payCost(plazaCost);
         t.improvement = 'plaza';
         t.level = 1;
         t.owner = 'player';
@@ -5457,6 +7410,10 @@ function build(key) {
         t.isCapital = false;
         state.plazaCount++;
         state.faithPoints = (state.faithPoints || 0) + CONFIG.faith.plazaGain;
+        if (freeByShopPlaza) {
+            state.shopFreePlaza = false;
+            showMsg("🏺 维斯塔的灶火种：免费额外主广场建成！", "success");
+        }
         createParticles(t.q, t.r, '#a855f7');
         showMsg("主广场建成！", "success");
         afterStateChange(t);
@@ -5482,10 +7439,20 @@ function build(key) {
     let cost = baseCost;
     let useCultureForInd = false;
     let freeByMoon = false;
+    let freeByShopCampus = false;
+    let freeByShopHarbor = false;
 
     if (buildRules.freeBuild) {
         cost = emptyCost();
         freeByMoon = true;
+    }
+    if (key === 'campus' && (state.shopFreeCampusBuilds || 0) > 0) {
+        cost = emptyCost();
+        freeByShopCampus = true;
+    }
+    if (key === 'harbor' && (state.shopFreeHarborBuilds || 0) > 0) {
+        cost = emptyCost();
+        freeByShopHarbor = true;
     }
 
     if (state.resources.industry < cost.industry) {
@@ -5523,8 +7490,8 @@ function build(key) {
             t.type = t.type === TERRAIN.TAIGA ? TERRAIN.DRY_GRASS_COLD
                 : (t.type === TERRAIN.JUNGLE ? TERRAIN.DRY_GRASS_TROP : TERRAIN.DRY_GRASS_TEMP);
         } else if ([TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP].includes(t.type)) {
-            state.resources.industry += 5;
-            harvestMsg = "清理灌丛: +5🔨";
+            state.resources.industry += 2;
+            harvestMsg = "清理灌丛: +2🔨";
             t.type = t.type === TERRAIN.SHRUB_TEMP ? TERRAIN.DRY_GRASS_TEMP : TERRAIN.DRY_GRASS_TROP;
         } else if (t.type === TERRAIN.MANGROVE) {
             state.resources.industry += 5;
@@ -5548,6 +7515,14 @@ function build(key) {
 
     t.level = 1;
     fireGodEvent('onBuild', { tile: t, key, buildType: b.type, isSpecialEngineering, activeGods });
+    if (state.shopVulcanHammer && DISTRICT_BUILDINGS.includes(key) && key !== 'plaza' && (t.level || 1) < 2) {
+        const nearVolcano = getNeighbors(t.q, t.r).some(n => n && n.type === TERRAIN.VOLCANO);
+        if (nearVolcano) {
+            t.level = 2;
+            state.shopVulcanUpgraded = (state.shopVulcanUpgraded || 0) + 1;
+            showMsg('🔨 伏尔甘的熔火锻锤：火山旁区域升至 Lv2。', 'success');
+        }
+    }
 
     if (t.isForestAsh && key === 'farm') {
         t.hasWoodAsh = true;
@@ -5561,6 +7536,14 @@ function build(key) {
     }
 
     if (freeByMoon) showMsg("月神之日：免费建造！", "success");
+    if (freeByShopCampus) {
+        state.shopFreeCampusBuilds = Math.max(0, (state.shopFreeCampusBuilds || 0) - 1);
+        showMsg(`📖 密涅瓦法典：免费科研区（剩余 ${state.shopFreeCampusBuilds} 座）`, "success");
+    }
+    if (freeByShopHarbor) {
+        state.shopFreeHarborBuilds = Math.max(0, (state.shopFreeHarborBuilds || 0) - 1);
+        showMsg(`⚓ 波尔图努斯铜钥：免费港口（剩余 ${state.shopFreeHarborBuilds} 座）`, "success");
+    }
     if (harvestMsg) showMsg(harvestMsg, "success");
     createParticles(t.q, t.r, '#fbbf24');
     afterStateChange(t);
@@ -6381,8 +8364,9 @@ function updateUI() {
             }
         } else {
             gaBtn.className = 'ml-2 bg-yellow-700/30 hover:bg-yellow-600/50 border border-yellow-600 text-yellow-200 px-2 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1';
-            gaBtn.innerHTML = `✨ 黄金时代`;
-            if (state.resources.culture >= state.goldenAge.cost) {
+            const pendingGaName = typeof getPendingGoldenAgeName === 'function' ? getPendingGoldenAgeName() : '黄金时代';
+            gaBtn.innerHTML = `✨ ${state.goldenAge.active ? (state.goldenAge.name || '黄金时代') : pendingGaName}`;
+            if (state.shopSundialFreeGoldenAge || state.shopDiscordiaApple || state.resources.culture >= state.goldenAge.cost) {
                 gaBtn.classList.add('ring-1', 'ring-yellow-400');
             }
         }
@@ -6788,6 +8772,8 @@ function showGoldenAgeTooltip(e) {
     const isChronos = flags.chronos;
     const isTonatiuh = flags.tonatiuh;
     const isHathor = flags.hathor;
+    const pendingGoldenAgeName = typeof getPendingGoldenAgeName === 'function' ? getPendingGoldenAgeName() : '黄金时代';
+    const goldenAgeDisplayName = state.goldenAge.active ? (state.goldenAge.name || '黄金时代') : pendingGoldenAgeName;
 
     let html = '';
 
@@ -6893,7 +8879,7 @@ function showGoldenAgeTooltip(e) {
         const duration = isChronos ? CONFIG.goldenAge.chronosTurns : (flags.bastet ? CONFIG.goldenAge.bastetTurns : CONFIG.goldenAge.turns);
         const durationText = isChronos ? `<span class="text-orange-400">(柯罗诺斯: 2回合)</span>` : (flags.bastet ? `<span class="text-pink-400">(巴斯特: 10回合)</span>` : `(持续5回合)`);
 
-        html = timeBonusText + `<div class="font-bold text-base mb-1 text-yellow-400">✨ 黄金时代 (Lv.${state.goldenAge.level})</div>`;
+        html = timeBonusText + `<div class="font-bold text-base mb-1 text-yellow-400">✨ ${goldenAgeDisplayName} (Lv.${state.goldenAge.level})</div>`;
         let costText = '';
         let canAfford = false;
         
@@ -6901,8 +8887,10 @@ function showGoldenAgeTooltip(e) {
             canAfford = state.resources.population >= state.goldenAge.popCost;
             costText = `<span class="${canAfford ? 'text-green-400' : 'text-red-400'}">${state.goldenAge.popCost} 人口 (威齐洛波特利)</span>`;
         } else {
-            canAfford = state.resources.culture >= state.goldenAge.cost;
-            costText = `<span class="${canAfford ? 'text-green-400' : 'text-red-400'}">${state.goldenAge.cost}🎭</span>`;
+            canAfford = hasPendingGoldenAge() || state.resources.culture >= state.goldenAge.cost;
+            costText = hasPendingGoldenAge()
+                ? '<span class="text-emerald-400">免费</span>'
+                : `<span class="${canAfford ? 'text-green-400' : 'text-red-400'}">${state.goldenAge.cost}🎭</span>`;
         }
 
         if (state.goldenAge.active) {
@@ -6956,9 +8944,36 @@ function showSeasonTooltip(e) {
 
 // ==================== src/12-effects.js：黄金时代与粒子特效 ====================
 // ==================== src/12-effects.js：黄金时代与粒子特效 ====================
+function getPendingGoldenAgeName() {
+    if (state.shopSundialFreeGoldenAge) return '不灭之日';
+    if (state.shopDiscordiaApple) return '纷争之宴';
+    return '黄金时代';
+}
+
+function hasPendingGoldenAge() {
+    return state.shopSundialFreeGoldenAge || state.shopDiscordiaApple;
+}
+
 function activateGoldenAge() {
     if (state.goldenAge.active) {
         showMsg("正在进行中", "err");
+        return;
+    }
+    if (state.shopSundialFreeGoldenAge) {
+        state.shopSundialFreeGoldenAge = false;
+        startGoldenAgeEffect(getActiveGods(), '不灭之日');
+        showMsg('☀️ 日晷圣盘：「不灭之日」免费开启。', 'success');
+        return;
+    }
+    if (state.shopDiscordiaApple) {
+        state.shopDiscordiaApple = false;
+        const dead = Math.floor((state.resources.population || 0) * 0.5);
+        if (dead > 0) {
+            state.resources.population -= dead;
+            recordDeadPopulation(dead);
+        }
+        startGoldenAgeEffect(getActiveGods(), '纷争之宴');
+        showMsg(`🍎 金苹果：${dead} 名人口死亡，「纷争之宴」开启。`, 'warning');
         return;
     }
     
@@ -6986,14 +9001,20 @@ function recordDionysusGoldenAge(activeGods) {
     }
 }
 
-function startGoldenAgeEffect(activeGods) {
+function startGoldenAgeEffect(activeGods, goldenAgeName = '黄金时代') {
     recordDionysusGoldenAge(activeGods);
     state.goldenAge.active = true;
+    state.goldenAge.name = goldenAgeName;
     // 柯罗诺斯缩短为2回合；庆典神恩每阶段 +1 回合
     state.goldenAge.turnCount = getGoldenAgeDuration(activeGods) + getMiracleGaTurns();
     state.goldenAge.level++;
     state.faithPoints = (state.faithPoints || 0) + CONFIG.faith.goldenAgeGain;
-    showMsg("✨ 黄金时代开启！", "success");
+    if (state.shopLiberJar) {
+        state.resources.culture += 50;
+        state.shopLiberCulture = (state.shopLiberCulture || 0) + 50;
+        showMsg('🏺 利伯尔酒罐：黄金时代开启，文化 +50🎭。', 'success');
+    }
+    showMsg(`✨ ${goldenAgeName}开启！`, "success");
     createParticlesAtPlaza('#fbbf24'); 
     calculateIncome();
     updateUI();
@@ -7129,7 +9150,8 @@ function performAction(key) {
     if (!act.reqTerrain.includes(t.type)) return showMsg("地形不符", "err");
     if (t.improvement) return showMsg("此处已有建筑 (需先拆除)", "err");
     
-    const cost = getBuildCost(key);
+    const freeSilvanusChop = key === 'chop' && t.type === TERRAIN.FOREST && state.shopSilvanusAxe && (state.shopSilvanusChops || 0) > 0;
+    const cost = freeSilvanusChop ? { food: 0, industry: 0, gold: 0, science: 0, culture: 0 } : getBuildCost(key);
     if (!cost) return showMsg('未知行动', 'err');
     if (cost.industry > 0 && state.resources.industry < cost.industry) return showMsg("工业不足", "err");
     if (cost.food > 0 && state.resources.food < cost.food) return showMsg("食物不足", "err");
@@ -7162,7 +9184,19 @@ function performAction(key) {
         t.originalType = t.type;
     }
 
-    if (key === 'chop') { if (t.type === TERRAIN.TAIGA) t.type = TERRAIN.DRY_GRASS_COLD; else if (t.type === TERRAIN.JUNGLE) t.type = TERRAIN.DRY_GRASS_TROP; else t.type = TERRAIN.DRY_GRASS_TEMP; }
+    if (key === 'chop') {
+        if (state.shopSilvanusAxe && t.type === TERRAIN.FOREST) {
+            t.type = TERRAIN.SHRUB_TEMP;
+            if (freeSilvanusChop) {
+                state.shopSilvanusChops = Math.max(0, (state.shopSilvanusChops || 0) - 1);
+                showMsg(`🪓 西尔瓦努斯柴斧：免费砍伐完成，森林变为灌木丛（剩余 ${state.shopSilvanusChops} 次）。`, 'success');
+            } else {
+                showMsg('🪓 西尔瓦努斯柴斧：森林被砍伐后变为灌木丛。', 'success');
+            }
+        } else if (t.type === TERRAIN.TAIGA) t.type = TERRAIN.DRY_GRASS_COLD;
+        else if (t.type === TERRAIN.JUNGLE) t.type = TERRAIN.DRY_GRASS_TROP;
+        else t.type = TERRAIN.DRY_GRASS_TEMP;
+    }
     else if (key === 'burn_forest') { triggerForestFire(t); t.controlledBurn = true; }
     else if (key === 'drain') { if (lat > 0.44 && lat < 0.72) t.type = TERRAIN.DRY_GRASS_TROP; else t.type = dryGrassType; }
     else if (key === 'irrigate') { t.type = TERRAIN.DRY_GRASS_TROP; }
@@ -7303,19 +9337,32 @@ function getTileYield(t, activeGodsCache = null) {
         const baseInfo = TERRAIN_INFO[t.type];
         if (baseInfo && baseInfo.yield) { for (let k in baseInfo.yield) { y[k] = (y[k] || 0) + baseInfo.yield[k]; details.base[k] = (details.base[k] || 0) + baseInfo.yield[k]; } }
         const s = state.season; let sBuff = { food:0, industry:0, gold:0, science:0, culture:0 };
-        if (t.improvement === 'farm') { if (s===0 && (zone==='temperate'||zone==='tropical')) sBuff.food+=1; if (s===1 && zone==='cold') sBuff.food+=1; if (s===2 && (zone==='temperate'||zone==='tropical')) sBuff.food+=1; }
-        else if (t.improvement === 'mine') { if (s===1) sBuff.industry+=1; }
+        if (t.improvement === 'farm') { if (s===0 && (zone==='temperate'||zone==='tropical')) sBuff.food+=1; if (s===1 && zone==='cold') sBuff.food+=1; if (s===2 && (zone==='temperate'||zone==='tropical')) sBuff.food+=1; }        else if (t.improvement === 'mine') { if (s===1) sBuff.industry+=1; }
         else if (t.improvement === 'market') { if (s===2 && (zone==='cold'||zone==='temperate')) sBuff.gold+=1; if (s===3 && zone==='tropical') sBuff.gold+=1; }
         else if (t.improvement === 'campus') { if (s===0 && (zone==='cold'||zone==='tropical')) sBuff.science+=1; if (s===3 && (zone==='cold'||zone==='temperate')) sBuff.science+=1; }
         else if (t.improvement === 'entertainment_complex') { if (s===0 && (zone==='cold'||zone==='temperate')) sBuff.culture+=1; if (s===3 && zone==='tropical') sBuff.culture+=1; }
         const demeterMult = getSeasonYieldMultiplier(activeGods);
         for(let k in sBuff) { if(sBuff[k] > 0) { const val = sBuff[k] * demeterMult; y[k] += val; details.adjacencyBreakdown.push(`季节(${SEASONS[s].name}${demeterMult > 1 ? '(三倍)' : ''}): +${val}${getResIcon(k)}`); } } 
+        if (t.improvement === 'farm' && state.shopFaunusFlute && zone === 'temperate') {
+            y.food += 1;
+            details.adjacencyBreakdown.push('法乌努斯: +1🌾');
+        }
+        if (t.improvement === 'farm' && s === 0 && state.shopLiberaWreath) {
+            const val = t.level || 1;
+            y.food += val;
+            details.adjacencyBreakdown.push(`常春藤花环(春): +${val}🌾`);
+        }
         if (t.improvement === 'plaza') {
             const plazaBase = BUILDINGS.plaza.baseYield || {};
             for(let k in plazaBase) {
                 const val = plazaBase[k] * lvl;
                 y[k] += val;
                 details.building[k] = (details.building[k]||0) + val;
+            }
+            if (state.shopJunoFan) {
+                y.gold += 10;
+                details.building.gold = (details.building.gold || 0) + 10;
+                details.adjacencyBreakdown.push('朱诺金羽扇: +10💰');
             }
             
             const policiesToProcess = [];
@@ -7362,8 +9409,9 @@ function getTileYield(t, activeGodsCache = null) {
             const engBonus = (lvl >= 3) ? 3 : (lvl === 2 ? 2 : 1);
             nbs.forEach(n => {
                 const nName = TERRAIN_INFO[n.type].name; let adj = {};
+                const adjBonus = ((state.shopPomonaKnife && n.type === TERRAIN.ORCHARD) || (state.shopPalesBell && n.type === TERRAIN.PASTURE)) ? engBonus * 2 : engBonus;
                 if (t.improvement === 'farm') {
-                    if ([TERRAIN.TERRACE, TERRAIN.KAREZ, TERRAIN.REINDEER_PASTURE, TERRAIN.PASTURE, TERRAIN.CAMEL_RANCH, TERRAIN.ORCHARD, TERRAIN.PLANTATION, TERRAIN.FLOATING_GARDEN, TERRAIN.COASTAL_FISHERY, TERRAIN.PEAT_MINE, TERRAIN.CRAB_FARM, TERRAIN.CELLAR_VAULT, TERRAIN.FUNGAL_FARM, TERRAIN.CLOUDBERRY_PLANTATION, TERRAIN.CACTUS_DESERT, TERRAIN.ALPACA_RANCH, TERRAIN.SALT_PASTURE, TERRAIN.APIARY, TERRAIN.WETLAND_CANAL].includes(n.type)) { adj.food = (adj.food||0)+engBonus; details.adjacencyBreakdown.push(`${nName}: +${engBonus}🌾`); }
+                    if ([TERRAIN.TERRACE, TERRAIN.KAREZ, TERRAIN.REINDEER_PASTURE, TERRAIN.PASTURE, TERRAIN.CAMEL_RANCH, TERRAIN.ORCHARD, TERRAIN.PLANTATION, TERRAIN.FLOATING_GARDEN, TERRAIN.COASTAL_FISHERY, TERRAIN.PEAT_MINE, TERRAIN.CRAB_FARM, TERRAIN.CELLAR_VAULT, TERRAIN.FUNGAL_FARM, TERRAIN.CLOUDBERRY_PLANTATION, TERRAIN.CACTUS_DESERT, TERRAIN.ALPACA_RANCH, TERRAIN.SALT_PASTURE, TERRAIN.APIARY, TERRAIN.WETLAND_CANAL].includes(n.type)) { adj.food = (adj.food||0)+adjBonus; details.adjacencyBreakdown.push(`${nName}: +${adjBonus}🌾`); }
                     const hbFood = getHarborLikeBonus(t, n, activeGods);
                     if (hbFood) { adj.food = (adj.food||0) + hbFood.bonus; details.adjacencyBreakdown.push(`${hbFood.name}${hbFood.doubled ? '(波塞冬)' : ''}: +${hbFood.bonus}🌾`); }
                     if (n.improvement === 'fishery') { adj.food = (adj.food||0)+engBonus; details.adjacencyBreakdown.push(`捕鱼场: +${engBonus}🌾`); }
@@ -7375,7 +9423,7 @@ function getTileYield(t, activeGodsCache = null) {
                     if (hbIndustry) { adj.industry = (adj.industry||0) + hbIndustry.bonus; details.adjacencyBreakdown.push(`${hbIndustry.name}${hbIndustry.doubled ? '(波塞冬)' : ''}: +${hbIndustry.bonus}🔨`); }
                 }
                 if (t.improvement === 'market') {
-                    if ([TERRAIN.REINDEER_PASTURE, TERRAIN.PASTURE, TERRAIN.CAMEL_RANCH, TERRAIN.DATE_PALM, TERRAIN.HUNTING_CAMP, TERRAIN.ORCHARD, TERRAIN.PLANTATION, TERRAIN.COASTAL_FISHERY, TERRAIN.RACECOURSE, TERRAIN.SAFARI_CAMP, TERRAIN.FLOATING_RESORT, TERRAIN.TREEHOUSE_RESORT, TERRAIN.CRAB_FARM, TERRAIN.HOT_SPRING_RESORT, TERRAIN.CELLAR_VAULT, TERRAIN.CLOUDBERRY_PLANTATION, TERRAIN.ALPACA_RANCH, TERRAIN.WINERY, TERRAIN.SALT_PAN, TERRAIN.SALT_PASTURE, TERRAIN.APIARY, TERRAIN.DYE_GARDEN, TERRAIN.RESIN_CAMP].includes(n.type)) { let bonus = engBonus; adj.gold = (adj.gold||0) + bonus; details.adjacencyBreakdown.push(`${nName}: +${bonus}💰`); }
+                    if ([TERRAIN.REINDEER_PASTURE, TERRAIN.PASTURE, TERRAIN.CAMEL_RANCH, TERRAIN.DATE_PALM, TERRAIN.HUNTING_CAMP, TERRAIN.ORCHARD, TERRAIN.PLANTATION, TERRAIN.COASTAL_FISHERY, TERRAIN.RACECOURSE, TERRAIN.SAFARI_CAMP, TERRAIN.FLOATING_RESORT, TERRAIN.TREEHOUSE_RESORT, TERRAIN.CRAB_FARM, TERRAIN.HOT_SPRING_RESORT, TERRAIN.CELLAR_VAULT, TERRAIN.CLOUDBERRY_PLANTATION, TERRAIN.ALPACA_RANCH, TERRAIN.WINERY, TERRAIN.SALT_PAN, TERRAIN.SALT_PASTURE, TERRAIN.APIARY, TERRAIN.DYE_GARDEN, TERRAIN.RESIN_CAMP].includes(n.type)) { let bonus = adjBonus; adj.gold = (adj.gold||0) + bonus; details.adjacencyBreakdown.push(`${nName}: +${bonus}💰`); }
                     const hbGold = getHarborLikeBonus(t, n, activeGods);
                     if (hbGold) { adj.gold = (adj.gold||0) + hbGold.bonus; details.adjacencyBreakdown.push(`${hbGold.name}${hbGold.doubled ? '(波塞冬)' : ''}: +${hbGold.bonus}💰`); }
                     if (n.improvement === 'fishery') { adj.gold = (adj.gold||0)+engBonus; details.adjacencyBreakdown.push(`捕鱼场: +${engBonus}💰`); }
@@ -7396,6 +9444,15 @@ function getTileYield(t, activeGodsCache = null) {
                     const isReserveImprovement = ['swamp_reserve', 'lake_reserve', 'oasis_reserve'].includes(n.improvement);
                     const isReserveTerrain = [TERRAIN.MANGROVE_RESERVE, TERRAIN.PEAT_BOG_RESERVE, TERRAIN.WETLAND_RESERVE].includes(n.type);
                     if (isReserveImprovement || isReserveTerrain) { adj.culture = (adj.culture||0) + engBonus; details.adjacencyBreakdown.push(`保护区: +${engBonus}🎭`); }
+                    if (state.shopVenusOil) { y.gold += lvl * 2; details.adjacencyBreakdown.push(`维纳斯: +${lvl * 2}💰`); }
+                }
+                if (state.shopFontusBell && n.type === TERRAIN.LAKE && !n.improvement) {
+                    const lakeBonus = engBonus;
+                    if (t.improvement === 'farm') { adj.food = (adj.food || 0) + lakeBonus; details.adjacencyBreakdown.push(`丰图斯湖泊: +${lakeBonus}🌾`); }
+                    else if (t.improvement === 'mine') { adj.industry = (adj.industry || 0) + lakeBonus; details.adjacencyBreakdown.push(`丰图斯湖泊: +${lakeBonus}🔨`); }
+                    else if (t.improvement === 'market') { adj.gold = (adj.gold || 0) + lakeBonus; details.adjacencyBreakdown.push(`丰图斯湖泊: +${lakeBonus}💰`); }
+                    else if (t.improvement === 'campus') { adj.science = (adj.science || 0) + lakeBonus; details.adjacencyBreakdown.push(`丰图斯湖泊: +${lakeBonus}🔬`); }
+                    else if (t.improvement === 'entertainment_complex') { adj.culture = (adj.culture || 0) + lakeBonus; details.adjacencyBreakdown.push(`丰图斯湖泊: +${lakeBonus}🎭`); }
                 }
                 const mainDistricts = ['farm', 'mine', 'market', 'campus', 'entertainment_complex'];
                 let isSelf = n.improvement === t.improvement;
@@ -7575,6 +9632,22 @@ function recordDeadPopulation(count = 1) {
     return n;
 }
 
+function reviveDeadPopulation(count = 1, grantProserpinaFood = true) {
+    const n = Math.min(Math.max(0, Math.floor(Number(count) || 0)), state.deadPopulation || 0);
+    if (n <= 0) return 0;
+    state.deadPopulation -= n;
+    state.resources.population += n;
+    if (state.shopProserpinaSeeds) {
+        state.shopProserpinaRevived = (state.shopProserpinaRevived || 0) + n;
+        if (grantProserpinaFood) {
+            const food = n * 10;
+            state.resources.food += food;
+            state.shopProserpinaFood = (state.shopProserpinaFood || 0) + food;
+        }
+    }
+    return n;
+}
+
 function growPopulation(activeGods, silent = false) {
     const costBefore = state.populationCost;
     if (state.resources.food < costBefore) return null;
@@ -7589,9 +9662,17 @@ function growPopulation(activeGods, silent = false) {
         silent
     };
     fireGodEvent('onPopulationGain', gainCtx);
+    if (state.shopCornucopia && Math.random() < 0.5) {
+        gainCtx.gained += 1;
+        state.shopCornucopiaPopulation = (state.shopCornucopiaPopulation || 0) + 1;
+    }
 
     state.populationCost += gainCtx.step;
     state.resources.population += gainCtx.gained;
+    if (state.shopSalusBowl) {
+        state.resources.food += 5;
+        state.shopSalusFood = (state.shopSalusFood || 0) + 5;
+    }
     if (gainCtx.goldReward) state.resources.gold += gainCtx.goldReward;
     if (gainCtx.cultureReward) state.resources.culture += gainCtx.cultureReward;
     if (gainCtx.deadGain) state.deadPopulation = (state.deadPopulation || 0) + gainCtx.deadGain;
@@ -7836,8 +9917,26 @@ function updateSelectionUI(t) {
     hideTooltip();
 
     const buildMenu = document.getElementById('build-menu');
+    const oldEtnaBtn = document.getElementById('etna-fire-btn');
+    if (oldEtnaBtn) oldEtnaBtn.remove();
+    const oldMarsBtn = document.getElementById('mars-banner-btn');
+    if (oldMarsBtn) oldMarsBtn.remove();
     if (!document.getElementById('terraform-list')) {
         buildMenu.innerHTML = `<div class="flex justify-between items-center mb-0.5 px-1"><h2 class="text-sm font-bold text-gray-400 uppercase tracking-wider">建设与工程</h2><div id="selection-info" class="text-sm text-blue-300">请选择一个地块</div></div><div id="recommendation-info" class="text-xs text-yellow-400 mb-1 px-1 font-bold hidden"></div><div id="upgrade-panel" class="hidden mb-1 p-1 bg-slate-800 rounded border border-slate-600"></div><div id="tm-container" class="w-full mb-1"><h3 class="text-xs font-bold text-green-400 mb-1 border-b border-green-900/50 pb-1">🍃 改造地形</h3><div class="flex gap-2 overflow-x-auto pb-1" id="terraform-list"></div></div><div id="eng-container" class="w-full mb-1"><h3 class="text-xs font-bold text-blue-400 mb-1 border-b border-blue-900/50 pb-1">🏗️ 人造工程<span id="eng-adj-legend" class="hidden ml-1 text-[10px] font-normal text-yellow-300">✨ 黄框 = 可为相邻区域加成</span></h3><div class="flex gap-2 overflow-x-auto pb-1" id="engineering-list"></div></div><div id="dist-container" class="w-full"><h3 class="text-xs font-bold text-purple-400 mb-1 border-b border-purple-900/50 pb-1">🏙️ 区域建设<span id="dist-adj-legend" class="hidden ml-1 text-[10px] font-normal text-yellow-300">✨ 黄框 = 相邻加成</span></h3><div class="flex gap-2 overflow-x-auto pb-1" id="district-list"></div></div>`;
+    }
+    if (t.type === TERRAIN.VOLCANO && state.shopEtnaFire) {
+        const etnaWrap = document.createElement('div');
+        etnaWrap.id = 'etna-fire-btn';
+        etnaWrap.className = 'mb-1';
+        etnaWrap.innerHTML = '<button onclick="eruptSelectedVolcano()" class="w-full py-1.5 rounded bg-red-800 hover:bg-red-700 text-white font-bold border border-red-500 text-xs">🌋 用埃特纳火种引发喷发</button>';
+        buildMenu.insertBefore(etnaWrap, buildMenu.firstChild);
+    }
+    if (t.improvement === 'mine' && state.shopMarsBanner && (t.level || 1) < 3) {
+        const marsWrap = document.createElement('div');
+        marsWrap.id = 'mars-banner-btn';
+        marsWrap.className = 'mb-1';
+        marsWrap.innerHTML = '<button onclick="upgradeSelectedMineBanner()" class="w-full py-1.5 rounded bg-orange-800 hover:bg-orange-700 text-white font-bold border border-orange-500 text-xs">🐺 玛尔斯战旗：工业区升至 Lv3</button>';
+        buildMenu.insertBefore(marsWrap, buildMenu.firstChild);
     }
 
     const tmList = document.getElementById('terraform-list'); const engList = document.getElementById('engineering-list'); const distList = document.getElementById('district-list');
@@ -8065,10 +10164,12 @@ function updateSelectionUI(t) {
             if (k === 'make_mountain_cailleach' && !flags.cailleach) isValid = false;
 
             if (isValid && !t.improvement) {
-                const qCost = getBuildCost(k);
+                const freeSilvanusChop = k === 'chop' && t.type === TERRAIN.FOREST && state.shopSilvanusAxe && (state.shopSilvanusChops || 0) > 0;
+                const qCost = freeSilvanusChop ? emptyCost() : getBuildCost(k);
                 canAfford = canPayCost(qCost);
-                costText = k === 'build_pyramid' && flags.viracocha ? `${CONFIG.pyramid.viracochaAll / 1000}K(无粮)` : costToText(qCost);
+                costText = freeSilvanusChop ? `免费 (剩余${state.shopSilvanusChops}次)` : k === 'build_pyramid' && flags.viracocha ? `${CONFIG.pyramid.viracochaAll / 1000}K(无粮)` : costToText(qCost);
                 tooltipText = act.tooltip;
+                if (freeSilvanusChop) tooltipText = `西尔瓦努斯柴斧：免费砍伐森林，变为灌木丛（剩余 ${state.shopSilvanusChops} 次）`;
                 if (k === 'build_pyramid') {
                     tooltipText = flags.viracocha
                         ? '<b>永恒金字塔 (维拉科查)</b><br>消耗: 3000 工业/金币/科研/文化<br>效果: 奇观胜利'
@@ -8095,7 +10196,10 @@ function updateSelectionUI(t) {
             if (isAllowedByBuilding && !t.improvement) {
                 let qCost = getBuildCost(k);
                 const freeByMoon = flags.mama_quilla && !state.mamaQuillaFreeBuildUsed && b.type === 'district' && !isSpecialEngineering && k !== 'plaza';
-                if (freeByMoon) qCost = emptyCost();
+                const freeByShopCampus = k === 'campus' && (state.shopFreeCampusBuilds || 0) > 0;
+                const freeByShopHarbor = k === 'harbor' && (state.shopFreeHarborBuilds || 0) > 0;
+                const freeByShopPlaza = k === 'plaza' && state.shopFreePlaza === true;
+                if (freeByMoon || freeByShopCampus || freeByShopHarbor || freeByShopPlaza) qCost = emptyCost();
 
                 canAfford = canPayCost(qCost);
                 let affordableByCulture = false;
@@ -8110,6 +10214,15 @@ function updateSelectionUI(t) {
                 if (freeByMoon) {
                     costText = "免费";
                     tooltipText = "月神恩赐：免费建造！";
+                } else if (freeByShopCampus) {
+                    costText = "免费";
+                    tooltipText = "密涅瓦法典：免费科研区！";
+                } else if (freeByShopHarbor) {
+                    costText = "免费";
+                    tooltipText = "波尔图努斯铜钥：免费港口！";
+                } else if (freeByShopPlaza) {
+                    costText = "免费";
+                    tooltipText = "维斯塔灶火种：免费额外主广场！";
                 } else {
                     costText = costToText(qCost);
                     if (affordableByCulture) costText += " <span class='text-purple-300 text-[10px]'>(或文化)</span>";
@@ -9352,7 +11465,7 @@ function resize() { resizeCanvas(); draw(); }
 
 
 // ==================== src/19-disasters.js：各类灾害 ====================
-﻿// ==================== src/19-disasters.js：各类灾害 ====================
+// ==================== src/19-disasters.js：各类灾害 ====================
 function getDisasterChanceMultiplier() {
     if (state.miracleDisasterHalf) return 0;
     if (state.miracleDisasterDouble) return 2;
@@ -9360,6 +11473,9 @@ function getDisasterChanceMultiplier() {
 }
 
 function grantDisasterMiracleCulture(kind) {
+    if (kind === 'triggered' && state.shopRhadamanthusScale) {
+        state.shopRhadamanthusGold = (state.shopRhadamanthusGold || 0) + 1;
+    }
     if (kind === 'blocked' && state.miracleDisasterHalf2) {
         state.resources.culture += 50;
         showMsg('🛡️ 庇护2阶段：灾害被阻止，文化 +50🎭。', 'success');
@@ -9374,15 +11490,29 @@ function getVolcanoEruptionChanceMultiplier() {
     return state.miracleMountainFire2 ? 3 : 1;
 }
 
+function grantJupiterDisasterShield() {
+    if (!state.shopJupiterSpear || !state.goldenAge.active) return false;
+    state.resources.gold += 100;
+    state.shopJupiterGold = (state.shopJupiterGold || 0) + 100;
+    showMsg('⚡ 朱庇特裁决：灾害被抵御，金币 +100💰。', 'success');
+    return true;
+}
+
 function rollDisasterTrigger(baseChance) {
     if (state.miracleDisasterHalf) {
         const wouldTrigger = Math.random() < baseChance;
-        if (wouldTrigger) grantDisasterMiracleCulture('blocked');
+        if (wouldTrigger) {
+            grantDisasterMiracleCulture('blocked');
+            grantJupiterDisasterShield();
+        }
         return false;
     }
     const doubled = state.miracleDisasterDouble ? 2 : 1;
     const triggered = Math.random() < baseChance * doubled;
-    if (triggered) grantDisasterMiracleCulture('triggered');
+    if (triggered) {
+        if (grantJupiterDisasterShield()) return false;
+        grantDisasterMiracleCulture('triggered');
+    }
     return triggered;
 }
 
@@ -9438,6 +11568,7 @@ function triggerVolcanicEruption(volcanoTile) {
         if (!t) return; 
         if (t.type === TERRAIN.OCEAN || t.type === TERRAIN.VOLCANO) return;
         if (t.improvement === 'plaza') return; // 主广场依然无敌
+        if (t.improvement === 'farm' && state.shopFarmImmune) return; // 红犬匕首：农业区免疫灾害
 
         let destroyed = false;
         let isDistrict = false;
@@ -9673,8 +11804,43 @@ function triggerForestFire(tile) {
 // ==================== src/20-turn.js：回合推进 ====================
 function nextTurn() {
     if (state.gameOver) return;
+    if (state.shopSaturnFreezePending) {
+        state.shopSaturnFreezePending = false;
+        calculateIncome();
+        state.resources.food += state.income.food;
+        state.resources.industry += state.income.industry;
+        state.resources.science += state.income.science;
+        if (state.shopAesculapiusStaff) state.shopAesculapiusScience = (state.shopAesculapiusScience || 0) + (state.deadPopulation || 0) * 2;
+        state.resources.gold += state.income.gold;
+        if (state.shopRhadamanthusScale) state.shopRhadamanthusIncome = (state.shopRhadamanthusIncome || 0) + (state.shopRhadamanthusGold || 0);
+        if (state.shopAbundantiaVault) state.shopAbundantiaGold = (state.shopAbundantiaGold || 0) + getAbundantiaVaultGold();
+        state.resources.culture += state.income.culture;
+        state.shopLiberaFood = (state.shopLiberaFood || 0) + getLiberaWreathFoodBonus();
+        autoGrowPopulation();
+        if (state.resources.food < 0) state.resources.food = 0;
+        if (state.resources.industry < 0) state.resources.industry = 0;
+        if (state.resources.science < 0) state.resources.science = 0;
+        if (state.resources.gold < 0) state.resources.gold = 0;
+        if (state.resources.culture < 0) state.resources.culture = 0;
+        calculateIncome();
+        updateUI();
+        draw();
+        if (state.selectedTile) updateSelectionUI(state.selectedTile);
+        autoSave(true);
+        showMsg('⏳ 黄金时停：本回合时间冻结，产出照常结算。', 'success');
+        return;
+    }
     const activeGods = getActiveGods();
     state.turn++;
+    if (state.shopAuroraHorn && state.turn % 2 === 1) {
+        state.resources.culture += 10;
+        state.shopAuroraCulture = (state.shopAuroraCulture || 0) + 10;
+    }
+    if (state.shopLunaMirror && state.turn % 2 === 0) {
+        state.resources.science += 10;
+        state.shopLunaScience = (state.shopLunaScience || 0) + 10;
+    }
+    if (typeof grantLaviniaYearly === 'function') grantLaviniaYearly();
     if (state.turn === CONFIG.victory.turnLimit + 1) {
         showMsg('⏳ 已超过 50 回合，仍可继续游玩，但不会触发胜利。', 'warning');
     }
@@ -9686,22 +11852,24 @@ function nextTurn() {
         }
 
         if (t.pendingDisasterTimer === 0) {
-            if (t.pendingDisasterType === 'blizzard') triggerBlizzardCluster(t);
-            else if (t.pendingDisasterType === 'sandstorm') triggerSandstormCluster(t);
-            else if (t.pendingDisasterType === 'stampede') triggerStampedeCluster(t);
-            else if (t.pendingDisasterType === 'fire') { 
-                triggerForestFire(t);
-                showMsg("🔥 森林大火爆发！", "err");
-            }
-            else if (t.pendingDisasterType === 'volcano') { 
-                triggerVolcanicEruption(t);
-            }
-            else if (t.pendingDisasterType === 'typhoon') {
-                triggerTyphoon(t);
-            }
-            
+            const jupiterShielded = !!t.pendingDisasterType && grantJupiterDisasterShield();
+            if (!jupiterShielded) {
+                if (t.pendingDisasterType === 'blizzard') triggerBlizzardCluster(t);
+                else if (t.pendingDisasterType === 'sandstorm') triggerSandstormCluster(t);
+                else if (t.pendingDisasterType === 'stampede') triggerStampedeCluster(t);
+                else if (t.pendingDisasterType === 'fire') { 
+                    triggerForestFire(t);
+                    showMsg("🔥 森林大火爆发！", "err");
+                }
+                else if (t.pendingDisasterType === 'volcano') { 
+                    triggerVolcanicEruption(t);
+                }
+                else if (t.pendingDisasterType === 'typhoon') {
+                    triggerTyphoon(t);
+                }
+                grantDisasterMiracleCulture('triggered');
                 fireGodEvent('onDisaster', { activeGods });
-
+            }
             t.pendingDisasterType = null; 
             t.pendingDisasterTimer = null;
         }
@@ -10197,7 +12365,6 @@ function nextTurn() {
     }
 
     fireGodEvent('onTurnTonatiuh', { activeGods });
-    fireGodEvent('onTurnOsiris', { activeGods });
 
     // 季节逻辑
     const seasonDuration = getSeasonDuration(activeGods);
@@ -10209,6 +12376,13 @@ function nextTurn() {
             state.season = (state.season + 1) % 4;
             state.seasonTurn = 1;
             showMsg(`季节更替: ${SEASONS[state.season].name}季`, "warning");
+            fireGodEvent('onSeasonStart', { activeGods });
+            if (typeof applyVertumnusSeasonRefresh === 'function') applyVertumnusSeasonRefresh();
+            if (state.season === 0 && state.shopFloraCrown) {
+                state.resources.culture += 100;
+                state.shopFloraCulture = (state.shopFloraCulture || 0) + 100;
+                showMsg('🌸 芙罗拉花冠：春季到来，文化 +100🎭。', 'success');
+            }
             if (state.miracleSeasonPopulation) {
                 const seasonPopGain = getSeasonPopulationGain(activeGods);
                 state.resources.population += seasonPopGain;
@@ -10252,8 +12426,12 @@ function nextTurn() {
     state.resources.food += state.income.food;
     state.resources.industry += state.income.industry;
     state.resources.science += state.income.science;
+    if (state.shopAesculapiusStaff) state.shopAesculapiusScience = (state.shopAesculapiusScience || 0) + (state.deadPopulation || 0) * 2;
     state.resources.gold += state.income.gold;
+    if (state.shopRhadamanthusScale) state.shopRhadamanthusIncome = (state.shopRhadamanthusIncome || 0) + (state.shopRhadamanthusGold || 0);
+    if (state.shopAbundantiaVault) state.shopAbundantiaGold = (state.shopAbundantiaGold || 0) + getAbundantiaVaultGold();
     state.resources.culture += state.income.culture;
+    state.shopLiberaFood = (state.shopLiberaFood || 0) + getLiberaWreathFoodBonus();
 
     processVillageTrades();
     processExplorers();
@@ -10263,10 +12441,14 @@ function nextTurn() {
 
     if (state.resources.food < 0) {
         state.resources.food = 0;
-        const popBeforeStarve = state.resources.population;
-        state.resources.population = Math.max(1, popBeforeStarve - 1);
-        recordDeadPopulation(popBeforeStarve - state.resources.population);
-        showMsg("食物耗尽，人口减少！", "err");
+        if (state.shopConsusCellar) {
+            showMsg('🏺 康苏斯陶窖：食物短缺，但人口没有损失。', 'success');
+        } else {
+            const popBeforeStarve = state.resources.population;
+            state.resources.population = Math.max(1, popBeforeStarve - 1);
+            recordDeadPopulation(popBeforeStarve - state.resources.population);
+            showMsg("食物耗尽，人口减少！", "err");
+        }
     }
     if (state.resources.industry < 0) state.resources.industry = 0;
     if (state.resources.science < 0) state.resources.science = 0;
@@ -10900,9 +13082,14 @@ function triggerTornado() {
     createParticles(start.q, start.r, '#4b5563'); 
 }
 
-function initGame() {
+function initGame(mode = 'normal', skipSavePrompt = false) {
     applySettings();
     initEmojiImages();
+    if (mode === 'normal') {
+        state.resources = { ...CONFIG.start, industry: 200, culture: 100, gold: 200 };
+    } else if (mode === 'test') {
+        state.resources = { ...CONFIG.start, industry: 5000, culture: 5000, gold: 10000 };
+    }
     const issues = validateGameData();
     if (issues.length) showMsg(`配置自检发现 ${issues.length} 个问题（详见控制台）`, 'warning');
 
@@ -10914,6 +13101,7 @@ function initGame() {
     initMusicSystem();
 
     const meta = getSaveMeta();
+    if (skipSavePrompt) return;
     if (meta) {
         showSavePrompt(meta);
     } else if (hasSave()) {
@@ -10929,6 +13117,29 @@ function initGame() {
     }
 }
 
+function startNewGame(mode) {
+    const modal = document.getElementById('start-mode-modal');
+    if (modal) modal.classList.add('hidden');
+    initGame(mode === 'test' ? 'test' : 'normal', true);
+}
+
+function startContinueGame() {
+    const modal = document.getElementById('start-mode-modal');
+    if (modal) modal.classList.add('hidden');
+    initGame('continue', false);
+}
+
+function showStartModeScreen() {
+    const modal = document.getElementById('start-mode-modal');
+    if (!modal) {
+        initGame('normal');
+        return;
+    }
+    const continueBtn = document.getElementById('start-continue-btn');
+    if (continueBtn) continueBtn.classList.toggle('hidden', !hasSave());
+    modal.classList.remove('hidden');
+}
+
 window.addEventListener('pagehide', () => {
     autoSave(true);
     (validTracks || []).forEach(track => {
@@ -10942,7 +13153,7 @@ document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') autoSave(true);
 });
 
-initGame();
+showStartModeScreen();
 
 </script>
 </body>
