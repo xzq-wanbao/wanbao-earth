@@ -4981,6 +4981,12 @@ function updateAdvisorBox() {
   const goldenAge = getGoldenAgeOpportunity();
   const plazaOpportunity = getPlazaBuildOpportunity();
   const idleExplorers = typeof getIdleExplorers === 'function' ? getIdleExplorers() : 0;
+  const stealCharges = state.shop.laviniaPrimerCharges || 0;
+  const vipTiers = typeof getVipCharges === 'function'
+    ? ['silver', 'platinum', 'gold', 'black']
+      .map(tier => ({ tier, charges: getVipCharges(tier) }))
+      .filter(entry => entry.charges > 0)
+    : [];
   const rows = [];
 
   if (faith) {
@@ -4998,6 +5004,23 @@ function updateAdvisorBox() {
       title: faith.points > 0 ? '有可用信仰点' : '文化可兑换信仰点',
       detail: parts.join(' · '),
       action: 'advisorOpenFaith()'
+    });
+  }
+  if (stealCharges > 0) {
+    rows.push({
+      icon: '🕵️',
+      title: '可偷取宝库圣物',
+      detail: `${stealCharges} 次精良偷取 · 点击前往宝库`,
+      action: 'advisorOpenShopVault()'
+    });
+  }
+  if (vipTiers.length > 0) {
+    const vipText = vipTiers.map(entry => `${VIP_TIER_INFO[entry.tier].short} ${entry.charges}`).join(' · ');
+    rows.push({
+      icon: '🎖️',
+      title: '可自选宝库圣物',
+      detail: `${vipText} · 点击前往宝库`,
+      action: 'advisorOpenShopVault()'
     });
   }
   if (goldenAge) {
@@ -5103,6 +5126,12 @@ function advisorOpenVillageTrade() {
 
 function advisorOpenExplorers() {
   openExpeditionModal();
+}
+
+// 点击「可偷取 / 可自选宝库圣物」：打开商店并切到宝库页
+function advisorOpenShopVault() {
+  openShopModal();
+  switchShopTab('inventory');
 }
 
 
@@ -8669,16 +8698,20 @@ function renderShopOwned() {
     const selectable = shopFurnaceMode && item.rarity === shopFurnaceMode && item.id !== 'vulcan_furnace';
     const selected = shopFurnaceSelection.includes(item.id);
     const card = document.createElement('div');
-    const spentClass = isShopOwnedSpent(item) ? 'opacity-40 grayscale' : '';
-    card.className = `bg-slate-800 border rounded-xl p-3 flex gap-3 items-center ${selectable ? 'cursor-pointer ring-2 ' + (selected ? 'ring-amber-400' : 'ring-amber-800/50 hover:ring-amber-500') : shopFurnaceMode ? 'opacity-35' : ''} ${spentClass}`;
+    // 变灰只作用于卡面内容，保留稀有度边框颜色
+    const dimClass = [
+      isShopOwnedSpent(item) ? 'opacity-40 grayscale' : '',
+      shopFurnaceMode && !selectable ? 'opacity-35' : ''
+    ].filter(Boolean).join(' ');
+    card.className = `bg-slate-800 border rounded-xl p-3 flex gap-3 items-center ${selectable ? 'cursor-pointer ring-2 ' + (selected ? 'ring-amber-400' : 'ring-amber-800/50 hover:ring-amber-500') : ''}`;
     card.style.borderColor = rarity.border;
     if (selectable) card.onclick = () => toggleVulcanMaterial(item.id);
     const visual = item.image
-      ? `<img src="assets/shop/${item.image}" alt="${item.name}" class="w-16 h-16 object-contain shrink-0">`
-      : `<div class="w-16 h-16 flex items-center justify-center text-4xl shrink-0">${item.icon || '🎁'}</div>`;
+      ? `<img src="assets/shop/${item.image}" alt="${item.name}" class="w-16 h-16 object-contain shrink-0 ${dimClass}">`
+      : `<div class="w-16 h-16 flex items-center justify-center text-4xl shrink-0 ${dimClass}">${item.icon || '🎁'}</div>`;
     card.innerHTML = `
       ${visual}
-      <div class="min-w-0">
+      <div class="min-w-0 ${dimClass}">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</span>
           <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full border ${sourceColor}">${source}</span>
