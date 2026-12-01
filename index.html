@@ -327,7 +327,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <button id="start-test-btn" onclick="startNewGame('test')" class="text-left bg-slate-800 hover:bg-slate-700 border border-purple-500 rounded-xl p-4 transition">
                     <div class="text-lg font-bold text-purple-300 mb-1">🧪 测试专用</div>
                     <div class="text-xs text-gray-300 leading-relaxed">资源充足，快速测试各种系统。</div>
-                    <div class="text-sm font-bold text-amber-300 mt-3">5000🔨 · 5000🎭 · 10000💰</div>
+                    <div class="text-sm font-bold text-amber-300 mt-3">5000🔨 · 10000🎭 · 10000💰</div>
                 </button>
             </div>
             <button id="start-continue-btn" onclick="startContinueGame()" class="hidden w-full mt-3 py-2.5 rounded-lg bg-cyan-800 hover:bg-cyan-700 text-white font-bold border border-cyan-500">继续上次存档</button>
@@ -595,6 +595,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 </div>
                 <div class="flex items-center gap-2">
                     <button id="shop-pay-toggle" onclick="toggleShopPayCurrency()" class="hidden px-2 py-1 rounded-lg text-[10px] font-bold border border-cyan-600 bg-cyan-900/50 text-cyan-200">💰 金币支付</button>
+                    <button id="shop-fides-toggle" onclick="toggleShopFavorPayment()" class="hidden px-2 py-1 rounded-lg text-[10px] font-bold border border-purple-600 bg-purple-900/50 text-purple-200">⚖️ 声望支付</button>
                     <div id="shop-balance" class="text-sm text-yellow-300 font-bold">持有金币：<span id="shop-gold" class="ml-1">0 💰</span></div>
                 </div>
             </div>
@@ -607,6 +608,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <div id="shop-favor-fill" class="h-full bg-gradient-to-r from-cyan-500 to-amber-400 transition-all" style="width:0%"></div>
                 </div>
                 <div id="shop-favor-marks" class="relative h-[26px] mt-1 text-[9px]"></div>
+                <div id="shop-fides-debt" class="hidden mt-1 text-[10px] text-rose-200 bg-rose-950/40 border border-rose-700/60 rounded-lg px-2 py-1.5"></div>
             </div>
             </div>
             <div class="flex-1 overflow-y-auto min-h-0 -mx-5 px-5">
@@ -791,7 +793,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <section>
                         <h3 class="text-yellow-400 font-bold text-lg mb-2">🏆 核心机制</h3>
                         <ul class="list-disc pl-5 space-y-1 text-gray-300">
-                            <li><b>胜利条件：</b> 在 <span class="text-yellow-300">50 回合内</span>于沙漠建造 <span class="text-yellow-300">永恒金字塔</span>（默认 10000💰；普塔 9000💰；维拉科查 3000🔨/🔬/🎭/💰）；或在 <span class="text-yellow-300">50 回合内</span>把 <span class="text-amber-300">契约声望</span>提升到 <span class="text-yellow-300">100 点</span>，达成「声望加冕」。</li>
+                            <li><b>胜利条件：</b> 在 <span class="text-yellow-300">50 回合内</span>于沙漠建造 <span class="text-yellow-300">永恒金字塔</span>（默认 10000💰；普塔 9000💰；维拉科查 3000🔨/🔬/🎭/💰）；<span class="text-yellow-300">40 回合内 3 星 / 45 回合内 2 星 / 50 回合内 1 星</span>。或在 <span class="text-yellow-300">50 回合内</span>把 <span class="text-amber-300">契约声望</span>提升到 <span class="text-yellow-300">100 点</span>，达成「声望加冕」<span class="text-yellow-300">（50 回合内 3 星）</span>。</li>
                             <li><b>可重复游玩性：</b> 通过不断尝试各种神灵搭配，以不同的方式获得胜利。</li>
                             <li><b>改造地形：</b> 可花费资源永久改造部分地形，重塑地球生态圈。</li>
                             <li><b>区域连接：</b> 所有新区域必须与 <span class="text-purple-400">主广场</span> 连接。可以通过隧道、桥梁、运河或已建成的区域进行延伸。区域只可跨一格非交通类人造工程进行建造，不可拆除连接点内的区域（拆除会导致其他区域与主广场断开）。</li>
@@ -832,12 +834,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
                         <h3 class="text-amber-300 font-bold text-lg mb-2">🪽 墨丘利的神秘商店</h3>
                         <p class="mb-1 text-xs text-gray-400">常规 5 格货架（解锁第六泊位后扩至 6 格，仅出史诗及以上）；主动刷新消耗 100。圣物基础定价为精良 150 / 史诗 300 / 传说 500 / 神话 1000，支持使用金币或文化（需特定圣物）支付。地图上会随机出现飞鞋标记，点击标记也能进入商店；毗邻的市场区会获得金币毗邻加成。</p>
                         <ul class="space-y-1">
-                            <li><b>补货与锁定：</b> 售出格位不会自动补货，需手动刷新；门闩为特定圣物，门闩锁定的圣物在刷新时保留，高阶门闩会封存低阶门闩，部分门闩还附带刷新降价。</li>
+                            <li><b>补货与锁定：</b> 售出格位不会自动补货，需手动刷新；门闩为特定圣物，门闩锁定的圣物在刷新时保留，高阶门闩会封存低阶门闩。</li>
                             <li><b>全部购买：</b> 一键买下当前所有非盲盒圣物；部分特殊状态或联动圣物会改变其可用性或附带额外效果。</li>
                             <li><b>契约声望：</b> 购入或开启盲盒按品质累计声望（精良 1 / 史诗 2 / 传说 3 / 神话 5）；销毁、熔炼、门闩封存均不扣声望。达到指定节点可领奖励，100 点满额并在 50 回合内达成可触发获胜结局。</li>
                             <li><b>圣骸冢：</b> 销毁或熔炼的圣物会归入圣骸冢，并可与特定圣物产生联动。</li>
-                            <li><b>升阶熔炉（需特定圣物）：</b> 投入 3 件同稀有度圣物可合成 1 件高一阶圣物（传说级不可熔炼），不扣声望；选满 3 件会自动弹出确认框，取消后仍可通过顶部按钮操作。</li>
-                            <li><b>盲盒与获取：</b> 盲盒享受品质折扣，神话盲盒仅限特殊途径出现；宝库圣物可通过指定圣物、窃取或直接获取；部分圣物可保证盲盒出现或提升品质。</li>
+                            <li><b>升阶熔炉（需特定圣物）：</b> 投入 4 件同稀有度圣物可合成 1 件高一阶圣物（传说级不可熔炼），不扣声望；选满 4 件会自动弹出确认框。</li>
+                            <li><b>盲盒与获取：</b> 盲盒享受品质折扣，神话盲盒仅限特殊途径出现；宝库圣物可通过指定圣物、窃取或直接获取；部分圣物可保证盲盒出现或提升品质。神话圣物仅会出现「至尊黑卡」在商店，其他神话圣物需通过特殊途径获取。</li>
                             <li><b>流派筛选：</b> 宝库与已持有列表支持按标签筛选，仅用于检索，不影响圣物价格与效果。</li>
                         </ul>
                     </section>
@@ -1031,8 +1033,8 @@ const CONFIG = {
     },
     deadCulture: {
       name: '安魂', icon: '🏺', cost: 1,
-      desc1: '每个亡者每回合 +2🎭',
-      desc2: '每个亡者每回合 +2💰'
+      desc1: '每个亡者每回合 +1🎭',
+      desc2: '每个亡者每回合 +1💰'
     }
   },
   village: {
@@ -3250,6 +3252,7 @@ function createInitialState() {
         gameMode: 'normal',
         gameOver: false,
         gameResult: null,
+        defeatReason: '',
         victoryAchieved: false,
         engineeringCount: 0,
         engineeringMaintenance: 0,
@@ -3335,6 +3338,7 @@ function createInitialState() {
             acquired: {},
             cornucopia: false,
             cornucopiaPopulation: 0,
+            cornucopiaTriggeredTurn: -1,
             refreshHalf: false,
             refreshGold: false,
             farmImmune: false,
@@ -3392,6 +3396,7 @@ function createInitialState() {
             marsBanner: false,
             aesculapiusStaff: false,
             aesculapiusScience: 0,
+            aesculapiusScienceVersion: 2,
             discordiaApple: false,
             lunaMirror: false,
             lunaScience: 0,
@@ -3495,6 +3500,32 @@ function createInitialState() {
             bloodAltarTriggered: false,
             bloodAltarIndustry: 0,
             chaosConverted: 0,
+            shopPurchasedThisTurn: false,
+            shopRefreshedThisTurn: false,
+            dredgeNet: false,
+            dredgeSpawned: 0,
+            monetaAbacus: false,
+            monetaBonus: 0,
+            famaHorn: false,
+            famaCulture: 0,
+            famaFavorSeen: 0,
+            plutoLedgerFavor: 0,
+            janusBadge: false,
+            janusEarlyGold: 0,
+            tellusJar: 0,
+            apolloHarp: false,
+            apolloHarpGold: 0,
+            apolloHarpCulture: 0,
+            liberCup: false,
+            liberCupCulture: 0,
+            plutoResidualGold: 0,
+            fidesScale: false,
+            payWithFavor: false,
+            fidesDebt: 0,
+            fidesFavorPenalty: 0,
+            fidesDueTurn: 0,
+            marsOrderPopulation: 0,
+            marsOrderIndustry: 0,
         },
         absorbedVillages: 0
     };
@@ -4416,9 +4447,34 @@ function getExplorerMissionAt(q, r) {
   return getExplorerMissions().find(m => m && m.q === q && m.r === r) || null;
 }
 
-// 空闲探险家探索遗迹/沉船宝藏：耗时 5 回合，归来时结算奖励
+// 空闲探险家探索遗迹/沉船宝藏：基础 5 回合；路标/打捞网各减 2
 function getExplorerMissionTurns(t) {
-  return Math.max(1, 5 - (t && t.isRuin && state.shop.silvanusSignpost ? 2 : 0));
+  let turns = 5;
+  if (t && t.isRuin && state.shop.silvanusSignpost) turns -= 2;
+  if (t && t.isShipwreck && state.shop.dredgeNet) turns -= 2;
+  return Math.max(1, turns);
+}
+
+function getExplorerShipwreckGold(t) {
+  const baseGold = Math.max(40, Math.min(80, Number(t.shipwreckGold) || (40 + Math.floor(Math.random() * 41))));
+  return baseGold * (state.miracle.ancientRuins2 ? 2 : 1);
+}
+
+function grantExplorerEarlyReward(t) {
+  if (!state.shop.janusBadge) return false;
+  if (t.isShipwreck) {
+    const gold = getExplorerShipwreckGold(t);
+    state.resources.gold += gold;
+    state.shop.janusEarlyGold = (state.shop.janusEarlyGold || 0) + gold;
+    showMsg(`🏅 先机徽章：提前打捞 ${gold}💰（探险家仍需完成剩余回合）`, 'success');
+    return true;
+  }
+  if (t.isRuin) {
+    triggerRuinReward(t, { noUpgrade: true });
+    showMsg('🏅 先机徽章：已提前领取遗迹奖励（探险家仍需完成剩余回合）', 'success');
+    return true;
+  }
+  return false;
 }
 
 function sendExplorerMission(q, r) {
@@ -4430,7 +4486,9 @@ function sendExplorerMission(q, r) {
     return;
   }
   const missionTurns = getExplorerMissionTurns(t);
-  getExplorerMissions().push({ type: t.isShipwreck ? 'treasure' : 'ruin', q, r, turns: missionTurns });
+  const mission = { type: t.isShipwreck ? 'treasure' : 'ruin', q, r, turns: missionTurns, rewardedEarly: false };
+  getExplorerMissions().push(mission);
+  mission.rewardedEarly = grantExplorerEarlyReward(t);
   showMsg(t.isShipwreck ? `🧭 探险家已出发打捞沉船宝藏，${missionTurns} 回合后归来。` : `🧭 探险家已出发探索遗迹，${missionTurns} 回合后归来。`, 'success');
   calculateIncome();
   updateUI();
@@ -4449,14 +4507,24 @@ function processExplorerMissions() {
     if (mission.turns > 0) { remain.push(mission); return; }
     const t = state.map.get(mission.q + ',' + mission.r);
     if (!t) return;
+    if (mission.rewardedEarly) {
+      if (mission.type === 'treasure' && t.isShipwreck) {
+        t.isShipwreck = false;
+        delete t.shipwreckGold;
+        showMsg('🧭 探险队完成打捞（奖励已由先机徽章提前领取）。', 'success');
+      } else if (mission.type === 'ruin' && t.isRuin) {
+        t.isRuin = false;
+        showMsg('🧭 探险队完成遗迹探索（奖励已由先机徽章提前领取）。', 'success');
+      }
+      resolved.push(t);
+      return;
+    }
     if (mission.type === 'treasure' && t.isShipwreck) {
-      const baseGold = Math.max(40, Math.min(80, Number(t.shipwreckGold) || (40 + Math.floor(Math.random() * 41))));
-      const wreckMultiplier = state.miracle.ancientRuins2 ? 2 : 1;
-      const gold = baseGold * wreckMultiplier;
+      const gold = getExplorerShipwreckGold(t);
       t.isShipwreck = false;
       delete t.shipwreckGold;
       state.resources.gold += gold;
-      showMsg(`🧭 探险家归来：从沉船中打捞出 ${gold}💰${wreckMultiplier > 1 ? '（古墟×2）' : ''}`, 'success');
+      showMsg(`🧭 探险家归来：从沉船中打捞出 ${gold}💰${state.miracle.ancientRuins2 ? '（古墟×2）' : ''}`, 'success');
       createParticles(t.q, t.r, '#fbbf24');
     } else if (mission.type === 'ruin' && t.isRuin) {
       t.isRuin = false;
@@ -5518,8 +5586,8 @@ function shopItemHasTag(item, tag) {
 }
 
 const SHOP_ITEMS = [
-  { id: 'cornucopia', name: '阿布恩丹提亚的「丰裕之角」', image: '阿布恩丹提亚的丰裕之角.png', rarity: 'legendary', tags: ['pop'], use: 'passive', desc: '人口增长时，有 50% 几率额外 +1 人口' },
-  { id: 'minerva_codex', name: '密涅瓦的「猫头鹰法典」', image: '密涅瓦的猫头鹰法典.png', rarity: 'legendary', tags: ['build','science'], use: 'oneshot', desc: '立即 +300–500🔬，并免费建造 3 座科研区' },
+  { id: 'cornucopia', name: '阿布恩丹提亚的「丰裕之角」', image: '阿布恩丹提亚的丰裕之角.png', rarity: 'legendary', tags: ['pop'], use: 'passive', desc: '人口增长时，有 50% 几率额外 +1 人口（每回合最多触发 1 次）' },
+  { id: 'minerva_codex', name: '密涅瓦的「猫头鹰法典」', image: '密涅瓦的猫头鹰法典.png', rarity: 'legendary', tags: ['build','science'], use: 'oneshot', desc: '立即 +200–500🔬，并免费建造 3 座科研区' },
   { id: 'mercury_abacus', name: '墨丘利的「双蛇金算盘」', image: '墨丘利的双蛇金算盘.png', rarity: 'legendary', tags: ['refresh','discount'], use: 'passive', desc: '每次刷新随机 1 件圣物 8 折；商店刷新永久半价' },
   { id: 'parca_shears', name: '帕尔卡的「三重纺线剪」', image: '帕尔卡的三重纺线剪.png', rarity: 'legendary', tags: ['death','revive'], use: 'oneshot', desc: '立即复活 50% 亡者为人口' },
   { id: 'sol_sundial', name: '索尔·因维克图斯的「日晷圣盘」', image: '索尔·因维克图斯的日晷圣盘.png', rarity: 'legendary', tags: ['goldenAge'], use: 'delay', desc: '下一次开启「不灭之日」黄金时代免费' },
@@ -5534,13 +5602,13 @@ const SHOP_ITEMS = [
   { id: 'vulcan_hammer', name: '伏尔甘的「熔火锻锤」', image: '伏尔甘的熔火锻锤.png', rarity: 'epic', tags: ['build'], use: 'passive', desc: '火山旁的所属区域升至 Lv2' },
   { id: 'diana_bow', name: '狄安娜的「银月之弓」', image: '狄安娜的银月之弓.png', rarity: 'rare', tags: ['explore'], use: 'oneshot', desc: '立即让每位探险家额外获得 1 收藏进度' },
   { id: 'pluto_bag', name: '普鲁托的「死灵金币袋」', image: '普鲁托的死灵金币袋.png', rarity: 'rare', tags: ['gold','death'], use: 'oneshot', desc: '立即 +10 × 当前亡者数量💰' },
-  { id: 'jupiter_spear', name: '朱庇特的「裁决闪电矛」', image: '朱庇特的裁决闪电矛.png', rarity: 'legendary', tags: ['disaster','gold'], use: 'passive', desc: '黄金时代期间抵御自然灾害，每次被庇护 +100💰' },
+  { id: 'jupiter_spear', name: '朱庇特的「裁决闪电矛」', image: '朱庇特的裁决闪电矛.png', rarity: 'legendary', tags: ['disaster','gold'], use: 'passive', desc: '黄金时代期间抵御自然灾害，每次被庇护 +100💰（主动释放的自然灾害不计入）' },
   { id: 'juno_fan', name: '朱诺的「孔雀金羽扇」', image: '朱诺的孔雀金羽扇.png', rarity: 'legendary', tags: ['gold','plaza'], use: 'passive', desc: '每座主广场额外 +10💰' },
   { id: 'saturn_hourglass', name: '萨图恩的「黄金时停沙漏」', image: '萨图恩的黄金时停沙漏.png', rarity: 'mythic', tags: ['time'], use: 'delay', desc: '下一次「下一回合」时间冻结：不推进回合、季节与黄金时代，不触发灾害；产出照常结算' },
   { id: 'portunus_key', name: '波尔图努斯的「第六泊位」', image: '波尔图努斯的第六泊位.png', rarity: 'epic', tags: ['refresh'], use: 'passive', desc: '商店永久增加第 6 格，只出现史诗及以上圣物' },
   { id: 'pomona_knife', name: '波莫娜的「银刃修枝刀」', image: '波莫娜的银刃修枝刀.png', rarity: 'rare', tags: ['bonus','temperate'], use: 'passive', desc: '果园提供的毗邻加成翻倍' },
   { id: 'fides_pact', name: '菲德斯的「金印盟约」', image: '菲德斯的金印盟约.png', rarity: 'epic', tags: ['village','pop'], use: 'active', desc: '吸纳村庄后，村庄将继续存在' },
-  { id: 'neptune_trident', name: '涅普顿的「三叉戟」', image: '涅普顿的三叉戟.png', rarity: 'epic', tags: ['terrain','ruins'], use: 'oneshot', desc: '将地图上的沿海地块变为对应的干草地，并在转变后的干草地上生成 5 个遗迹' },
+  { id: 'neptune_trident', name: '涅普顿的「三叉戟」', image: '涅普顿的三叉戟.png', rarity: 'epic', tags: ['terrain','ruins'], use: 'oneshot', desc: '将地图上的沿海地块变为对应的干草地，并在转变后的干草地上生成 5 处远古遗迹' },
   { id: 'lavinia_cloak', name: '拉维尔纳的「暗夜斗篷」', image: '拉维尔纳的暗夜斗篷.png', rarity: 'legendary', tags: ['loot','time'], use: 'passive', desc: '每年从宝库中偷取 1 件史诗圣物' },
   { id: 'cardea_latch', name: '卡迪亚的「蔚蓝门闩」', image: '卡迪亚的青铜门闩.png', rarity: 'rare', tags: ['lock','refresh','discount'], use: 'active', desc: '锁定 1 件商店圣物，刷新不会替换；每刷新 1 次，每件价格 -30💰' },
   { id: 'cardea_purple', name: '卡迪亚的「紫晶门闩」', image: '卡迪亚的青铜门闩.png', rarity: 'epic', tags: ['lock','refresh','discount'], use: 'active', desc: '锁定 2 件商店圣物，刷新不会替换；每刷新 1 次，每件价格 -30💰' },
@@ -5565,10 +5633,10 @@ const SHOP_ITEMS = [
   { id: 'faunus_flute', name: '法乌努斯的「牧神芦笛」', image: '法乌努斯的牧神芦笛.png', rarity: 'rare', tags: ['food','temperate'], use: 'passive', desc: '温带的农业区额外 +1🌾' },
   { id: 'proserpina_seeds', name: '普洛塞庇娜的「石榴籽」', image: '普洛塞庇娜的石榴籽.png', rarity: 'rare', tags: ['death','food','revive'], use: 'passive', desc: '立即复活 3 名亡者；之后每复活 1 名亡者 +10🌾' },
   { id: 'venus_oil', name: '维纳斯的「玫瑰香油」', image: '维纳斯的玫瑰香油.png', rarity: 'epic', tags: ['gold','culture'], use: 'passive', desc: '娱乐区获得等级双倍的额外💰' },
-  { id: 'apollo_lyre', name: '阿波罗的「月桂琴弦」', image: '阿波罗的月桂琴弦.png', rarity: 'rare', tags: ['refresh','discount'], use: 'limited', desc: '获得 1 次免费刷新；下一批不含精良，且首件购买 8 折' },
+  { id: 'apollo_lyre', name: '阿波罗的「月桂琴弦」', image: '阿波罗的月桂琴弦.png', rarity: 'rare', tags: ['refresh','discount'], use: 'active', desc: '获得 1 次免费刷新；下一批不含精良，且首件购买 8 折' },
   { id: 'mars_banner', name: '玛尔斯的「狼皮战旗」', image: '玛尔斯的狼皮战旗.png', rarity: 'rare', tags: ['build','industry'], use: 'active', desc: '使一座工业区升至 Lv3' },
   { id: 'felicitas_coin', name: '费利西塔斯的「幸运硬币」', image: '费利西塔斯的幸运硬币.png', rarity: 'rare', tags: ['gold','refresh'], use: 'oneshot', desc: '获得 1 次免费刷新，并立即 +50–150💰' },
-  { id: 'aesculapius_staff', name: '阿埃斯库拉庇乌斯的「蛇杖」', image: '阿埃斯库拉庇乌斯的蛇杖.png', rarity: 'rare', tags: ['death','science'], use: 'passive', desc: '每个亡者每回合 +2🔬' },
+  { id: 'aesculapius_staff', name: '阿埃斯库拉庇乌斯的「蛇杖」', image: '阿埃斯库拉庇乌斯的蛇杖.png', rarity: 'rare', tags: ['death','science'], use: 'passive', desc: '每个亡者每回合 +1🔬' },
   { id: 'hercules_lion', name: '赫拉克勒斯的「狮皮」', image: '赫拉克勒斯的狮皮.png', rarity: 'rare', tags: ['disaster','industry'], use: 'oneshot', desc: '立即清除全图兽潮，并 +200🔨；若没有兽潮则 +100🔨' },
   { id: 'discordia_apple', name: '狄斯科耳狄亚的「金苹果」', image: '狄斯科耳狄亚的金苹果.png', rarity: 'epic', tags: ['goldenAge','death'], use: 'delay', desc: '下一次开启「纷争之宴」黄金时代免费，但 50% 人口死亡' },
   { id: 'luna_mirror', name: '卢娜的「月银镜」', image: '卢娜的月银镜.png', rarity: 'rare', tags: ['daynight','science'], use: 'passive', desc: '偶数回合（夜）+10🔬' },
@@ -5577,14 +5645,14 @@ const SHOP_ITEMS = [
   { id: 'lavinia_boots', name: '拉维尔纳的「无声软靴」', image: '拉维尔纳的无声软靴.png', rarity: 'epic', tags: ['loot'], use: 'oneshot', desc: '从宝库中偷取 1 件非精良圣物' },
   { id: 'janus_gate', name: '雅努斯的「岁首之门」', image: '雅努斯的岁首之门.png', rarity: 'legendary', tags: ['spring','time'], use: 'oneshot', desc: '立即进入下一年春季，并算作一年' },
   { id: 'mercury_seal', name: '墨丘利的「常客印章」', image: '墨丘利的常客印章.png', rarity: 'epic', tags: ['refresh','grant'], use: 'passive', desc: '每刷新 3 次商店，获得 1 件随机精良圣物' },
-  { id: 'fortuna_jackpot', name: '福尔图娜的「满仓金骰」', image: '福尔图娜的满仓金骰.png', rarity: 'epic', tags: ['refresh'], use: 'passive', desc: '使用「全部购买」后，下一次刷新出现 5 件传说圣物；若已有第 6 格，则第 6 格出现神话圣物' },
+  { id: 'fortuna_jackpot', name: '福尔图娜的「满仓金骰」', image: '福尔图娜的满仓金骰.png', rarity: 'legendary', tags: ['refresh'], use: 'passive', desc: '使用「全部购买」后，下一次刷新出现 5 件传说圣物；若已有第 6 格，则第 6 格出现神话圣物' },
   { id: 'vulcan_furnace', name: '伏尔甘的「升阶熔炉」', image: '伏尔甘的升阶熔炉.png', rarity: 'legendary', tags: ['crypt','grant'], use: 'active', desc: '消耗 4 件同稀有度已持有圣物，随机获得 1 件下一级圣物' },
   { id: 'moneta_mold', name: '莫涅塔的「银币模具」', image: '莫涅塔的银币模具.png', rarity: 'epic', tags: ['gold','culture'], use: 'active', desc: '购买与刷新商店时，可使用文化代替金币（1🎭 = 1💰）' },
   { id: 'cardea_peek_glass', name: '卡迪亚的「窥视门镜」', image: '卡迪亚的窥视门镜.png', icon: '👁️', rarity: 'epic', tags: ['blind'], use: 'passive', desc: '可以看穿盲盒：盲盒会直接显示其中的圣物与效果' },
   { id: 'fortuna_blind_pack', name: '福尔图娜的「满仓盲盒」', image: '福尔图娜的满仓盲盒.png', icon: '🎁', rarity: 'epic', tags: ['blind'], use: 'oneshot', desc: '下一次刷新时 5 格全部为盲盒；若商店已有第 6 格，第 6 格必定出现传说盲盒' },
   { id: 'mercury_blind_contract', name: '墨丘利的「盲盒契约」', image: '墨丘利的盲盒契约.png', icon: '📜', rarity: 'epic', tags: ['blind','refresh'], use: 'passive', desc: '每次刷新商店时，至少出现 1 个盲盒' },
   { id: 'lavinia_underworld_stash', name: '拉维尔纳的「宝库蓝图」', image: '拉维尔纳的宝库蓝图.png', icon: '🗺️', rarity: 'legendary', tags: ['loot','time'], use: 'delay', desc: '筹备 20 回合，随后从宝库中偷取 1 件神话圣物' },
-  { id: 'lavinia_primer', name: '拉维尔纳的「盗贼入门指南」', image: '拉维尔纳的盗贼入门指南.png', icon: '📘', rarity: 'rare', tags: ['loot'], use: 'limited', desc: '可在宝库中偷取 1 件精良圣物' },
+  { id: 'lavinia_primer', name: '拉维尔纳的「盗贼入门指南」', image: '拉维尔纳的盗贼入门指南.png', icon: '📘', rarity: 'rare', tags: ['loot'], use: 'active', desc: '可在宝库中偷取 1 件精良圣物' },
   { id: 'vulcan_pickaxe', name: '伏尔甘的「裂山镐」', image: '伏尔甘的裂山镐.png', icon: '⛏️', rarity: 'rare', tags: ['terrain','industry'], use: 'limited', desc: '可将山脉变为干草地（2 次），每次 +60🔨' },
   { id: 'tellus_hammer', name: '特拉的「耕地石犁」', image: '特拉的耕地石犁.png', icon: '🔨', rarity: 'rare', tags: ['terrain','industry'], use: 'limited', desc: '可将岩石变为干草地（4 次），每次 +30🔨' },
   { id: 'aquilo_horn', name: '阿奎洛的「凛冬号角」', image: '阿奎洛的凛冬号角.png', icon: '📯', rarity: 'rare', tags: ['disaster','frigid'], use: 'active', desc: '可主动在极地引发一次暴风雪，视为自然灾害' },
@@ -5592,19 +5660,19 @@ const SHOP_ITEMS = [
   { id: 'lupercus_horn', name: '卢佩耳库斯的「狼牙哨」', image: '卢佩耳库斯的狼牙哨.png', icon: '🐺', rarity: 'rare', tags: ['disaster','torrid'], use: 'active', desc: '可主动在稀树草原引发一次兽潮，视为自然灾害' },
   { id: 'pluto_ferry_coin', name: '普鲁托的「渡冥铜币」', image: '普鲁托的渡冥铜币.png', icon: '💰', rarity: 'rare', tags: ['death'], use: 'passive', desc: '每回合使 1 人口死亡；人口只剩 1 时不再减少' },
   { id: 'fortuna_oracle_box', name: '福尔图娜的「神谕盲盒」', image: '福尔图娜的神谕盲盒.png', icon: '🔮', rarity: 'legendary', tags: ['blind','refresh','discount'], use: 'delay', desc: '下一次刷新时，商店必定出现 1 个神话盲盒（9 折）' },
-  { id: 'aurora_jar', name: '奥罗拉的「晨露金瓶」', icon: '🏺', rarity: 'rare', tags: ['daynight','time','food'], use: 'passive', desc: '奇数回合（昼）期间，所有农业区 +1🌾，每过一年该加成额外 +1🌾' },
-  { id: 'somnus_pillow', name: '索姆努斯的「眠夜枕巾」', icon: '🛏️', rarity: 'rare', tags: ['daynight','bonus'], use: 'passive', desc: '奇数回合（昼）所有区域产出 +3；偶数回合（夜）期间，所有区域产出 -2' },
-  { id: 'calendar_slab', name: '密涅瓦的「历法石板」', icon: '📅', rarity: 'rare', tags: ['time','science'], use: 'passive', desc: '每过一年，立即 +2 × 当前已持有圣物数量🔬' },
-  { id: 'janus_purse', name: '雅努斯的「岁首钱袋」', icon: '👝', rarity: 'rare', tags: ['spring','time','gold'], use: 'passive', desc: '每次春季到来时 +100💰' },
-  { id: 'silvanus_signpost', name: '西尔瓦努斯的「林间路标」', icon: '🪧', rarity: 'rare', tags: ['explore','ruins'], use: 'passive', desc: '探险家探索远古遗迹所需回合数 -2' },
-  { id: 'nox_lantern', name: '诺克斯的「星夜提灯」', icon: '🏮', rarity: 'rare', tags: ['daynight','science','time'], use: 'passive', desc: '偶数回合（夜）期间，所有科研区 +1🔬，每过一年该加成额外 +1🔬' },
-  { id: 'ceres_torch', name: '刻瑞斯的「盛夏麦穗冠」', icon: '🌾', rarity: 'rare', tags: ['summer','food','gold'], use: 'passive', desc: '夏季期间，农业区 +2💰' },
-  { id: 'liber_barrel', name: '利伯尔的「酒神节礼券」', icon: '🍷', rarity: 'rare', tags: ['autumn','culture','gold'], use: 'passive', desc: '秋季期间，购买与刷新商店可使用文化代替金币（1🎭 = 1💰）' },
-  { id: 'vesta_stove', name: '维斯塔的「凛冬暖炉」', icon: '♨️', rarity: 'rare', tags: ['winter','culture','plaza'], use: 'passive', desc: '冬季期间，每座主广场额外 +10🎭' },
-  { id: 'mercury_clamp_rare', name: '墨丘利的「防盗夹子 I」', icon: '🔒', rarity: 'rare', tags: ['crypt'], use: 'passive', vaultOnly: true, antiTheft: true, desc: '仅存在于宝库；被偷取时，立即销毁自身与执行偷取的圣物' },
-  { id: 'mercury_clamp_epic', name: '墨丘利的「防盗夹子 II」', icon: '🔒', rarity: 'epic', tags: ['crypt'], use: 'passive', vaultOnly: true, antiTheft: true, desc: '仅存在于宝库；被偷取时，立即销毁自身与执行偷取的圣物' },
-  { id: 'mercury_clamp_legendary', name: '墨丘利的「防盗夹子 III」', icon: '🔒', rarity: 'legendary', tags: ['crypt'], use: 'passive', vaultOnly: true, antiTheft: true, desc: '仅存在于宝库；被偷取时，立即销毁自身与执行偷取的圣物' },
-  { id: 'fortuna_gift_box', name: '福尔图娜的「命运礼盒」', icon: '🎁', rarity: 'epic', tags: ['refresh','discount','crypt'], use: 'delay', desc: '下一次刷新时所有圣物免费；从中购买 1 件后，其余圣物自动销毁' },
+  { id: 'aurora_jar', name: '奥罗拉的「晨露金瓶」', image: '奥罗拉的晨露金瓶.png', icon: '🏺', rarity: 'rare', tags: ['daynight','time','food'], use: 'passive', desc: '奇数回合（昼）期间，所有农业区 +1🌾，每过一年该加成额外 +1🌾' },
+  { id: 'somnus_pillow', name: '索姆努斯的「眠夜枕巾」', image: '索姆努斯的眠夜枕巾.png', icon: '🛏️', rarity: 'rare', tags: ['daynight','bonus'], use: 'passive', desc: '奇数回合（昼）所有区域产出 +3；偶数回合（夜）期间，所有区域产出 -2' },
+  { id: 'calendar_slab', name: '密涅瓦的「历法石板」', image: '密涅瓦的历法石板.png', icon: '📅', rarity: 'rare', tags: ['time','science'], use: 'passive', desc: '每过一年，立即 +2 × 当前已持有圣物数量🔬' },
+  { id: 'janus_purse', name: '雅努斯的「岁首钱袋」', image: '雅努斯的岁首钱袋.png', icon: '👝', rarity: 'rare', tags: ['spring','gold'], use: 'passive', desc: '每次春季到来时 +100💰' },
+  { id: 'silvanus_signpost', name: '西尔瓦努斯的「林间路标」', image: '西尔瓦努斯的林间路标.png', icon: '🪧', rarity: 'rare', tags: ['explore','ruins'], use: 'passive', desc: '探险家探索远古遗迹所需回合数 -2' },
+  { id: 'nox_lantern', name: '诺克斯的「星夜提灯」', image: '诺克斯的星夜提灯.png', icon: '🏮', rarity: 'rare', tags: ['daynight','science','time'], use: 'passive', desc: '偶数回合（夜）期间，所有科研区 +1🔬，每过一年该加成额外 +1🔬' },
+  { id: 'ceres_torch', name: '刻瑞斯的「盛夏麦穗冠」', image: '刻瑞斯的盛夏麦穗冠.png', icon: '🌾', rarity: 'rare', tags: ['summer','food','gold'], use: 'passive', desc: '夏季期间，农业区 +2💰' },
+  { id: 'liber_barrel', name: '利伯尔的「酒神节礼券」', image: '利伯尔的酒神节礼券.png', icon: '🍷', rarity: 'rare', tags: ['autumn','culture','gold'], use: 'passive', desc: '秋季期间，购买与刷新商店可使用文化代替金币（1🎭 = 1💰）' },
+  { id: 'vesta_stove', name: '维斯塔的「凛冬暖炉」', image: '维斯塔的凛冬暖炉.png', icon: '♨️', rarity: 'rare', tags: ['winter','culture','plaza'], use: 'passive', desc: '冬季期间，每座主广场额外 +10🎭' },
+  { id: 'mercury_clamp_rare', name: '墨丘利的「防盗夹子 I」', image: '墨丘利的防盗夹子.png', icon: '🔒', rarity: 'rare', tags: ['crypt'], use: 'passive', vaultOnly: true, antiTheft: true, desc: '仅存在于宝库；被偷取时，立即销毁自身与执行偷取的圣物' },
+  { id: 'mercury_clamp_epic', name: '墨丘利的「防盗夹子 II」', image: '墨丘利的防盗夹子.png', icon: '🔒', rarity: 'epic', tags: ['crypt'], use: 'passive', vaultOnly: true, antiTheft: true, desc: '仅存在于宝库；被偷取时，立即销毁自身与执行偷取的圣物' },
+  { id: 'mercury_clamp_legendary', name: '墨丘利的「防盗夹子 III」', image: '墨丘利的防盗夹子.png', icon: '🔒', rarity: 'legendary', tags: ['crypt'], use: 'passive', vaultOnly: true, antiTheft: true, desc: '仅存在于宝库；被偷取时，立即销毁自身与执行偷取的圣物' },
+  { id: 'fortuna_gift_box', name: '福尔图娜的「命运礼盒」', image: '福尔图娜的命运礼盒.png', icon: '🎁', rarity: 'epic', tags: ['refresh','discount','crypt'], use: 'delay', desc: '下一次刷新时所有圣物免费；从中购买 1 件后，其余圣物自动销毁' },
   { id: 'mercury_vip_silver', name: '墨丘利的「银质贵宾卡」', image: '墨丘利的银质贵宾卡.png', icon: '💳', rarity: 'rare', tags: ['grant'], use: 'active', desc: '可从宝库中自选 1 件精良圣物（购买贵宾卡无契约声望奖励）' },
   { id: 'mercury_vip_platinum', name: '墨丘利的「白金贵宾卡」', image: '墨丘利的白金贵宾卡.png', icon: '💠', rarity: 'epic', tags: ['grant'], use: 'active', desc: '可从宝库中自选 1 件史诗或以下圣物（购买贵宾卡无契约声望奖励）' },
   { id: 'mercury_vip_card', name: '墨丘利的「黄金贵宾卡」', image: '墨丘利的黄金贵宾卡.png', icon: '🎖️', rarity: 'legendary', tags: ['grant'], use: 'active', desc: '可从宝库中自选 1 件非神话圣物（购买贵宾卡无契约声望奖励）' },
@@ -5614,18 +5682,29 @@ const SHOP_ITEMS = [
   { id: 'saturn_clepsydra', name: '萨图恩的「逆流刻漏」', image: '萨图恩的逆流刻漏.png', icon: '⏳', rarity: 'epic', tags: ['allSeason','time'], use: 'delay', desc: '下一次推进季节时，不进入下一季，而是再次重演当前季节' },
   { id: 'vulcan_crucible', name: '伏尔甘的「余烬坩埚」', image: '伏尔甘的余烬坩埚.png', icon: '⚗️', rarity: 'rare', tags: ['crypt','industry'], use: 'passive', desc: '每当有 1 件圣物进入「圣骸冢」，立即 +10🔨' },
   { id: 'vesta_tongs', name: '维斯塔的「薪火钳」', image: '维斯塔的薪火钳.png', icon: '🔥', rarity: 'rare', tags: ['crypt','gold'], use: 'active', desc: '主动销毁 1 件已持有精良圣物，立即获得其原价 80% 的💰（仅 1 次）；用完后薪火钳自毁' },
-  { id: 'pluto_throne', name: '普鲁托的「百骸王座」', image: '普鲁托的百骸王座.png', icon: '💺', rarity: 'legendary', tags: ['crypt','gold'], use: 'passive', desc: '「圣骸冢」中每有 1 件圣物，每回合额外 +5💰' },
+  { id: 'pluto_throne', name: '普鲁托的「百骸王座」', image: '普鲁托的百骸王座.png', icon: '💺', rarity: 'legendary', tags: ['crypt','gold'], use: 'passive', desc: '「圣骸冢」中每有 1 件圣物，每回合额外 +3💰' },
   { id: 'vertumnus_sundial', name: '维尔图努斯的「四季日晷」', image: '维尔图努斯的四季日晷.png', icon: '🕛', rarity: 'epic', tags: ['allSeason','time'], use: 'passive', desc: '每次季节更替时，立即 +50 当前季节对应资源（春🌾 / 夏🔨 / 秋💰 / 冬🔬）' },
   { id: 'dolos_phantom', name: '多洛斯的「幻象赝品」', image: '多洛斯的幻象赝品.png', icon: '🎭', rarity: 'rare', tags: ['crypt','grant'], use: 'oneshot', desc: '随机获得 1 件史诗圣物，但 5 回合后自动销毁' },
   { id: 'discordia_crown', name: '狄斯科耳狄亚的「混沌王冠」', image: '狄斯科耳狄亚的混沌王冠.png', icon: '👑', rarity: 'mythic', tags: ['favor','death'], use: 'oneshot', desc: '立即将亡者转化为契约声望（每 3 名亡者提供 1 点）' },
   { id: 'libitina_ledger', name: '利比蒂娜的「丧葬账簿」', image: '利比蒂娜的丧葬账簿.png', icon: '📒', rarity: 'rare', tags: ['death','gold'], use: 'passive', desc: '每有 1 名人口死亡，立即 +10💰' },
-  { id: 'mars_altar', name: '玛尔斯的「嗜血祭坛」', image: '玛尔斯的嗜血祭坛.png', icon: '🩸', rarity: 'rare', tags: ['death','industry'], use: 'passive', desc: '单回合内累计死亡至少 3 名人口时，立即 +50🔨' }
+  { id: 'mars_altar', name: '玛尔斯的「嗜血祭坛」', image: '玛尔斯的嗜血祭坛.png', icon: '🩸', rarity: 'rare', tags: ['death','industry'], use: 'passive', desc: '单回合内累计死亡至少 3 名人口时，立即 +50🔨' },
+  { id: 'neptune_dredge_net', name: '涅普顿的「深渊打捞网」', image: '涅普顿的深渊打捞网.png', icon: '🕸️', rarity: 'rare', tags: ['explore','ruins'], use: 'passive', desc: '立即在深海生成 3 处沉船宝藏；探险家探索沉船宝藏所需回合数 -2' },
+  { id: 'moneta_compound_abacus', name: '莫涅塔的「复利算盘」', image: '莫涅塔的复利算盘.png', icon: '🧮', rarity: 'epic', tags: ['gold'], use: 'passive', desc: '回合结束时，若本回合未在商店购买或刷新，当前持有金币增加 10%' },
+  { id: 'fama_horn', name: '法玛的「扬名号角」', image: '法玛的扬名号角.png', icon: '📯', rarity: 'rare', tags: ['favor','culture'], use: 'passive', desc: '每当你获得 1 点契约声望时，立即 +5🎭' },
+  { id: 'pluto_ledger', name: '普鲁托的「冥籍名录」', image: '普鲁托的冥籍名录.png', icon: '📜', rarity: 'mythic', tags: ['crypt','favor'], use: 'oneshot', desc: '立即根据「圣骸冢」中已销毁圣物的数量获得契约声望：不足 20 件获得 5 点；20 件以上获得 10 点；30 件以上获得 15 点' },
+  { id: 'janus_insight_badge', name: '雅努斯的「先机徽章」', image: '雅努斯的先机徽章.png', icon: '🏅', rarity: 'rare', tags: ['explore','ruins'], use: 'passive', desc: '探险家探索远古遗迹或沉船宝藏时，提前获得该探索点奖励（探险家仍需完成剩余探索回合）' },
+  { id: 'tellus_jar', name: '特拉的「沃土陶罐」', image: '特拉的沃土陶罐.png', icon: '🏺', rarity: 'rare', tags: ['food','terrain'], use: 'limited', desc: '可将干草地/草地/稀树草原转化为 1 级沃土（3 次）' },
+  { id: 'apollo_harp', name: '阿波罗的「晨光竖琴」', image: '阿波罗的晨光竖琴.png', icon: '🎵', rarity: 'rare', tags: ['daynight','culture'], use: 'passive', desc: '奇数回合（昼）每建造 1 个区域 +5💰；偶数回合（夜）每建造 1 个区域 +5🎭' },
+  { id: 'liber_cup', name: '利伯尔的「秋酿酒杯」', image: '利伯尔的秋酿酒杯.png', icon: '🍷', rarity: 'rare', tags: ['autumn','culture'], use: 'passive', desc: '秋季期间，每回合额外 +30🎭' },
+  { id: 'pluto_residual_coin', name: '普鲁托的「冥界残币」', image: '普鲁托的冥界残币.png', icon: '🪙', rarity: 'rare', tags: ['crypt','gold'], use: 'oneshot', desc: '立即 +10 ×「圣骸冢」中已销毁圣物数量💰' },
+  { id: 'fides_scale', name: '菲德斯的「誓约天平」', image: '菲德斯的誓约天平.png', icon: '⚖️', rarity: 'legendary', tags: ['favor'], use: 'passive', desc: '可切换用契约声望支付圣物（精良 5 / 史诗 10 / 传说 20 / 神话 40）；之后可按 30💰 : 1 点偿还欠款，3 回合内未还清则游戏失败' },
+  { id: 'mars_scorched_order', name: '玛尔斯的「焦土军令」', image: '玛尔斯的焦土军令.png', icon: '🔥', rarity: 'rare', tags: ['death','industry'], use: 'oneshot', desc: '献祭 3 名人口，并 +200🔨；若人口不足则 +100🔨' }
 ];
 
 
 // 圣物被销毁（熔炉熔炼等）时要立刻撤销的持续效果：id -> 需要复位到的状态
 const SHOP_ITEM_REVOKE_FLAGS = {
-  cornucopia: { shop: { cornucopia: false } },
+  cornucopia: { shop: { cornucopia: false, cornucopiaTriggeredTurn: -1 } },
   minerva_codex: { shop: { freeCampusBuilds: 0 } },
   mercury_abacus: { shop: { refreshHalf: false, discountIndex: -1 } },
   sol_sundial: { shop: { sundialFreeGoldenAge: false } },
@@ -5701,6 +5780,17 @@ const SHOP_ITEM_REVOKE_FLAGS = {
   vertumnus_sundial: { shop: { seasonSundial: false } },
   libitina_ledger: { shop: { funeralLedger: false } },
   mars_altar: { shop: { bloodAltar: false } },
+  neptune_dredge_net: { shop: { dredgeNet: false, dredgeSpawned: 0 } },
+  moneta_compound_abacus: { shop: { monetaAbacus: false, monetaBonus: 0 } },
+  fama_horn: { shop: { famaHorn: false, famaCulture: 0, famaFavorSeen: 0 } },
+  pluto_ledger: { shop: { plutoLedgerFavor: 0 } },
+  janus_insight_badge: { shop: { janusBadge: false } },
+  tellus_jar: { shop: { tellusJar: 0 } },
+  apollo_harp: { shop: { apolloHarp: false } },
+  liber_cup: { shop: { liberCup: false } },
+  pluto_residual_coin: { shop: { plutoResidualGold: 0 } },
+  fides_scale: { shop: { fidesScale: false, payWithFavor: false, fidesDebt: 0, fidesFavorPenalty: 0, fidesDueTurn: 0 } },
+  mars_scorched_order: { shop: { marsOrderPopulation: 0, marsOrderIndustry: 0 } },
 };
 
 
@@ -5963,15 +6053,75 @@ function getShopItem(id) {
 }
 
 
+const FIDES_FAVOR_COSTS = { rare: 5, epic: 10, legendary: 20, mythic: 40 };
+
+function getFidesFavorCost(itemOrRarity) {
+  const rarity = typeof itemOrRarity === 'string' ? itemOrRarity : (itemOrRarity && itemOrRarity.rarity);
+  return FIDES_FAVOR_COSTS[rarity] || 0;
+}
+
+function isFidesFavorPayment() {
+  return shopActiveTab === 'store' && !!state.shop.fidesScale && !!state.shop.payWithFavor;
+}
+
+function payFidesFavor(cost) {
+  if (cost <= 0) return;
+  state.shop.fidesFavorPenalty = (state.shop.fidesFavorPenalty || 0) + cost;
+  state.shop.fidesDebt = (state.shop.fidesDebt || 0) + cost;
+  if (!(state.shop.fidesDueTurn > 0)) state.shop.fidesDueTurn = (state.turn || 1) + 3;
+}
+
+function repayFidesDebt(points = 1) {
+  const debt = Math.min(Math.max(0, Math.floor(points)), state.shop.fidesDebt || 0);
+  if (debt <= 0) return 0;
+  const goldCost = debt * 30;
+  if ((state.resources.gold || 0) < goldCost) {
+    showMsg(`💰 金币不足：偿还 ${debt} 点需要 ${goldCost}💰。`, 'warning');
+    return 0;
+  }
+  state.resources.gold -= goldCost;
+  state.shop.fidesDebt -= debt;
+  state.shop.fidesFavorPenalty = Math.max(0, (state.shop.fidesFavorPenalty || 0) - debt);
+  if (state.shop.fidesDebt <= 0) {
+    state.shop.fidesDebt = 0;
+    state.shop.fidesDueTurn = 0;
+    state.shop.payWithFavor = false;
+    showMsg('⚖️ 誓约天平：欠款已还清。', 'success');
+  } else {
+    showMsg(`⚖️ 偿还 ${debt} 点契约声望，剩余欠款 ${state.shop.fidesDebt} 点。`, 'success');
+  }
+  renderShopModal();
+  updateUI();
+  autoSave();
+  return debt;
+}
+
+function repayAllFidesDebt() {
+  return repayFidesDebt(state.shop.fidesDebt || 0);
+}
+
+function toggleShopFavorPayment() {
+  if (!state.shop.fidesScale) return;
+  state.shop.payWithFavor = !state.shop.payWithFavor;
+  if (state.shop.payWithFavor) state.shop.payWithCulture = false;
+  renderShopModal();
+  updateUI();
+}
+
 function getShopPrice(item, index = -1) {
   if (state.shop.fateGiftActive) return 0;
+  if (isFidesFavorPayment()) {
+    const favorCost = getFidesFavorCost(item);
+    if (favorCost > 0) return favorCost;
+  }
   const rarity = SHOP_RARITIES[item.rarity] || SHOP_RARITIES.legendary;
   let price = rarity.price;
   if (item.blind) price *= (SHOP_BLIND_BOX_DISCOUNTS[item.rarity] || 1);
   if (index >= 0 && state.shop.discountIndex === index) price *= 0.8;
   if (state.shop.vertumnusSeasonDiscount) price *= 0.8;
   if (state.shop.apolloFirstDiscount) price *= 0.8;
-  const lockDiscount = (state.shop.lockDiscounts && state.shop.lockDiscounts[item.id]) || 0;
+  const isLocked = Array.isArray(state.shop.lockedIds) && state.shop.lockedIds.includes(item.id);
+  const lockDiscount = isLocked ? ((state.shop.lockDiscounts && state.shop.lockDiscounts[item.id]) || 0) : 0;
   price = Math.max(0, price - lockDiscount);
   const upgradeCredit = getShopLockUpgradeCredit(item.id);
   return Math.max(0, Math.round(price) - upgradeCredit);
@@ -6041,18 +6191,24 @@ function isShopCulturePayment() {
 
 
 function getShopPayIcon() {
+  if (isFidesFavorPayment()) return '🏅';
   return isShopCulturePayment() ? '🎭' : '💰';
 }
 
 
-function canAffordShopPrice(price) {
+function canAffordShopPrice(price, useFavor = true) {
+  if (useFavor && isFidesFavorPayment()) return getShopFavorPoints() >= price;
   return isShopCulturePayment()
     ? state.resources.culture >= price
     : state.resources.gold >= price;
 }
 
 
-function deductShopPrice(price) {
+function deductShopPrice(price, useFavor = true) {
+  if (useFavor && isFidesFavorPayment()) {
+    payFidesFavor(price);
+    return;
+  }
   if (isShopCulturePayment()) state.resources.culture -= price;
   else state.resources.gold -= price;
 }
@@ -6090,7 +6246,7 @@ function getShopFavorPoints() {
     if (item) points += values[item.rarity] || 0;
   });
   // 借贷契约的临时声望 / 混沌王冠的永久声望 / 偷取扣声望
-  return Math.max(0, points + (state.shop.favorBonus || 0) + (state.shop.favorOffset || 0) - (state.shop.favorPenalty || 0));
+  return Math.max(0, points + (state.shop.favorBonus || 0) + (state.shop.favorOffset || 0) - (state.shop.favorPenalty || 0) - (state.shop.fidesFavorPenalty || 0));
 }
 
 // 偷取圣物会消耗契约声望：精良 1 / 史诗 2 / 传说 3 / 神话 5
@@ -6495,6 +6651,7 @@ function applyVertumnusSeasonRefresh() {
 function toggleShopPayCurrency() {
   if (!canUseShopCulturePayment()) return;
   state.shop.payWithCulture = !state.shop.payWithCulture;
+  if (state.shop.payWithCulture) state.shop.payWithFavor = false;
   renderShopModal();
   autoSave();
 }
@@ -6520,8 +6677,23 @@ function grantShopFavorReward(rarity) {
 }
 
 
+function syncFamaHornCulture() {
+  if (!state.shop.famaHorn) return 0;
+  const points = getShopFavorPoints();
+  const seen = Number.isFinite(Number(state.shop.famaFavorSeen)) ? Number(state.shop.famaFavorSeen) : points;
+  const gain = Math.max(0, points - seen);
+  state.shop.famaFavorSeen = points;
+  if (gain <= 0) return 0;
+  const culture = gain * 5;
+  state.resources.culture += culture;
+  state.shop.famaCulture = (state.shop.famaCulture || 0) + culture;
+  showMsg(`📯 法玛的扬名号角：契约声望 +${gain}，文化 +${culture}🎭。`, 'success');
+  return gain;
+}
+
 function checkShopFavorRewards() {
   if (!Array.isArray(state.shop.favorClaimed)) state.shop.favorClaimed = [];
+  syncFamaHornCulture();
   const points = getShopFavorPoints();
   getShopFavorStages().forEach(stage => {
     if (points < stage.threshold || state.shop.favorClaimed.includes(stage.threshold)) return;
@@ -6544,6 +6716,7 @@ function checkShopFavorRewards() {
     state.shop.favorClaimed.push(stage.threshold);
     showMsg(`🎁 契约声望 ${stage.threshold} 点：获得${SHOP_RARITIES[stage.rarity].label}圣物${rewards.map(name => name).join('、')}。`, 'success');
   });
+  syncFamaHornCulture();
 }
 
 
@@ -6762,7 +6935,7 @@ function transformCoastToDryGrass() {
     converted.push(t);
     count++;
   });
-  // 转变后的空干草地上生成最多 5 个遗迹
+  // 转变后的空干草地上生成最多 5 处远古遗迹
   const candidates = converted.filter(t => !t.improvement && !t.village && !t.isCapital && !t.isRuin);
   for (let i = candidates.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -6797,10 +6970,10 @@ function grantFortunaRareItems() {
 const SHOP_ITEM_EFFECTS = {
   cornucopia(item) {
     state.shop.cornucopia = true;
-    return '人口增长时，有 50% 几率额外 +1 人口';
+    return '人口增长时，50% 几率额外 +1 人口（每回合最多触发 1 次）';
   },
   minerva_codex(item) {
-    const science = randomShopInt(300, 500);
+    const science = randomShopInt(200, 500);
     state.resources.science += science;
     state.shop.codexScience = science;
     state.shop.freeCampusBuilds = (state.shop.freeCampusBuilds || 0) + 3;
@@ -6877,7 +7050,7 @@ const SHOP_ITEM_EFFECTS = {
   },
   jupiter_spear(item) {
     state.shop.jupiterSpear = true;
-    return '黄金时代期间抵御自然灾害，每次 +100💰';
+    return '黄金时代期间抵御自然灾害，每次被庇护 +100💰（主动释放的自然灾害不计入）';
   },
   juno_fan(item) {
     state.shop.junoFan = true;
@@ -6901,7 +7074,7 @@ const SHOP_ITEM_EFFECTS = {
   neptune_trident(item) {
     const coasts = transformCoastToDryGrass();
     state.shop.neptuneCoasts = coasts;
-    return `转化 ${coasts} 个沿海地块为干草地，生成 ${state.shop.neptuneRuins || 0} 个遗迹`;
+    return `转化 ${coasts} 个沿海地块为干草地，生成 ${state.shop.neptuneRuins || 0} 处远古遗迹`;
   },
   lavinia_cloak(item) {
     state.shop.laviniaCloak = true;
@@ -7160,7 +7333,8 @@ const SHOP_ITEM_EFFECTS = {
   },
   aesculapius_staff(item) {
     state.shop.aesculapiusStaff = true;
-    return '每个亡者每回合 +2🔬';
+    state.shop.aesculapiusScienceVersion = 2;
+    return '每个亡者每回合 +1🔬';
   },
   hercules_lion(item) {
     let cleared = 0;
@@ -7240,7 +7414,7 @@ const SHOP_ITEM_EFFECTS = {
   },
   pluto_throne(item) {
     state.shop.boneThrone = true;
-    return '圣骸冢每有 1 件圣物，每回合额外 +5💰';
+    return '圣骸冢每有 1 件圣物，每回合额外 +3💰';
   },
   vertumnus_sundial(item) {
     state.shop.seasonSundial = true;
@@ -7273,6 +7447,74 @@ const SHOP_ITEM_EFFECTS = {
   mars_altar(item) {
     state.shop.bloodAltar = true;
     return '单回合累计死亡 3 名人口时，立即 +50🔨';
+  },
+  neptune_dredge_net(item) {
+    const spawned = typeof spawnShipwreckTreasures === 'function' ? spawnShipwreckTreasures(3) : 0;
+    state.shop.dredgeNet = true;
+    state.shop.dredgeSpawned = (state.shop.dredgeSpawned || 0) + spawned;
+    return `在深海生成 ${spawned} 处沉船宝藏；沉船探索 -2 回合`;
+  },
+  moneta_compound_abacus(item) {
+    state.shop.monetaAbacus = true;
+    return '本回合未购买或刷新时，回合结束金币 +10%';
+  },
+  fama_horn(item) {
+    state.shop.famaHorn = true;
+    state.shop.famaFavorSeen = getShopFavorPoints();
+    return '每获得 1 点契约声望，立即 +5🎭';
+  },
+  pluto_ledger(item) {
+    const count = (state.shop.relicCrypt || []).length;
+    const gain = count >= 30 ? 15 : count >= 20 ? 10 : 5;
+    state.shop.favorBonus = (state.shop.favorBonus || 0) + gain;
+    state.shop.plutoLedgerFavor = (state.shop.plutoLedgerFavor || 0) + gain;
+    return `圣骸冢 ${count} 件：契约声望 +${gain}`;
+  },
+  janus_insight_badge(item) {
+    state.shop.janusBadge = true;
+    return '探索遗迹或沉船时提前获得奖励，探险家仍需完成剩余回合';
+  },
+  tellus_jar(item) {
+    state.shop.tellusJar = (state.shop.tellusJar || 0) + 3;
+    return '获得 3 次沃土转化（干草地/草地/稀树草原→1级沃土）';
+  },
+  apollo_harp(item) {
+    state.shop.apolloHarp = true;
+    return '昼建造区域 +5💰，夜建造区域 +5🎭';
+  },
+  liber_cup(item) {
+    state.shop.liberCup = true;
+    return '秋季每回合额外 +30🎭';
+  },
+  pluto_residual_coin(item) {
+    const count = (state.shop.relicCrypt || []).length;
+    const gold = count * 10;
+    state.resources.gold += gold;
+    state.shop.plutoResidualGold = (state.shop.plutoResidualGold || 0) + gold;
+    return `圣骸冢 ${count} 件，获得 ${gold}💰`;
+  },
+  fides_scale(item) {
+    state.shop.fidesScale = true;
+    state.shop.payWithFavor = false;
+    state.shop.fidesDebt = 0;
+    state.shop.fidesFavorPenalty = 0;
+    state.shop.fidesDueTurn = 0;
+    return '可切换用契约声望支付；欠款需在 3 回合内用金币偿还';
+  },
+  mars_scorched_order(item) {
+    const pop = state.resources.population || 0;
+    if (pop >= 3) {
+      state.resources.population -= 3;
+      recordDeadPopulation(3);
+      state.resources.industry += 200;
+      state.shop.marsOrderPopulation = 3;
+      state.shop.marsOrderIndustry = 200;
+      return '献祭 3 名人口，+200🔨';
+    }
+    state.resources.industry += 100;
+    state.shop.marsOrderPopulation = 0;
+    state.shop.marsOrderIndustry = 100;
+    return '人口不足 3，+100🔨';
   }
 };
 
@@ -7383,6 +7625,23 @@ function convertSelectedRockWithHammer() {
   autoSave();
 }
 
+function convertSelectedGrassWithJar() {
+  const t = state.selectedTile;
+  if (!t || (state.shop.tellusJar || 0) <= 0) return;
+  const validTerrain = t.type === TERRAIN.GRASS || t.type === TERRAIN.BRUSH || ALL_DRY_GRASS.includes(t.type);
+  if (!validTerrain) return showMsg('只能将草地或干草地转化为沃土', 'warning');
+  if (t.improvement || t.village || t.isRuin) return showMsg('该地块已有建筑/村庄/遗迹，无法转化', 'warning');
+  t.type = TERRAIN.FERTILE_SOIL;
+  t.volcanicAshLevel = 1;
+  state.shop.tellusJar -= 1;
+  showMsg(`🏺 特拉的沃土陶罐：转化为 1 级沃土（剩余 ${state.shop.tellusJar} 次）。`, 'success');
+  calculateIncome();
+  updateUI();
+  draw();
+  if (state.selectedTile) updateSelectionUI(state.selectedTile);
+  autoSave();
+}
+
 
 function triggerRelicDisaster(kind) {
   const t = state.selectedTile;
@@ -7431,7 +7690,11 @@ function upgradeSelectedMineBanner() {
 
 function buyAllShopStock() {
   ensureShopStock();
-  if (state.shop.fateGiftActive || state.shop.fateGiftPending) {
+  if (isFidesFavorPayment()) {
+    showMsg('⚖️ 声望支付期间不能全部购买，请单件购买。', 'err');
+    return;
+  }
+  if (state.shop.fateGiftActive) {
     showMsg('🎁 命运礼盒生效期间只能单件购买，不能全部购买。', 'err');
     return;
   }
@@ -7449,7 +7712,7 @@ function buyAllShopStock() {
     showMsg(`${isShopCulturePayment() ? '文化' : '金币'}不足（全部购买需 ${total}${getShopPayIcon()}）`, 'err');
     return;
   }
-  deductShopPrice(total);
+  deductShopPrice(total); state.shop.shopPurchasedThisTurn = true;
   const names = [];
   entries.forEach(({ item, index }) => {
     state.shop.purchased.push(item.id);
@@ -7523,7 +7786,7 @@ function buyShopItem(index) {
     showMsg(`${isShopCulturePayment() ? '文化' : '金币'}不足（需 ${price}${getShopPayIcon()}）`, 'err');
     return;
   }
-  deductShopPrice(price);
+  deductShopPrice(price); state.shop.shopPurchasedThisTurn = true;
   if (!Array.isArray(state.shop.purchased)) state.shop.purchased = [];
   state.shop.purchased.push(item.id);
   setShopAcquired(item.id, 'bought');
@@ -7573,7 +7836,7 @@ function openShopBlindBox(index) {
     showMsg(`${isShopCulturePayment() ? '文化' : '金币'}不足（需 ${price}${getShopPayIcon()}）`, 'err');
     return;
   }
-  deductShopPrice(price);
+  deductShopPrice(price); state.shop.shopPurchasedThisTurn = true;
   if (!Array.isArray(state.shop.purchased)) state.shop.purchased = [];
   state.shop.purchased.push(item.id);
   setShopAcquired(item.id, 'blind');
@@ -7599,6 +7862,10 @@ function openShopBlindBox(index) {
 
 function refreshShop() {
   ensureShopStock();
+  if (state.shop.fateGiftActive) {
+    showMsg('🎁 命运礼盒：必须先购买 1 件，之后才能刷新商店。', 'warning');
+    return;
+  }
   const pool = getShopAvailablePool();
   if (pool.length === 0) {
     showMsg('所有圣物都已购买，商店暂时没有新货。', 'warning');
@@ -7608,7 +7875,7 @@ function refreshShop() {
   const keyFree = !vertumnusFree && (state.shop.freeRefreshes || 0) > 0;
   const free = vertumnusFree || keyFree;
   const cost = free ? 0 : getShopRefreshCost();
-  if (!free && !canAffordShopPrice(cost)) {
+  if (!free && !canAffordShopPrice(cost, false)) {
     showMsg(`刷新${isShopCulturePayment() ? '文化' : '金币'}不足（需 ${cost}${getShopPayIcon()}）`, 'err');
     return;
   }
@@ -7617,8 +7884,9 @@ function refreshShop() {
   } else if (keyFree) {
     consumeShopFreeRefresh();
   } else {
-    deductShopPrice(cost);
+    deductShopPrice(cost, false); state.shop.shopRefreshedThisTurn = true;
   }
+  state.shop.shopRefreshedThisTurn = true;
   let activeLockedIds = getActiveShopLockedIds();
   const activeLockTier = getOwnedLockTier();
   if (activeLockedIds.length > 0) {
@@ -7717,7 +7985,7 @@ function buyInventoryItem(id) {
     showMsg(`${isShopCulturePayment() ? '文化' : '金币'}不足（需 ${price}${getShopPayIcon()}）`, 'err');
     return;
   }
-  deductShopPrice(price);
+  deductShopPrice(price); state.shop.shopPurchasedThisTurn = true;
   state.shop.purchased.push(item.id);
   setShopAcquired(item.id, 'bought');
   state.shop.apolloFirstDiscount = false;
@@ -7947,13 +8215,15 @@ function getShopFreeRefreshSourceLabel() {
 
 // 刷新按钮文案：把「谁的效果」写清楚
 function getShopRefreshButtonText() {
+  if (state.shop.fateGiftActive) return '🎁 命运礼盒：购买 1 件后才能刷新';
+  const refreshIcon = isFidesFavorPayment() ? '💰' : getShopPayIcon();
   if (state.shop.vertumnusFreeRefresh) return '🔄 维尔图努斯的刷新（免费 · 全店8折）';
   if ((state.shop.freeRefreshes || 0) > 0) {
     const source = getShopFreeRefreshSourceLabel();
     return `🔄 ${source ? source + '的' : ''}刷新（免费，剩 ${state.shop.freeRefreshes} 次）`;
   }
-  if (state.shop.refreshHalf) return `🔄 墨丘利的刷新（-${getShopRefreshCost()}${getShopPayIcon()}）`;
-  return `🔄 刷新商店 (-${getShopRefreshCost()}${getShopPayIcon()})`;
+  if (state.shop.refreshHalf) return `🔄 墨丘利的刷新（-${getShopRefreshCost()}${refreshIcon}）`;
+  return `🔄 刷新商店 (-${getShopRefreshCost()}${refreshIcon})`;
 }
 
 
@@ -7985,6 +8255,7 @@ function closeShopModal() {
 
 function switchShopTab(tab) {
   shopActiveTab = ['owned', 'inventory', 'crypt'].includes(tab) ? tab : 'store';
+  if (shopActiveTab !== 'store' && state.shop.payWithFavor) state.shop.payWithFavor = false;
   if (shopActiveTab !== 'owned') {
     shopFurnaceMode = null;
     shopFurnaceSelection = [];
@@ -7995,7 +8266,7 @@ function switchShopTab(tab) {
 
 const SHOP_ITEM_STATUS = {
   cornucopia(item) {
-    return `持续生效：已额外获得 ${state.shop.cornucopiaPopulation || 0} 人口`;
+    return `持续生效：每回合最多额外 +1 人口（累计 ${state.shop.cornucopiaPopulation || 0} 人口）`;
   },
   minerva_codex(item) {
     const science = state.shop.codexScience || 0;
@@ -8224,7 +8495,7 @@ const SHOP_ITEM_STATUS = {
     return `已使用：已获得 ${state.shop.felicitasGold || 0}💰，并获得 1 次免费刷新`;
   },
   aesculapius_staff(item) {
-    return `持续生效：每个亡者每回合 +2🔬（累计 ${state.shop.aesculapiusScience || 0}🔬）`;
+    return `持续生效：每个亡者每回合 +1🔬（累计 ${state.shop.aesculapiusScience || 0}🔬）`;
   },
   hercules_lion(item) {
     return state.shop.herculesCleared > 0
@@ -8256,7 +8527,7 @@ const SHOP_ITEM_STATUS = {
     return `已使用：已获得 ${state.shop.plutoGold || 0}💰`;
   },
   jupiter_spear(item) {
-    return `持续生效：黄金时代期间抵御灾害，每次 +100💰（累计 ${state.shop.jupiterGold || 0}💰）`;
+    return `持续生效：黄金时代期间抵御灾害，每次被庇护 +100💰（主动释放不计入，累计 ${state.shop.jupiterGold || 0}💰）`;
   },
   juno_fan(item) {
     return `持续生效：每座主广场 +10💰（累计 ${state.shop.junoGold || 0}💰）`;
@@ -8314,7 +8585,7 @@ const SHOP_ITEM_STATUS = {
   },
   pluto_throne(item) {
     const count = (state.shop.relicCrypt || []).length;
-    return `持续生效：圣骸冢 ${count} 件，每回合 +${count * 5}💰（累计 ${state.shop.boneThroneGold || 0}💰）`;
+    return `持续生效：圣骸冢 ${count} 件，每回合 +${count * 3}💰（累计 ${state.shop.boneThroneGold || 0}💰）`;
   },
   vertumnus_sundial(item) {
     return `持续生效：季节更替累计 +${state.shop.seasonSundialGain || 0} 资源`;
@@ -8336,6 +8607,42 @@ const SHOP_ITEM_STATUS = {
   mars_altar(item) {
     const total = state.shop.bloodAltarIndustry || 0;
     return state.shop.bloodAltarTriggered ? `本回合已触发：+50🔨（累计 ${total}🔨）` : `本回合死亡 ${state.shop.deathsThisTurn || 0}/3（累计 ${total}🔨）`;
+  },
+  neptune_dredge_net(item) {
+    return `持续生效：沉船探索 -2 回合（已生成 ${state.shop.dredgeSpawned || 0} 处沉船）`;
+  },
+  moneta_compound_abacus(item) {
+    return `持续生效：本回合未购买/刷新时，回合结束金币 +10%（累计 +${state.shop.monetaBonus || 0}💰）`;
+  },
+  fama_horn(item) {
+    return `持续生效：获得契约声望时 +5🎭/点（累计 +${state.shop.famaCulture || 0}🎭）`;
+  },
+  pluto_ledger(item) {
+    const count = (state.shop.relicCrypt || []).length;
+    return `已使用：圣骸冢 ${count} 件，获得 ${state.shop.plutoLedgerFavor || 0} 点契约声望`;
+  },
+  janus_insight_badge(item) {
+    return '持续生效：探索遗迹/沉船时提前获得奖励（奖励不重复）';
+  },
+  tellus_jar(item) {
+    return (state.shop.tellusJar || 0) > 0 ? `可使用：沃土转化剩余 ${state.shop.tellusJar} 次` : '已使用：沃土转化次数已耗尽';
+  },
+  apollo_harp(item) {
+    return `持续生效：昼建区域 +${state.shop.apolloHarpGold || 0}💰，夜建区域 +${state.shop.apolloHarpCulture || 0}🎭`;
+  },
+  liber_cup(item) {
+    return `持续生效：秋季每回合 +30🎭（累计 +${state.shop.liberCupCulture || 0}🎭）`;
+  },
+  pluto_residual_coin(item) {
+    return `已使用：圣骸冢 ${(state.shop.relicCrypt || []).length} 件，获得 ${state.shop.plutoResidualGold || 0}💰`;
+  },
+  fides_scale(item) {
+    const debt = state.shop.fidesDebt || 0;
+    if (debt > 0) return `欠款 ${debt} 点 · 第 ${state.shop.fidesDueTurn} 回合前用金币偿还`;
+    return state.shop.payWithFavor ? '生效中：正在使用契约声望支付' : '可使用：切换为契约声望支付';
+  },
+  mars_scorched_order(item) {
+    return `已使用：献祭 ${state.shop.marsOrderPopulation || 0} 人，+${state.shop.marsOrderIndustry || 0}🔨`;
   }
 };
 
@@ -8416,18 +8723,40 @@ function renderShopTagFilter(items) {
 }
 
 
+function renderShopFidesDebt() {
+  const el = document.getElementById('shop-fides-debt');
+  if (!el) return;
+  const debt = state.shop.fidesDebt || 0;
+  el.classList.toggle('hidden', debt <= 0);
+  if (debt <= 0) { el.innerHTML = ''; return; }
+  const due = state.shop.fidesDueTurn || 0;
+  el.innerHTML = `<div class="flex items-center justify-between gap-2 flex-wrap">
+    <span>⚠️ 誓约欠款 <b>${debt}</b> 点 · 第 <b>${due}</b> 回合前还清</span>
+    <span class="flex gap-1">
+      <button onclick="repayFidesDebt(1)" class="px-2 py-0.5 rounded border border-cyan-500 bg-cyan-900/60 text-cyan-100 font-bold">偿还1点（30💰）</button>
+      <button onclick="repayAllFidesDebt()" class="px-2 py-0.5 rounded border border-amber-500 bg-amber-900/60 text-amber-100 font-bold">全部偿还（${debt * 30}💰）</button>
+    </span>
+  </div>`;
+}
+
 function renderShopModal() {
   ensureShopStock();
   const payIcon = getShopPayIcon();
   const balanceEl = document.getElementById('shop-balance');
   if (balanceEl) {
-    balanceEl.innerHTML = isShopCulturePayment()
-      ? `持有文化：<span id="shop-gold" class="ml-1">${state.resources.culture} 🎭</span>`
-      : `持有金币：<span id="shop-gold" class="ml-1">${state.resources.gold} 💰</span>`;
+    if (isFidesFavorPayment()) {
+      balanceEl.innerHTML = `持有声望：<span id="shop-gold" class="ml-1">${getShopFavorPoints()} 🏅</span>`;
+    } else {
+      balanceEl.innerHTML = isShopCulturePayment()
+        ? `持有文化：<span id="shop-gold" class="ml-1">${state.resources.culture} 🎭</span>`
+        : `持有金币：<span id="shop-gold" class="ml-1">${state.resources.gold} 💰</span>`;
+    }
   }
   const legendEl = document.getElementById('shop-price-legend');
   if (legendEl) {
-    legendEl.textContent = isShopCulturePayment()
+    legendEl.textContent = isFidesFavorPayment()
+      ? '声望支付：精良 5🏅 / 史诗 10🏅 / 传说 20🏅 / 神话 40🏅 · 欠款 3 回合内用 30💰/点偿还'
+      : isShopCulturePayment()
       ? '精良 150🎭 / 史诗 300🎭 / 传说 500🎭 / 神话 1000🎭 · 盲盒：精良6折 / 史诗7折 / 传说8折 · 购买增加点数 · 获得不计入点数 · 偷取扣除点数'
       : '精良 150💰 / 史诗 300💰 / 传说 500💰 / 神话 1000💰 · 盲盒：精良6折 / 史诗7折 / 传说8折 · 购买增加点数 · 获得不计入点数 · 偷取扣除点数';
   }
@@ -8437,6 +8766,13 @@ function renderShopModal() {
     payToggle.textContent = isShopCulturePayment() ? '🎭 文化支付' : '💰 金币支付';
     payToggle.className = `px-2 py-1 rounded-lg text-[10px] font-bold border ${isShopCulturePayment() ? 'border-amber-500 bg-amber-900/50 text-amber-200' : 'border-cyan-600 bg-cyan-900/50 text-cyan-200'} ${canUseShopCulturePayment() ? '' : 'hidden'}`;
   }
+  const fidesToggle = document.getElementById('shop-fides-toggle');
+  if (fidesToggle) {
+    fidesToggle.classList.toggle('hidden', !state.shop.fidesScale || shopActiveTab !== 'store');
+    fidesToggle.textContent = state.shop.payWithFavor ? '⚖️ 声望支付（开）' : '⚖️ 声望支付';
+    fidesToggle.className = `px-2 py-1 rounded-lg text-[10px] font-bold border ${state.shop.payWithFavor ? 'border-purple-400 bg-purple-700/70 text-white' : 'border-purple-600 bg-purple-900/50 text-purple-200'} ${state.shop.fidesScale && shopActiveTab === 'store' ? '' : 'hidden'}`;
+  }
+  renderShopFidesDebt();
   renderShopFavorBar();
   const buyAllBtn = document.getElementById('shop-buy-all-btn');
   if (buyAllBtn) {
@@ -8447,17 +8783,20 @@ function renderShopModal() {
       return !!item && !item.blind;
     }).length;
     const discountLocked = state.shop.apolloFirstDiscount || state.shop.vertumnusSeasonDiscount;
-    const fateLocked = state.shop.fateGiftActive || state.shop.fateGiftPending;
+    const fateLocked = state.shop.fateGiftActive;
+    const favorLocked = isFidesFavorPayment();
     const hasBlind = (state.shop.stock || []).some(id => {
       const item = getShopItem(id);
       return !!item && item.blind;
     });
-    buyAllBtn.textContent = fateLocked
+    buyAllBtn.textContent = favorLocked
+      ? '声望支付期间不可全部购买'
+      : fateLocked
       ? '命运礼盒期间不可全部购买'
       : discountLocked
       ? '折扣期间不可全部购买'
       : count === 0 ? (hasBlind ? '盲盒需单独开启' : '暂无可购买圣物') : `${total}${payIcon} 全部购买（节省${saved}${payIcon}）`;
-    const canBuy = count > 0 && canAffordShopPrice(total) && !discountLocked && !fateLocked;
+    const canBuy = count > 0 && canAffordShopPrice(total) && !discountLocked && !fateLocked && !favorLocked;
     buyAllBtn.disabled = !canBuy;
     buyAllBtn.className = `flex-1 py-2.5 font-bold rounded-lg text-sm ${canBuy ? 'bg-emerald-700 hover:bg-emerald-600 text-white' : 'bg-gray-800 text-gray-500 cursor-not-allowed'}`;
   }
@@ -8494,7 +8833,13 @@ function renderShopModal() {
   }
   renderShopTagFilter(null);
   const refreshBtn = document.getElementById('shop-refresh-btn');
-  if (refreshBtn) refreshBtn.textContent = getShopRefreshButtonText();
+  if (refreshBtn) {
+    const fateBlocked = state.shop.fateGiftActive;
+    refreshBtn.textContent = getShopRefreshButtonText();
+    refreshBtn.disabled = fateBlocked;
+    refreshBtn.classList.toggle('opacity-50', fateBlocked);
+    refreshBtn.classList.toggle('cursor-not-allowed', fateBlocked);
+  }
   renderShopStore();
 }
 
@@ -8517,15 +8862,16 @@ function renderShopStore() {
     const isBlind = item.blind === true;
     const displayItem = getShopBlindBoxDisplayItem(item);
     const peeking = displayItem !== item;
-    const basePrice = rarity.price;
+    const favorMode = isFidesFavorPayment();
     const price = getShopPrice(item, index);
-    const discounted = price < basePrice;
+    const basePrice = favorMode ? price : rarity.price;
+    const discounted = !favorMode && price < basePrice;
     const affordable = canAffordShopPrice(price);
     const payIcon = getShopPayIcon();
     const lockTier = getOwnedLockTier();
     const lockColor = lockTier === 3 ? '🟡' : lockTier === 2 ? '🟣' : lockTier === 1 ? '🔵' : '';
     const isLocked = (state.shop.lockedIds || []).includes(item.id);
-    const lockDiscount = (state.shop.lockDiscounts && state.shop.lockDiscounts[item.id]) || 0;
+    const lockDiscount = favorMode ? 0 : ((state.shop.lockDiscounts && state.shop.lockDiscounts[item.id]) || 0);
     const lockBtn = lockTier > 0 && !isBlind
       ? `<button onclick="toggleShopLock('${item.id}')" class="mt-1 text-[10px] font-bold ${isLocked ? 'text-amber-300' : 'text-gray-400 hover:text-white'}">${isLocked ? `${lockColor} 已锁定` : `${lockColor} 锁定`}</button>`
       : '';
@@ -8569,7 +8915,7 @@ function renderShopStore() {
         </div>
         <div class="h-[13px] text-[9px] text-cyan-300 leading-none">${lockDiscount > 0 ? `锁降价 -${lockDiscount}${payIcon}` : ''}</div>
       </div>
-      <button onclick="buyShopItem(${index})" class="mt-2 w-full py-1.5 rounded text-[11px] font-bold border ${affordable ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${affordable ? '' : 'disabled'}>${affordable ? (isBlind ? '开启盲盒' : '购买') : `${isShopCulturePayment() ? '文化' : '金币'}不足`}</button>
+      <button onclick="buyShopItem(${index})" class="mt-2 w-full py-1.5 rounded text-[11px] font-bold border ${affordable ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${affordable ? '' : 'disabled'}>${affordable ? (isBlind ? '开启盲盒' : '购买') : `${favorMode ? '声望' : isShopCulturePayment() ? '文化' : '金币'}不足`}</button>
       ${lockBtn || '<div class="h-[18px] mt-1"></div>'}
     `;
     grid.appendChild(card);
@@ -8774,14 +9120,14 @@ function getConnectedTileSet(gods = getActiveGods()) {
     return connected;
 }
 
-// 「安魂」神恩：1阶段每名亡者 +2🎭，2阶段额外每名亡者 +2💰
+// 「安魂」神恩：1阶段每名亡者 +1🎭，2阶段额外每名亡者 +1💰
 function getDeadCultureIncome() {
     if (!state.miracle.deadCulture) return 0;
-    return (state.deadPopulation || 0) * 2;
+    return (state.deadPopulation || 0) * 1;
 }
 function getDeadGoldIncome() {
     if (!state.miracle.deadCulture2) return 0;
-    return (state.deadPopulation || 0) * 2;
+    return (state.deadPopulation || 0) * 1;
 }
 
 function getEngineeringMaintenanceForCount(count) {
@@ -8816,10 +9162,10 @@ function calculateIncome() {
 
     if (state.permanentGold > 0) state.income.gold += state.permanentGold;
     if (state.shop.rhadamanthusScale) state.income.gold += (state.shop.rhadamanthusGold || 0);
-    if (state.shop.aesculapiusStaff) state.income.science += (state.deadPopulation || 0) * 2;
+    if (state.shop.aesculapiusStaff) state.income.science += (state.deadPopulation || 0) * 1;
     if (state.shop.abundantiaVault) state.income.gold += getAbundantiaVaultGold();
-    // 「普鲁托的百骸王座」：圣骸冢每有 1 件圣物，每回合额外 +5💰
-    if (state.shop.boneThrone) state.income.gold += (state.shop.relicCrypt || []).length * 5;
+    // 「普鲁托的百骸王座」：圣骸冢每有 1 件圣物，每回合额外 +3💰
+    if (state.shop.boneThrone) state.income.gold += (state.shop.relicCrypt || []).length * 3;
     if (state.darkAge.bonus > 0) { 
         ['food','industry','gold','science','culture'].forEach(k => state.income[k] += state.darkAge.bonus);
     }
@@ -9121,6 +9467,11 @@ function sanitizeSavedCollections(next, data) {
     next.shop.lockDiscounts = next.shop.lockDiscounts && typeof next.shop.lockDiscounts === 'object'
         ? Object.fromEntries(Object.entries(next.shop.lockDiscounts).filter(([id]) => !!getShopItem(id)).map(([id, n]) => [id, Math.max(0, Math.floor(Number(n) || 0))]))
         : {};
+    // 蛇杖累计旧版本按 +2/亡者记录，迁移时折半修正为 +1/亡者
+    if (next.shop.aesculapiusStaff && next.shop.aesculapiusScienceVersion !== 2) {
+        next.shop.aesculapiusScience = Math.floor(Math.max(0, Number(next.shop.aesculapiusScience) || 0) / 2);
+        next.shop.aesculapiusScienceVersion = 2;
+    }
     next.shop.relicCrypt = Array.isArray(next.shop.relicCrypt)
         ? [...new Map(next.shop.relicCrypt
             .filter(entry => entry && getShopItem(entry.id))
@@ -9724,6 +10075,19 @@ function afterStateChange(t) {
     autoSave();
 }
 
+function triggerApolloHarpBuild(b) {
+    if (!state.shop.apolloHarp || !b || b.type !== 'district') return;
+    if (state.turn % 2 === 1) {
+        state.resources.gold += 5;
+        state.shop.apolloHarpGold = (state.shop.apolloHarpGold || 0) + 5;
+        showMsg('🎵 阿波罗的晨光竖琴（昼）：建造区域 +5💰。', 'success');
+    } else {
+        state.resources.culture += 5;
+        state.shop.apolloHarpCulture = (state.shop.apolloHarpCulture || 0) + 5;
+        showMsg('🎵 阿波罗的晨光竖琴（夜）：建造区域 +5🎭。', 'success');
+    }
+}
+
 function build(key) {
     if (!state.selectedTile) return;
     const t = state.selectedTile;
@@ -9793,6 +10157,7 @@ function build(key) {
         createParticles(t.q, t.r, '#a855f7');
         playSfx('build_district');
         showMsg("主广场建成！", "success");
+        triggerApolloHarpBuild(b);
         afterStateChange(t);
         if (typeof autoExploreIdle === 'function') autoExploreIdle();
         return;
@@ -9912,6 +10277,10 @@ function build(key) {
     if (t.isRuin) {
         t.isRuin = false;
         triggerRuinReward(t);
+    }
+
+    if (state.shop.apolloHarp && b.type === 'district') {
+        triggerApolloHarpBuild(b);
     }
 
     if (freeByMoon) showMsg("月神之日：免费建造！", "success");
@@ -11354,8 +11723,9 @@ function showDisasterForecast(text) {
 
 // ==================== 游戏内确认框（替代浏览器原生 confirm） ====================
 let gameConfirmCallback = null;
+let gameConfirmCancelCallback = null;
 
-function showGameConfirm(message, onConfirm) {
+function showGameConfirm(message, onConfirm, onCancel) {
     const modal = document.getElementById('game-confirm-modal');
     const text = document.getElementById('game-confirm-text');
     if (!modal || !text) {
@@ -11364,6 +11734,7 @@ function showGameConfirm(message, onConfirm) {
         return;
     }
     gameConfirmCallback = onConfirm;
+    gameConfirmCancelCallback = onCancel;
     text.textContent = message;
     modal.classList.remove('hidden');
     const okBtn = document.getElementById('game-confirm-ok');
@@ -11374,8 +11745,14 @@ function closeGameConfirm(confirmed) {
     const modal = document.getElementById('game-confirm-modal');
     if (modal) modal.classList.add('hidden');
     const callback = gameConfirmCallback;
+    const cancelCallback = gameConfirmCancelCallback;
     gameConfirmCallback = null;
-    if (confirmed && typeof callback === 'function') callback();
+    gameConfirmCancelCallback = null;
+    if (confirmed) {
+        if (typeof callback === 'function') callback();
+    } else if (typeof cancelCallback === 'function') {
+        cancelCallback();
+    }
 }
 
 
@@ -11746,6 +12123,15 @@ function renderVictoryScreen() {
     const title = document.getElementById('victory-title');
     const desc = document.getElementById('victory-desc');
     const starEl = document.getElementById('victory-stars');
+    if (state.gameResult === 'defeat') {
+        if (icon) icon.textContent = '💀';
+        if (title) { title.textContent = '誓约破裂'; title.className = 'text-5xl font-bold text-rose-400 mb-4'; }
+        if (starEl) starEl.innerHTML = '';
+        if (desc) desc.innerHTML = `${state.defeatReason || '契约欠款未能在期限内偿还。'}<br><span class="text-base text-gray-300">本局失败</span>`;
+        vScreen.classList.remove('hidden');
+        vScreen.classList.add('flex', 'pop-in');
+        return;
+    }
     if (state.gameResult === 'reputation') {
         const repStars = getReputationStars(state.turn);
         if (icon) icon.textContent = '👑';
@@ -11777,6 +12163,16 @@ function showReputationVictory() {
     state.victoryAchieved = true;
     state.gameOver = false;
     state.gameResult = 'reputation';
+    renderVictoryScreen();
+    updateUI();
+    autoSave();
+}
+
+function showDefeat(reason) {
+    if (state.gameOver) return;
+    state.gameOver = true;
+    state.gameResult = 'defeat';
+    state.defeatReason = reason || '契约欠款未能在期限内偿还。';
     renderVictoryScreen();
     updateUI();
     autoSave();
@@ -12496,9 +12892,13 @@ function growPopulation(activeGods, silent = false) {
         silent
     };
     fireGodEvent('onPopulationGain', gainCtx);
-    if (state.shop.cornucopia && Math.random() < 0.5) {
-        gainCtx.gained += 1;
-        state.shop.cornucopiaPopulation = (state.shop.cornucopiaPopulation || 0) + 1;
+    if (state.shop.cornucopia && state.shop.cornucopiaTriggeredTurn !== state.turn) {
+        // 每回合最多判定一次，避免同回合多次人口增长反复触发
+        state.shop.cornucopiaTriggeredTurn = state.turn;
+        if (Math.random() < 0.5) {
+            gainCtx.gained += 1;
+            state.shop.cornucopiaPopulation = (state.shop.cornucopiaPopulation || 0) + 1;
+        }
     }
 
     state.populationCost += gainCtx.step;
@@ -12761,7 +13161,7 @@ function updateSelectionUI(t) {
     if (oldEtnaBtn) oldEtnaBtn.remove();
     const oldMarsBtn = document.getElementById('mars-banner-btn');
     if (oldMarsBtn) oldMarsBtn.remove();
-    ['relic-vulcan-btn', 'relic-tellus-btn', 'relic-aquilo-btn', 'relic-eurus-btn', 'relic-lupercus-btn', 'explorer-mission-btn'].forEach(id => {
+    ['relic-vulcan-btn', 'relic-tellus-btn', 'relic-tellus-jar-btn', 'relic-aquilo-btn', 'relic-eurus-btn', 'relic-lupercus-btn', 'explorer-mission-btn'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.remove();
     });
@@ -12783,6 +13183,13 @@ function updateSelectionUI(t) {
         buildMenu.insertBefore(marsWrap, buildMenu.firstChild);
     }
     const addRelicActionBtn = (id, html) => {
+        // 同一按钮可能因多次 updateSelectionUI 被重复插入，先移除所有旧节点
+        if (typeof document.querySelectorAll === 'function') {
+            document.querySelectorAll(`[id="${id}"]`).forEach(el => el.remove());
+        } else {
+            const oldNode = document.getElementById(id);
+            if (oldNode) oldNode.remove();
+        }
         const wrap = document.createElement('div');
         wrap.id = id;
         wrap.className = 'mb-1';
@@ -12808,6 +13215,9 @@ function updateSelectionUI(t) {
     }
     if (!t.improvement && t.type === TERRAIN.ROCKY && (state.shop.tellusHammer || 0) > 0) {
         addRelicActionBtn('relic-tellus-btn', `<button onclick="convertSelectedRockWithHammer()" class="w-full py-1.5 rounded bg-stone-700 hover:bg-stone-600 text-white font-bold border border-stone-400 text-xs">🔨 特拉的耕地石犁：岩石→干草地（+30🔨，剩 ${state.shop.tellusHammer} 次）</button>`);
+    }
+    if (!t.improvement && (t.type === TERRAIN.GRASS || t.type === TERRAIN.BRUSH || ALL_DRY_GRASS.includes(t.type)) && (state.shop.tellusJar || 0) > 0) {
+        addRelicActionBtn('relic-tellus-jar-btn', `<button onclick="convertSelectedGrassWithJar()" class="w-full py-1.5 rounded bg-lime-800 hover:bg-lime-700 text-white font-bold border border-lime-400 text-xs">🏺 特拉的沃土陶罐：干草地/草地/稀树草原→1级沃土（剩 ${state.shop.tellusJar} 次）</button>`);
     }
     if (t.type === TERRAIN.POLAR && state.shop.aquiloHorn) {
         addRelicActionBtn('relic-aquilo-btn', '<button onclick="triggerRelicDisaster(\'blizzard\')" class="w-full py-1.5 rounded bg-sky-800 hover:bg-sky-700 text-white font-bold border border-sky-400 text-xs">📯 阿奎洛的凛冬号角：在此引发暴风雪</button>');
@@ -13569,7 +13979,7 @@ function renderMiracleCards(container, activeGods) {
         status.push(state.miracle.seasonPopulation2 ? '季礼2 +3人口/年' : `季礼 +${seasonPop}人口/季`);
     }
     if (state.miracle.mountainFire) status.push(state.miracle.mountainFire2 ? `山火2 喷发×3 +${state.volcanoEruptionBonus}` : `山火 免破坏 山→火${state.miracle.mountainToVolcano} 火→山${state.miracle.volcanoToMountain}`);
-    if (state.miracle.deadCulture) status.push(state.miracle.deadCulture2 ? `安魂2 亡者${state.deadPopulation || 0} +${(state.deadPopulation || 0) * 2}🎭 +${(state.deadPopulation || 0) * 2}💰` : `安魂 亡者${state.deadPopulation || 0} +${(state.deadPopulation || 0) * 2}🎭`);
+    if (state.miracle.deadCulture) status.push(state.miracle.deadCulture2 ? `安魂2 亡者${state.deadPopulation || 0} +${(state.deadPopulation || 0) * 1}🎭 +${(state.deadPopulation || 0) * 1}💰` : `安魂 亡者${state.deadPopulation || 0} +${(state.deadPopulation || 0) * 1}🎭`);
     if (status.length) {
         const bar = document.createElement('div');
         bar.className = 'col-span-full text-xs text-amber-200 bg-amber-950/40 border border-amber-800/60 rounded-lg px-3 py-2';
@@ -13670,7 +14080,7 @@ function useMiracle(key) {
             showMsg('🌋 山火1阶段：山→火 1 次、火→山 3 次，火山喷发不再摧毁区域。', 'success');
         } else if (key === 'deadCulture') {
             state.miracle.deadCulture = true;
-            showMsg(`🏺 安魂1阶段：每个亡者每回合 +2🎭（当前亡者 ${state.deadPopulation || 0} 名）。`, 'success');
+            showMsg(`🏺 安魂1阶段：每个亡者每回合 +1🎭（当前亡者 ${state.deadPopulation || 0} 名）。`, 'success');
         }
     } else {
         if (key === 'disasterDouble') {
@@ -13702,7 +14112,7 @@ function useMiracle(key) {
             showMsg('🌋 山火2阶段：火山喷发概率翻3倍，喷发强化己方区域。', 'warning');
         } else if (key === 'deadCulture') {
             state.miracle.deadCulture2 = true;
-            showMsg(`🏺 安魂2阶段：每个亡者每回合额外 +2💰（当前亡者 ${state.deadPopulation || 0} 名）。`, 'success');
+            showMsg(`🏺 安魂2阶段：每个亡者每回合额外 +1💰（当前亡者 ${state.deadPopulation || 0} 名）。`, 'success');
         }
     }
 
@@ -14375,15 +14785,15 @@ else if (lat < 0.72) {
     draw(); 
 }
 
-// 开局在深海上随机放置 3-5 个沉船宝藏（探险家可花费 5 回合打捞）
-function spawnShipwreckTreasures() {
+// 在深海上随机放置沉船宝藏（默认开局 3-5 个；可传入指定数量）
+function spawnShipwreckTreasures(count) {
     const candidates = Array.from(state.map.values()).filter(t => t.type === TERRAIN.OCEAN && !t.improvement && !t.isShipwreck);
     for (let i = candidates.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
     }
-    const count = 3 + Math.floor(Math.random() * 3);
-    const picked = candidates.slice(0, Math.min(count, candidates.length));
+    const total = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 3 + Math.floor(Math.random() * 3);
+    const picked = candidates.slice(0, Math.min(total, candidates.length));
     picked.forEach(t => { t.isShipwreck = true; t.shipwreckGold = 40 + Math.floor(Math.random() * 41); });
     return picked.length;
 }
@@ -14743,16 +15153,60 @@ function triggerForestFire(tile) {
 // ==================== src/20-turn.js：回合推进 ====================
 // ==================== src/20-turn.js：回合推进 ====================
 
+let fidesPromptOpen = false;
+
+function showFidesDebtPrompt() {
+    if (fidesPromptOpen) return;
+    fidesPromptOpen = true;
+    const debt = state.shop.fidesDebt || 0;
+    const cost = debt * 30;
+    showGameConfirm(
+        `⚖️ 誓约天平最后期限：欠款 ${debt} 点，需要 ${cost}💰 全部偿还。拒绝支付或金币不足将直接失败。`,
+        () => {
+            fidesPromptOpen = false;
+            if ((state.resources.gold || 0) < cost || repayFidesDebt(debt) <= 0) {
+                showDefeat(`誓约天平：最后期限无法偿还 ${debt} 点欠款。`);
+                return;
+            }
+            showMsg('⚖️ 誓约天平：最后期限已还清，再次点击「下一回合」继续。', 'success');
+        },
+        () => {
+            fidesPromptOpen = false;
+            showDefeat('誓约天平：你拒绝了最后期限的偿还。');
+        }
+    );
+}
+
+// 「莫涅塔的复利算盘」：本回合未购买或刷新时，结束回合按当前金币 +10%
+function applyMonetaCompound() {
+    if (!state.shop.monetaAbacus) return 0;
+    if (state.shop.shopPurchasedThisTurn || state.shop.shopRefreshedThisTurn) return 0;
+    const base = Math.max(0, state.resources.gold || 0);
+    const gain = Math.floor(base * 0.1);
+    if (gain <= 0) return 0;
+    state.resources.gold += gain;
+    state.shop.monetaBonus = (state.shop.monetaBonus || 0) + gain;
+    showMsg(`🧮 复利算盘：本回合未购买/刷新，金币 +${gain}💰。`, 'success');
+    return gain;
+}
+
 function nextTurn() {
     if (state.gameOver) return;
+    if (state.shop.fidesDebt > 0 && state.shop.fidesDueTurn > 0 && state.turn >= state.shop.fidesDueTurn) {
+        showFidesDebtPrompt();
+        return;
+    }
     playSfx('next_turn');
+    applyMonetaCompound();
+    state.shop.shopPurchasedThisTurn = false;
+    state.shop.shopRefreshedThisTurn = false;
     if (state.shop.saturnFreezePending) {
         state.shop.saturnFreezePending = false;
         calculateIncome();
         state.resources.food += state.income.food;
         state.resources.industry += state.income.industry;
         state.resources.science += state.income.science;
-        if (state.shop.aesculapiusStaff) state.shop.aesculapiusScience = (state.shop.aesculapiusScience || 0) + (state.deadPopulation || 0) * 2;
+        if (state.shop.aesculapiusStaff) state.shop.aesculapiusScience = (state.shop.aesculapiusScience || 0) + (state.deadPopulation || 0) * 1;
         state.resources.gold += state.income.gold;
         if (state.shop.rhadamanthusScale) state.shop.rhadamanthusIncome = (state.shop.rhadamanthusIncome || 0) + (state.shop.rhadamanthusGold || 0);
         if (state.shop.abundantiaVault) state.shop.abundantiaGold = (state.shop.abundantiaGold || 0) + getAbundantiaVaultGold();
@@ -15433,7 +15887,7 @@ function tickGoldenAgeAndCooldowns(activeGods) {
 // 持续产出类圣物的“累计获得”统计（只在实际结算收入时累加，避免 calculateIncome 多次调用重复计数）
 function trackPassiveIncomeTotals() {
     if (state.shop.junoFan) state.shop.junoGold = (state.shop.junoGold || 0) + 10 * (state.plazaCount || 0);
-    if (state.shop.boneThrone) state.shop.boneThroneGold = (state.shop.boneThroneGold || 0) + (state.shop.relicCrypt || []).length * 5;
+    if (state.shop.boneThrone) state.shop.boneThroneGold = (state.shop.boneThroneGold || 0) + (state.shop.relicCrypt || []).length * 3;
 }
 
 // ---- applyTurnIncome ----
@@ -15441,12 +15895,16 @@ function applyTurnIncome(activeGods) {
     state.resources.food += state.income.food;
     state.resources.industry += state.income.industry;
     state.resources.science += state.income.science;
-    if (state.shop.aesculapiusStaff) state.shop.aesculapiusScience = (state.shop.aesculapiusScience || 0) + (state.deadPopulation || 0) * 2;
+    if (state.shop.aesculapiusStaff) state.shop.aesculapiusScience = (state.shop.aesculapiusScience || 0) + (state.deadPopulation || 0) * 1;
     state.resources.gold += state.income.gold;
     if (state.shop.rhadamanthusScale) state.shop.rhadamanthusIncome = (state.shop.rhadamanthusIncome || 0) + (state.shop.rhadamanthusGold || 0);
     if (state.shop.abundantiaVault) state.shop.abundantiaGold = (state.shop.abundantiaGold || 0) + getAbundantiaVaultGold();
     trackPassiveIncomeTotals();
     state.resources.culture += state.income.culture;
+    if (state.shop.liberCup && state.season === 2) {
+        state.resources.culture += 30;
+        state.shop.liberCupCulture = (state.shop.liberCupCulture || 0) + 30;
+    }
     state.shop.liberaFood = (state.shop.liberaFood || 0) + getLiberaWreathFoodBonus();
 
     processVillageTrades();
