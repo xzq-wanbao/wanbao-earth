@@ -4864,7 +4864,7 @@ function renderExpeditionModal() {
       <button onclick="toggleAutoExplore()" class="px-3 py-1.5 rounded text-xs font-bold border ${state.zoo.autoExplore ? 'bg-emerald-600 hover:bg-emerald-500 text-white border-emerald-300' : 'bg-slate-700 hover:bg-slate-600 text-gray-200 border-slate-500'}" title="开启后，一有空闲探险家就按亚洲→非洲→北美洲→南美洲→欧洲→大洋洲的顺序自动出发">⚡ 自主探索${state.zoo.autoExplore ? '：开启' : ''}</button>
     </div>
     <div class="space-y-2">${renderExpeditionRows()}</div>
-    <p class="text-[11px] text-gray-500 mt-3">来源：每有 1 个主广场 +1，寻踪神恩额外 +1（吸纳村庄不提供探险家）。${zooYieldText}完成大洲后若没有可派位置，所有多余探险家都会转为人口。全部动物与植物收集完成后额外 +${CONFIG.zoo.completeFaithReward || 2} 信仰点。</p>
+    <p class="text-[11px] text-gray-500 mt-3">来源：每有 1 个主广场 +1，寻踪神恩额外 +1。${zooYieldText}完成大洲后若没有可派位置，所有多余探险家都会转为人口。全部动物与植物收集完成后额外 +${CONFIG.zoo.completeFaithReward || 2} 信仰点。</p>
   `;
 }
 
@@ -4894,6 +4894,13 @@ function hasAvailableFaithPoint() {
 
 function getGoldenAgeOpportunity() {
   if (state.goldenAge.active) return null;
+  // 日晷圣盘 / 金苹果的免费黄金时代优先提示，不受文化或神祇限制
+  if (state.shop.sundialFreeGoldenAge) {
+    return { detail: '日晷圣盘：免费开启「不灭之日」', pending: true };
+  }
+  if (state.shop.discordiaApple) {
+    return { detail: '金苹果：免费开启「纷争之宴」（50% 人口死亡）', pending: true };
+  }
   const flags = getGodFlags(getActiveGods());
   if (flags.tonatiuh) return null;
   if (flags.tezcatlipoca) {
@@ -4996,7 +5003,7 @@ function updateAdvisorBox() {
   if (goldenAge) {
     rows.push({
       icon: '✨',
-      title: '可开启黄金时代',
+      title: goldenAge.pending ? '可开启免费黄金时代' : '可开启黄金时代',
       detail: goldenAge.detail,
       action: 'advisorOpenGoldenAge()'
     });
