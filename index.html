@@ -400,52 +400,52 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
         <div id="side-rail" class="contents">
         <div class="absolute bottom-[30rem] left-4 pointer-events-auto w-max z-20">
-            <button id="btn-shop" onclick="openShopModal()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="墨丘利的神秘商店">
-                <span>🪽</span>
-            </button>
-        </div>
-
-        <div class="absolute bottom-[27rem] left-4 pointer-events-auto w-max z-20">
-            <button id="btn-faith" onclick="toggleFaith()" class="relative bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="神灵">
+            <button id="btn-faith" onclick="toggleFaith()" class="relative bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="万神殿">
                 <span>⚡</span>
                 <span id="faith-count-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-400 text-black text-[10px] font-bold flex items-center justify-center border border-amber-100">0</span>
             </button>
         </div>
 
+        <div class="absolute bottom-[27rem] left-4 pointer-events-auto w-max z-20">
+            <button id="btn-shop" onclick="openShopModal()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="墨丘利的神秘商店">
+                <span>🪽</span>
+            </button>
+        </div>
+
         <div class="absolute bottom-[24rem] left-4 pointer-events-auto w-max z-20">
-            <button id="btn-engineering" onclick="openEngineeringPanel()" class="relative bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-cyan-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="帝国建设">
+            <button id="btn-engineering" onclick="openEngineeringPanel()" class="relative bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-cyan-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="普塔的建设统计">
                 <span>🏗️</span>
                 <span id="engineering-count-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-cyan-500 text-black text-[10px] font-bold flex items-center justify-center border border-cyan-100">0</span>
             </button>
         </div>
 
         <div class="absolute bottom-[21rem] left-4 pointer-events-auto w-max z-20">
-            <button id="btn-zoo" onclick="openZooModal()" class="relative bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/70 flex items-center justify-center transition backdrop-blur-sm text-xl" title="帝国宝藏">
+            <button id="btn-zoo" onclick="openZooModal()" class="relative bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/70 flex items-center justify-center transition backdrop-blur-sm text-xl" title="伊西斯的万象园">
                 <span>💎</span>
                 <span id="zoo-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-black text-[10px] font-bold flex items-center justify-center border border-amber-200">0</span>
             </button>
         </div>
 
         <div class="absolute bottom-52 left-4 pointer-events-auto w-max z-20">
-            <button id="btn-save" onclick="openSaveManager()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-slate-500 flex items-center justify-center transition backdrop-blur-sm text-xl" title="存档管理（保存 / 读取）">
+            <button id="btn-save" onclick="openSaveManager()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-slate-500 flex items-center justify-center transition backdrop-blur-sm text-xl" title="阿努比斯的卷轴（保存 / 读取）">
                 <span>🗂️</span>
             </button>
         </div>
 
         <div class="absolute bottom-36 left-4 pointer-events-auto w-max z-20">
-            <button id="btn-toggle-yields" onclick="toggleYields()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-slate-500 flex items-center justify-center transition backdrop-blur-sm text-xl" title="显示/隐藏收益">
+            <button id="btn-toggle-yields" onclick="openHorusInsight()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-slate-500 flex items-center justify-center transition backdrop-blur-sm text-xl" title="荷鲁斯的洞察">
                 <span>👁️</span>
             </button>
         </div>
 
         <div class="absolute bottom-24 left-4 pointer-events-auto w-max z-20">
-            <button onclick="toggleEncyclopedia()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-slate-500 flex items-center justify-center transition backdrop-blur-sm text-xl" title="游戏百科">
+            <button onclick="toggleEncyclopedia()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-slate-500 flex items-center justify-center transition backdrop-blur-sm text-xl" title="托特的典籍">
                 <span>📖</span>
             </button>
         </div>
 
         <div class="absolute bottom-12 left-4 pointer-events-auto w-max z-20">
-            <button id="btn-music" onclick="openMusicPanel()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-slate-500 flex items-center justify-center transition backdrop-blur-sm text-xl" title="音乐播放器">
+            <button id="btn-music" onclick="openMusicPanel()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-slate-500 flex items-center justify-center transition backdrop-blur-sm text-xl" title="哈索尔的音匣">
                 <span id="music-icon">🔇</span>
             </button>
         </div>
@@ -497,7 +497,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <div class="flex items-center gap-3 mb-4 border-b border-gray-700 pb-4 pr-12 shrink-0">
                     <span class="text-4xl">⚡</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-amber-500">神灵</h2>
+                        <h2 class="text-2xl font-bold text-amber-500">万神殿</h2>
                         <p class="text-gray-400 text-sm">消耗信仰点解锁神祇，解锁后永久生效。<b>信仰点：<span id="faith-points" class="text-amber-300 font-bold">0</span></b> · 已解锁 <span id="faith-unlocked" class="text-amber-300 font-bold">0</span>/<span id="faith-max" class="text-amber-300 font-bold">2</span> · 每次解锁消耗 <span id="faith-cost" class="text-amber-300 font-bold">2</span> 点</p>
                     </div>
                 </div>
@@ -508,7 +508,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <button id="faith-tab-miracles" onclick="setFaithTab('miracles')" class="px-4 py-1.5 rounded-lg border text-sm font-bold transition">神恩</button>
                 </div>
                 <div class="flex items-center justify-between gap-3 flex-wrap mb-2 shrink-0">
-                    <p class="text-[11px] text-gray-400 leading-tight">⚡ 信仰点获取：建造主广场 +1，完成帝国宝藏 +2，也可用文化兑换</p>
+                    <p class="text-[11px] text-gray-400 leading-tight">⚡ 信仰点获取：建造主广场 +1，完成伊西斯的万象园 +2，也可用文化兑换</p>
                     <div class="flex items-center gap-2 bg-slate-800/80 border border-purple-700/60 rounded-lg px-3 py-1">
                         <span class="text-xs text-purple-200">文化：<b id="faith-culture-value">0</b>🎭</span>
                         <button id="faith-exchange-btn" onclick="exchangeCultureForFaith()" class="px-3 py-1 rounded bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold border border-purple-400 transition disabled:opacity-40 disabled:cursor-not-allowed">100🎭 → 1信仰点</button>
@@ -642,7 +642,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div class="flex items-center justify-between border-b border-gray-700 pb-3 mb-3">
                 <div class="flex items-center gap-2">
                     <span class="text-2xl">🎵</span>
-                    <h2 class="text-xl font-bold text-sky-300">音乐</h2>
+                    <h2 class="text-xl font-bold text-sky-300">哈索尔的音匣</h2>
                 </div>
                 <button onclick="closeMusicPanel()" class="text-gray-400 hover:text-white text-xl leading-none px-1" title="关闭">✕</button>
             </div>
@@ -666,7 +666,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <div class="flex items-center gap-3">
                     <span class="text-3xl">🗂️</span>
                     <div>
-                        <h2 class="text-xl font-bold text-emerald-300">存档管理</h2>
+                        <h2 class="text-xl font-bold text-emerald-300">阿努比斯的卷轴</h2>
                         <p id="save-manager-hint" class="text-xs text-gray-400">选择要保存/读取的槽位</p>
                     </div>
                 </div>
@@ -689,7 +689,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div class="flex items-center gap-3 border-b border-gray-700 pb-3 mb-3 pr-10 shrink-0">
                 <span class="text-3xl">🏗️</span>
                 <div>
-                    <h2 class="text-xl font-bold text-cyan-300">帝国建设</h2>
+                    <h2 class="text-xl font-bold text-cyan-300">普塔的建设统计</h2>
                     <p class="text-xs text-gray-400">区域与人造工程计数 · 人造工程维护费 1💰/回合</p>
                 </div>
             </div>
@@ -707,6 +707,42 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <button id="game-confirm-ok" onclick="closeGameConfirm(true)" class="flex-1 py-2 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-lg transition">确定</button>
                 <button onclick="closeGameConfirm(false)" class="flex-1 py-2 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-lg transition">取消</button>
             </div>
+        </div>
+    </div>
+
+    <div id="horus-insight-modal" class="hidden absolute inset-0 bg-black/85 z-[70] flex items-center justify-center pointer-events-auto backdrop-blur-sm pop-in px-4" onclick="if(event.target===this) closeHorusInsight()">
+        <div class="bg-slate-900 border border-sky-600 rounded-2xl p-5 w-full max-w-md shadow-2xl">
+            <div class="flex items-center justify-between border-b border-gray-700 pb-3 mb-3">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">👁️</span>
+                    <h2 class="text-xl font-bold text-sky-300">荷鲁斯的洞察</h2>
+                </div>
+                <button onclick="closeHorusInsight()" class="text-gray-400 hover:text-white text-xl leading-none px-1" title="关闭">✕</button>
+            </div>
+            <div class="space-y-2">
+                <label class="flex items-center justify-between gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700 cursor-pointer">
+                    <span>
+                        <b class="text-sm text-gray-100">显示地名标签</b>
+                        <span class="block text-xs text-gray-400 mt-0.5">村庄、遗迹与宝藏名称</span>
+                    </span>
+                    <input id="horus-toggle-places" type="checkbox" class="w-4 h-4 accent-sky-500" onchange="setHorusInsightOption('showPlaceNames', this.checked)">
+                </label>
+                <label class="flex items-center justify-between gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700 cursor-pointer">
+                    <span>
+                        <b class="text-sm text-gray-100">显示收益数字</b>
+                        <span class="block text-xs text-gray-400 mt-0.5">地块上的产出数值</span>
+                    </span>
+                    <input id="horus-toggle-yields" type="checkbox" class="w-4 h-4 accent-sky-500" onchange="setHorusInsightOption('showYields', this.checked)">
+                </label>
+                <label class="flex items-center justify-between gap-3 bg-slate-800 rounded-lg p-3 border border-slate-700 cursor-pointer">
+                    <span>
+                        <b class="text-sm text-gray-100">显示顾问提示</b>
+                        <span class="block text-xs text-gray-400 mt-0.5">左上角的可操作建议</span>
+                    </span>
+                    <input id="horus-toggle-advisor" type="checkbox" class="w-4 h-4 accent-sky-500" onchange="setHorusInsightOption('showAdvisor', this.checked)">
+                </label>
+            </div>
+            <button onclick="closeHorusInsight()" class="w-full mt-4 py-2.5 bg-slate-700 hover:bg-slate-600 text-white font-bold rounded-lg">关闭</button>
         </div>
     </div>
 
@@ -756,7 +792,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div class="flex items-center gap-3 border-b border-gray-700 pb-3 mb-3 pr-8">
                 <span class="text-3xl">💎</span>
                 <div class="flex-1">
-                    <h2 class="text-xl font-bold text-emerald-300">帝国宝藏</h2>
+                    <h2 class="text-xl font-bold text-emerald-300">伊西斯的万象园</h2>
                     <p class="text-[11px] text-gray-400 mt-0.5">动物园与植物园两大收藏；藏品按稀有度每回合提供 🎭，黄金时代期间会转化为 💰；托特信仰时改为提供 🔬。派出探险家可持续发现新的动物与植物。</p>
                 </div>
             </div>
@@ -782,7 +818,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <div class="flex items-center gap-3 pr-10">
                     <span class="text-4xl">📖</span>
                     <div>
-                        <h2 class="text-2xl font-bold text-blue-400">托特之书</h2>
+                        <h2 class="text-2xl font-bold text-blue-400">托特的典籍</h2>
                         <p class="text-gray-400 text-sm">世界的运行法则与生存指南</p>
                     </div>
                 </div>
@@ -794,12 +830,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
                         <h3 class="text-yellow-400 font-bold text-lg mb-2">🏆 核心机制</h3>
                         <ul class="list-disc pl-5 space-y-1 text-gray-300">
                             <li><b>胜利条件：</b> 在 <span class="text-yellow-300">50 回合内</span>于沙漠建造 <span class="text-yellow-300">永恒金字塔</span>（默认 10000💰；普塔 9000💰；维拉科查 3000🔨/🔬/🎭/💰）；<span class="text-yellow-300">40 回合内 3 星 / 45 回合内 2 星 / 50 回合内 1 星</span>。或在 <span class="text-yellow-300">50 回合内</span>把 <span class="text-amber-300">契约声望</span>提升到 <span class="text-yellow-300">100 点</span>，达成「声望加冕」<span class="text-yellow-300">（50 回合内 3 星）</span>。</li>
-                            <li><b>可重复游玩性：</b> 通过不断尝试各种神灵搭配，以不同的方式获得胜利。</li>
+                            <li><b>可重复游玩性：</b> 通过不断尝试各种神明搭配，以不同的方式获得胜利。</li>
                             <li><b>改造地形：</b> 可花费资源永久改造部分地形，重塑地球生态圈。</li>
                             <li><b>区域连接：</b> 所有新区域必须与 <span class="text-purple-400">主广场</span> 连接。可以通过隧道、桥梁、运河或已建成的区域进行延伸。区域只可跨一格非交通类人造工程进行建造，不可拆除连接点内的区域（拆除会导致其他区域与主广场断开）。</li>
                             <li><b>人口：</b> 食物足够时每回合结束自动 +1 人口（可连续增长，消耗递增）。每一人口+3🔨+3🔬+3🎭，但-3🌾。食物耗尽会导致人口减少；献祭神时段自动增长暂停（托纳季乌运转期不暂停，人口仍会自然增长）。</li>
                             <li><b>村庄：</b> 长期交换每回合 -30💰 换 20 对应资源，交换期间每回合 +10 友好度；友好度满 100 后交换提升为 20💰 换 30 对应资源，并可花费 200🎭 吸纳村庄（人口 +3）。</li>
-                            <li><b>存档：</b> 左下角 🗂️ 打开存档管理，可保存、读取或删除槽位；每回合结束、建造与关闭页面时会自动存档。</li>
+                            <li><b>存档：</b> 左下角 🗂️ 打开阿努比斯的卷轴，可保存、读取或删除槽位；每回合结束、建造与关闭页面时会自动存档。</li>
                         </ul>
                     </section>
 
@@ -826,7 +862,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                             <li><span class="text-orange-300">🔨 工业：</span> 用于建造区域或人造工程以及升级区域。</li>
                             <li><span class="text-yellow-300">💰 金币：</span> 用于主广场的内政管理进行资源交换，和村庄贸易，在商店购买圣物，是游戏胜利条件的重要资源。</li>
                             <li><span class="text-cyan-300">🔬 科研：</span> 用于升级区域，并为 Lv3 区域提供科研加成（每 100 科研储存 +1 对应产出，<b>无上限</b>）。</li>
-                            <li><span class="text-pink-300">🎭 文化：</span> 用于开启黄金时代、吸纳村庄（200🎭，人口 +3）；也可在神灵面板兑换信仰点（首次 100🎭，之后每次 +50🎭）。</li>
+                            <li><span class="text-pink-300">🎭 文化：</span> 用于开启黄金时代、吸纳村庄（200🎭，人口 +3）；也可在万神殿面板兑换信仰点（首次 100🎭，之后每次 +50🎭）。</li>
                         </ul>
                     </section>
 
@@ -921,7 +957,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </div>
             
                 <div class="mt-6 pt-4 border-t border-gray-700 text-center text-xs text-gray-500">
-                    点击右上角关闭托特之书
+                    点击右上角关闭托特的典籍
                 </div>
             </div>
         </div>
@@ -1594,7 +1630,7 @@ const GODS = {
     },
     'thoth': { 
         name: '智慧之神——托特', 
-        desc: '【全知之书】：Lv3的科研区获得🔬科研储备加成 (每100🔬+1产出)\n【智慧珍藏】：帝国宝藏不再产出🎭，改为产出🔬', 
+        desc: '【全知之书】：Lv3的科研区获得🔬科研储备加成 (每100🔬+1产出)\n【智慧珍藏】：伊西斯的万象园不再产出🎭，改为产出🔬', 
         icon: '📜' 
     },
     'bastet': { 
@@ -3343,6 +3379,8 @@ function createInitialState() {
         },
         drag: { isDragging: false, startX: 0, startY: 0 },
         showYields: true,
+  showPlaceNames: true,
+  showAdvisor: true,
         plazaCount: 0,
         industrialCount: 0,
         goldenAge: { active: false, name: '黄金时代', turnCount: 0, cost: CONFIG.goldenAge.cost, level: 1, popCost: CONFIG.goldenAge.popCost, foodCost: CONFIG.goldenAge.foodCost, cumulativeTurns: 0 },
@@ -4380,7 +4418,7 @@ function grantTreasureCompletionFaith() {
   const reward = CONFIG.zoo.completeFaithReward || 2;
   state.zoo.completeFaithRewarded = true;
   state.faithPoints = (state.faithPoints || 0) + reward;
-  showMsg(`🎉 帝国宝藏全部收集完成：+${reward} 信仰点！`, "success");
+  showMsg(`🎉 伊西斯的万象园全部收集完成：+${reward} 信仰点！`, "success");
   return reward;
 }
 
@@ -4641,7 +4679,7 @@ function processExplorers() {
     }
   }
 
-  // 帝国宝藏全部收集完成：一次性 +2 信仰点
+  // 伊西斯的万象园全部收集完成：一次性 +2 信仰点
   grantTreasureCompletionFaith();
 
   // 没有位置可派的探险家（含完成大洲后回归的、以及容量溢出的空闲探险家）
@@ -5092,6 +5130,10 @@ function updateAdvisorBox() {
   const box = document.getElementById('advisor-box');
   const content = document.getElementById('advisor-content');
   if (!box || !content) return;
+  if (state.showAdvisor === false) {
+    box.classList.add('hidden');
+    return;
+  }
 
   const faith = getFaithSpendInfo();
   const villages = getAbsorbableVillages();
@@ -5117,7 +5159,7 @@ function updateAdvisorBox() {
       parts.push(`文化可换 ${faith.exchangeable} 点（${getCultureExchangeCost()}🎭/点）`);
     }
     if (faith.availableMiracles > 0) parts.push(`神恩可提升 ${faith.availableMiracles} 项`);
-    if (faith.availableGods > 0) parts.push(`${faith.availableGods} 位神灵可选`);
+    if (faith.availableGods > 0) parts.push(`${faith.availableGods} 位神明可选`);
     rows.push({
       icon: '⚡',
       title: faith.points > 0 ? '有可用信仰点' : '文化可兑换信仰点',
@@ -5424,7 +5466,7 @@ const SHOP_TAGS = {
     "color": "#fef08a",
     "bg": "rgba(234,179,8,0.16)",
     "border": "#eab308",
-    "desc": "信仰点、神恩与神灵相关"
+    "desc": "信仰点、神恩与万神殿相关"
   },
   "favor": {
     "label": "声望",
@@ -9904,7 +9946,7 @@ function applySaveData(data) {
     draw();
     if (state.selectedTile) updateSelectionUI(state.selectedTile);
     else resetBuildMenu();
-    ['plaza-modal', 'faith-modal', 'save-modal', 'save-manager-modal', 'settings-modal', 'village-modal', 'zoo-modal', 'expedition-modal', 'engineering-modal', 'victory-screen'].forEach(id => {
+    ['plaza-modal', 'faith-modal', 'save-modal', 'save-manager-modal', 'settings-modal', 'village-modal', 'zoo-modal', 'expedition-modal', 'engineering-modal', 'horus-insight-modal', 'victory-screen'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
     });
@@ -10186,7 +10228,7 @@ function newGame(force = false) {
     isDown = false;
     hasMoved = false;
     lastTouchDist = 0;
-    ['save-modal', 'save-manager-modal', 'settings-modal', 'village-modal', 'zoo-modal', 'expedition-modal', 'engineering-modal', 'victory-screen', 'plaza-modal', 'faith-modal'].forEach(id => {
+    ['save-modal', 'save-manager-modal', 'settings-modal', 'village-modal', 'zoo-modal', 'expedition-modal', 'engineering-modal', 'horus-insight-modal', 'victory-screen', 'plaza-modal', 'faith-modal'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.classList.add('hidden');
     });
@@ -10606,6 +10648,7 @@ function draw() {
     if (shopTile) drawShopMapMarker(ctx, shopTile);
     // 村庄/遗迹/宝藏标签（与商店标签同款式），压在数值条之上
     visible.forEach(t => {
+        if (state.showPlaceNames === false) return;
         if (t.village) drawVillageMapLabel(ctx, t);
         else if (t.isRuin && !t.improvement) drawSiteMapLabel(ctx, t, '遗迹');
         else if (t.isShipwreck && !t.improvement) drawSiteMapLabel(ctx, t, '宝藏');
@@ -11556,7 +11599,21 @@ function drawTileYields(ctx, t, activeGods) {
 
 
 // ==================== src/09-ui-core.js：顶栏、音乐、提示与季节锁定 ====================
-// ==================== src/09-ui-core.js：顶栏、音乐、提示与季节锁定 ====================
+function hasAffordableGoldShopPurchase() {
+    if (typeof isShopCulturePayment === 'function' && isShopCulturePayment()) return false;
+    if (typeof isFidesFavorPayment === 'function' && isFidesFavorPayment()) return false;
+    const stock = (state.shop && state.shop.stock) || [];
+    for (let i = 0; i < stock.length; i++) {
+        const id = stock[i];
+        if (!id) continue;
+        const item = typeof getShopItem === 'function' ? getShopItem(id) : null;
+        if (!item) continue;
+        const price = getShopPrice(item, i);
+        if (price > 0 && (state.resources.gold || 0) >= price) return true;
+    }
+    return false;
+}
+
 function updateUI() { 
     const villageTrade = getVillageTradeIncome();
     ['food','industry','science','gold','culture'].forEach(k => { 
@@ -11617,12 +11674,12 @@ function updateUI() {
     const engBadge = document.getElementById('engineering-count-badge');
     if (engBadge) engBadge.innerText = state.engineeringCount || 0;
     const engBtn = document.getElementById('btn-engineering');
-    if (engBtn) engBtn.title = `帝国建设：人造工程 ${state.engineeringCount || 0} 座 · 维护费 -${state.engineeringMaintenance || 0}💰/回合`;
+    if (engBtn) engBtn.title = `普塔的建设统计：人造工程 ${state.engineeringCount || 0} 座 · 维护费 -${state.engineeringMaintenance || 0}💰/回合`;
     const faithBadge = document.getElementById('faith-count-badge');
     if (faithBadge) faithBadge.innerText = state.faithPoints || 0;
     const faithBtn = document.getElementById('btn-faith');
     if (faithBtn) {
-        faithBtn.title = `神灵：信仰点 ${state.faithPoints || 0} · 每次解锁消耗 ${CONFIG.faith.godCost} 点`;
+        faithBtn.title = `万神殿：信仰点 ${state.faithPoints || 0} · 每次解锁消耗 ${CONFIG.faith.godCost} 点`;
         const canSpendFaith = typeof hasAvailableFaithPoint === 'function' && hasAvailableFaithPoint();
         if (canSpendFaith) faithBtn.classList.add('recommended-btn');
         else faithBtn.classList.remove('recommended-btn');
@@ -11774,6 +11831,9 @@ function updateUI() {
     } else { 
         btn.classList.remove('bg-blue-600'); btn.classList.add('bg-slate-800/90'); 
     }
+
+    const shopBtn = document.getElementById('btn-shop');
+    if (shopBtn) shopBtn.classList.toggle('recommended-btn', hasAffordableGoldShopPurchase());
 }
 
 // 新增：切换季节锁定状态 (达格达)
@@ -11787,6 +11847,44 @@ function toggleSeasonLock() {
     updateUI();
     showMsg(state.seasonLocked ? "季节已锁定" : "季节流转恢复", "success");
     autoSave();
+}
+
+function syncHorusInsightToggles() {
+    const places = document.getElementById('horus-toggle-places');
+    const yields = document.getElementById('horus-toggle-yields');
+    const advisor = document.getElementById('horus-toggle-advisor');
+    if (places) places.checked = state.showPlaceNames !== false;
+    if (yields) yields.checked = state.showYields !== false;
+    if (advisor) advisor.checked = state.showAdvisor !== false;
+}
+
+function openHorusInsight() {
+    const modal = document.getElementById('horus-insight-modal');
+    if (!modal) return;
+    syncHorusInsightToggles();
+    modal.classList.remove('hidden');
+}
+
+function closeHorusInsight() {
+    const modal = document.getElementById('horus-insight-modal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function setHorusInsightOption(key, value) {
+    if (key === 'showPlaceNames') state.showPlaceNames = !!value;
+    else if (key === 'showYields') state.showYields = !!value;
+    else if (key === 'showAdvisor') state.showAdvisor = !!value;
+    else return;
+    if (key === 'showAdvisor') {
+        if (state.showAdvisor && typeof updateAdvisorBox === 'function') updateAdvisorBox();
+        else {
+            const box = document.getElementById('advisor-box');
+            if (box) box.classList.add('hidden');
+        }
+    }
+    syncHorusInsightToggles();
+    updateUI();
+    draw();
 }
 
 function toggleYields() { state.showYields = !state.showYields; updateUI(); draw(); }
@@ -12054,6 +12152,8 @@ function closeGameConfirm(confirmed) {
         cancelCallback();
     }
 }
+
+
 
 
 // ==================== src/10-geometry.js：六边形坐标与工具函数 ====================
