@@ -1337,7 +1337,10 @@ const EMOJI_IMAGES = {
   "🪵": 'assets/emoji/1fab5.png',
   "🦃": 'assets/emoji/1f983.png',
   "🐐": 'assets/emoji/1f410.png',
-  "🐃": 'assets/emoji/1f403.png'
+  "🐃": 'assets/emoji/1f403.png',
+  "🦦": 'assets/emoji/1f9a6.png',
+  "🦫": 'assets/emoji/1f9ab.png',
+  "🦛": 'assets/emoji/1f99b.png'
 };
 
 
@@ -1624,7 +1627,8 @@ const TERRAIN = {
     TAIGA_PIG_FARM: 205,
     MUSK_OX_RANCH: 206,
     TURKEY_RANCH: 207,
-    GOAT_RANCH: 208
+    GOAT_RANCH: 208,
+    SALT_MARSH_RESERVE: 209
 };
 
 const ADJ_INFO = {
@@ -1657,7 +1661,8 @@ const ADJ_INFO = {
     [TERRAIN.TAIGA_PIG_FARM]: '农业区',
     [TERRAIN.MUSK_OX_RANCH]: '农业/市场',
     [TERRAIN.TURKEY_RANCH]: '农业区',
-    [TERRAIN.GOAT_RANCH]: '无'
+    [TERRAIN.GOAT_RANCH]: '无',
+    [TERRAIN.SALT_MARSH_RESERVE]: '科研/娱乐'
 };
 const ALL_DRY_GRASS = [TERRAIN.DRY_GRASS_COLD, TERRAIN.DRY_GRASS_TEMP, TERRAIN.DRY_GRASS_TROP];
 const NATURAL_ADJ_TERRAINS = [TERRAIN.LAKE, TERRAIN.SWAMP, TERRAIN.OASIS, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT];
@@ -1711,7 +1716,7 @@ const TERRAIN_MOD_ACTIONS = [
     'fill_water', 'harvest_lotus', 'plant_lotus', 'plant_mangrove', 'chop_mangrove', 
     'make_desert_set', 'make_coast_poseidon', 'make_ocean_manannan', 'make_mountain_cailleach',
 ];
-const ENGINEERING_ACTIONS = ['make_terrace', 'build_mine', 'make_tunnel', 'make_observatory', 'make_wind', 'dig_canal', 'make_tourist_spot', 'build_solar', 'build_polar_station', 'build_aurora_tower', 'build_reindeer', 'build_peat', 'build_pasture', 'build_lumber', 'build_pig_farm', 'build_musk_ox', 'build_turkey', 'build_goat', 'build_hunting', 'build_orchard', 'build_plantation', 'build_floating_garden', 'build_bog_iron', 'build_coastal_fishery', 'build_floating_resort', 'build_windmill', 'build_racecourse', 'build_safari', 'build_camel', 'build_date_palm', 'build_silt', 'build_pyramid', 'build_ice_sculpture', 'build_paleontology', 'build_quarry', 'build_geopark', 'build_treehouse', 'build_crab', 'build_kiln', 'build_mangrove_res', 'build_geothermal', 'build_hotspring', 'build_thermophile', 'build_cellar', 'build_fungal', 'build_deep_lab', 'build_cloudberry', 'build_peat_reserve', 'build_alpaca', 'build_winery', 'build_salt_pan', 'build_salt_pasture', 'build_reed', 'build_wetland_reserve', 'build_wetland_canal', 'build_apiary', 'build_dye_garden', 'build_firewood', 'build_resin', 'build_blueberry'];
+const ENGINEERING_ACTIONS = ['make_terrace', 'build_mine', 'make_tunnel', 'make_observatory', 'make_wind', 'dig_canal', 'make_tourist_spot', 'build_solar', 'build_polar_station', 'build_aurora_tower', 'build_reindeer', 'build_peat', 'build_pasture', 'build_lumber', 'build_pig_farm', 'build_musk_ox', 'build_turkey', 'build_goat', 'build_salt_reserve', 'build_hunting', 'build_orchard', 'build_plantation', 'build_floating_garden', 'build_bog_iron', 'build_coastal_fishery', 'build_floating_resort', 'build_windmill', 'build_racecourse', 'build_safari', 'build_camel', 'build_date_palm', 'build_silt', 'build_pyramid', 'build_ice_sculpture', 'build_paleontology', 'build_quarry', 'build_geopark', 'build_treehouse', 'build_crab', 'build_kiln', 'build_mangrove_res', 'build_geothermal', 'build_hotspring', 'build_thermophile', 'build_cellar', 'build_fungal', 'build_deep_lab', 'build_cloudberry', 'build_peat_reserve', 'build_alpaca', 'build_winery', 'build_salt_pan', 'build_salt_pasture', 'build_reed', 'build_wetland_reserve', 'build_wetland_canal', 'build_apiary', 'build_dye_garden', 'build_firewood', 'build_resin', 'build_blueberry'];
 
 
 
@@ -1778,7 +1783,7 @@ const GODS = {
         icon: '🛡️',
         effects: {
             yield: (t, y, list) => { 
-                const isRes = ['reserve','lake_reserve','swamp_reserve','oasis_reserve'].includes(t.improvement) || [TERRAIN.MANGROVE_RESERVE, TERRAIN.PEAT_BOG_RESERVE].includes(t.type);
+                const isRes = ['reserve','lake_reserve','swamp_reserve','oasis_reserve'].includes(t.improvement) || [TERRAIN.MANGROVE_RESERVE, TERRAIN.PEAT_BOG_RESERVE, TERRAIN.WETLAND_RESERVE, TERRAIN.SALT_MARSH_RESERVE].includes(t.type);
                 if(isRes) { y.culture+=2; list.push('伊西斯: +2🎭'); }
             }
         }
@@ -2201,6 +2206,7 @@ TERRAIN_INFO[TERRAIN.TAIGA_PIG_FARM] = { name: '林下养猪场', yield: { food:
 TERRAIN_INFO[TERRAIN.MUSK_OX_RANCH] = { name: '麝牛牧场', yield: { food: 1, gold: 1 } };
 TERRAIN_INFO[TERRAIN.TURKEY_RANCH] = { name: '火鸡牧场', yield: { food: 2 } };
 TERRAIN_INFO[TERRAIN.GOAT_RANCH] = { name: '山羊牧场', yield: { food: 2 } };
+TERRAIN_INFO[TERRAIN.SALT_MARSH_RESERVE] = { name: '盐沼保护区', yield: { science: 1, culture: 1 } };
 
 const COLORS = { [TERRAIN.OCEAN]: '#1e3a8a', [TERRAIN.COAST]: '#38bdf8', [TERRAIN.POLAR]: '#f8fafc', [TERRAIN.TUNDRA]: '#94a3b8', [TERRAIN.TAIGA]: '#334155', [TERRAIN.GRASS]: '#4ade80', [TERRAIN.FOREST]: '#166534', [TERRAIN.BRUSH]: '#a3c22a', [TERRAIN.DESERT]: '#fbbf24', [TERRAIN.JUNGLE]: '#064e3b', [TERRAIN.SWAMP]: '#5f6c58', [TERRAIN.MOUNTAIN]: '#64748b', [TERRAIN.VOLCANO]: '#7f1d1d', [TERRAIN.LAKE]: '#3b82f6', [TERRAIN.OASIS]: '#10b981', [TERRAIN.WASTELAND]: '#292524', [TERRAIN.ROCKY]: '#78716c', [TERRAIN.CACTUS_DESERT]: '#d97706', [TERRAIN.DRY_GRASS_COLD]: '#cbe6a5', [TERRAIN.DRY_GRASS_TEMP]: '#d9f99d', [TERRAIN.DRY_GRASS_TROP]: '#fef08a', [TERRAIN.ICE_FLOAT]: '#e0f2fe', [TERRAIN.REEF]: '#0ea5e9', [TERRAIN.TERRACE]: '#84cc16', [TERRAIN.CANAL]: '#0ea5e9', [TERRAIN.WIND_FARM]: '#0284c7', [TERRAIN.MINING_SITE]: '#525252', [TERRAIN.TUNNEL]: '#4b5563', [TERRAIN.OBSERVATORY]: '#e0e7ff', [TERRAIN.TOURIST_SPOT]: '#c084fc', [TERRAIN.SOLAR_FARM]: '#0f172a', [TERRAIN.POLAR_STATION]: '#e2e8f0', [TERRAIN.AURORA_TOWER]: '#818cf8', [TERRAIN.REINDEER_PASTURE]: '#a8a29e', [TERRAIN.PEAT_MINE]: '#57534e', [TERRAIN.PASTURE]: '#86efac', [TERRAIN.LUMBER_MILL]: '#3f6212', [TERRAIN.CAMEL_RANCH]: '#d4b483', [TERRAIN.DATE_PALM]: '#166534', [TERRAIN.SILT_PLANT]: '#78716c', [TERRAIN.HUNTING_CAMP]: '#44403c', [TERRAIN.ORCHARD]: '#65a30d', [TERRAIN.PLANTATION]: '#15803d', [TERRAIN.FLOATING_GARDEN]: '#4ade80', [TERRAIN.BOG_IRON]: '#78350f', [TERRAIN.COASTAL_FISHERY]: '#38bdf8', [TERRAIN.WINDMILL_FIELD]: '#e5e7eb', [TERRAIN.RACECOURSE]: '#a3e635', [TERRAIN.SAFARI_CAMP]: '#84cc16', [TERRAIN.FLOATING_RESORT]: '#22d3ee', [TERRAIN.ETERNA_PYRAMID]: '#fbbf24', [TERRAIN.SKI_RESORT]: '#c084fc', [TERRAIN.ICE_SCULPTURE_PARK]: '#cbd5e1', [TERRAIN.PALEONTOLOGY_DIG]: '#57534e', [TERRAIN.QUARRY]: '#57534e', [TERRAIN.GEOPARK]: '#a1a1aa', [TERRAIN.TREEHOUSE_RESORT]: '#166534', [TERRAIN.MANGROVE]: '#065f46', [TERRAIN.CAVE]: '#1f2937', [TERRAIN.CRAB_FARM]: '#fca5a5', [TERRAIN.MANGROVE_KILN]: '#4b5563', [TERRAIN.MANGROVE_RESERVE]: '#059669', [TERRAIN.GEOTHERMAL_PLANT]: '#ef4444', [TERRAIN.HOT_SPRING_RESORT]: '#f472b6', [TERRAIN.THERMOPHILE_LAB]: '#8b5cf6', [TERRAIN.CELLAR_VAULT]: '#78350f', [TERRAIN.FUNGAL_FARM]: '#a8a29e', [TERRAIN.DEEP_EARTH_LAB]: '#374151', [TERRAIN.PEAT_BOG]: '#5d4037', [TERRAIN.CLOUDBERRY_PLANTATION]: '#be123c', [TERRAIN.PEAT_BOG_RESERVE]: '#8d6e63', [TERRAIN.ALPACA_RANCH]: '#9ca3af', [TERRAIN.WINERY]: '#86198f', [TERRAIN.FERTILE_SOIL]: '#6b4f2f', [TERRAIN.ICE_CAP]: '#dbeafe', [TERRAIN.SALT_MARSH]: '#9aa88b', [TERRAIN.SALT_PAN]: '#f1f5f9', [TERRAIN.SALT_PASTURE]: '#a3b18a', [TERRAIN.REED_BED]: '#4d7c0f', [TERRAIN.WETLAND]: '#3f7f6f', [TERRAIN.WETLAND_RESERVE]: '#2f6f5f', [TERRAIN.SHRUB_TEMP]: '#6b7f3a', [TERRAIN.SHRUB_TROP]: '#9a7b2f', [TERRAIN.APIARY]: '#f59e0b', [TERRAIN.DYE_GARDEN]: '#a855f7', [TERRAIN.FIREWOOD_CAMP]: '#92400e', [TERRAIN.RESIN_CAMP]: '#65a30d', [TERRAIN.WETLAND_CANAL]: '#2f7d6a', border: 'rgba(0,0,0,0.1)', selected: 'rgba(250, 204, 21, 0.5)' };
 // 工业区 Lv1 图标：⚙️ + 额外变体选择符，作为独立 key 映射到橙色齿轮；设置按钮仍用普通灰色 ⚙️
@@ -2210,6 +2216,10 @@ ICONS.pig_farm = '🐗';
 ICONS.musk_ox = '🐂';
 ICONS.turkey = '🦃';
 ICONS.goat = '🐐';
+ICONS.salt_marsh_reserve = '🦩';
+ICONS.lake_res_temperate = '🦦';
+ICONS.lake_res_cold = '🦫';
+ICONS.lake_res_tropical = '🦛';
 
 COLORS[TERRAIN.FLOWER_MEADOW] = '#fce7f3';
 COLORS[TERRAIN.SHRUB_COLD] = '#5c6b78';
@@ -2219,6 +2229,7 @@ COLORS[TERRAIN.TAIGA_PIG_FARM] = '#5b6e2e';
 COLORS[TERRAIN.MUSK_OX_RANCH] = '#c9b8a8';
 COLORS[TERRAIN.TURKEY_RANCH] = '#b45309';
 COLORS[TERRAIN.GOAT_RANCH] = '#a3a3a3';
+COLORS[TERRAIN.SALT_MARSH_RESERVE] = '#7f927e';
 ICONS.flower = '🌺';
 
 const SHRUB_TEMP_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="8" cy="14" r="4.5" fill="#4d7c0f"/><circle cx="13" cy="11" r="4" fill="#65a30d"/><circle cx="16.5" cy="15" r="3.5" fill="#3f6212"/><rect x="11.5" y="16" width="1.5" height="4" rx=".7" fill="#78350f"/></svg>';
@@ -2247,7 +2258,7 @@ const BUILDINGS = {
     'sea_bridge': { name: '跨海大桥', cost: 30, icons: ['🌉'], type: 'engineering', baseYield: {}, reqTerrain: [TERRAIN.OCEAN, TERRAIN.COAST], desc: `【跨海大桥】\n花费: 30🔨\n效果:\n为区域提供毗邻收益\n连接陆地与岛屿` },
     'bridge': { name: '跨湖大桥', cost: 30, icons: ['🌉', '🌉', '🌉'], type: 'engineering', baseYield: {}, reqTerrain: [TERRAIN.LAKE], desc: `【跨湖大桥】\n花费: 30🔨\n效果:\n为区域提供毗邻收益` },
     'fishery': { name: '捕鱼场', cost: 30, icons: ['🐟'], type: 'engineering', baseYield: { food: 1, gold: 1 }, reqTerrain: [TERRAIN.LAKE], desc: `【捕鱼场】\n花费: 30🔨\n基础: 1🌾 1💰\n加成: 为农业区，市场区提供毗邻收益` },
-    'lake_reserve': { name: '湖泊保护区', cost: 30, icons: ['🦆'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.LAKE], desc: `【湖泊保护区】\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
+    'lake_reserve': { name: '湖泊保护区', cost: 30, icons: ['🦦'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.LAKE], desc: `【湖泊保护区】\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
     'swamp_reserve': { name: '沼泽保护区', cost: 30, icons: ['🐸'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.SWAMP], desc: `【沼泽保护区】\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
     'oasis_reserve': { name: '绿洲保护区', cost: 30, icons: ['🌴'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.OASIS], desc: `【绿洲保护区】\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
     'oasis_cistern': { name: '绿洲蓄水池', cost: 30, icons: ['🏺'], type: 'engineering', baseYield: { food: 2 }, reqTerrain: [TERRAIN.OASIS], desc: `【绿洲蓄水池】\n花费: 30🔨\n基础: 2🌾\n加成: 为农业区提供毗邻收益` }
@@ -2341,6 +2352,7 @@ const ACTIONS = {
     'build_winery': { name: '酿酒厂', icon: ICONS.act_winery, tooltip: '<b>酿酒厂</b><br>消耗: 30🔨<br>基础: 2🎭 2💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.DRY_GRASS_TEMP], toTerrain: TERRAIN.WINERY }, 
     'build_salt_pan': { name: '盐田', icon: SALT_PAN_ICON_SVG, tooltip: '<b>盐田</b><br>消耗: 30🔨<br>基础: 2💰<br>加成: 为市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PAN },
     'build_salt_pasture': { name: '盐沼牧场', icon: ICONS.saltpasture, tooltip: '<b>盐沼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PASTURE },
+'build_salt_reserve': { name: '盐沼保护区', icon: ICONS.salt_marsh_reserve, tooltip: '<b>盐沼保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_MARSH_RESERVE },
     'build_wetland_canal': { name: '水牛牧场', icon: ICONS.wetland_canal, tooltip: '<b>水牛牧场</b><br>消耗: 30🔨<br>基础: 2🌾<br>加成: 为农业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.WETLAND], toTerrain: TERRAIN.WETLAND_CANAL },
     'build_reed': { name: '芦苇场', icon: ICONS.reedbed, tooltip: '<b>芦苇场</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH, TERRAIN.WETLAND], toTerrain: TERRAIN.REED_BED },
     'build_wetland_reserve': { name: '湿地保护区', icon: ICONS.wetland_reserve, tooltip: '<b>湿地保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.WETLAND], toTerrain: TERRAIN.WETLAND_RESERVE },
@@ -10984,6 +10996,7 @@ const TERRAIN_ICONS = {    [TERRAIN.FOREST]: ICONS.broadleaf,
     [TERRAIN.MUSK_OX_RANCH]: ICONS.musk_ox,
     [TERRAIN.TURKEY_RANCH]: ICONS.turkey,
     [TERRAIN.GOAT_RANCH]: ICONS.goat,
+    [TERRAIN.SALT_MARSH_RESERVE]: ICONS.salt_marsh_reserve,
     [TERRAIN.CAMEL_RANCH]: ICONS.camel,
     [TERRAIN.DATE_PALM]: ICONS.date,
     [TERRAIN.SILT_PLANT]: ICONS.silt,
@@ -11322,6 +11335,13 @@ function drawResinIcon(ctx, x, y, size) {
     ctx.restore();
 }
 
+function getLakeReserveIcon(t) {
+    const lat = (t.r - CONFIG.map.offsetY) / CONFIG.map.height;
+    if (lat < 0.27 || lat >= 0.86) return ICONS.lake_res_cold;
+    if (lat >= 0.44 && lat < 0.72) return ICONS.lake_res_tropical;
+    return ICONS.lake_res_temperate;
+}
+
 function drawHex(ctx, q, r, t, activeGods = null, phase = 'all') {
     const p = hexToPixel(q, r); const size = HEX_SIZE * state.camera.zoom;
     const villageSpec = t.village ? getVillageSpecialty(t.village) : null;
@@ -11399,7 +11419,7 @@ function drawHex(ctx, q, r, t, activeGods = null, phase = 'all') {
         // 湖泊上的捕鱼场/湖泊保护区没有登记在 BUILDINGS 图标表里，单独兜底
         if (!icon && t.type === TERRAIN.LAKE) {
             if (t.improvement === 'fishery') icon = ICONS.fishery;
-            else if (t.improvement === 'lake_reserve') icon = ICONS.lake_res;
+            else if (t.improvement === 'lake_reserve') icon = getLakeReserveIcon(t);
         }
     }
     
@@ -12901,6 +12921,7 @@ function performAction(key) {
     else if (key === 'build_musk_ox') { t.type = TERRAIN.MUSK_OX_RANCH; }
     else if (key === 'build_turkey') { t.type = TERRAIN.TURKEY_RANCH; }
     else if (key === 'build_goat') { t.type = TERRAIN.GOAT_RANCH; }
+    else if (key === 'build_salt_reserve') { t.type = TERRAIN.SALT_MARSH_RESERVE; }
     else if (key === 'build_camel') { t.type = TERRAIN.CAMEL_RANCH; }
     else if (key === 'build_date_palm') { t.type = TERRAIN.DATE_PALM; }
     else if (key === 'build_silt') { t.type = TERRAIN.SILT_PLANT; }
@@ -12973,7 +12994,7 @@ const MARKET_ADJACENT_TERRAINS = new Set([TERRAIN.REINDEER_PASTURE, TERRAIN.PAST
 const CAMPUS_ADJACENT_TERRAINS = new Set([TERRAIN.POLAR_STATION, TERRAIN.AURORA_TOWER, TERRAIN.OBSERVATORY, TERRAIN.PALEONTOLOGY_DIG, TERRAIN.GEOPARK, TERRAIN.THERMOPHILE_LAB, TERRAIN.DEEP_EARTH_LAB, TERRAIN.MANGROVE]);
 const ENTERTAINMENT_ADJACENT_TERRAINS = new Set([TERRAIN.AURORA_TOWER, TERRAIN.TOURIST_SPOT, TERRAIN.RACECOURSE, TERRAIN.SAFARI_CAMP, TERRAIN.FLOATING_RESORT, TERRAIN.SKI_RESORT, TERRAIN.ICE_SCULPTURE_PARK, TERRAIN.GEOPARK, TERRAIN.TREEHOUSE_RESORT, TERRAIN.HOT_SPRING_RESORT, TERRAIN.WINERY]);
 const RESERVE_IMPROVEMENTS = new Set(['swamp_reserve', 'lake_reserve', 'oasis_reserve']);
-const RESERVE_TERRAINS = new Set([TERRAIN.MANGROVE_RESERVE, TERRAIN.PEAT_BOG_RESERVE, TERRAIN.WETLAND_RESERVE]);
+const RESERVE_TERRAINS = new Set([TERRAIN.MANGROVE_RESERVE, TERRAIN.PEAT_BOG_RESERVE, TERRAIN.WETLAND_RESERVE, TERRAIN.SALT_MARSH_RESERVE]);
 // 区域主类型（荷鲁斯的任意毗邻区域加成 / 同类区域判定共用）
 const MAIN_DISTRICTS = ['farm', 'mine', 'market', 'campus', 'entertainment_complex'];
 function getHarborLikeBonus(district, n, gods) {
@@ -17614,6 +17635,7 @@ const ENGINEERING_TERRAIN_ICONS = {
     [TERRAIN.MUSK_OX_RANCH]: ICONS.musk_ox,
     [TERRAIN.TURKEY_RANCH]: ICONS.turkey,
     [TERRAIN.GOAT_RANCH]: ICONS.goat,
+    [TERRAIN.SALT_MARSH_RESERVE]: ICONS.salt_marsh_reserve,
     [TERRAIN.CAMEL_RANCH]: ICONS.camel,
     [TERRAIN.DATE_PALM]: ICONS.date,
     [TERRAIN.SILT_PLANT]: ICONS.silt,
