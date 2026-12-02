@@ -12841,7 +12841,7 @@ function performAction(key) {
     if (key === 'make_tunnel' || key === 'dig_canal') { if (!checkTransportConnectivity(t)) { return showMsg("需与区域或交通工程毗邻", "err"); } }
     if (key === 'dig_lake') { const nbs = getNeighbors(t.q, t.r); if (nbs.some(n => n.type === TERRAIN.OCEAN || n.type === TERRAIN.COAST)) { return showMsg("不可在沿海旁开凿湖泊", "err"); } }
     if (key === 'plant_mangrove') { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (lat <= 0.44 || lat >= 0.72) { return showMsg("只能在热带种植红树林", "err"); } const nbs = getNeighbors(t.q, t.r); if (!nbs.some(n => n.type === TERRAIN.COAST)) { return showMsg("需毗邻沿海", "err"); } }
-    if (key === 'make_terrace') { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (lat < 0.27 || lat >= 0.86) { return showMsg("寒带无法修筑梯田", "err"); } if (t.type === TERRAIN.MOUNTAIN && ((lat >= 0.27 && lat < 0.44) || (lat >= 0.72 && lat < 0.86))) { return showMsg("温带山脉无法修筑梯田", "err"); } }
+    if (key === 'make_terrace') { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (lat < 0.27 || lat >= 0.86) { return showMsg("寒带无法修筑梯田", "err"); } if ((t.type === TERRAIN.MOUNTAIN || t.type === TERRAIN.ROCKY) && ((lat >= 0.27 && lat < 0.44) || (lat >= 0.72 && lat < 0.86))) { return showMsg(t.type === TERRAIN.ROCKY ? "温带岩地无法修筑梯田" : "温带山脉无法修筑梯田", "err"); } }
     if (key === 'make_tourist_spot') { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (!(lat < 0.27 || lat >= 0.86)) return showMsg("滑雪场只能建在寒带山脉", "err"); }
     if (['build_mine', 'make_tunnel', 'make_tourist_spot'].includes(key) && t.type === TERRAIN.MOUNTAIN) { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (lat < 0.1 || lat > 0.9) { return showMsg("极地山脉只能建造天文台", "err"); } }
     if (key === 'build_goat') { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (t.type !== TERRAIN.MOUNTAIN || lat < 0.27 || lat >= 0.86 || (lat >= 0.44 && lat < 0.72)) { return showMsg("山羊牧场只能建在温带山脉", "err"); } }
@@ -14086,7 +14086,7 @@ function updateSelectionUI(t) {
         }
         if (k === 'make_terrace') {
             if (zone === 'cold') continue;
-            if (t.type === TERRAIN.MOUNTAIN && zone === 'temperate') continue;
+            if ((t.type === TERRAIN.MOUNTAIN || t.type === TERRAIN.ROCKY) && zone === 'temperate') continue;
         }
         
         let isValid = false; let canAfford = true; let costText = ''; let tooltipText = ''; let iconChar = ''; let nameText = ''; let targetList = null;
