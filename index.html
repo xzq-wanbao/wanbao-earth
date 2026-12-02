@@ -2349,7 +2349,7 @@ const ACTIONS = {
     'build_deep_lab': { name: '深地实验', icon: ICONS.act_deep_lab, tooltip: '<b>深地实验室</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.CAVE], toTerrain: TERRAIN.DEEP_EARTH_LAB },
     'build_cloudberry': { name: '云莓种植园', icon: ICONS.act_cloudberry, tooltip: '<b>云莓种植园</b><br>消耗: 30🔨<br>基础: 2💰<br>加成: 为市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.PEAT_BOG], toTerrain: TERRAIN.CLOUDBERRY_PLANTATION },
     'build_peat_reserve': { name: '泥炭保护', icon: ICONS.act_peat_reserve, tooltip: '<b>泥炭沼泽保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.PEAT_BOG], toTerrain: TERRAIN.PEAT_BOG_RESERVE },
-    'build_alpaca': { name: '羊驼牧场', icon: ICONS.act_alpaca, tooltip: '<b>羊驼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.ROCKY], toTerrain: TERRAIN.ALPACA_RANCH },
+    'build_alpaca': { name: '羊驼牧场', icon: ICONS.act_alpaca, tooltip: '<b>羊驼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.ROCKY, TERRAIN.MOUNTAIN], toTerrain: TERRAIN.ALPACA_RANCH },
     'build_winery': { name: '酿酒厂', icon: ICONS.act_winery, tooltip: '<b>酿酒厂</b><br>消耗: 30🔨<br>基础: 2🎭 2💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.DRY_GRASS_TEMP], toTerrain: TERRAIN.WINERY }, 
     'build_salt_pan': { name: '盐田', icon: SALT_PAN_ICON_SVG, tooltip: '<b>盐田</b><br>消耗: 30🔨<br>基础: 2💰<br>加成: 为市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PAN },
     'build_salt_pasture': { name: '盐沼牧场', icon: ICONS.saltpasture, tooltip: '<b>盐沼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PASTURE },
@@ -12823,7 +12823,7 @@ function performAction(key) {
     if (key === 'make_terrace') { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (lat < 0.27 || lat >= 0.86) { return showMsg("寒带无法修筑梯田", "err"); } if (t.type === TERRAIN.MOUNTAIN && ((lat >= 0.27 && lat < 0.44) || (lat >= 0.72 && lat < 0.86))) { return showMsg("温带山脉无法修筑梯田", "err"); } }
     if (key === 'build_goat') { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (t.type !== TERRAIN.MOUNTAIN || lat < 0.27 || lat >= 0.86 || (lat >= 0.44 && lat < 0.72)) { return showMsg("山羊牧场只能建在温带山脉", "err"); } }
     if (['build_mine', 'make_tunnel', 'make_tourist_spot'].includes(key) && t.type === TERRAIN.MOUNTAIN) { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (lat < 0.1 || lat > 0.9) { return showMsg("极地山脉只能建造天文台", "err"); } }
-    if (key === 'build_alpaca') { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (lat >= 0.44 && lat < 0.72) { return showMsg("羊驼只能生活在温带或寒带", "err"); } }
+    if (key === 'build_alpaca') { const r = t.r; const mapH = 50; const offset = 25; const lat = (r + offset) / mapH; if (lat >= 0.44 && lat < 0.72) { return showMsg("羊驼只能生活在温带或寒带", "err"); } if (lat < 0.1 || lat > 0.9) { return showMsg("极地无法饲养羊驼", "err"); } if (t.type === TERRAIN.MOUNTAIN && !(lat < 0.27 || lat >= 0.86)) { return showMsg("羊驼牧场只能建在寒带山脉", "err"); } }
     if (!act.reqTerrain.includes(t.type)) return showMsg("地形不符", "err");
     if (t.improvement) return showMsg("此处已有建筑 (需先拆除)", "err");
     
@@ -14051,6 +14051,7 @@ function updateSelectionUI(t) {
         if (k === 'build_alpaca') {
             if (zone === 'tropical') continue;
             if (lat < 0.1 || lat > 0.9) continue;
+            if (t.type === TERRAIN.MOUNTAIN && zone !== 'cold') continue;
         }
         if (t.type === TERRAIN.MOUNTAIN && (lat < 0.1 || lat > 0.9)) {
             if (k !== 'make_observatory') continue;
