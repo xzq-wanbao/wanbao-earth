@@ -11680,7 +11680,8 @@ function updateUI() {
     const faithBtn = document.getElementById('btn-faith');
     if (faithBtn) {
         faithBtn.title = `万神殿：信仰点 ${state.faithPoints || 0} · 每次解锁消耗 ${CONFIG.faith.godCost} 点`;
-        const canSpendFaith = typeof hasAvailableFaithPoint === 'function' && hasAvailableFaithPoint();
+        const canSpendFaith = (state.faithPoints || 0) > 0
+            && typeof hasAvailableFaithPoint === 'function' && hasAvailableFaithPoint();
         if (canSpendFaith) faithBtn.classList.add('recommended-btn');
         else faithBtn.classList.remove('recommended-btn');
     }
