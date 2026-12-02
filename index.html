@@ -2204,7 +2204,7 @@ const RESIN_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-h
 const HARVEST_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M3 5c8 0 14 4 15 11-2.2-.2-4-1.4-5-3.2-1.8 2.2-4.6 3.2-8 2.4 2-1 3.8-2.3 5-4.2-2-.2-3.8-1.2-5-3 2.2 0 4.2.6 5.8 1.7C10 6.5 6.8 5.5 3 5z" fill="#cbd5e1"/><path d="M17.5 15.5l2.2 5.2-2.5 1-2.2-5.2z" fill="#78350f"/></svg>';
 
 const SALT_PAN_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M2.5 15.5 12 5.5l9.5 10L12 20.5Z" fill="#bfdbfe"/><path d="M6.5 14.2 12 8.5l5.5 5.7L12 17.5Z" fill="#f8fafc"/><path d="M10.8 11.2 12 10l1.2 1.2-1.2 1.2Z" fill="#93c5fd"/><path d="M12 2.8 13.4 4.2 12 5.6 10.6 4.2Z" fill="#e0f2fe"/></svg>';
-const SALT_PASTURE_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><ellipse cx="9.5" cy="14" rx="6" ry="4.4" fill="#f8fafc"/><circle cx="16.6" cy="12" r="3" fill="#78350f"/><path d="M14.8 9.4c-1.6-2.2-.2-4.4 2-4.2 1.8.2 2.9 2.1 2.1 3.7-.5 1-1.6 1.4-2.6 1.1" fill="#d97706"/><circle cx="17.6" cy="11.7" r=".65" fill="#fff"/><rect x="5.5" y="17" width="1.5" height="4" rx=".6" fill="#78350f"/><rect x="8.2" y="17" width="1.5" height="4" rx=".6" fill="#78350f"/><rect x="11" y="17" width="1.5" height="4" rx=".6" fill="#78350f"/><rect x="13.7" y="17" width="1.5" height="4" rx=".6" fill="#78350f"/></svg>';
+
 const SEASONS = [
     { name: '春', icon: '🌸', desc: '<b>春季</b><br>寒带: 科研区+1🔬, 娱乐区+1🎭<br>温带: 农业区+1🌾, 娱乐区+1🎭<br>热带: 农业区+1🌾, 科研区+1🔬' },
     { name: '夏', icon: '☀️', desc: '<b>夏季</b><br>寒带: 农业区+1🌾, 工业区+1🔨<br>温带: 工业区+1🔨<br>热带: 工业区+1🔨' },
@@ -2312,7 +2312,7 @@ const ACTIONS = {
     'build_alpaca': { name: '羊驼牧场', icon: ICONS.act_alpaca, tooltip: '<b>羊驼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.ROCKY], toTerrain: TERRAIN.ALPACA_RANCH },
     'build_winery': { name: '酿酒厂', icon: ICONS.act_winery, tooltip: '<b>酿酒厂</b><br>消耗: 30🔨<br>基础: 2🎭 2💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.DRY_GRASS_TEMP], toTerrain: TERRAIN.WINERY }, 
     'build_salt_pan': { name: '盐田', icon: SALT_PAN_ICON_SVG, tooltip: '<b>盐田</b><br>消耗: 30🔨<br>基础: 2💰<br>加成: 为市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PAN },
-    'build_salt_pasture': { name: '盐沼牧场', icon: SALT_PASTURE_ICON_SVG, tooltip: '<b>盐沼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PASTURE },
+    'build_salt_pasture': { name: '盐沼牧场', icon: ICONS.saltpasture, tooltip: '<b>盐沼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PASTURE },
     'build_wetland_canal': { name: '湿地水渠', icon: ICONS.wetland_canal, tooltip: '<b>湿地水渠</b><br>消耗: 30🔨<br>基础: 2🌾<br>加成: 为农业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.WETLAND], toTerrain: TERRAIN.WETLAND_CANAL },
     'build_reed': { name: '芦苇场', icon: ICONS.reedbed, tooltip: '<b>芦苇场</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH, TERRAIN.WETLAND], toTerrain: TERRAIN.REED_BED },
     'build_wetland_reserve': { name: '湿地保护区', icon: ICONS.wetland_reserve, tooltip: '<b>湿地保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.WETLAND], toTerrain: TERRAIN.WETLAND_RESERVE },
@@ -11195,35 +11195,6 @@ function drawSaltPanIcon(ctx, x, y, size) {
     ctx.restore();
 }
 
-function drawSaltPastureIcon(ctx, x, y, size) {
-    ctx.save();
-    const s = size * 0.32;
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.ellipse(x - s * 0.2, y + s * 0.1, s * 0.85, s * 0.6, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#78350f';
-    ctx.beginPath();
-    ctx.arc(x + s * 0.65, y - s * 0.05, s * 0.4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#d97706';
-    ctx.beginPath();
-    ctx.arc(x + s * 0.2, y - s * 0.5, s * 0.32, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.beginPath();
-    ctx.arc(x + s * 0.95, y - s * 0.48, s * 0.28, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(x + s * 0.78, y - s * 0.12, s * 0.08, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#78350f';
-    [-0.55, -0.2, 0.15, 0.5].forEach(off => {
-        ctx.fillRect(x + s * off - s * 0.08, y + s * 0.55, s * 0.16, s * 0.55);
-    });
-    ctx.restore();
-}
-
 function drawSaltMarshIcon(ctx, x, y, size) {
     ctx.save();
     const s = size * 0.32;
@@ -11440,9 +11411,6 @@ if (t.type === TERRAIN.LAKE && t.hasLotus && !t.improvement) {
         icon = null;
     } else if (t.type === TERRAIN.SALT_PAN) {
         drawSaltPanIcon(ctx, p.x, p.y, size);
-        icon = null;
-    } else if (t.type === TERRAIN.SALT_PASTURE) {
-        drawSaltPastureIcon(ctx, p.x, p.y, size);
         icon = null;
     } else if (t.type === TERRAIN.WETLAND) {
         if (!drawEmojiIcon(ctx, '🦢', p.x, p.y, size * 0.7)) {
