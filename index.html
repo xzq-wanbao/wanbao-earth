@@ -1618,7 +1618,8 @@ const TERRAIN = {
     SHRUB_COLD: 202,
     BLUEBERRY_PLANTATION: 203,
     HOT_SPRING: 204,
-    TAIGA_PIG_FARM: 205
+    TAIGA_PIG_FARM: 205,
+    MUSK_OX_RANCH: 206
 };
 
 const ADJ_INFO = {
@@ -1648,7 +1649,8 @@ const ADJ_INFO = {
     [TERRAIN.WETLAND_CANAL]: '农业区',
     [TERRAIN.APIARY]: '农业/市场', [TERRAIN.DYE_GARDEN]: '市场区',
     [TERRAIN.FIREWOOD_CAMP]: '工业区', [TERRAIN.RESIN_CAMP]: '工业/市场',
-    [TERRAIN.TAIGA_PIG_FARM]: '农业区'
+    [TERRAIN.TAIGA_PIG_FARM]: '农业区',
+    [TERRAIN.MUSK_OX_RANCH]: '农业/市场'
 };
 const ALL_DRY_GRASS = [TERRAIN.DRY_GRASS_COLD, TERRAIN.DRY_GRASS_TEMP, TERRAIN.DRY_GRASS_TROP];
 const NATURAL_ADJ_TERRAINS = [TERRAIN.LAKE, TERRAIN.SWAMP, TERRAIN.OASIS, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT];
@@ -1702,7 +1704,7 @@ const TERRAIN_MOD_ACTIONS = [
     'fill_water', 'harvest_lotus', 'plant_lotus', 'plant_mangrove', 'chop_mangrove', 
     'make_desert_set', 'make_coast_poseidon', 'make_ocean_manannan', 'make_mountain_cailleach',
 ];
-const ENGINEERING_ACTIONS = ['make_terrace', 'build_mine', 'make_tunnel', 'make_observatory', 'make_wind', 'dig_canal', 'make_tourist_spot', 'build_solar', 'build_polar_station', 'build_aurora_tower', 'build_reindeer', 'build_peat', 'build_pasture', 'build_lumber', 'build_pig_farm', 'build_hunting', 'build_orchard', 'build_plantation', 'build_floating_garden', 'build_bog_iron', 'build_coastal_fishery', 'build_floating_resort', 'build_windmill', 'build_racecourse', 'build_safari', 'build_camel', 'build_date_palm', 'build_silt', 'build_pyramid', 'build_ice_sculpture', 'build_paleontology', 'build_quarry', 'build_geopark', 'build_treehouse', 'build_crab', 'build_kiln', 'build_mangrove_res', 'build_geothermal', 'build_hotspring', 'build_thermophile', 'build_cellar', 'build_fungal', 'build_deep_lab', 'build_cloudberry', 'build_peat_reserve', 'build_alpaca', 'build_winery', 'build_salt_pan', 'build_salt_pasture', 'build_reed', 'build_wetland_reserve', 'build_wetland_canal', 'build_apiary', 'build_dye_garden', 'build_firewood', 'build_resin', 'build_blueberry'];
+const ENGINEERING_ACTIONS = ['make_terrace', 'build_mine', 'make_tunnel', 'make_observatory', 'make_wind', 'dig_canal', 'make_tourist_spot', 'build_solar', 'build_polar_station', 'build_aurora_tower', 'build_reindeer', 'build_peat', 'build_pasture', 'build_lumber', 'build_pig_farm', 'build_musk_ox', 'build_hunting', 'build_orchard', 'build_plantation', 'build_floating_garden', 'build_bog_iron', 'build_coastal_fishery', 'build_floating_resort', 'build_windmill', 'build_racecourse', 'build_safari', 'build_camel', 'build_date_palm', 'build_silt', 'build_pyramid', 'build_ice_sculpture', 'build_paleontology', 'build_quarry', 'build_geopark', 'build_treehouse', 'build_crab', 'build_kiln', 'build_mangrove_res', 'build_geothermal', 'build_hotspring', 'build_thermophile', 'build_cellar', 'build_fungal', 'build_deep_lab', 'build_cloudberry', 'build_peat_reserve', 'build_alpaca', 'build_winery', 'build_salt_pan', 'build_salt_pasture', 'build_reed', 'build_wetland_reserve', 'build_wetland_canal', 'build_apiary', 'build_dye_garden', 'build_firewood', 'build_resin', 'build_blueberry'];
 
 
 
@@ -2189,18 +2191,21 @@ TERRAIN_INFO[TERRAIN.SHRUB_COLD] = { name: '灌木丛 (寒带)', yield: {} };
 TERRAIN_INFO[TERRAIN.BLUEBERRY_PLANTATION] = { name: '蓝莓种植园', yield: { gold: 2 } };
 TERRAIN_INFO[TERRAIN.HOT_SPRING] = { name: '地热温泉 (寒带)', yield: {} };
 TERRAIN_INFO[TERRAIN.TAIGA_PIG_FARM] = { name: '林下养猪场', yield: { food: 2 } };
+TERRAIN_INFO[TERRAIN.MUSK_OX_RANCH] = { name: '麝牛牧场', yield: { food: 1, gold: 1 } };
 
 const COLORS = { [TERRAIN.OCEAN]: '#1e3a8a', [TERRAIN.COAST]: '#38bdf8', [TERRAIN.POLAR]: '#f8fafc', [TERRAIN.TUNDRA]: '#94a3b8', [TERRAIN.TAIGA]: '#334155', [TERRAIN.GRASS]: '#4ade80', [TERRAIN.FOREST]: '#166534', [TERRAIN.BRUSH]: '#a3c22a', [TERRAIN.DESERT]: '#fbbf24', [TERRAIN.JUNGLE]: '#064e3b', [TERRAIN.SWAMP]: '#5f6c58', [TERRAIN.MOUNTAIN]: '#64748b', [TERRAIN.VOLCANO]: '#7f1d1d', [TERRAIN.LAKE]: '#3b82f6', [TERRAIN.OASIS]: '#10b981', [TERRAIN.WASTELAND]: '#292524', [TERRAIN.ROCKY]: '#78716c', [TERRAIN.CACTUS_DESERT]: '#d97706', [TERRAIN.DRY_GRASS_COLD]: '#cbe6a5', [TERRAIN.DRY_GRASS_TEMP]: '#d9f99d', [TERRAIN.DRY_GRASS_TROP]: '#fef08a', [TERRAIN.ICE_FLOAT]: '#e0f2fe', [TERRAIN.REEF]: '#0ea5e9', [TERRAIN.TERRACE]: '#84cc16', [TERRAIN.CANAL]: '#0ea5e9', [TERRAIN.WIND_FARM]: '#0284c7', [TERRAIN.MINING_SITE]: '#525252', [TERRAIN.TUNNEL]: '#4b5563', [TERRAIN.OBSERVATORY]: '#e0e7ff', [TERRAIN.TOURIST_SPOT]: '#c084fc', [TERRAIN.SOLAR_FARM]: '#0f172a', [TERRAIN.POLAR_STATION]: '#e2e8f0', [TERRAIN.AURORA_TOWER]: '#818cf8', [TERRAIN.REINDEER_PASTURE]: '#a8a29e', [TERRAIN.PEAT_MINE]: '#57534e', [TERRAIN.PASTURE]: '#86efac', [TERRAIN.LUMBER_MILL]: '#3f6212', [TERRAIN.CAMEL_RANCH]: '#d4b483', [TERRAIN.DATE_PALM]: '#166534', [TERRAIN.SILT_PLANT]: '#78716c', [TERRAIN.HUNTING_CAMP]: '#44403c', [TERRAIN.ORCHARD]: '#65a30d', [TERRAIN.PLANTATION]: '#15803d', [TERRAIN.FLOATING_GARDEN]: '#4ade80', [TERRAIN.BOG_IRON]: '#78350f', [TERRAIN.COASTAL_FISHERY]: '#38bdf8', [TERRAIN.WINDMILL_FIELD]: '#e5e7eb', [TERRAIN.RACECOURSE]: '#a3e635', [TERRAIN.SAFARI_CAMP]: '#84cc16', [TERRAIN.FLOATING_RESORT]: '#22d3ee', [TERRAIN.ETERNA_PYRAMID]: '#fbbf24', [TERRAIN.SKI_RESORT]: '#c084fc', [TERRAIN.ICE_SCULPTURE_PARK]: '#cbd5e1', [TERRAIN.PALEONTOLOGY_DIG]: '#57534e', [TERRAIN.QUARRY]: '#57534e', [TERRAIN.GEOPARK]: '#a1a1aa', [TERRAIN.TREEHOUSE_RESORT]: '#166534', [TERRAIN.MANGROVE]: '#065f46', [TERRAIN.CAVE]: '#1f2937', [TERRAIN.CRAB_FARM]: '#fca5a5', [TERRAIN.MANGROVE_KILN]: '#4b5563', [TERRAIN.MANGROVE_RESERVE]: '#059669', [TERRAIN.GEOTHERMAL_PLANT]: '#ef4444', [TERRAIN.HOT_SPRING_RESORT]: '#f472b6', [TERRAIN.THERMOPHILE_LAB]: '#8b5cf6', [TERRAIN.CELLAR_VAULT]: '#78350f', [TERRAIN.FUNGAL_FARM]: '#a8a29e', [TERRAIN.DEEP_EARTH_LAB]: '#374151', [TERRAIN.PEAT_BOG]: '#5d4037', [TERRAIN.CLOUDBERRY_PLANTATION]: '#be123c', [TERRAIN.PEAT_BOG_RESERVE]: '#8d6e63', [TERRAIN.ALPACA_RANCH]: '#9ca3af', [TERRAIN.WINERY]: '#86198f', [TERRAIN.FERTILE_SOIL]: '#6b4f2f', [TERRAIN.ICE_CAP]: '#dbeafe', [TERRAIN.SALT_MARSH]: '#9aa88b', [TERRAIN.SALT_PAN]: '#f1f5f9', [TERRAIN.SALT_PASTURE]: '#a3b18a', [TERRAIN.REED_BED]: '#4d7c0f', [TERRAIN.WETLAND]: '#3f7f6f', [TERRAIN.WETLAND_RESERVE]: '#2f6f5f', [TERRAIN.SHRUB_TEMP]: '#6b7f3a', [TERRAIN.SHRUB_TROP]: '#9a7b2f', [TERRAIN.APIARY]: '#f59e0b', [TERRAIN.DYE_GARDEN]: '#a855f7', [TERRAIN.FIREWOOD_CAMP]: '#92400e', [TERRAIN.RESIN_CAMP]: '#65a30d', [TERRAIN.WETLAND_CANAL]: '#2f7d6a', border: 'rgba(0,0,0,0.1)', selected: 'rgba(250, 204, 21, 0.5)' };
 // 工业区 Lv1 图标：⚙️ + 额外变体选择符，作为独立 key 映射到橙色齿轮；设置按钮仍用普通灰色 ⚙️
 const MINE_GEAR_ICON = '\u2699\uFE0F\uFE0F';
 const ICONS = { plaza: '🏛️', wing: '🪽', tree: '🌲', broadleaf: '🌳', palm: '🌴', mountain: '⛰️', snow: '❄️', volcano: '🌋', oasis: '🏝️', wasteland: '☠️', rock: '🪨', fertile: '🌱', swamp: '🐊', ice: '🧊', reef: '🪸', terrace: '🪜', canal: '🛶', wind: '🌬️', mining: '⛏️', tunnel: '🚇', obs: '🔭', fishery: '🐟', lake_res: '🦆', tourist: '📸', solar: '☀️', polar_st: '📡', aurora: '🌌', reindeer: '🦌', peat: '🧱', pasture: '🐄', lumber: '🪚', camel: '🐪', date: '🌴', silt: '🧱', hunting: '🏹', orchard: '🍎', plantation: '🍌', act_chop: '🪓', act_water: '💧', act_fire: '🔥', act_plant: '🌱', act_fill: '🚜', act_cactus: '🌵', act_terrace: '🪜', act_canal: '🏗️', act_wind: '⚙️', act_mine: '⛏️', act_swamp: '🐊', act_tunnel: '🚇', act_obs: '🔭', act_tourist: '📸', act_solar: '☀️', act_polar: '📡', act_aurora: '🌌', act_reindeer: '🦌', act_peat: '🧱', act_pasture: '🐄', act_soil: '🚜', act_lumber: '🪚', act_camel: '🐪', act_date: '🌴', act_silt: '🧱', act_hunting: '🏹', act_orchard: '🍎', act_plantation: '🍌', act_float: '🥬', act_bog: '🔩', act_coastal: '🎣', floating_garden: '🥬', bog_iron: '🔩', coastal_fishery: '🎣', act_windmill: '🌬️', act_race: '🐎', act_safari: '🦁', windmill: '🌬️', racecourse: '🐎', safari: '🦁', act_floating_resort: '🏖️', floating_resort: '🏖️', act_pyramid: '🔺', pyramid: '🔺', ski_resort: '🎿', act_ice_sculpture: '🧊', ice_sculpture: '🧊', act_paleontology: '🦣', paleontology: '🦣', act_quarry: '⚒️', quarry: '⚒️', act_geopark: '🏞️', geopark: '🏞️', act_treehouse: '🛖', treehouse_resort: '🛖', mangrove: '🌿', cave: '🕳️', act_crab: '🦀', crab_farm: '🦀', act_kiln: '🔥', mangrove_kiln: '🔥', act_mangrove_res: '🏞️', mangrove_reserve: '🏞️', act_geothermal: '⚡', geothermal_plant: '⚡', act_hotspring: '♨️', hot_spring_resort: '♨️', hot_spring: '🫧', act_thermophile: '🦠', thermophile_lab: '🦠', act_cellar: '🍷', cellar_vault: '🍷', act_fungal: '🍄', fungal_farm: '🍄', act_deep_lab: '🦇', deep_earth_lab: '🦇', peat_bog: '🦆', act_cloudberry: '🍓', cloudberry_plantation: '🍓', act_blueberry: '🫐', blueberry_plantation: '🫐', act_peat_reserve: '🏞️', peat_reserve: '🏞️', act_alpaca: '🦙', alpaca_ranch: '🦙', act_set_desert: '🌪️', act_poseidon: '🌊', act_winery: '🍷', winery: '🍷', harbor: '⚓' , ruin: '🗿', icecap: '🧊', saltmarsh: '🦩', saltpan: '💠', saltpasture: '🐏', reedbed: '🌾', wetland: '🦢', wetland_reserve: '🏞️', shrub_temp: '🌿', shrub_trop: '🍂', shrub_cold: '🌿', apiary: '🐝', dye_garden: '🌺', firewood_camp: '🪵', resin_camp: '🧴', wetland_canal: '💧' };
 ICONS.pig_farm = '🐗';
+ICONS.musk_ox = '🐂';
 
 COLORS[TERRAIN.FLOWER_MEADOW] = '#fce7f3';
 COLORS[TERRAIN.SHRUB_COLD] = '#5c6b78';
 COLORS[TERRAIN.BLUEBERRY_PLANTATION] = '#6d7fc4';
 COLORS[TERRAIN.HOT_SPRING] = '#14b8a6';
 COLORS[TERRAIN.TAIGA_PIG_FARM] = '#5b6e2e';
+COLORS[TERRAIN.MUSK_OX_RANCH] = '#c9b8a8';
 ICONS.flower = '🌺';
 
 const SHRUB_TEMP_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="8" cy="14" r="4.5" fill="#4d7c0f"/><circle cx="13" cy="11" r="4" fill="#65a30d"/><circle cx="16.5" cy="15" r="3.5" fill="#3f6212"/><rect x="11.5" y="16" width="1.5" height="4" rx=".7" fill="#78350f"/></svg>';
@@ -2287,6 +2292,7 @@ const ACTIONS = {
     'build_pasture': { name: '牧场', icon: ICONS.act_pasture, tooltip: '<b>牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.GRASS, TERRAIN.BRUSH], toTerrain: TERRAIN.PASTURE },
     'build_lumber': { name: '伐木场', icon: ICONS.act_lumber, tooltip: '<b>伐木场</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.FOREST, TERRAIN.JUNGLE, TERRAIN.TAIGA], toTerrain: TERRAIN.LUMBER_MILL },
 'build_pig_farm': { name: '林下养猪场', icon: ICONS.pig_farm, tooltip: '<b>林下养猪场</b><br>消耗: 30🔨<br>基础: 2🌾<br>加成: 为农业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.TAIGA], toTerrain: TERRAIN.TAIGA_PIG_FARM },
+'build_musk_ox': { name: '麝牛牧场', icon: ICONS.musk_ox, tooltip: '<b>麝牛牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.POLAR], toTerrain: TERRAIN.MUSK_OX_RANCH },
     'build_camel': { name: '骆驼牧场', icon: ICONS.act_camel, tooltip: '<b>骆驼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.OASIS], toTerrain: TERRAIN.CAMEL_RANCH },
     'build_date_palm': { name: '椰枣树林', icon: ICONS.act_date, tooltip: '<b>椰枣树林</b><br>消耗: 30🔨<br>基础: 1🔨 1💰<br>加成: 为工业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.OASIS], toTerrain: TERRAIN.DATE_PALM },
     'build_silt': { name: '淤泥采集厂', icon: ICONS.act_silt, tooltip: '<b>淤泥采集厂</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.LAKE], toTerrain: TERRAIN.SILT_PLANT },
@@ -10960,6 +10966,7 @@ const TERRAIN_ICONS = {    [TERRAIN.FOREST]: ICONS.broadleaf,
     [TERRAIN.PASTURE]: ICONS.pasture,
     [TERRAIN.LUMBER_MILL]: ICONS.lumber,
     [TERRAIN.TAIGA_PIG_FARM]: ICONS.pig_farm,
+    [TERRAIN.MUSK_OX_RANCH]: ICONS.musk_ox,
     [TERRAIN.CAMEL_RANCH]: ICONS.camel,
     [TERRAIN.DATE_PALM]: ICONS.date,
     [TERRAIN.SILT_PLANT]: ICONS.silt,
@@ -12873,6 +12880,7 @@ function performAction(key) {
     else if (key === 'improve_soil_trop') { t.type = TERRAIN.BRUSH; }
     else if (key === 'build_lumber') { t.type = TERRAIN.LUMBER_MILL; }
     else if (key === 'build_pig_farm') { t.type = TERRAIN.TAIGA_PIG_FARM; }
+    else if (key === 'build_musk_ox') { t.type = TERRAIN.MUSK_OX_RANCH; }
     else if (key === 'build_camel') { t.type = TERRAIN.CAMEL_RANCH; }
     else if (key === 'build_date_palm') { t.type = TERRAIN.DATE_PALM; }
     else if (key === 'build_silt') { t.type = TERRAIN.SILT_PLANT; }
@@ -12939,9 +12947,9 @@ function performAction(key) {
 // ==================== src/14-yields.js：地块产出计算 ====================
 
 // 毗邻加成用到的地形集合：提到模块级，避免每次算产出都新建数组（每格 × 6 邻居 × 每次收入结算）
-const FARM_ADJACENT_TERRAINS = new Set([TERRAIN.TERRACE, TERRAIN.REINDEER_PASTURE, TERRAIN.PASTURE, TERRAIN.CAMEL_RANCH, TERRAIN.ORCHARD, TERRAIN.PLANTATION, TERRAIN.FLOATING_GARDEN, TERRAIN.COASTAL_FISHERY, TERRAIN.PEAT_MINE, TERRAIN.CRAB_FARM, TERRAIN.CELLAR_VAULT, TERRAIN.FUNGAL_FARM, TERRAIN.CLOUDBERRY_PLANTATION, TERRAIN.CACTUS_DESERT, TERRAIN.ALPACA_RANCH, TERRAIN.SALT_PASTURE, TERRAIN.APIARY, TERRAIN.WETLAND_CANAL, TERRAIN.TAIGA_PIG_FARM]);
+const FARM_ADJACENT_TERRAINS = new Set([TERRAIN.TERRACE, TERRAIN.REINDEER_PASTURE, TERRAIN.PASTURE, TERRAIN.CAMEL_RANCH, TERRAIN.ORCHARD, TERRAIN.PLANTATION, TERRAIN.FLOATING_GARDEN, TERRAIN.COASTAL_FISHERY, TERRAIN.PEAT_MINE, TERRAIN.CRAB_FARM, TERRAIN.CELLAR_VAULT, TERRAIN.FUNGAL_FARM, TERRAIN.CLOUDBERRY_PLANTATION, TERRAIN.CACTUS_DESERT, TERRAIN.ALPACA_RANCH, TERRAIN.SALT_PASTURE, TERRAIN.APIARY, TERRAIN.WETLAND_CANAL, TERRAIN.TAIGA_PIG_FARM, TERRAIN.MUSK_OX_RANCH]);
 const MINE_ADJACENT_TERRAINS = new Set([TERRAIN.MINING_SITE, TERRAIN.LUMBER_MILL, TERRAIN.PEAT_MINE, TERRAIN.SILT_PLANT, TERRAIN.SOLAR_FARM, TERRAIN.WIND_FARM, TERRAIN.DATE_PALM, TERRAIN.BOG_IRON, TERRAIN.WINDMILL_FIELD, TERRAIN.QUARRY, TERRAIN.MANGROVE_KILN, TERRAIN.GEOTHERMAL_PLANT, TERRAIN.REED_BED, TERRAIN.FIREWOOD_CAMP, TERRAIN.RESIN_CAMP]);
-const MARKET_ADJACENT_TERRAINS = new Set([TERRAIN.REINDEER_PASTURE, TERRAIN.PASTURE, TERRAIN.CAMEL_RANCH, TERRAIN.DATE_PALM, TERRAIN.HUNTING_CAMP, TERRAIN.ORCHARD, TERRAIN.PLANTATION, TERRAIN.COASTAL_FISHERY, TERRAIN.RACECOURSE, TERRAIN.SAFARI_CAMP, TERRAIN.FLOATING_RESORT, TERRAIN.TREEHOUSE_RESORT, TERRAIN.CRAB_FARM, TERRAIN.HOT_SPRING_RESORT, TERRAIN.CELLAR_VAULT, TERRAIN.CLOUDBERRY_PLANTATION, TERRAIN.BLUEBERRY_PLANTATION, TERRAIN.ALPACA_RANCH, TERRAIN.WINERY, TERRAIN.SALT_PAN, TERRAIN.SALT_PASTURE, TERRAIN.APIARY, TERRAIN.DYE_GARDEN, TERRAIN.RESIN_CAMP]);
+const MARKET_ADJACENT_TERRAINS = new Set([TERRAIN.REINDEER_PASTURE, TERRAIN.PASTURE, TERRAIN.CAMEL_RANCH, TERRAIN.DATE_PALM, TERRAIN.HUNTING_CAMP, TERRAIN.ORCHARD, TERRAIN.PLANTATION, TERRAIN.COASTAL_FISHERY, TERRAIN.RACECOURSE, TERRAIN.SAFARI_CAMP, TERRAIN.FLOATING_RESORT, TERRAIN.TREEHOUSE_RESORT, TERRAIN.CRAB_FARM, TERRAIN.HOT_SPRING_RESORT, TERRAIN.CELLAR_VAULT, TERRAIN.CLOUDBERRY_PLANTATION, TERRAIN.BLUEBERRY_PLANTATION, TERRAIN.ALPACA_RANCH, TERRAIN.WINERY, TERRAIN.SALT_PAN, TERRAIN.SALT_PASTURE, TERRAIN.APIARY, TERRAIN.DYE_GARDEN, TERRAIN.RESIN_CAMP, TERRAIN.MUSK_OX_RANCH]);
 const CAMPUS_ADJACENT_TERRAINS = new Set([TERRAIN.POLAR_STATION, TERRAIN.AURORA_TOWER, TERRAIN.OBSERVATORY, TERRAIN.PALEONTOLOGY_DIG, TERRAIN.GEOPARK, TERRAIN.THERMOPHILE_LAB, TERRAIN.DEEP_EARTH_LAB, TERRAIN.MANGROVE]);
 const ENTERTAINMENT_ADJACENT_TERRAINS = new Set([TERRAIN.AURORA_TOWER, TERRAIN.TOURIST_SPOT, TERRAIN.RACECOURSE, TERRAIN.SAFARI_CAMP, TERRAIN.FLOATING_RESORT, TERRAIN.SKI_RESORT, TERRAIN.ICE_SCULPTURE_PARK, TERRAIN.GEOPARK, TERRAIN.TREEHOUSE_RESORT, TERRAIN.HOT_SPRING_RESORT, TERRAIN.WINERY]);
 const RESERVE_IMPROVEMENTS = new Set(['swamp_reserve', 'lake_reserve', 'oasis_reserve']);
@@ -17581,6 +17589,7 @@ const ENGINEERING_TERRAIN_ICONS = {
     [TERRAIN.PASTURE]: ICONS.pasture,
     [TERRAIN.LUMBER_MILL]: ICONS.lumber,
     [TERRAIN.TAIGA_PIG_FARM]: ICONS.pig_farm,
+    [TERRAIN.MUSK_OX_RANCH]: ICONS.musk_ox,
     [TERRAIN.CAMEL_RANCH]: ICONS.camel,
     [TERRAIN.DATE_PALM]: ICONS.date,
     [TERRAIN.SILT_PLANT]: ICONS.silt,
