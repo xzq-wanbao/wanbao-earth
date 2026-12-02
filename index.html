@@ -11413,6 +11413,7 @@ function drawHex(ctx, q, r, t, activeGods = null, phase = 'all') {
     if (t.improvement) { 
         if (t.improvement === 'plaza') icon = ICONS.plaza; 
         else if (t.improvement === 'harbor') icon = ICONS.harbor;
+        else if (t.improvement === 'lake_reserve') icon = getLakeReserveIcon(t);
         else if (BUILDINGS[t.improvement]) { const b = BUILDINGS[t.improvement]; const lvl = (t.level || 1) - 1; if (b.icons && b.icons[lvl]) icon = b.icons[lvl]; else if (b.icons) icon = b.icons[0]; }
     }
     if (!icon) {
@@ -14149,7 +14150,7 @@ function updateSelectionUI(t) {
                 if (isSpecialEngineering && !freeByMoon) {
                     tooltipText += `<br><span class="text-yellow-300">实际造价: ${costText}</span>`;
                 }
-                iconChar = b.icons[0];
+                iconChar = k === 'lake_reserve' ? getLakeReserveIcon(t) : b.icons[0];
                 nameText = b.name;
                 isValid = true;
             } else { isValid = false; }
