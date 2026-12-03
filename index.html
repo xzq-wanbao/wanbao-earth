@@ -2522,7 +2522,7 @@ const EXPEDITION_CARDS = [
     {"id":"blood_flask","name":"血瓶","icon":"🩸","cost":1,"target":"none","effect":{"type":"teamHeal","amount":6},"text":"为队伍恢复 6 生命（随机分配，溢出转移）","rarity":"rare","tags":["治疗"]},
     {"id":"bless_strength","name":"力量祝福","icon":"📣","cost":2,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一个英雄攻击 +4","rarity":"epic","tags":["强化"]},
     {"id":"gale_slash","name":"疾风斩","icon":"🌀","cost":1,"target":"none","effect":{"type":"bleedAll","turns":1},"text":"所有怪物流血 1 回合，每回合 -10% 最大生命","rarity":"rare","tags":["流血"]},
-    {"id":"iron_armor","name":"铁甲","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorRegen","amount":3,"turns":3},"text":"一名英雄每回合获得 3 护甲，持续 3 回合","rarity":"rare","tags":["护盾"]},
+    {"id":"iron_armor","name":"铁甲","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorRegen","amount":3,"turns":3},"text":"立即获得 3 护甲，之后 2 回合每回合获得 3 护甲","rarity":"rare","tags":["护盾"]},
     {"id":"thorns","name":"荆棘","icon":"🧿","cost":2,"target":"none","effect":{"type":"armorAll","amount":3},"text":"所有英雄护甲 +3","rarity":"epic","tags":["护盾"]},
     {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":8,"heal":7},"text":"对一个怪物造成 8 伤害，并为一个英雄恢复 7 生命","rarity":"mythic","tags":["攻击","治疗"]},
     {"id":"thunder","name":"雷霆一击","icon":"⚡","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false},"text":"对一个怪物造成 15 伤害","rarity":"legendary","tags":["攻击"]},
@@ -18231,7 +18231,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-monster-card.exp-boss { border-color: #f59e0b; }
         .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
         .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
-        .exp-card.exp-hit { animation: exp-hit-shake .38s ease; }
+        .exp-card.exp-hit, .exp-hero-card.exp-hit, .exp-monster-card.exp-hit { animation: exp-hit-shake .42s ease; }
         .exp-damage-pop { position: absolute; top: -.45rem; right: .55rem; z-index: 8; color: #fca5a5; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.9); pointer-events: none; animation: exp-damage-pop .72s ease-out forwards; }
         @keyframes exp-hit-shake { 0%,100% { transform: translateX(0); } 18% { transform: translateX(-7px) rotate(-.5deg); } 36% { transform: translateX(6px) rotate(.4deg); } 54% { transform: translateX(-4px); } 72% { transform: translateX(3px); } 86% { transform: translateX(-1px); } }
         @keyframes exp-hit-flash { from { opacity: .9; } to { opacity: 0; } }
@@ -18958,7 +18958,12 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         }
     } else if (e.type === 'armorRegen') {
         const h = b.heroes[targetIndex];
-        if (h && h.alive) { h.armorRegenTurns = e.turns; h.armorRegenAmount = e.amount; }
+        if (h && h.alive) {
+            h.armor += e.amount;
+            h.armorRegenTurns = Math.max(0, (e.turns || 0) - 1);
+            h.armorRegenSkipEnd = true;
+            h.armorRegenAmount = e.amount;
+        }
     } else if (e.type === 'healAllCommander') {
         b.heroes.forEach((h, i) => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + (i === 1 ? (e.commanderAmount || e.amount) : e.amount)); });
     } else if (e.type === 'healLowHpAll') {
@@ -19048,7 +19053,10 @@ function endExpeditionTurn() {
             h.regenTurns--;
         }
     });
-    b.heroes.forEach(h => { if (h.alive && h.armorRegenTurns > 0) { h.armor += h.armorRegenAmount || 0; h.armorRegenTurns--; } });
+    b.heroes.forEach(h => {
+        if (h.armorRegenSkipEnd) { h.armorRegenSkipEnd = false; return; }
+        if (h.alive && h.armorRegenTurns > 0) { h.armor += h.armorRegenAmount || 0; h.armorRegenTurns--; }
+    });
     b.heroes.forEach(h => { if (h.tempAtk) { h.atk = Math.max(0, h.atk - h.tempAtk); h.tempAtk = 0; } });
     b.monsters.forEach(m => { if (m.tempAtkDown) { m.atk += m.tempAtkDown; m.tempAtkDown = 0; } });
     b.heroes.forEach(h => { h.attacked = false; });
