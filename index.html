@@ -18179,7 +18179,8 @@ function ensureExpeditionStyle() {
         .exp-stat-label { color: #94a3b8; font-weight: 700; }
         .exp-hero-card { min-height: 8rem; }
         .exp-hero-card.dead { opacity: .38; filter: grayscale(1); }
-        .exp-hero-card.attacked { opacity: .48; filter: grayscale(1); }
+        .exp-hero-card.attacked { opacity: 1; filter: none; }
+        .exp-hero-card.attacked .exp-portrait { filter: grayscale(1); opacity: .55; }
         .exp-card.exp-hit { animation: exp-hit-shake .38s ease; }
         .exp-damage-pop { position: absolute; top: -.45rem; right: .55rem; z-index: 8; color: #fca5a5; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.9); pointer-events: none; animation: exp-damage-pop .72s ease-out forwards; }
         @keyframes exp-hit-shake { 0%,100% { transform: translateX(0); } 18% { transform: translateX(-7px) rotate(-.5deg); } 36% { transform: translateX(6px) rotate(.4deg); } 54% { transform: translateX(-4px); } 72% { transform: translateX(3px); } 86% { transform: translateX(-1px); } }
