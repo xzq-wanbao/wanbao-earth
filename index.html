@@ -2494,7 +2494,7 @@ const EXPEDITION_CARDS = [
     {"id":"weaken","name":"削弱","icon":"🌀","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":2},"text":"本回合一个怪物攻击 -2","rarity":"rare","tags":["削弱"]},
     {"id":"draw","name":"渡鸦报信","icon":"🐦‍⬛","cost":1,"target":"none","effect":{"type":"draw","amount":2},"text":"抽 2 张牌","rarity":"rare","tags":["抽牌"]},
     {"id":"lightning","name":"雷击","icon":"⚡","cost":1,"target":"none","effect":{"type":"damageAllBoss","amount":2,"bossAmount":3},"text":"对所有敌人造成 2 伤害（对首领 3 伤害）","rarity":"rare","tags":["攻击"]},
-    {"id":"rally","name":"重整队形","icon":"🌱","cost":1,"target":"none","effect":{"type":"healAll","amount":2},"text":"所有英雄恢复 2 生命","rarity":"rare","tags":["治疗"]},
+    {"id":"rally","name":"重整队形","icon":"🌱","cost":1,"target":"none","effect":{"type":"healAllCommander","amount":2,"commanderAmount":3},"text":"所有英雄恢复 2 生命（统帅恢复 3 生命）","rarity":"rare","tags":["治疗"]},
     {"id":"pierce","name":"破甲","icon":"🎯","cost":1,"target":"none","effect":{"type":"pierceNext"},"text":"下一次英雄攻击无视护甲","rarity":"rare","tags":["强化"]},
     {"id":"guard","name":"结阵","icon":"🧿","cost":1,"target":"none","effect":{"type":"armorBySlot","middle":3,"side":2},"text":"中间英雄护甲 +3，两边英雄护甲 +2","rarity":"rare","tags":["护盾"]},
     {"id":"rune_blast","name":"符文爆发","icon":"🔮","cost":2,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":true},"text":"对一个怪物造成 6 伤害，无视护甲","rarity":"legendary","tags":["攻击"]},
@@ -2534,7 +2534,7 @@ const EXPEDITION_CARDS = [
     {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":3},"text":"本回合所有英雄攻击 +3","rarity":"legendary","tags":["强化"]},
     {"id":"flame_orb","name":"烈焰弹","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","turns":2},"text":"灼烧 2 回合，每回合 -8% 最大生命，期间无法回血","rarity":"rare","tags":["灼烧"]},
     {"id":"ice_shard","name":"冰锥","icon":"❄️","cost":1,"target":"enemy","effect":{"type":"weak","turns":1},"text":"目标虚弱 1 回合，攻击降低 25%","rarity":"rare","tags":["虚弱"]},
-    {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healAllCommander","amount":2,"commanderAmount":3},"text":"所有英雄恢复 2 生命（统帅恢复 3 生命）","rarity":"rare","tags":["治疗"]},
+    {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄恢复 8 生命","rarity":"epic","tags":["治疗"]},
     {"id":"bulwark","name":"壁垒","icon":"🧿","cost":2,"target":"hero","effect":{"type":"armor","amount":10},"text":"一个英雄护甲 +10","rarity":"legendary","tags":["护盾"]},
     {"id":"double_strike","name":"二连击","icon":"⚔️","cost":2,"target":"none","effect":{"type":"damageMulti","amount":5,"count":2},"text":"对 2 个怪物各造成 5 伤害","rarity":"legendary","tags":["攻击"]}
 ];
@@ -18961,6 +18961,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (h && h.alive) { h.armorRegenTurns = e.turns; h.armorRegenAmount = e.amount; }
     } else if (e.type === 'healAllCommander') {
         b.heroes.forEach((h, i) => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + (i === 1 ? (e.commanderAmount || e.amount) : e.amount)); });
+    } else if (e.type === 'healLowHpAll') {
+        b.heroes.forEach(h => { if (h.alive && h.hp <= h.maxHp / 2) h.hp = Math.min(h.maxHp, h.hp + e.amount); });
     } else if (e.type === 'armorAllCommander') {
         b.heroes.forEach((h, i) => { if (h.alive) h.armor += (i === 1 ? (e.commanderAmount || e.amount) : e.amount); });
     } else if (e.type === 'atkAllCommander') {
@@ -19055,7 +19057,7 @@ function endExpeditionTurn() {
     b.round++;
     b.energy = Math.min(b.maxEnergy, b.energy + 2);
     b.pierceNext = false;
-    drawExpeditionCards(1);
+    drawExpeditionCards(2);
     expeditionCheckBattleEnd();
     renderExpedition();
 }
