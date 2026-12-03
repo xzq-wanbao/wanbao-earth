@@ -18148,9 +18148,9 @@ function ensureExpeditionStyle() {
         .exp-unit-top { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .45rem; }
         .exp-unit-main { display: flex; align-items: flex-start; gap: .55rem; }
         .exp-portrait { flex: 0 0 5rem; }
-        .exp-unit-side { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
-        .exp-unit-side .exp-unit-name { margin-top: 0; text-align: right; }
-        .exp-unit-side .exp-compact-stats { width: 5.8rem; align-self: flex-end; }
+        .exp-unit-side { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; }
+        .exp-unit-side .exp-unit-name { margin-top: 0; text-align: left; }
+        .exp-unit-side .exp-compact-stats { width: 5.8rem; align-self: flex-start; }
         .exp-mirrored .exp-unit-main { flex-direction: row-reverse; }
         .exp-mirrored .exp-unit-side { align-items: flex-start; }
         .exp-mirrored .exp-unit-side .exp-unit-name { text-align: left; }
@@ -18169,8 +18169,8 @@ function ensureExpeditionStyle() {
         .exp-mirrored .exp-portrait { grid-column: 2; grid-row: 1; }
         .exp-mirrored .exp-compact-stats { grid-column: 1; grid-row: 1; align-items: stretch; justify-self: start; }
         .exp-mirrored .exp-compact-stat b { justify-self: start; }
-        .exp-hero-card .exp-compact-stat { display: flex; flex-direction: row-reverse; justify-content: flex-start; }
-        .exp-hero-card .exp-compact-stat b { justify-self: auto; }
+        .exp-hero-card .exp-compact-stat { display: grid; grid-template-columns: 1rem minmax(0, 1fr); }
+        .exp-hero-card .exp-compact-stat b { justify-self: end; }
         .exp-mirrored .exp-unit-name, .exp-mirrored .exp-unit-meta { text-align: right; }
         .exp-unit-name { font-size: .86rem; font-weight: 900; margin-top: .3rem; color: #f8fafc; line-height: 1.15; }
         .exp-info-box { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .3rem .4rem; font-size: .62rem; color: #cbd5e1; line-height: 1.35; min-height: 2.3rem; margin-top: .3rem; }
