@@ -18605,6 +18605,17 @@ function expeditionFirstAliveHeroIndex(heroes) {
 function expeditionMonsterAtkValue(m) {
     let atk = m.atk || 0;
     if (m.weakTurns > 0) atk = Math.floor(atk * 0.75);
+    if (m.traitKey === 'enrage' && m.hp < m.maxHp / 2) atk += 1;
+    if (m.traitKey === 'fear') atk += 1;
+    return atk;
+}
+
+function expeditionHeroAtkValue(h) {
+    let atk = h.atk || 0;
+    const b = getExpeditionState().battle;
+    if (h.traitKey === 'oath' && b && b.heroes.some(x => !x.alive)) atk += 1;
+    if (h.traitKey === 'berserk' && h.hp < h.maxHp / 2) atk += 2;
+    if (h.traitKey === 'veteran' && !h.veteranUsed) atk += 2;
     return atk;
 }
 
@@ -19045,8 +19056,6 @@ function endExpeditionTurn() {
         const ti = expeditionMonsterTargetIndex(b.heroes, i);
         if (ti < 0) return;
         let dmg = expeditionMonsterAtkValue(m);
-        if (m.traitKey === 'enrage' && m.hp < m.maxHp / 2) dmg += 1;
-        if (m.traitKey === 'fear') dmg += 1;
         expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
         expeditionDamageHero(ti, dmg);
         const hero = b.heroes[ti];
@@ -19413,7 +19422,7 @@ function renderExpeditionBattle() {
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
                 <div class="exp-unit-name">${i === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
-                ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp)}
+                ${expeditionStatsHtml(expeditionHeroAtkValue(h), h.armor, h.hp, h.maxHp)}
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionHeroStatusChips(h))}
