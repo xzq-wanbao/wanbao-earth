@@ -18232,6 +18232,16 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
         .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
         .exp-card.exp-hit, .exp-hero-card.exp-hit, .exp-monster-card.exp-hit { animation: exp-hit-shake .42s ease; }
+        .exp-status-bar { height: 2.3rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: .18rem; overflow: hidden; padding: .15rem 0; }
+        .exp-status-chip { font-size: .6rem; line-height: 1; font-weight: 800; padding: .2rem .3rem; border-radius: .25rem; border: 1px solid currentColor; background: rgba(15,23,42,.8); white-space: nowrap; }
+        .exp-status-chip.burn { color: #fb923c; }
+        .exp-status-chip.poison { color: #4ade80; }
+        .exp-status-chip.bleed { color: #f87171; }
+        .exp-status-chip.weak { color: #fde047; }
+        .exp-status-chip.vulnerable { color: #e879f9; }
+        .exp-status-chip.stun { color: #7dd3fc; }
+        .exp-status-chip.regen { color: #86efac; }
+        .exp-status-chip.armor-regen { color: #67e8f9; }
         .exp-damage-pop { position: absolute; top: -.45rem; right: .55rem; z-index: 8; color: #fca5a5; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.9); pointer-events: none; animation: exp-damage-pop .72s ease-out forwards; }
         @keyframes exp-hit-shake { 0%,100% { transform: translateX(0); } 18% { transform: translateX(-7px) rotate(-.5deg); } 36% { transform: translateX(6px) rotate(.4deg); } 54% { transform: translateX(-4px); } 72% { transform: translateX(3px); } 86% { transform: translateX(-1px); } }
         @keyframes exp-hit-flash { from { opacity: .9; } to { opacity: 0; } }
@@ -19140,6 +19150,7 @@ function renderExpeditionHeroSlot(index) {
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
             </div>
         </div>
+        <div class="exp-status-bar">${expeditionHeroStatusChips(h)}</div>
         <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
         <div class="exp-slot-hint">${expeditionSlotLabel(index)} · 点击更换</div>
     </div>`;
@@ -19323,6 +19334,24 @@ function expeditionUnitStatsHtml(h) {
     return expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp);
 }
 
+function expeditionMonsterStatusChips(m) {
+    const chips = [];
+    if (m.burnTurns > 0) chips.push(`<span class="exp-status-chip burn">灼烧${m.burnTurns}</span>`);
+    if (m.poisonTurns > 0) chips.push(`<span class="exp-status-chip poison">中毒${m.poisonTurns}</span>`);
+    if (m.weakTurns > 0) chips.push(`<span class="exp-status-chip weak">虚弱${m.weakTurns}</span>`);
+    if (m.bleedTurns > 0) chips.push(`<span class="exp-status-chip bleed">流血${m.bleedTurns}</span>`);
+    if (m.vulnerableTurns > 0) chips.push(`<span class="exp-status-chip vulnerable">易伤${m.vulnerableTurns}</span>`);
+    if (m.stunTurns > 0) chips.push(`<span class="exp-status-chip stun">冻结${m.stunTurns}</span>`);
+    return chips.join('');
+}
+
+function expeditionHeroStatusChips(h) {
+    const chips = [];
+    if (h.regenTurns > 0) chips.push(`<span class="exp-status-chip regen">回复${h.regenTurns}</span>`);
+    if (h.armorRegenTurns > 0) chips.push(`<span class="exp-status-chip armor-regen">铁甲${h.armorRegenTurns}</span>`);
+    return chips.join('');
+}
+
 function renderExpeditionBattle() {
     const ex = getExpeditionState();
     const b = ex.battle;
@@ -19348,10 +19377,11 @@ function renderExpeditionBattle() {
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
                 <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
-                ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.maxHp)}
+                ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp)}
             </div>
         </div>
-        <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}${m.burnTurns ? `<br><span class="text-orange-300">🔥 灼烧 ${m.burnTurns} 回合（禁疗）</span>` : ''}${m.poisonTurns ? `<br><span class="text-green-300">☠️ 中毒 ${m.poisonTurns} 回合（${m.poisonDamage}）</span>` : ''}${m.bleedTurns ? `<br><span class="text-red-300">🩸 流血 ${m.bleedTurns} 回合（-10%最大生命）</span>` : ''}${m.weakTurns ? `<br><span class="text-yellow-300">💫 虚弱 ${m.weakTurns} 回合</span>` : ''}${m.vulnerableTurns ? `<br><span class="text-fuchsia-300">🎯 易伤 ${m.vulnerableTurns} 回合</span>` : ''}${m.stunTurns ? `<br><span class="text-sky-300">❄️ 冻结 ${m.stunTurns} 回合</span>` : ''}</div>
+        <div class="exp-status-bar">${expeditionMonsterStatusChips(m)}</div>
+        <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}</div>
     </div>`;
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
@@ -19365,6 +19395,7 @@ function renderExpeditionBattle() {
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp)}
             </div>
         </div>
+        <div class="exp-status-bar">${expeditionHeroStatusChips(h)}</div>
         <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
     </div>`;
     }).join('');
