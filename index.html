@@ -6111,7 +6111,7 @@ const SHOP_ITEMS = [
   { id: 'flora_seed_bag', name: '芙萝拉的「百花播撒囊」', image: '芙萝拉的百花播撒囊.png', icon: '🌸', rarity: 'rare', tags: ['bonus','culture','temperate','terrain'], use: 'limited', desc: '可将温带草地或灌木丛改造为花丛（3 次），每次 +20🎭；毗邻花丛的区域获得双倍毗邻加成' },
   { id: 'frost_pine_seed', name: '阿奎罗的「霜松树种」', image: '阿奎罗的霜松树种.png', icon: '🌲', rarity: 'rare', tags: ['frigid','terrain'], use: 'passive', desc: '苔原上可进行「植树」：花费 10🌾 将苔原改造为针叶林' },
   { id: 'silvanus_acorn_bag', name: '西尔瓦努斯的「橡实播种囊」', image: '西尔瓦努斯的橡实播种囊.png', icon: '🌳', rarity: 'rare', tags: ['industry','temperate','terrain'], use: 'passive', desc: '立即将温带灌木丛改造为森林；毗邻森林的工业区获得毗邻加成' },
-  { id: 'pomona_harvest_basket', name: '波莫娜的「秋实果篮」', image: '波莫娜的秋实果篮.png', icon: '🧺', rarity: 'legendary', tags: ['autumn','terrain','food','bonus'], use: 'passive', desc: '秋季到来时，森林随机生成 5 个果园' },
+  { id: 'pomona_harvest_basket', name: '波莫娜的「秋实果篮」', image: '波莫娜的秋实果篮.png', icon: '🧺', rarity: 'legendary', tags: ['autumn','terrain','bonus'], use: 'passive', desc: '秋季到来时，森林随机生成 5 个果园' },
   { id: 'aurora_jar', name: '奥罗拉的「晨露金瓶」', image: '奥罗拉的晨露金瓶.png', icon: '🏺', rarity: 'rare', tags: ['daynight','time','food'], use: 'passive', desc: '奇数回合（昼）期间，所有农业区 +1🌾，每过一年该加成额外 +1🌾' },
   { id: 'somnus_pillow', name: '索姆努斯的「眠夜枕巾」', image: '索姆努斯的眠夜枕巾.png', icon: '🛏️', rarity: 'rare', tags: ['daynight','bonus'], use: 'passive', desc: '奇数回合（昼）所有区域产出 +3；偶数回合（夜）期间，所有区域产出 -2' },
   { id: 'calendar_slab', name: '密涅瓦的「历法石板」', image: '密涅瓦的历法石板.png', icon: '📅', rarity: 'rare', tags: ['time','science'], use: 'passive', desc: '每过一年，立即 +2 × 当前已持有圣物数量🔬' },
@@ -17358,7 +17358,7 @@ function applyPomonaHarvestBasket() {
     if (!state.shop.pomonaBasket) return 0;
     const forests = [];
     state.map.forEach(t => {
-        if (t.type === TERRAIN.FOREST && !t.improvement && !t.village && !t.isCapital) forests.push(t);
+        if (t.type === TERRAIN.FOREST && !t.improvement && !t.village && !t.isCapital && !t.isMysteryLand) forests.push(t);
     });
     for (let i = forests.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
