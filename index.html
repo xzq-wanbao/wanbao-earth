@@ -18142,6 +18142,7 @@ function ensureExpeditionStyle() {
         .exp-side { min-width: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 10rem; }
+        .exp-battlefield .exp-hero-card { min-height: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { gap: .7rem; }
         .exp-battlefield .exp-art { width: 5.5rem; height: 5.5rem; font-size: 4.2rem; }
         .exp-battlefield .exp-portrait { flex: 0 0 5.5rem; }
@@ -18179,6 +18180,7 @@ function ensureExpeditionStyle() {
         .exp-center .exp-status { flex-direction: column; align-items: stretch; text-align: center; gap: .25rem; }
         .exp-center .exp-prompt { line-height: 1.35; }
         .exp-center .exp-log { width: 100%; }
+        .exp-battle-actions { margin-top: auto; padding-top: .45rem; }
         .exp-stats-vertical { display: flex; flex-direction: column; gap: .18rem; margin-top: .35rem; }
         .exp-stat-line { display: flex; align-items: center; justify-content: space-between; gap: .35rem; font-size: .7rem; color: #cbd5e1; }
         .exp-stat-label { color: #94a3b8; font-weight: 700; }
@@ -19113,6 +19115,11 @@ function renderExpeditionBattle() {
             </div>
             <div class="exp-prompt">${prompt}</div>
             <div class="exp-log">${b.log.slice(-6).join('<br>')}</div>
+            <div class="exp-actions exp-battle-actions">
+                <button class="exp-btn primary" onclick="endExpeditionTurn()">结束回合</button>
+                ${b.pendingCard != null ? '<button class="exp-btn" onclick="cancelExpeditionCard()">取消释放</button>' : ''}
+                <button class="exp-btn danger" onclick="resetExpeditionSetup()">撤退</button>
+            </div>
         </div>
         <div class="exp-side">
             <div class="exp-section-title">敌方 · ${target.name} · 击杀中间首领获胜</div>
@@ -19121,11 +19128,7 @@ function renderExpeditionBattle() {
     </div>
     <div class="exp-section-title">手牌</div>
     <div class="exp-hand">${cards || '<div class="exp-meta">手牌为空</div>'}</div>
-    <div class="exp-actions">
-        <button class="exp-btn primary" onclick="endExpeditionTurn()">结束回合</button>
-        ${b.pendingCard != null ? '<button class="exp-btn" onclick="cancelExpeditionCard()">取消释放</button>' : ''}
-        <button class="exp-btn danger" onclick="resetExpeditionSetup()">撤退</button>
-    </div>`;
+`;
 }
 
 function renderExpeditionBetween() {
