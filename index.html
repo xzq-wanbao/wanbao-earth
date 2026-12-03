@@ -18145,6 +18145,9 @@ function ensureExpeditionStyle() {
         .exp-battle-shell .exp-battlefield { flex: 0 0 auto; min-height: 0; }
         .exp-battle-shell .exp-hand { flex: 1; min-height: 6.5rem; }
         .exp-battle-shell .exp-hand-section { margin-top: .55rem; }
+        .exp-hand-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+        .exp-hand-buttons { display: flex; align-items: center; gap: .45rem; margin-left: auto; }
+        .exp-hand-buttons .exp-btn { padding: .32rem .7rem; font-size: .72rem; }
         .exp-battle-shell .exp-hand { min-height: 5.8rem; }
         .exp-battle-shell .exp-hand-card { flex: 0 0 10.6rem; min-height: 5.4rem; }
         .exp-battle-shell { width: min(960px, 97vw); height: auto; max-height: 97vh; }
@@ -19492,8 +19495,6 @@ function renderExpeditionBattle() {
             <div class="exp-log">${b.log.slice(-6).join('<br>')}</div>
             <div class="exp-actions exp-battle-actions">
                 <button class="exp-btn primary" onclick="endExpeditionTurn()">结束回合</button>
-                ${b.pendingCard != null ? '<button class="exp-btn" onclick="cancelExpeditionCard()">取消释放</button>' : ''}
-                <button class="exp-btn danger" onclick="resetExpeditionSetup()">撤退</button>
             </div>
         </div>
         <div class="exp-side">
@@ -19501,7 +19502,13 @@ function renderExpeditionBattle() {
         </div>
     </div>
     <div class="exp-hand-section">
-        <div class="exp-section-title">手牌</div>
+        <div class="exp-hand-top">
+            <div class="exp-section-title">手牌</div>
+            <div class="exp-hand-buttons">
+                ${b.pendingCard != null ? '<button class="exp-btn" onclick="cancelExpeditionCard()">取消释放</button>' : ''}
+                <button class="exp-btn danger" onclick="resetExpeditionSetup()">撤退</button>
+            </div>
+        </div>
         <div class="exp-hand-area">
             <div class="exp-hand">${cards || '<div class="exp-meta">手牌为空</div>'}</div>
             <button class="exp-deck-rail" onclick="toggleBattleDeckPeek()"><span>牌库</span><b>${b.deck.length}</b></button>
