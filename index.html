@@ -2486,7 +2486,7 @@ const EXPEDITION_HEROES = [
 ];
 
 const EXPEDITION_CARDS = [
-    {"id":"fireball","name":"火球","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","amount":2,"turns":3},"text":"灼烧 3 回合，每回合造成 2 伤害"},
+    {"id":"fireball","name":"火球","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","turns":3},"text":"灼烧 3 回合，每回合 -8% 最大生命，期间无法回血"},
     {"id":"axe_strike","name":"斧击","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"damage","amount":4,"ignoreArmor":false},"text":"对一个怪物造成 4 伤害"},
     {"id":"heal","name":"治愈之手","icon":"💚","cost":1,"target":"hero","effect":{"type":"heal","amount":6},"text":"恢复一个英雄 6 生命"},
     {"id":"shield","name":"盾墙","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armor","amount":5},"text":"一个英雄护甲 +5"},
@@ -2498,7 +2498,7 @@ const EXPEDITION_CARDS = [
     {"id":"pierce","name":"破甲","icon":"🎯","cost":1,"target":"none","effect":{"type":"pierceNext"},"text":"下一次英雄攻击无视护甲"},
     {"id":"guard","name":"结阵","icon":"🧿","cost":1,"target":"none","effect":{"type":"armorBySlot","middle":3,"side":2},"text":"中间英雄护甲 +3，两边英雄护甲 +2"},
     {"id":"rune_blast","name":"符文爆发","icon":"🔮","cost":2,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":true},"text":"对一个怪物造成 6 伤害，无视护甲"},
-    {"id":"flame_storm","name":"烈焰风暴","icon":"🌋","cost":2,"target":"none","effect":{"type":"damageAll","amount":2},"text":"对所有怪物造成 2 伤害"},
+    {"id":"flame_storm","name":"烈焰风暴","icon":"🌋","cost":2,"target":"none","effect":{"type":"burnAll","turns":3},"text":"所有敌人灼烧 3 回合，每回合 -8% 最大生命，期间无法回血"},
     {"id":"poison_blade","name":"毒刃","icon":"🗡️","cost":1,"target":"enemy","effect":{"type":"poison","amount":3,"turns":3},"text":"中毒 3 回合，伤害依次为 3/2/1"},
     {"id":"sunder","name":"碎甲","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"armorDown","amount":3},"text":"目标护甲 -3"},
     {"id":"focus","name":"战斗专注","icon":"🎯","cost":1,"target":"hero","effect":{"type":"focus","armor":5,"atk":1},"text":"本回合一个英雄护甲 +5，攻击 +1"},
@@ -2512,31 +2512,31 @@ const EXPEDITION_CARDS = [
     {"id":"heavy_blow","name":"重击","icon":"🪓","cost":2,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":false},"text":"对一个怪物造成 6 伤害"},
     {"id":"cleave","name":"横扫","icon":"🌀","cost":2,"target":"none","effect":{"type":"damageAll","amount":3},"text":"对所有怪物造成 3 伤害"},
     {"id":"poison_cloud","name":"毒云","icon":"☠️","cost":2,"target":"none","effect":{"type":"poisonAll","amount":2,"turns":3},"text":"所有怪物中毒 3 回合，伤害依次为 2/1/1"},
-    {"id":"bleed_slash","name":"割裂","icon":"🩸","cost":1,"target":"enemy","effect":{"type":"bleed","amount":3,"turns":2},"text":"目标流血 2 回合，每回合受到 3 伤害"},
+    {"id":"bleed_slash","name":"割裂","icon":"🩸","cost":1,"target":"enemy","effect":{"type":"bleed","turns":2},"text":"流血 2 回合，每回合 -10% 最大生命"},
     {"id":"dismay","name":"破胆","icon":"💫","cost":1,"target":"enemy","effect":{"type":"weak","turns":2},"text":"目标虚弱 2 回合，攻击降低 25%"},
     {"id":"expose","name":"破防","icon":"🎯","cost":1,"target":"enemy","effect":{"type":"vulnerable","turns":2},"text":"目标易伤 2 回合，受到伤害 +50%"},
     {"id":"freeze","name":"冰封","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"stun","turns":2},"text":"目标冻结 2 回合，无法行动"},
-    {"id":"fire_wall","name":"火墙","icon":"🔥","cost":2,"target":"none","effect":{"type":"burnAll","amount":2,"turns":3},"text":"所有怪物灼烧 3 回合，每回合 2 伤害"},
+    {"id":"fire_wall","name":"火墙","icon":"🔥","cost":2,"target":"none","effect":{"type":"burnAll","turns":3},"text":"所有敌人灼烧 3 回合，每回合 -8% 最大生命，期间无法回血"},
     {"id":"holy_barrier","name":"神圣壁垒","icon":"🛡️","cost":2,"target":"none","effect":{"type":"armorAll","amount":5},"text":"所有英雄护甲 +5"},
     {"id":"heal_light","name":"治疗之光","icon":"💚","cost":2,"target":"hero","effect":{"type":"heal","amount":8},"text":"恢复一个英雄 8 生命"},
     {"id":"blood_flask","name":"血瓶","icon":"🩸","cost":1,"target":"hero","effect":{"type":"heal","amount":4},"text":"恢复一个英雄 4 生命"},
     {"id":"bless_strength","name":"力量祝福","icon":"📣","cost":2,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一个英雄攻击 +4"},
-    {"id":"gale_slash","name":"疾风斩","icon":"🌀","cost":1,"target":"enemy","effect":{"type":"damage","amount":3,"ignoreArmor":false},"text":"对一个怪物造成 3 伤害"},
+    {"id":"gale_slash","name":"疾风斩","icon":"🌀","cost":1,"target":"none","effect":{"type":"bleedAll","turns":1},"text":"所有怪物流血 1 回合，每回合 -10% 最大生命"},
     {"id":"iron_armor","name":"铁甲","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armor","amount":4},"text":"一个英雄护甲 +4"},
     {"id":"thorns","name":"荆棘","icon":"🧿","cost":2,"target":"none","effect":{"type":"armorAll","amount":4},"text":"所有英雄护甲 +4"},
-    {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":false},"text":"对一个怪物造成 6 伤害"},
+    {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":3,"heal":3},"text":"对一个怪物造成 3 伤害，并为一个英雄恢复 3 生命"},
     {"id":"thunder","name":"雷霆一击","icon":"⚡","cost":3,"target":"enemy","effect":{"type":"damage","amount":9,"ignoreArmor":false},"text":"对一个怪物造成 9 伤害"},
     {"id":"meteor","name":"陨石","icon":"🌋","cost":3,"target":"none","effect":{"type":"damageAll","amount":5},"text":"对所有怪物造成 5 伤害"},
     {"id":"plague","name":"瘟疫","icon":"☠️","cost":2,"target":"none","effect":{"type":"poisonAll","amount":1,"turns":5},"text":"所有怪物中毒 5 回合，伤害依次递减"},
-    {"id":"laceration","name":"裂伤","icon":"🩸","cost":2,"target":"enemy","effect":{"type":"bleed","amount":4,"turns":3},"text":"目标流血 3 回合，每回合受到 4 伤害"},
+    {"id":"laceration","name":"裂伤","icon":"🩸","cost":2,"target":"enemy","effect":{"type":"bleed","turns":3},"text":"流血 3 回合，每回合 -10% 最大生命"},
     {"id":"concuss","name":"眩晕打击","icon":"💫","cost":2,"target":"enemy","effect":{"type":"stun","turns":1},"text":"目标冻结 1 回合，无法行动"},
     {"id":"hold_line","name":"坚守","icon":"🛡️","cost":1,"target":"none","effect":{"type":"armorAll","amount":3},"text":"所有英雄护甲 +3"},
     {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":2},"text":"本回合所有英雄攻击 +2"},
-    {"id":"flame_orb","name":"烈焰弹","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","amount":2,"turns":2},"text":"灼烧 2 回合，每回合 2 伤害"},
+    {"id":"flame_orb","name":"烈焰弹","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","turns":2},"text":"灼烧 2 回合，每回合 -8% 最大生命，期间无法回血"},
     {"id":"ice_shard","name":"冰锥","icon":"❄️","cost":1,"target":"enemy","effect":{"type":"weak","turns":1},"text":"目标虚弱 1 回合，攻击降低 25%"},
     {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healAll","amount":2},"text":"所有英雄恢复 2 生命"},
     {"id":"bulwark","name":"壁垒","icon":"🧿","cost":2,"target":"hero","effect":{"type":"armor","amount":8},"text":"一个英雄护甲 +8"},
-    {"id":"double_strike","name":"二连击","icon":"⚔️","cost":2,"target":"enemy","effect":{"type":"damage","amount":5,"ignoreArmor":false},"text":"对一个怪物造成 5 伤害"}
+    {"id":"double_strike","name":"二连击","icon":"⚔️","cost":2,"target":"none","effect":{"type":"damageMulti","amount":5,"count":2},"text":"对 2 个怪物各造成 5 伤害"}
 ];
 
 const EXPEDITION_MONSTERS = [
@@ -18567,6 +18567,12 @@ function expeditionFirstAliveHeroIndex(heroes) {
     return heroes.findIndex(h => h.alive);
 }
 
+function expeditionMonsterAtkValue(m) {
+    let atk = m.atk || 0;
+    if (m.weakTurns > 0) atk = Math.floor(atk * 0.75);
+    return atk;
+}
+
 function expeditionMonsterTargetIndex(heroes, monsterIndex) {
     if (heroes[monsterIndex] && heroes[monsterIndex].alive) return monsterIndex;
     // 对位死亡后优先打中路；中路也死了再打上路，最后才轮到下路
@@ -18851,6 +18857,17 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'bleed') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) { m.bleedTurns = e.turns; m.bleedDamage = e.amount; }
+    } else if (e.type === 'bleedAll') {
+        b.monsters.forEach(m => { if (m.alive) { m.bleedTurns = e.turns; m.bleedDamage = e.amount || 0; } });
+    } else if (e.type === 'damageMulti') {
+        b.monsters.filter(m => m.alive).slice(0, e.count || 1).forEach(m => {
+            const idx = b.monsters.indexOf(m);
+            expeditionDamageMonster(idx, e.amount);
+        });
+    } else if (e.type === 'damageHeal') {
+        expeditionDamageMonster(targetIndex, e.amount);
+        const hero = b.heroes.filter(h => h.alive).sort((a, c) => (a.hp / a.maxHp) - (c.hp / c.maxHp))[0];
+        if (hero) hero.hp = Math.min(hero.maxHp, hero.hp + (e.heal || 0));
     } else if (e.type === 'weak') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) m.weakTurns = Math.max(m.weakTurns || 0, e.turns);
@@ -18930,7 +18947,7 @@ function endExpeditionTurn() {
     b.monsters.forEach((m, i) => {
         if (!m.alive) return;
         if (m.burnTurns > 0) {
-            const dmg = m.burnDamage || 1;
+            const dmg = Math.max(1, Math.ceil(m.maxHp * 0.08));
             m.burnTurns--;
             expeditionLog(`🔥 ${m.name} 灼烧受到 ${dmg} 伤害`);
             expeditionDamageMonster(i, dmg, { ignoreArmor: true, statusDamage: true });
@@ -18943,7 +18960,7 @@ function endExpeditionTurn() {
             expeditionDamageMonster(i, dmg, { ignoreArmor: true, statusDamage: true });
         }
         if (m.alive && m.bleedTurns > 0) {
-            const dmg = m.bleedDamage || 1;
+            const dmg = Math.max(1, Math.ceil(m.maxHp * 0.10));
             m.bleedTurns--;
             expeditionLog(`🩸 ${m.name} 流血受到 ${dmg} 伤害`);
             expeditionDamageMonster(i, dmg, { ignoreArmor: true, statusDamage: true });
@@ -18963,8 +18980,7 @@ function endExpeditionTurn() {
         }
         const ti = expeditionMonsterTargetIndex(b.heroes, i);
         if (ti < 0) return;
-        let dmg = m.atk;
-        if (m.weakTurns > 0) dmg = Math.floor(dmg * 0.75);
+        let dmg = expeditionMonsterAtkValue(m);
         if (m.traitKey === 'enrage' && m.hp < m.maxHp / 2) dmg += 1;
         if (m.traitKey === 'fear') dmg += 1;
         expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
@@ -18982,7 +18998,7 @@ function endExpeditionTurn() {
         if (h.alive && h.traitKey === 'regrowth') h.hp = Math.min(h.maxHp, h.hp + 1);
     });
     b.monsters.forEach(m => {
-        if (m.alive && m.traitKey === 'regenerate') m.hp = Math.min(m.maxHp, m.hp + 2);
+        if (m.alive && m.traitKey === 'regenerate' && !(m.burnTurns > 0)) m.hp = Math.min(m.maxHp, m.hp + 2);
     });
     b.monsters.forEach(m => { if (m.weakTurns > 0) m.weakTurns--; if (m.vulnerableTurns > 0) m.vulnerableTurns--; });
     b.heroes.forEach(h => {
@@ -19091,7 +19107,7 @@ function renderExpeditionSetup() {
                 <div class="exp-portrait">${expeditionArt(m)}</div>
                 <div class="exp-unit-side">
                     <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
-                    ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.maxHp)}
+                    ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp)}
                 </div>
             </div>
             <div class="exp-info-box"><b>${m.skillName}</b>：${m.trait}</div>
@@ -19255,7 +19271,7 @@ function renderExpeditionBattle() {
                 ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.maxHp)}
             </div>
         </div>
-        <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}${m.burnTurns ? `<br><span class="text-orange-300">🔥 灼烧 ${m.burnTurns} 回合</span>` : ''}${m.poisonTurns ? `<br><span class="text-green-300">☠️ 中毒 ${m.poisonTurns} 回合（${m.poisonDamage}）</span>` : ''}${m.bleedTurns ? `<br><span class="text-red-300">🩸 流血 ${m.bleedTurns} 回合（${m.bleedDamage}）</span>` : ''}${m.weakTurns ? `<br><span class="text-yellow-300">💫 虚弱 ${m.weakTurns} 回合</span>` : ''}${m.vulnerableTurns ? `<br><span class="text-fuchsia-300">🎯 易伤 ${m.vulnerableTurns} 回合</span>` : ''}${m.stunTurns ? `<br><span class="text-sky-300">❄️ 冻结 ${m.stunTurns} 回合</span>` : ''}</div>
+        <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}${m.burnTurns ? `<br><span class="text-orange-300">🔥 灼烧 ${m.burnTurns} 回合（禁疗）</span>` : ''}${m.poisonTurns ? `<br><span class="text-green-300">☠️ 中毒 ${m.poisonTurns} 回合（${m.poisonDamage}）</span>` : ''}${m.bleedTurns ? `<br><span class="text-red-300">🩸 流血 ${m.bleedTurns} 回合（-10%最大生命）</span>` : ''}${m.weakTurns ? `<br><span class="text-yellow-300">💫 虚弱 ${m.weakTurns} 回合</span>` : ''}${m.vulnerableTurns ? `<br><span class="text-fuchsia-300">🎯 易伤 ${m.vulnerableTurns} 回合</span>` : ''}${m.stunTurns ? `<br><span class="text-sky-300">❄️ 冻结 ${m.stunTurns} 回合</span>` : ''}</div>
     </div>`;
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
