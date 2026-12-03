@@ -18137,9 +18137,10 @@ function ensureExpeditionStyle() {
         .exp-battlefield { display: grid; grid-template-columns: 16rem 11rem 16rem; gap: .75rem; align-items: stretch; justify-content: center; width: fit-content; max-width: 100%; margin: 0 auto; min-height: 21rem; }
         .exp-side { min-width: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
-        .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 9.2rem; }
+        .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 10rem; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { gap: .7rem; }
-        .exp-battlefield .exp-art { width: 5rem; height: 5rem; font-size: 3.8rem; }
+        .exp-battlefield .exp-art { width: 5.5rem; height: 5.5rem; font-size: 4.2rem; }
+        .exp-battlefield .exp-portrait { flex: 0 0 5.5rem; }
         .exp-unit-top { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .45rem; }
         .exp-unit-main { display: flex; align-items: flex-start; gap: .55rem; }
         .exp-portrait { flex: 0 0 5rem; }
@@ -18169,7 +18170,7 @@ function ensureExpeditionStyle() {
         .exp-mirrored .exp-unit-name, .exp-mirrored .exp-unit-meta { text-align: right; }
         .exp-unit-name { font-size: .86rem; font-weight: 900; margin-top: .3rem; color: #f8fafc; line-height: 1.15; }
         .exp-info-box { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .3rem .4rem; font-size: .62rem; color: #cbd5e1; line-height: 1.35; min-height: 2.3rem; margin-top: .3rem; }
-        .exp-unit-meta { font-size: .65rem; color: #94a3b8; margin-top: .15rem; line-height: 1.25; }
+        .exp-unit-meta { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .25rem .4rem; font-size: .62rem; color: #cbd5e1; margin-top: .3rem; line-height: 1.35; }
         .exp-center { display: flex; flex-direction: column; gap: .45rem; min-width: 0; align-self: stretch; }
         .exp-center .exp-status { flex-direction: column; align-items: stretch; text-align: center; gap: .25rem; }
         .exp-center .exp-prompt { line-height: 1.35; }
@@ -18195,6 +18196,10 @@ function ensureExpeditionStyle() {
         .exp-enemy-preview .exp-portrait { flex: 0 0 5.5rem; }
         .exp-enemy-preview .exp-monster-card .exp-unit-side { position: relative; min-height: 5.5rem; box-sizing: border-box; padding-bottom: .45rem; }
         .exp-enemy-preview .exp-monster-card .exp-hp-bar { position: absolute; left: 0; right: 0; bottom: 2px; margin-top: 0; }
+        .exp-hero-slots .exp-art { width: 5.5rem; height: 5.5rem; font-size: 4.2rem; border-radius: .85rem; }
+        .exp-hero-slots .exp-portrait { flex: 0 0 5.5rem; }
+        .exp-hero-slots .exp-hero-card .exp-unit-side { position: relative; min-height: 5.5rem; box-sizing: border-box; padding-bottom: .45rem; }
+        .exp-hero-slots .exp-hero-card .exp-hp-bar { position: absolute; left: 0; right: 0; bottom: 2px; margin-top: 0; }
         .exp-monster-card.dead { opacity: .35; filter: grayscale(1); }
         .exp-monster-card.targetable { cursor: pointer; }
         .exp-battlefield.attacking .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
@@ -18925,8 +18930,7 @@ function renderExpeditionSetup() {
         <div class="exp-actions mt-3">
             <button class="exp-btn primary" onclick="startExpedition()" ${placed !== 3 ? 'disabled' : ''}>开始战斗</button>
             <button class="exp-btn" onclick="autoPlaceExpeditionHeroes()">自动布阵</button>
-            <button class="exp-btn" onclick="setExpeditionPanel('shop')">🏪 英雄商店</button>
-            <button class="exp-btn" onclick="resetExpeditionSetup()">重置</button>
+                <button class="exp-btn" onclick="resetExpeditionSetup()">重置</button>
         </div>
         <div class="exp-prompt mt-2">点击空框选择英雄，位置对应敌方左/中/右；击杀中间首领即可获胜。</div>`;
 }
@@ -19080,7 +19084,8 @@ function renderExpeditionBattle() {
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp)}
             </div>
         </div>
-        <div class="exp-info-box">${h.equipmentName ? '【' + h.equipmentName + (h.ranged ? '·远程' : '') + '】' : ''}<b>${h.title}</b>：${h.trait}</div>
+        ${h.equipmentName ? `<div class="exp-unit-meta">装备：${h.equipmentName}${h.ranged ? ' · 远程' : ''}</div>` : ''}
+        <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
     </div>`;
     }).join('');
     const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
