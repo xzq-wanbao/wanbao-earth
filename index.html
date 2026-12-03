@@ -18188,7 +18188,7 @@ function ensureExpeditionStyle() {
         .exp-hero-card.dead { opacity: .38; filter: grayscale(1); }
         .exp-battlefield .exp-hero-card { border-color: #22c55e; }
         .exp-battlefield .exp-hero-card.attacked { opacity: 1; filter: none; border-color: #475569; }
-        .exp-battlefield .exp-hero-card.dead { border-color: #334155; }
+        .exp-battlefield .exp-hero-card.dead { border-color: #334155; opacity: .38; filter: grayscale(1); }
         .exp-battlefield .exp-monster-card.exp-boss { border-color: #f59e0b; }
         .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
         .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
@@ -18542,6 +18542,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
         b.firstHitMonsters[m.id] = true;
         remaining = Math.max(0, remaining - 1);
     }
+    if (remaining <= 0) return;
     b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [] };
     if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
     b.hitFx.monster = { index, amount: remaining };
@@ -18579,7 +18580,9 @@ function expeditionDamageHero(index, amount, options = {}) {
     const absorbed = Math.min(h.armor, remaining);
     h.armor -= absorbed;
     remaining -= absorbed;
-    b.hitFx = b.hitFx || { hero: null, monster: null };
+    if (remaining <= 0) return;
+    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [] };
+    if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
     b.hitFx.hero = { index, amount: remaining };
     if (!b.hitFx.heroes.some(x => x.index === index)) b.hitFx.heroes.push({ index, amount: remaining });
     h.hp -= remaining;
