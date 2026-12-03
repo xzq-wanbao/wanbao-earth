@@ -10274,6 +10274,13 @@ function applySaveData(data) {
     next.selectedTile = data.selected ? (next.map.get(`${data.selected.q},${data.selected.r}`) || null) : null;
 
     state = next;
+    // 旧存档清理：迷雾大陆不应出现果园（秋实果篮旧逻辑误生成）
+    state.map.forEach(t => {
+        if (t.isMysteryLand && t.type === TERRAIN.ORCHARD) {
+            if (typeof setIslandLand === 'function') setIslandLand(t);
+            else t.type = TERRAIN.GRASS;
+        }
+    });
     // 旧存档兼容：仙人掌沙漠上的农业区补转为热带干草地；火山周围补齐沃土
     state.map.forEach(t => {
         if (t.type === 169) t.type = TERRAIN.HOT_SPRING; // 旧存档间歇泉并入地热温泉
