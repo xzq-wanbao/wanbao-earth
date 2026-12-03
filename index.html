@@ -18232,7 +18232,13 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
         .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
         .exp-card.exp-hit, .exp-hero-card.exp-hit, .exp-monster-card.exp-hit { animation: exp-hit-shake .42s ease; }
-        .exp-status-bar { height: 2.3rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: .18rem; overflow: hidden; padding: .15rem 0; }
+        .exp-status-bar { height: 1.3rem; position: relative; padding: .1rem 0; }
+        .exp-status-chips { display: flex; flex-wrap: nowrap; align-items: center; gap: .18rem; height: 100%; overflow: hidden; padding-right: 1rem; }
+        .exp-status-more { display: none; position: absolute; right: 0; top: .08rem; padding: .12rem .3rem; border-radius: .25rem; background: #164e63; color: #cffafe; border: 1px solid #22d3ee; font-size: .62rem; font-weight: 900; }
+        .exp-status-bar.has-overflow .exp-status-more { display: block; }
+        .exp-status-tooltip { display: none; position: absolute; left: 0; top: calc(100% + .2rem); z-index: 30; min-width: 100%; max-width: 16rem; padding: .35rem; border: 1px solid #22d3ee; border-radius: .4rem; background: #0b1220; box-shadow: 0 10px 30px rgba(0,0,0,.7); }
+        .exp-status-tooltip .exp-status-chips { display: flex; flex-wrap: wrap; height: auto; overflow: visible; padding: 0; }
+        .exp-status-bar.has-overflow:hover .exp-status-tooltip { display: block; }
         .exp-status-chip { font-size: .6rem; line-height: 1; font-weight: 800; padding: .2rem .3rem; border-radius: .25rem; border: 1px solid currentColor; background: rgba(15,23,42,.8); white-space: nowrap; }
         .exp-status-chip.burn { color: #fb923c; }
         .exp-status-chip.poison { color: #4ade80; }
@@ -19123,6 +19129,7 @@ function renderExpedition() {
     else if (ex.phase === 'defeat') body = renderExpeditionDefeat();
     else body = renderExpeditionSetup();
     expeditionModalEl.innerHTML = `<div class="exp-shell">${header}<div class="exp-body">${body}</div><div class="exp-footer">独立远征系统 · 失败不会永久损失英雄 · 卡画位置已预留</div>${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
+    refreshExpeditionStatusBars();
     const hitFx = ex.battle && ex.battle.hitFx;
     if (hitFx && (hitFx.hero || hitFx.monster || (hitFx.heroes && hitFx.heroes.length))) {
         setTimeout(() => {
@@ -19150,7 +19157,7 @@ function renderExpeditionHeroSlot(index) {
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
             </div>
         </div>
-        <div class="exp-status-bar">${expeditionHeroStatusChips(h)}</div>
+        ${expeditionStatusBarHtml(expeditionHeroStatusChips(h))}
         <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
         <div class="exp-slot-hint">${expeditionSlotLabel(index)} · 点击更换</div>
     </div>`;
@@ -19334,6 +19341,10 @@ function expeditionUnitStatsHtml(h) {
     return expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp);
 }
 
+function expeditionStatusBarHtml(chipsHtml) {
+    return `<div class="exp-status-bar"><div class="exp-status-chips">${chipsHtml}</div><span class="exp-status-more">…</span><div class="exp-status-tooltip"><div class="exp-status-chips">${chipsHtml}</div></div></div>`;
+}
+
 function expeditionMonsterStatusChips(m) {
     const chips = [];
     if (m.burnTurns > 0) chips.push(`<span class="exp-status-chip burn">灼烧${m.burnTurns}</span>`);
@@ -19350,6 +19361,16 @@ function expeditionHeroStatusChips(h) {
     if (h.regenTurns > 0) chips.push(`<span class="exp-status-chip regen">回复${h.regenTurns}</span>`);
     if (h.armorRegenTurns > 0) chips.push(`<span class="exp-status-chip armor-regen">铁甲${h.armorRegenTurns}</span>`);
     return chips.join('');
+}
+
+function refreshExpeditionStatusBars() {
+    requestAnimationFrame(() => {
+        document.querySelectorAll('.exp-status-bar').forEach(bar => {
+            const chips = bar.querySelector('.exp-status-chips');
+            if (!chips) return;
+            bar.classList.toggle('has-overflow', chips.scrollWidth > chips.clientWidth + 1);
+        });
+    });
 }
 
 function renderExpeditionBattle() {
@@ -19380,7 +19401,7 @@ function renderExpeditionBattle() {
                 ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp)}
             </div>
         </div>
-        <div class="exp-status-bar">${expeditionMonsterStatusChips(m)}</div>
+        ${expeditionStatusBarHtml(expeditionMonsterStatusChips(m))}
         <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}</div>
     </div>`;
     }).join('');
@@ -19395,7 +19416,7 @@ function renderExpeditionBattle() {
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp)}
             </div>
         </div>
-        <div class="exp-status-bar">${expeditionHeroStatusChips(h)}</div>
+        ${expeditionStatusBarHtml(expeditionHeroStatusChips(h))}
         <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
     </div>`;
     }).join('');
