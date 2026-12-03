@@ -18336,6 +18336,8 @@ function toggleExpeditionDeckCard(cardId) {
     const ex = getExpeditionState();
     if (ex.phase === 'battle') return;
     if (!EXPEDITION_CARDS.some(c => c.id === cardId)) return;
+    const prevBody = expeditionModalEl ? expeditionModalEl.querySelector('.exp-body') : null;
+    const scrollTop = prevBody ? prevBody.scrollTop : 0;
     const idx = ex.deckIds.indexOf(cardId);
     if (idx >= 0) {
         if (ex.deckIds.length <= 1) return showMsg('牌库至少保留 1 张牌。', 'warning');
@@ -18345,6 +18347,8 @@ function toggleExpeditionDeckCard(cardId) {
         ex.deckIds.push(cardId);
     }
     renderExpedition();
+    const nextBody = expeditionModalEl ? expeditionModalEl.querySelector('.exp-body') : null;
+    if (nextBody) nextBody.scrollTop = scrollTop;
 }
 
 function resetExpeditionSetup() {
