@@ -18157,8 +18157,8 @@ function ensureExpeditionStyle() {
         .exp-mirrored .exp-unit-side .exp-compact-stats { align-self: flex-start; }
         .exp-portrait { flex: 0 0 auto; }
         .exp-compact-stats { display: flex; flex-direction: column; align-items: stretch; gap: .34rem; width: 5.8rem; min-width: 0; justify-self: end; }
-        .exp-compact-stat { display: grid; grid-template-columns: 1rem minmax(0, 1fr); align-items: center; gap: .2rem; font-size: .7rem; color: #94a3b8; line-height: 1.2; }
-        .exp-compact-stat b { font-size: .76rem; font-weight: 900; line-height: 1.1; justify-self: end; }
+        .exp-compact-stat { display: grid; grid-template-columns: 1rem auto; align-items: center; gap: .25rem; font-size: .7rem; color: #94a3b8; line-height: 1.2; }
+        .exp-compact-stat b { font-size: .76rem; font-weight: 900; line-height: 1.1; justify-self: start; }
         .exp-hp-bar { width: 100%; height: .3rem; margin-top: .22rem; border-radius: 999px; background: #1e293b; overflow: hidden; }
         .exp-hp-fill { display: block; height: 100%; border-radius: 999px; transition: width .2s ease, background .2s ease; }
         .exp-hp-fill.high { background: #22c55e; }
@@ -18169,8 +18169,8 @@ function ensureExpeditionStyle() {
         .exp-mirrored .exp-portrait { grid-column: 2; grid-row: 1; }
         .exp-mirrored .exp-compact-stats { grid-column: 1; grid-row: 1; align-items: stretch; justify-self: start; }
         .exp-mirrored .exp-compact-stat b { justify-self: start; }
-        .exp-hero-card .exp-compact-stat { display: grid; grid-template-columns: 1rem minmax(0, 1fr); }
-        .exp-hero-card .exp-compact-stat b { justify-self: end; }
+        .exp-hero-card .exp-compact-stat { display: grid; grid-template-columns: 1rem auto; }
+        .exp-hero-card .exp-compact-stat b { justify-self: start; }
         .exp-mirrored .exp-unit-name, .exp-mirrored .exp-unit-meta { text-align: right; }
         .exp-unit-name { font-size: .86rem; font-weight: 900; margin-top: .3rem; color: #f8fafc; line-height: 1.15; }
         .exp-info-box { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .3rem .4rem; font-size: .62rem; color: #cbd5e1; line-height: 1.35; min-height: 2.3rem; margin-top: .3rem; }
@@ -18535,7 +18535,8 @@ function expeditionDamageMonster(index, amount, options = {}) {
         b.firstHitMonsters[m.id] = true;
         remaining = Math.max(0, remaining - 1);
     }
-    b.hitFx = b.hitFx || { hero: null, monster: null };
+    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [] };
+    if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
     b.hitFx.monster = { index, amount: remaining };
     m.hp -= remaining;
     expeditionLog(`🗡️ ${m.name} 受到 ${remaining} 伤害`);
@@ -18573,6 +18574,7 @@ function expeditionDamageHero(index, amount, options = {}) {
     remaining -= absorbed;
     b.hitFx = b.hitFx || { hero: null, monster: null };
     b.hitFx.hero = { index, amount: remaining };
+    if (!b.hitFx.heroes.some(x => x.index === index)) b.hitFx.heroes.push({ index, amount: remaining });
     h.hp -= remaining;
     expeditionLog(`💥 ${h.name} 受到 ${remaining} 伤害`);
     if (h.hp <= 0) {
@@ -18870,9 +18872,9 @@ function renderExpedition() {
     else body = renderExpeditionSetup();
     expeditionModalEl.innerHTML = `<div class="exp-shell">${header}<div class="exp-body">${body}</div><div class="exp-footer">独立远征系统 · 失败不会永久损失英雄 · 卡画位置已预留</div>${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
     const hitFx = ex.battle && ex.battle.hitFx;
-    if (hitFx && (hitFx.hero || hitFx.monster)) {
+    if (hitFx && (hitFx.hero || hitFx.monster || (hitFx.heroes && hitFx.heroes.length))) {
         setTimeout(() => {
-            if (ex.battle && ex.battle.hitFx === hitFx) ex.battle.hitFx = { hero: null, monster: null };
+            if (ex.battle && ex.battle.hitFx === hitFx) ex.battle.hitFx = { hero: null, monster: null, heroes: [] };
         }, 520);
     }
 }
@@ -19078,9 +19080,9 @@ function renderExpeditionBattle() {
     </div>`;
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
-        const hitH = b.hitFx && b.hitFx.hero && b.hitFx.hero.index === i;
+        const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
         return `<div class="exp-card exp-hero-card ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${hitH ? 'exp-hit' : ''}" onclick="expeditionHeroClick(${i})">
-        ${hitH ? `<span class="exp-damage-pop">${b.hitFx.hero.amount > 0 ? '-' + b.hitFx.hero.amount : '格挡'}</span>` : ''}
+        ${hitH ? `<span class="exp-damage-pop">${hitH.amount > 0 ? '-' + hitH.amount : '格挡'}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
