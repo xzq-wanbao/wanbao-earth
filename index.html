@@ -360,7 +360,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     </button>
                     <!-- 亡者计数：因饥饿或被献祭损失的人口（安魂神恩按此提供文化） -->
                     <span id="dead-box" class="flex items-center gap-0.5 ml-1 pl-2 border-l border-gray-600 text-amber-200 opacity-50">
-                        <span class="text-lg">🏺</span>
+                        <span class="text-lg">👻</span>
                         <span id="res-dead" class="font-bold text-base">0</span>
                     </span>
                 </div>
@@ -406,20 +406,26 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </button>
         </div>
 
-        <div class="absolute bottom-[27rem] left-4 pointer-events-auto w-max z-20">
+        <div class="absolute bottom-[27.5rem] left-4 pointer-events-auto w-max z-20">
+            <button id="btn-expedition" onclick="openExpedition()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-cyan-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="长船远征">
+                <span>🛶</span>
+            </button>
+        </div>
+
+        <div class="absolute bottom-[24.5rem] left-4 pointer-events-auto w-max z-20">
             <button id="btn-shop" onclick="openShopModal()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="墨丘利的神秘商店">
                 <span>🪽</span>
             </button>
         </div>
 
-        <div class="absolute bottom-[24rem] left-4 pointer-events-auto w-max z-20">
+        <div class="absolute bottom-[21.5rem] left-4 pointer-events-auto w-max z-20">
             <button id="btn-engineering" onclick="openEngineeringPanel()" class="relative bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-cyan-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="普塔的建设统计">
                 <span>🏗️</span>
                 <span id="engineering-count-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-cyan-500 text-black text-[10px] font-bold flex items-center justify-center border border-cyan-100">0</span>
             </button>
         </div>
 
-        <div class="absolute bottom-[21rem] left-4 pointer-events-auto w-max z-20">
+        <div class="absolute bottom-[18.5rem] left-4 pointer-events-auto w-max z-20">
             <button id="btn-zoo" onclick="openZooModal()" class="relative bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-amber-500/70 flex items-center justify-center transition backdrop-blur-sm text-xl" title="伊西斯的万象园">
                 <span>💎</span>
                 <span id="zoo-badge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-black text-[10px] font-bold flex items-center justify-center border border-amber-200">0</span>
@@ -428,7 +434,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
         <div class="absolute bottom-52 left-4 pointer-events-auto w-max z-20">
             <button id="btn-save" onclick="openSaveManager()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-slate-500 flex items-center justify-center transition backdrop-blur-sm text-xl" title="阿努比斯的卷轴（保存 / 读取）">
-                <span>🗂️</span>
+                <span>📜</span>
             </button>
         </div>
 
@@ -664,7 +670,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         <div class="bg-slate-900 border border-emerald-600 rounded-2xl p-5 w-full max-w-2xl shadow-2xl max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between border-b border-gray-700 pb-3 mb-4">
                 <div class="flex items-center gap-3">
-                    <span class="text-3xl">🗂️</span>
+                    <span class="text-3xl">📜</span>
                     <div>
                         <h2 class="text-xl font-bold text-emerald-300">阿努比斯的卷轴</h2>
                         <p id="save-manager-hint" class="text-xs text-gray-400">选择要保存/读取的槽位</p>
@@ -835,7 +841,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                             <li><b>区域连接：</b> 所有新区域必须与 <span class="text-purple-400">主广场</span> 连接。可以通过隧道、桥梁、运河或已建成的区域进行延伸。区域只可跨一格非交通类人造工程进行建造，不可拆除连接点内的区域（拆除会导致其他区域与主广场断开）。</li>
                             <li><b>人口：</b> 食物足够时每回合结束自动 +1 人口（可连续增长，消耗递增）。每一人口+3🔨+3🔬+3🎭，但-3🌾。食物耗尽会导致人口减少；献祭神时段自动增长暂停（托纳季乌运转期不暂停，人口仍会自然增长）。</li>
                             <li><b>村庄：</b> 长期交换每回合 -30💰 换 20 对应资源，交换期间每回合 +10 友好度；友好度满 100 后交换提升为 20💰 换 30 对应资源，并可花费 200🎭 吸纳村庄（人口 +3）。</li>
-                            <li><b>存档：</b> 左下角 🗂️ 打开阿努比斯的卷轴，可保存、读取或删除槽位；每回合结束、建造与关闭页面时会自动存档。</li>
+                            <li><b>存档：</b> 左下角 📜 打开阿努比斯的卷轴，可保存、读取或删除槽位；每回合结束、建造与关闭页面时会自动存档。</li>
                         </ul>
                     </section>
 
@@ -875,7 +881,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                             <li><b>契约声望：</b> 购入或开启盲盒按品质累计声望（精良 1 / 史诗 2 / 传说 3 / 神话 5）；销毁、熔炼、门闩封存均不扣声望。达到指定节点可领奖励，100 点满额并在 50 回合内达成可触发获胜结局。</li>
                             <li><b>圣骸冢：</b> 销毁或熔炼的圣物会归入圣骸冢，并可与特定圣物产生联动。</li>
                             <li><b>升阶熔炉（需特定圣物）：</b> 投入 4 件同稀有度圣物可合成 1 件高一阶圣物（传说级不可熔炼），不扣声望；选满 4 件会自动弹出确认框。</li>
-                            <li><b>盲盒与获取：</b> 盲盒享受品质折扣，神话盲盒仅限特殊途径出现；宝库圣物可通过指定圣物、窃取或直接获取；部分圣物可保证盲盒出现或提升品质。神话圣物不会出现在商店，神话圣物需通过特殊途径获取。</li>
+                            <li><b>盲盒与获取：</b> 盲盒享受品质折扣，神话盲盒仅限特殊途径出现；宝库圣物可通过指定圣物、窃取或直接获取；部分圣物可保证盲盒出现或提升品质。神话圣物不会直接出现在商店，需通过特殊圣物途径获取。</li>
                             <li><b>流派筛选：</b> 宝库与已持有列表支持按标签筛选，仅用于检索，不影响圣物价格与效果。</li>
                         </ul>
                     </section>
@@ -1028,12 +1034,12 @@ const CONFIG = {
     disasterDouble: {
       name: '灾厄', icon: '🌪️', cost: 1,
       desc1: '自然灾害触发概率翻倍',
-      desc2: '每次触发自然灾害时 +50🎭'
+      desc2: '每次触发自然灾害时 +30🎭'
     },
     disasterHalf: {
       name: '庇护', icon: '🛡️', cost: 1,
       desc1: '自然灾害不再触发',
-      desc2: '每次本应触发的灾害被庇护时 +50🎭'
+      desc2: '每次本应触发的灾害被庇护时 +60🎭'
     },
     gaDuration: {
       name: '庆典', icon: '✨', cost: 1,
@@ -1228,6 +1234,8 @@ const EMOJI_IMAGES = {
   "🐪": 'assets/emoji/1f42a.png',
   "🐸": 'assets/emoji/1f438.png',
   "🐺": 'assets/emoji/1f43a.png',
+  "🐿️": 'assets/emoji/1f43f.png',
+  "🦧": 'assets/emoji/1f9a7.png',
   "🐾": 'assets/emoji/1f43e.png',
   "👁️": 'assets/emoji/1f441.png',
   "👑": 'assets/emoji/1f451.png',
@@ -1299,6 +1307,9 @@ const EMOJI_IMAGES = {
   "🦁": 'assets/emoji/1f981.png',
   "🦅": 'assets/emoji/1f985.png',
   "🦆": 'assets/emoji/1f986.png',
+  "🦜": 'assets/emoji/1f99c.png',
+  "🦚": 'assets/emoji/1f99a.png',
+  "👻": 'assets/emoji/1f47b.png',
   "🦇": 'assets/emoji/1f987.png',
   "🦉": 'assets/emoji/1f989.png',
   "🦌": 'assets/emoji/1f98c.png',
@@ -1634,7 +1645,10 @@ const TERRAIN = {
     TURKEY_RANCH: 207,
     GOAT_RANCH: 208,
     SALT_MARSH_RESERVE: 209,
-    MOUNTAIN_RESERVE: 210
+    MOUNTAIN_RESERVE: 210,
+    TAIGA_RESERVE: 211,
+    FOREST_RESERVE: 212,
+    JUNGLE_RESERVE: 213
 };
 
 const ADJ_INFO = {
@@ -1661,6 +1675,7 @@ const ADJ_INFO = {
     [TERRAIN.LAKE]: '各区域(需设施)', [TERRAIN.SWAMP]: '各区域(需设施)', [TERRAIN.OASIS]: '各区域(需设施)',
     [TERRAIN.SALT_PAN]: '市场区', [TERRAIN.SALT_PASTURE]: '农业/市场', [TERRAIN.REED_BED]: '工业区',
     [TERRAIN.WETLAND_RESERVE]: '科研/娱乐',
+    [TERRAIN.TAIGA_RESERVE]: '科研/娱乐', [TERRAIN.FOREST_RESERVE]: '科研/娱乐', [TERRAIN.JUNGLE_RESERVE]: '科研/娱乐',
     [TERRAIN.WETLAND_CANAL]: '农业区',
     [TERRAIN.APIARY]: '农业/市场', [TERRAIN.DYE_GARDEN]: '市场区',
     [TERRAIN.FIREWOOD_CAMP]: '工业区', [TERRAIN.RESIN_CAMP]: '工业/市场',
@@ -1669,7 +1684,10 @@ const ADJ_INFO = {
     [TERRAIN.TURKEY_RANCH]: '农业区',
     [TERRAIN.GOAT_RANCH]: '农业区',
     [TERRAIN.SALT_MARSH_RESERVE]: '科研/娱乐',
-    [TERRAIN.MOUNTAIN_RESERVE]: '科研/娱乐'
+    [TERRAIN.MOUNTAIN_RESERVE]: '科研/娱乐',
+    [TERRAIN.TAIGA_RESERVE]: '科研/娱乐',
+    [TERRAIN.FOREST_RESERVE]: '科研/娱乐',
+    [TERRAIN.JUNGLE_RESERVE]: '科研/娱乐'
 };
 const ALL_DRY_GRASS = [TERRAIN.DRY_GRASS_COLD, TERRAIN.DRY_GRASS_TEMP, TERRAIN.DRY_GRASS_TROP];
 const NATURAL_ADJ_TERRAINS = [TERRAIN.LAKE, TERRAIN.SWAMP, TERRAIN.OASIS, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT];
@@ -1723,7 +1741,7 @@ const TERRAIN_MOD_ACTIONS = [
     'fill_water', 'harvest_lotus', 'plant_lotus', 'plant_mangrove', 'chop_mangrove', 
     'make_desert_set', 'make_coast_poseidon', 'make_ocean_manannan', 'make_mountain_cailleach',
 ];
-const ENGINEERING_ACTIONS = ['make_terrace', 'build_mine', 'make_tunnel', 'make_observatory', 'make_wind', 'dig_canal', 'make_tourist_spot', 'build_solar', 'build_polar_station', 'build_aurora_tower', 'build_reindeer', 'build_peat', 'build_pasture', 'build_lumber', 'build_pig_farm', 'build_musk_ox', 'build_turkey', 'build_goat', 'build_salt_reserve', 'build_mountain_reserve', 'build_hunting', 'build_orchard', 'build_plantation', 'build_floating_garden', 'build_bog_iron', 'build_coastal_fishery', 'build_floating_resort', 'build_windmill', 'build_racecourse', 'build_safari', 'build_camel', 'build_date_palm', 'build_silt', 'build_pyramid', 'build_ice_sculpture', 'build_paleontology', 'build_quarry', 'build_geopark', 'build_treehouse', 'build_crab', 'build_kiln', 'build_mangrove_res', 'build_geothermal', 'build_hotspring', 'build_thermophile', 'build_cellar', 'build_fungal', 'build_deep_lab', 'build_cloudberry', 'build_peat_reserve', 'build_alpaca', 'build_winery', 'build_salt_pan', 'build_salt_pasture', 'build_reed', 'build_wetland_reserve', 'build_wetland_canal', 'build_apiary', 'build_dye_garden', 'build_firewood', 'build_resin', 'build_blueberry'];
+const ENGINEERING_ACTIONS = ['make_terrace', 'build_mine', 'make_tunnel', 'make_observatory', 'make_wind', 'dig_canal', 'make_tourist_spot', 'build_solar', 'build_polar_station', 'build_aurora_tower', 'build_reindeer', 'build_peat', 'build_pasture', 'build_lumber', 'build_pig_farm', 'build_musk_ox', 'build_turkey', 'build_goat', 'build_salt_reserve', 'build_mountain_reserve', 'build_hunting', 'build_orchard', 'build_plantation', 'build_floating_garden', 'build_bog_iron', 'build_coastal_fishery', 'build_floating_resort', 'build_windmill', 'build_racecourse', 'build_safari', 'build_camel', 'build_date_palm', 'build_silt', 'build_pyramid', 'build_ice_sculpture', 'build_paleontology', 'build_quarry', 'build_geopark', 'build_treehouse', 'build_crab', 'build_kiln', 'build_mangrove_res', 'build_geothermal', 'build_hotspring', 'build_thermophile', 'build_cellar', 'build_fungal', 'build_deep_lab', 'build_cloudberry', 'build_peat_reserve', 'build_alpaca', 'build_winery', 'build_salt_pan', 'build_salt_pasture', 'build_reed', 'build_wetland_reserve', 'build_taiga_reserve', 'build_forest_reserve', 'build_jungle_reserve', 'build_wetland_canal', 'build_apiary', 'build_dye_garden', 'build_firewood', 'build_resin', 'build_blueberry'];
 
 
 
@@ -1741,7 +1759,7 @@ const GODS = {
     },
     'ra': { 
         name: '太阳神——拉', 
-        desc: '【烈阳辉光】：太阳能站+2🔨\n【赫利奥波利斯】：工业区固定造价为60🔨', 
+        desc: '【烈阳辉光】：太阳能发电站+2🔨\n【赫利奥波利斯】：工业区固定造价为60🔨', 
         icon: '☀️',
         effects: {
             yield: (t, y, list) => { if(t.type===TERRAIN.SOLAR_FARM) { y.industry+=2; list.push('拉: +2🔨'); } }
@@ -2084,7 +2102,7 @@ const GODS = {
     },
     'morrigan': { 
         name: '幻影女王——莫瑞甘',
-        desc: '【乌鸦预言】：提前3回合显示灾难标记[🟥]\n【命运规避】：可通过提前（滴灌）沙漠来避免沙尘暴,（收割/清除灌丛）避免兽群迁徙/草原大火,（砍伐）避免森林大火,（收割/清除灌丛）避免蝗灾，每次避免上述灾难获得100🎭',
+        desc: '【乌鸦预言】：所有自然灾害提前3回合按气候带预警；只有信仰莫瑞甘时可见地图标记与倒计时；龙卷风不预警，出现时仅播报气候带\n【命运规避】：可通过提前（滴灌）沙漠来避免沙尘暴,（收割/清除灌丛）避免兽群迁徙/草原大火,（砍伐）避免森林大火,（收割/清除灌丛）避免蝗灾，每次避免上述灾难获得100🎭',
         icon: '🐦‍⬛',
         effects: {} 
     },
@@ -2204,7 +2222,7 @@ function getTerrainDisplayName(t) {
     return `${clean}（${getTerrainClimateLabel(t)}）`;
 }
 
-const TERRAIN_INFO = { [TERRAIN.OCEAN]: { name: '深海', yield: {} }, [TERRAIN.COAST]: { name: '沿海', yield: {} }, [TERRAIN.POLAR]: { name: '极地 (寒带)', yield: {} }, [TERRAIN.TUNDRA]: { name: '苔原 (寒带)', yield: {} }, [TERRAIN.TAIGA]: { name: '针叶林 (寒带)', yield: {} }, [TERRAIN.GRASS]: { name: '草地 (温带)', yield: {} }, [TERRAIN.FOREST]: { name: '森林 (温带)', yield: {} }, [TERRAIN.BRUSH]: { name: '稀树草原 (热带)', yield: {} }, [TERRAIN.DESERT]: { name: '沙漠 (热带)', yield: {} }, [TERRAIN.JUNGLE]: { name: '雨林 (热带)', yield: {} }, [TERRAIN.SWAMP]: { name: '沼泽', yield: {} }, [TERRAIN.MOUNTAIN]: { name: '山脉', yield: {} }, [TERRAIN.VOLCANO]: { name: '火山', yield: {} }, [TERRAIN.LAKE]: { name: '湖泊', yield: {} }, [TERRAIN.OASIS]: { name: '绿洲', yield: {} }, [TERRAIN.WASTELAND]: { name: '荒地', yield: {} }, [TERRAIN.ROCKY]: { name: '岩地', yield: {} }, [TERRAIN.CACTUS_DESERT]: { name: '仙人掌沙漠', yield: {} }, [TERRAIN.DRY_GRASS_COLD]: { name: '干草地 (寒带)', yield: {} }, [TERRAIN.DRY_GRASS_TEMP]: { name: '干草地 (温带)', yield: {} }, [TERRAIN.DRY_GRASS_TROP]: { name: '干草地 (热带)', yield: {} }, [TERRAIN.ICE_FLOAT]: { name: '浮冰', yield: {} }, [TERRAIN.REEF]: { name: '礁石', yield: {} }, [TERRAIN.MANGROVE]: { name: '红树林', yield: {} }, [TERRAIN.CAVE]: { name: '洞穴', yield: {} }, [TERRAIN.PEAT_BOG]: { name: '泥炭沼泽', yield: {} }, [TERRAIN.TERRACE]: { name: '梯田', yield: { food: 2 } }, [TERRAIN.CANAL]: { name: '运河', yield: {} }, [TERRAIN.WIND_FARM]: { name: '海上风电', yield: { industry: 2 } }, [TERRAIN.MINING_SITE]: { name: '矿山', yield: { industry: 2} }, [TERRAIN.TUNNEL]: { name: '开山隧道', yield: {} }, [TERRAIN.OBSERVATORY]: { name: '天文台', yield: { science: 2 } }, [TERRAIN.TOURIST_SPOT]: { name: '旅游景区', yield: { culture: 2 } }, [TERRAIN.SOLAR_FARM]: { name: '太阳能站', yield: { industry: 2 } }, [TERRAIN.POLAR_STATION]: { name: '极地科考站', yield: { science: 2 } }, [TERRAIN.AURORA_TOWER]: { name: '极光观察塔', yield: { science: 1, culture: 1 } }, [TERRAIN.REINDEER_PASTURE]: { name: '驯鹿牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.PEAT_MINE]: { name: '泥炭提取场', yield: { food: 1, industry: 1 } }, [TERRAIN.PASTURE]: { name: '牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.LUMBER_MILL]: { name: '伐木场', yield: { industry: 2} }, [TERRAIN.CAMEL_RANCH]: { name: '骆驼牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.DATE_PALM]: { name: '椰枣树林', yield: { industry: 1, gold: 1 } }, [TERRAIN.SILT_PLANT]: { name: '淤泥采集厂', yield: { industry: 2 } }, [TERRAIN.HUNTING_CAMP]: { name: '狩猎营地', yield: { gold: 2 } }, [TERRAIN.ORCHARD]: { name: '果园', yield: { food: 1, gold: 1 } }, [TERRAIN.PLANTATION]: { name: '种植园', yield: { food: 1, gold: 1 } }, [TERRAIN.FLOATING_GARDEN]: { name: '浮田', yield: { food: 2 } }, [TERRAIN.BOG_IRON]: { name: '沼铁采集厂', yield: { industry: 2 } }, [TERRAIN.COASTAL_FISHERY]: { name: '沿海捕鱼场', yield: { food: 1, gold: 1 } }, [TERRAIN.WINDMILL_FIELD]: { name: '风车田', yield: { industry: 2 } }, [TERRAIN.RACECOURSE]: { name: '赛马场', yield: { culture: 1, gold: 1 } }, [TERRAIN.SAFARI_CAMP]: { name: '游猎营地', yield: { culture: 1, gold: 1 } }, [TERRAIN.FLOATING_RESORT]: { name: '海上度假屋', yield: { culture: 1, gold: 1 } }, [TERRAIN.ETERNA_PYRAMID]: { name: '永恒金字塔', yield: { culture: 100 } }, [TERRAIN.SKI_RESORT]: { name: '滑雪场', yield: { culture: 2 } }, [TERRAIN.ICE_SCULPTURE_PARK]: { name: '冰雕公园', yield: { culture: 2 } }, [TERRAIN.PALEONTOLOGY_DIG]: { name: '冻土挖掘场', yield: { science: 2 } }, [TERRAIN.QUARRY]: { name: '采石场', yield: { industry: 2 } }, [TERRAIN.GEOPARK]: { name: '地质公园', yield: { science: 1, culture: 1 } }, [TERRAIN.TREEHOUSE_RESORT]: { name: '树屋度假村', yield: { culture: 1, gold: 1 } }, [TERRAIN.CRAB_FARM]: { name: '蟹类养殖场', yield: { food: 1, gold: 1 } }, [TERRAIN.MANGROVE_KILN]: { name: '红树林炭窑', yield: { industry: 2 } }, [TERRAIN.MANGROVE_RESERVE]: { name: '红树林保护区', yield: { science: 1, culture: 1 } }, [TERRAIN.GEOTHERMAL_PLANT]: { name: '地热发电站', yield: { industry: 2 } }, [TERRAIN.HOT_SPRING_RESORT]: { name: '温泉度假村', yield: { gold: 1, culture: 1 } }, [TERRAIN.THERMOPHILE_LAB]: { name: '嗜热菌实验室', yield: { science: 2 } }, [TERRAIN.CELLAR_VAULT]: { name: '地窖陈酿库', yield: { food: 1, gold: 1 } }, [TERRAIN.FUNGAL_FARM]: { name: '真菌农场', yield: { food: 2 } }, [TERRAIN.DEEP_EARTH_LAB]: { name: '深地实验室', yield: { science: 2 } }, [TERRAIN.CLOUDBERRY_PLANTATION]: { name: '云莓种植园', yield: { gold: 2 } }, [TERRAIN.PEAT_BOG_RESERVE]: { name: '泥炭沼泽保护区', yield: { science: 1, culture: 1 } }, [TERRAIN.ALPACA_RANCH]: { name: '羊驼牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.WINERY]: { name: '酿酒厂', yield: { gold: 2, culture: 2 } }, [TERRAIN.FERTILE_SOIL]: { name: '沃土', yield: {} }, [TERRAIN.ICE_CAP]: { name: '冰盖', yield: {} }, [TERRAIN.SALT_MARSH]: { name: '盐沼', yield: {} }, [TERRAIN.SALT_PAN]: { name: '盐田', yield: { gold: 2 } }, [TERRAIN.SALT_PASTURE]: { name: '盐沼牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.REED_BED]: { name: '芦苇场', yield: { industry: 2 } }, [TERRAIN.WETLAND]: { name: '湿地', yield: {} }, [TERRAIN.WETLAND_RESERVE]: { name: '湿地保护区', yield: { science: 1, culture: 1 } }, [TERRAIN.SHRUB_TEMP]: { name: '灌木丛（温带）', yield: {} }, [TERRAIN.SHRUB_TROP]: { name: '灌木丛（热带）', yield: {} }, [TERRAIN.APIARY]: { name: '养蜂场', yield: { food: 1, gold: 1 } }, [TERRAIN.DYE_GARDEN]: { name: '染料园', yield: { gold: 2 } }, [TERRAIN.FIREWOOD_CAMP]: { name: '薪柴场', yield: { industry: 2 } }, [TERRAIN.RESIN_CAMP]: { name: '树脂采集场', yield: { industry: 1, gold: 1 } }, [TERRAIN.WETLAND_CANAL]: { name: '水牛牧场', yield: { food: 2 } } };
+const TERRAIN_INFO = { [TERRAIN.OCEAN]: { name: '深海', yield: {} }, [TERRAIN.COAST]: { name: '沿海', yield: {} }, [TERRAIN.POLAR]: { name: '极地 (寒带)', yield: {} }, [TERRAIN.TUNDRA]: { name: '苔原 (寒带)', yield: {} }, [TERRAIN.TAIGA]: { name: '针叶林 (寒带)', yield: {} }, [TERRAIN.GRASS]: { name: '草地 (温带)', yield: {} }, [TERRAIN.FOREST]: { name: '森林 (温带)', yield: {} }, [TERRAIN.BRUSH]: { name: '稀树草原 (热带)', yield: {} }, [TERRAIN.DESERT]: { name: '沙漠 (热带)', yield: {} }, [TERRAIN.JUNGLE]: { name: '雨林 (热带)', yield: {} }, [TERRAIN.SWAMP]: { name: '沼泽', yield: {} }, [TERRAIN.MOUNTAIN]: { name: '山脉', yield: {} }, [TERRAIN.VOLCANO]: { name: '火山', yield: {} }, [TERRAIN.LAKE]: { name: '湖泊', yield: {} }, [TERRAIN.OASIS]: { name: '绿洲', yield: {} }, [TERRAIN.WASTELAND]: { name: '荒地', yield: {} }, [TERRAIN.ROCKY]: { name: '岩地', yield: {} }, [TERRAIN.CACTUS_DESERT]: { name: '仙人掌沙漠', yield: {} }, [TERRAIN.DRY_GRASS_COLD]: { name: '干草地 (寒带)', yield: {} }, [TERRAIN.DRY_GRASS_TEMP]: { name: '干草地 (温带)', yield: {} }, [TERRAIN.DRY_GRASS_TROP]: { name: '干草地 (热带)', yield: {} }, [TERRAIN.ICE_FLOAT]: { name: '浮冰', yield: {} }, [TERRAIN.REEF]: { name: '礁石', yield: {} }, [TERRAIN.MANGROVE]: { name: '红树林', yield: {} }, [TERRAIN.CAVE]: { name: '洞穴', yield: {} }, [TERRAIN.PEAT_BOG]: { name: '泥炭沼泽', yield: {} }, [TERRAIN.TERRACE]: { name: '梯田', yield: { food: 2 } }, [TERRAIN.CANAL]: { name: '运河', yield: {} }, [TERRAIN.WIND_FARM]: { name: '海上风电', yield: { industry: 2 } }, [TERRAIN.MINING_SITE]: { name: '矿山', yield: { industry: 2} }, [TERRAIN.TUNNEL]: { name: '开山隧道', yield: {} }, [TERRAIN.OBSERVATORY]: { name: '天文台', yield: { science: 2 } }, [TERRAIN.TOURIST_SPOT]: { name: '旅游景区', yield: { culture: 2 } }, [TERRAIN.SOLAR_FARM]: { name: '太阳能发电站', yield: { industry: 2 } }, [TERRAIN.POLAR_STATION]: { name: '极地科考站', yield: { science: 2 } }, [TERRAIN.AURORA_TOWER]: { name: '极光观察塔', yield: { science: 1, culture: 1 } }, [TERRAIN.REINDEER_PASTURE]: { name: '驯鹿牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.PEAT_MINE]: { name: '泥炭提取场', yield: { food: 1, industry: 1 } }, [TERRAIN.PASTURE]: { name: '牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.LUMBER_MILL]: { name: '伐木场', yield: { industry: 2} }, [TERRAIN.CAMEL_RANCH]: { name: '骆驼牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.DATE_PALM]: { name: '椰枣树林', yield: { industry: 1, gold: 1 } }, [TERRAIN.SILT_PLANT]: { name: '淤泥采集厂', yield: { industry: 2 } }, [TERRAIN.HUNTING_CAMP]: { name: '狩猎营地', yield: { gold: 2 } }, [TERRAIN.ORCHARD]: { name: '果园', yield: { food: 1, gold: 1 } }, [TERRAIN.PLANTATION]: { name: '种植园', yield: { food: 1, gold: 1 } }, [TERRAIN.FLOATING_GARDEN]: { name: '浮田', yield: { food: 2 } }, [TERRAIN.BOG_IRON]: { name: '沼铁采集厂', yield: { industry: 2 } }, [TERRAIN.COASTAL_FISHERY]: { name: '沿海捕鱼场', yield: { food: 1, gold: 1 } }, [TERRAIN.WINDMILL_FIELD]: { name: '风车田', yield: { industry: 2 } }, [TERRAIN.RACECOURSE]: { name: '赛马场', yield: { culture: 1, gold: 1 } }, [TERRAIN.SAFARI_CAMP]: { name: '游猎营地', yield: { culture: 1, gold: 1 } }, [TERRAIN.FLOATING_RESORT]: { name: '海上度假屋', yield: { culture: 1, gold: 1 } }, [TERRAIN.ETERNA_PYRAMID]: { name: '永恒金字塔', yield: { culture: 100 } }, [TERRAIN.SKI_RESORT]: { name: '滑雪场', yield: { culture: 2 } }, [TERRAIN.ICE_SCULPTURE_PARK]: { name: '冰雕公园', yield: { culture: 2 } }, [TERRAIN.PALEONTOLOGY_DIG]: { name: '猛犸遗迹', yield: { science: 2 } }, [TERRAIN.QUARRY]: { name: '采石场', yield: { industry: 2 } }, [TERRAIN.GEOPARK]: { name: '地质公园', yield: { science: 1, culture: 1 } }, [TERRAIN.TREEHOUSE_RESORT]: { name: '树屋度假村', yield: { culture: 1, gold: 1 } }, [TERRAIN.CRAB_FARM]: { name: '蟹类养殖场', yield: { food: 1, gold: 1 } }, [TERRAIN.MANGROVE_KILN]: { name: '红树林炭窑', yield: { industry: 2 } }, [TERRAIN.MANGROVE_RESERVE]: { name: '红树林保护区', yield: { science: 1, culture: 1 } }, [TERRAIN.GEOTHERMAL_PLANT]: { name: '地热发电站', yield: { industry: 2 } }, [TERRAIN.HOT_SPRING_RESORT]: { name: '温泉度假村', yield: { gold: 1, culture: 1 } }, [TERRAIN.THERMOPHILE_LAB]: { name: '嗜热菌实验室', yield: { science: 2 } }, [TERRAIN.CELLAR_VAULT]: { name: '地窖陈酿库', yield: { food: 1, gold: 1 } }, [TERRAIN.FUNGAL_FARM]: { name: '真菌农场', yield: { food: 2 } }, [TERRAIN.DEEP_EARTH_LAB]: { name: '深地实验室', yield: { science: 2 } }, [TERRAIN.CLOUDBERRY_PLANTATION]: { name: '云莓种植园', yield: { gold: 2 } }, [TERRAIN.PEAT_BOG_RESERVE]: { name: '泥炭沼泽保护区', yield: { science: 1, culture: 1 } }, [TERRAIN.ALPACA_RANCH]: { name: '羊驼牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.WINERY]: { name: '酿酒厂', yield: { gold: 2, culture: 2 } }, [TERRAIN.FERTILE_SOIL]: { name: '沃土', yield: {} }, [TERRAIN.ICE_CAP]: { name: '冰盖', yield: {} }, [TERRAIN.SALT_MARSH]: { name: '盐沼', yield: {} }, [TERRAIN.SALT_PAN]: { name: '盐田', yield: { gold: 2 } }, [TERRAIN.SALT_PASTURE]: { name: '绵羊牧场', yield: { food: 1, gold: 1 } }, [TERRAIN.REED_BED]: { name: '芦苇场', yield: { industry: 2 } }, [TERRAIN.WETLAND]: { name: '湿地', yield: {} }, [TERRAIN.WETLAND_RESERVE]: { name: '湿地保护区', yield: { science: 1, culture: 1 } }, [TERRAIN.SHRUB_TEMP]: { name: '灌木丛（温带）', yield: {} }, [TERRAIN.SHRUB_TROP]: { name: '灌木丛（热带）', yield: {} }, [TERRAIN.APIARY]: { name: '养蜂场', yield: { food: 1, gold: 1 } }, [TERRAIN.DYE_GARDEN]: { name: '染料园', yield: { gold: 2 } }, [TERRAIN.FIREWOOD_CAMP]: { name: '薪柴场', yield: { industry: 2 } }, [TERRAIN.RESIN_CAMP]: { name: '树脂采集场', yield: { industry: 1, gold: 1 } }, [TERRAIN.WETLAND_CANAL]: { name: '水牛牧场', yield: { food: 2 } } };
 TERRAIN_INFO[TERRAIN.FLOWER_MEADOW] = { name: '花丛 (温带)', yield: {} };
 TERRAIN_INFO[TERRAIN.SHRUB_COLD] = { name: '灌木丛 (寒带)', yield: {} };
 TERRAIN_INFO[TERRAIN.BLUEBERRY_PLANTATION] = { name: '蓝莓种植园', yield: { gold: 2 } };
@@ -2215,11 +2233,14 @@ TERRAIN_INFO[TERRAIN.TURKEY_RANCH] = { name: '火鸡牧场', yield: { food: 2 } 
 TERRAIN_INFO[TERRAIN.GOAT_RANCH] = { name: '山羊牧场', yield: { food: 2 } };
 TERRAIN_INFO[TERRAIN.SALT_MARSH_RESERVE] = { name: '盐沼保护区', yield: { science: 1, culture: 1 } };
 TERRAIN_INFO[TERRAIN.MOUNTAIN_RESERVE] = { name: '山脉保护区', yield: { science: 1, culture: 1 } };
+TERRAIN_INFO[TERRAIN.TAIGA_RESERVE] = { name: '针叶林保护区', yield: { science: 1, culture: 1 } };
+TERRAIN_INFO[TERRAIN.FOREST_RESERVE] = { name: '森林保护区', yield: { science: 1, culture: 1 } };
+TERRAIN_INFO[TERRAIN.JUNGLE_RESERVE] = { name: '雨林保护区', yield: { science: 1, culture: 1 } };
 
 const COLORS = { [TERRAIN.OCEAN]: '#1e3a8a', [TERRAIN.COAST]: '#38bdf8', [TERRAIN.POLAR]: '#f8fafc', [TERRAIN.TUNDRA]: '#94a3b8', [TERRAIN.TAIGA]: '#334155', [TERRAIN.GRASS]: '#4ade80', [TERRAIN.FOREST]: '#166534', [TERRAIN.BRUSH]: '#a3c22a', [TERRAIN.DESERT]: '#fbbf24', [TERRAIN.JUNGLE]: '#064e3b', [TERRAIN.SWAMP]: '#5f6c58', [TERRAIN.MOUNTAIN]: '#64748b', [TERRAIN.VOLCANO]: '#7f1d1d', [TERRAIN.LAKE]: '#3b82f6', [TERRAIN.OASIS]: '#10b981', [TERRAIN.WASTELAND]: '#292524', [TERRAIN.ROCKY]: '#78716c', [TERRAIN.CACTUS_DESERT]: '#d97706', [TERRAIN.DRY_GRASS_COLD]: '#cbe6a5', [TERRAIN.DRY_GRASS_TEMP]: '#d9f99d', [TERRAIN.DRY_GRASS_TROP]: '#fef08a', [TERRAIN.ICE_FLOAT]: '#e0f2fe', [TERRAIN.REEF]: '#0ea5e9', [TERRAIN.TERRACE]: '#84cc16', [TERRAIN.CANAL]: '#0ea5e9', [TERRAIN.WIND_FARM]: '#0284c7', [TERRAIN.MINING_SITE]: '#525252', [TERRAIN.TUNNEL]: '#4b5563', [TERRAIN.OBSERVATORY]: '#e0e7ff', [TERRAIN.TOURIST_SPOT]: '#c084fc', [TERRAIN.SOLAR_FARM]: '#0f172a', [TERRAIN.POLAR_STATION]: '#e2e8f0', [TERRAIN.AURORA_TOWER]: '#818cf8', [TERRAIN.REINDEER_PASTURE]: '#a8a29e', [TERRAIN.PEAT_MINE]: '#57534e', [TERRAIN.PASTURE]: '#86efac', [TERRAIN.LUMBER_MILL]: '#3f6212', [TERRAIN.CAMEL_RANCH]: '#d4b483', [TERRAIN.DATE_PALM]: '#166534', [TERRAIN.SILT_PLANT]: '#78716c', [TERRAIN.HUNTING_CAMP]: '#44403c', [TERRAIN.ORCHARD]: '#65a30d', [TERRAIN.PLANTATION]: '#15803d', [TERRAIN.FLOATING_GARDEN]: '#4ade80', [TERRAIN.BOG_IRON]: '#78350f', [TERRAIN.COASTAL_FISHERY]: '#38bdf8', [TERRAIN.WINDMILL_FIELD]: '#e5e7eb', [TERRAIN.RACECOURSE]: '#a3e635', [TERRAIN.SAFARI_CAMP]: '#84cc16', [TERRAIN.FLOATING_RESORT]: '#22d3ee', [TERRAIN.ETERNA_PYRAMID]: '#fbbf24', [TERRAIN.SKI_RESORT]: '#c084fc', [TERRAIN.ICE_SCULPTURE_PARK]: '#cbd5e1', [TERRAIN.PALEONTOLOGY_DIG]: '#57534e', [TERRAIN.QUARRY]: '#57534e', [TERRAIN.GEOPARK]: '#a1a1aa', [TERRAIN.TREEHOUSE_RESORT]: '#166534', [TERRAIN.MANGROVE]: '#065f46', [TERRAIN.CAVE]: '#1f2937', [TERRAIN.CRAB_FARM]: '#fca5a5', [TERRAIN.MANGROVE_KILN]: '#4b5563', [TERRAIN.MANGROVE_RESERVE]: '#059669', [TERRAIN.GEOTHERMAL_PLANT]: '#ef4444', [TERRAIN.HOT_SPRING_RESORT]: '#f472b6', [TERRAIN.THERMOPHILE_LAB]: '#8b5cf6', [TERRAIN.CELLAR_VAULT]: '#78350f', [TERRAIN.FUNGAL_FARM]: '#a8a29e', [TERRAIN.DEEP_EARTH_LAB]: '#374151', [TERRAIN.PEAT_BOG]: '#5d4037', [TERRAIN.CLOUDBERRY_PLANTATION]: '#be123c', [TERRAIN.PEAT_BOG_RESERVE]: '#8d6e63', [TERRAIN.ALPACA_RANCH]: '#9ca3af', [TERRAIN.WINERY]: '#86198f', [TERRAIN.FERTILE_SOIL]: '#6b4f2f', [TERRAIN.ICE_CAP]: '#dbeafe', [TERRAIN.SALT_MARSH]: '#9aa88b', [TERRAIN.SALT_PAN]: '#f1f5f9', [TERRAIN.SALT_PASTURE]: '#a3b18a', [TERRAIN.REED_BED]: '#4d7c0f', [TERRAIN.WETLAND]: '#3f7f6f', [TERRAIN.WETLAND_RESERVE]: '#2f6f5f', [TERRAIN.SHRUB_TEMP]: '#6b7f3a', [TERRAIN.SHRUB_TROP]: '#9a7b2f', [TERRAIN.APIARY]: '#f59e0b', [TERRAIN.DYE_GARDEN]: '#a855f7', [TERRAIN.FIREWOOD_CAMP]: '#92400e', [TERRAIN.RESIN_CAMP]: '#65a30d', [TERRAIN.WETLAND_CANAL]: '#2f7d6a', border: 'rgba(0,0,0,0.1)', selected: 'rgba(250, 204, 21, 0.5)' };
 // 工业区 Lv1 图标：⚙️ + 额外变体选择符，作为独立 key 映射到橙色齿轮；设置按钮仍用普通灰色 ⚙️
 const MINE_GEAR_ICON = '\u2699\uFE0F\uFE0F';
-const ICONS = { plaza: '🏛️', wing: '🪽', tree: '🌲', broadleaf: '🌳', palm: '🌴', mountain: '⛰️', snow: '❄️', volcano: '🌋', oasis: '🏝️', wasteland: '☠️', rock: '🪨', fertile: '🌱', swamp: '🐊', ice: '🧊', reef: '🪸', terrace: '🪜', canal: '🛶', wind: '🌬️', mining: '⛏️', tunnel: '🚇', obs: '🔭', fishery: '🐟', lake_res: '🦆', tourist: '📸', solar: '☀️', polar_st: '📡', aurora: '🌌', reindeer: '🦌', peat: '🧱', pasture: '🐄', lumber: '🪚', camel: '🐪', date: '🌴', silt: '🧱', hunting: '🏹', orchard: '🍎', plantation: '🍌', act_chop: '🪓', act_water: '💧', act_fire: '🔥', act_plant: '🌱', act_fill: '🚜', act_cactus: '🌵', act_terrace: '🪜', act_canal: '🏗️', act_wind: '⚙️', act_mine: '⛏️', act_swamp: '🐊', act_tunnel: '🚇', act_obs: '🔭', act_tourist: '📸', act_solar: '☀️', act_polar: '📡', act_aurora: '🌌', act_reindeer: '🦌', act_peat: '🧱', act_pasture: '🐄', act_soil: '🚜', act_lumber: '🪚', act_camel: '🐪', act_date: '🌴', act_silt: '🧱', act_hunting: '🏹', act_orchard: '🍎', act_plantation: '🍌', act_float: '🥬', act_bog: '🔩', act_coastal: '🎣', floating_garden: '🥬', bog_iron: '🔩', coastal_fishery: '🎣', act_windmill: '🌬️', act_race: '🐎', act_safari: '🦁', windmill: '🌬️', racecourse: '🐎', safari: '🦁', act_floating_resort: '🏖️', floating_resort: '🏖️', act_pyramid: '🔺', pyramid: '🔺', ski_resort: '🎿', act_ice_sculpture: '🧊', ice_sculpture: '🧊', act_paleontology: '🦣', paleontology: '🦣', act_quarry: '⚒️', quarry: '⚒️', act_geopark: '🏞️', geopark: '🏞️', act_treehouse: '🛖', treehouse_resort: '🛖', mangrove: '🌿', cave: '🕳️', act_crab: '🦀', crab_farm: '🦀', act_kiln: '🔥', mangrove_kiln: '🔥', act_mangrove_res: '🏞️', mangrove_reserve: '🏞️', act_geothermal: '⚡', geothermal_plant: '⚡', act_hotspring: '♨️', hot_spring_resort: '♨️', hot_spring: '🫧', act_thermophile: '🦠', thermophile_lab: '🦠', act_cellar: '🍷', cellar_vault: '🍷', act_fungal: '🍄', fungal_farm: '🍄', act_deep_lab: '🦇', deep_earth_lab: '🦇', peat_bog: '🦆', act_cloudberry: '🍓', cloudberry_plantation: '🍓', act_blueberry: '🫐', blueberry_plantation: '🫐', act_peat_reserve: '🫎', peat_reserve: '🫎', act_alpaca: '🦙', alpaca_ranch: '🦙', act_set_desert: '🌪️', act_poseidon: '🌊', act_winery: '🍷', winery: '🍷', harbor: '⚓' , ruin: '🗿', icecap: '🧊', saltmarsh: '🦩', saltpan: '💠', saltpasture: '🐏', reedbed: '🌾', wetland: '🦢', wetland_reserve: '🐢', shrub_temp: '🌿', shrub_trop: '🍂', shrub_cold: '🌿', apiary: '🐝', dye_garden: '🌺', firewood_camp: '🪵', resin_camp: '🧴', wetland_canal: '🐃' };
+const ICONS = { plaza: '🏛️', wing: '🪽', tree: '🌲', broadleaf: '🌳', palm: '🌴', mountain: '⛰️', snow: '❄️', volcano: '🌋', oasis: '🏝️', wasteland: '☠️', rock: '🪨', fertile: '🌱', swamp: '🐊', ice: '🧊', reef: '🪸', terrace: '🪜', canal: '🛶', wind: '🌬️', mining: '⛏️', tunnel: '🚇', obs: '🔭', fishery: '🐟', lake_res: '🦆', tourist: '📸', solar: '☀️', polar_st: '📡', aurora: '🌌', reindeer: '🦌', peat: '🧱', pasture: '🐄', lumber: '🪚', camel: '🐪', date: '🌴', silt: '🧱', hunting: '🏹', orchard: '🍎', plantation: '🍌', act_chop: '🪓', act_water: '💧', act_fire: '🔥', act_plant: '🌱', act_fill: '🚜', act_cactus: '🌵', act_terrace: '🪜', act_canal: '🏗️', act_wind: '⚙️', act_mine: '⛏️', act_swamp: '🐊', act_tunnel: '🚇', act_obs: '🔭', act_tourist: '📸', act_solar: '☀️', act_polar: '📡', act_aurora: '🌌', act_reindeer: '🦌', act_peat: '🧱', act_pasture: '🐄', act_soil: '🚜', act_lumber: '🪚', act_camel: '🐪', act_date: '🌴', act_silt: '🧱', act_hunting: '🏹', act_orchard: '🍎', act_plantation: '🍌', act_float: '🥬', act_bog: '🔩', act_coastal: '🎣', floating_garden: '🥬', bog_iron: '🔩', coastal_fishery: '🎣', act_windmill: '🌬️', act_race: '🐎', act_safari: '🦁', windmill: '🌬️', racecourse: '🐎', safari: '🦁', act_floating_resort: '🏖️', floating_resort: '🏖️', act_pyramid: '🔺', pyramid: '🔺', ski_resort: '🎿', act_ice_sculpture: '🧊', ice_sculpture: '🧊', act_paleontology: '🦣', paleontology: '🦣', act_quarry: '⚒️', quarry: '⚒️', act_geopark: '🏞️', geopark: '🏞️', act_treehouse: '🛖', treehouse_resort: '🛖', mangrove: '🌿', cave: '🕳️', act_crab: '🦀', crab_farm: '🦀', act_kiln: '🔥', mangrove_kiln: '🔥', act_mangrove_res: '🦜', mangrove_reserve: '🦜', act_geothermal: '⚡', geothermal_plant: '⚡', act_hotspring: '♨️', hot_spring_resort: '♨️', hot_spring: '🫧', act_thermophile: '🦠', thermophile_lab: '🦠', act_cellar: '🍷', cellar_vault: '🍷', act_fungal: '🍄', fungal_farm: '🍄', act_deep_lab: '🦇', deep_earth_lab: '🦇', peat_bog: '🦆', act_cloudberry: '🍓', cloudberry_plantation: '🍓', act_blueberry: '🫐', blueberry_plantation: '🫐', act_peat_reserve: '🫎', peat_reserve: '🫎', act_alpaca: '🦙', alpaca_ranch: '🦙', act_set_desert: '🌪️', act_poseidon: '🌊', act_winery: '🍷', winery: '🍷', harbor: '⚓' , ruin: '🗿', icecap: '🧊', saltmarsh: '🦩', saltpan: '💠', saltpasture: '🐏', reedbed: '🌾', wetland: '🦢', wetland_reserve: '🐢', shrub_temp: '🌿', shrub_trop: '🍂', shrub_cold: '🌿', apiary: '🐝', dye_garden: '🌺', firewood_camp: '🪵', resin_camp: '🍯', wetland_canal: '🐃' };
 ICONS.pig_farm = '🐗';
 ICONS.musk_ox = '🐂';
 ICONS.turkey = '🦃';
@@ -2231,6 +2252,13 @@ ICONS.lake_res_tropical = '🦛';
 ICONS.mountain_reserve_cold = '🐆';
 ICONS.mountain_reserve_tropical = '🐒';
 ICONS.mountain_reserve_temperate = '🐻';
+ICONS.mountain_snow = '🏔️';
+ICONS.taiga_reserve = '🐺';
+ICONS.forest_reserve = '🐿️';
+ICONS.jungle_reserve = '🦧';
+ICONS.act_taiga_reserve = '🐺';
+ICONS.act_forest_reserve = '🐿️';
+ICONS.act_jungle_reserve = '🦧';
 
 COLORS[TERRAIN.FLOWER_MEADOW] = '#fce7f3';
 COLORS[TERRAIN.SHRUB_COLD] = '#5c6b78';
@@ -2242,12 +2270,14 @@ COLORS[TERRAIN.TURKEY_RANCH] = '#b45309';
 COLORS[TERRAIN.GOAT_RANCH] = '#a3a3a3';
 COLORS[TERRAIN.SALT_MARSH_RESERVE] = '#7f927e';
 COLORS[TERRAIN.MOUNTAIN_RESERVE] = '#8b8f7a';
+COLORS[TERRAIN.TAIGA_RESERVE] = '#3f5d3a';
+COLORS[TERRAIN.FOREST_RESERVE] = '#2f6b3a';
+COLORS[TERRAIN.JUNGLE_RESERVE] = '#14532d';
 ICONS.flower = '🌺';
 
 const SHRUB_TEMP_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="8" cy="14" r="4.5" fill="#4d7c0f"/><circle cx="13" cy="11" r="4" fill="#65a30d"/><circle cx="16.5" cy="15" r="3.5" fill="#3f6212"/><rect x="11.5" y="16" width="1.5" height="4" rx=".7" fill="#78350f"/></svg>';
 const SHRUB_TROP_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="8" cy="14" r="4.5" fill="#a16207"/><circle cx="13" cy="11" r="4" fill="#ca8a04"/><circle cx="16.5" cy="15" r="3.5" fill="#854d0e"/><circle cx="7" cy="12" r="1" fill="#dc2626"/><circle cx="14" cy="10" r="1" fill="#dc2626"/><rect x="11.5" y="16" width="1.5" height="4" rx=".7" fill="#78350f"/></svg>';
 const DYE_GARDEN_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><circle cx="12" cy="9" r="2.2" fill="#fbbf24"/><circle cx="12" cy="4.8" r="2.3" fill="#a855f7"/><circle cx="16" cy="7" r="2.3" fill="#c084fc"/><circle cx="16" cy="11.5" r="2.3" fill="#a855f7"/><circle cx="12" cy="13.4" r="2.3" fill="#c084fc"/><circle cx="8" cy="11.5" r="2.3" fill="#a855f7"/><circle cx="8" cy="7" r="2.3" fill="#c084fc"/><path d="M12 14v6" stroke="#4d7c0f" stroke-width="1.4"/></svg>';
-const RESIN_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M12 3c3 4 5 6.2 5 9.2a5 5 0 0 1-10 0C7 9.2 9 7 12 3z" fill="#f59e0b"/><path d="M8 7c-3 0-5 1.5-5 4 2.5.5 4.5-.5 5-4z" fill="#4d7c0f"/><path d="M16 7c3 0 5 1.5 5 4-2.5.5-4.5-.5-5-4z" fill="#65a30d"/></svg>';
 const HARVEST_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M3 5c8 0 14 4 15 11-2.2-.2-4-1.4-5-3.2-1.8 2.2-4.6 3.2-8 2.4 2-1 3.8-2.3 5-4.2-2-.2-3.8-1.2-5-3 2.2 0 4.2.6 5.8 1.7C10 6.5 6.8 5.5 3 5z" fill="#cbd5e1"/><path d="M17.5 15.5l2.2 5.2-2.5 1-2.2-5.2z" fill="#78350f"/></svg>';
 
 const SALT_PAN_ICON_SVG = '<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true"><path d="M2.5 15.5 12 5.5l9.5 10L12 20.5Z" fill="#bfdbfe"/><path d="M6.5 14.2 12 8.5l5.5 5.7L12 17.5Z" fill="#f8fafc"/><path d="M10.8 11.2 12 10l1.2 1.2-1.2 1.2Z" fill="#93c5fd"/><path d="M12 2.8 13.4 4.2 12 5.6 10.6 4.2Z" fill="#e0f2fe"/></svg>';
@@ -2260,20 +2290,20 @@ const SEASONS = [
 ];
 const IMPROVEMENT_ADJ_INFO = { 'harbor': '为区域提供毗邻收益', 'fishery': '为农业区/市场区提供毗邻收益', 'lake_reserve': '为科研区/娱乐区提供毗邻收益', 'swamp_reserve': '为科研区/娱乐区提供毗邻收益', 'oasis_reserve': '为科研区/娱乐区提供毗邻收益', 'oasis_cistern': '为农业区提供毗邻收益', 'bridge': '为周边所有区域提供对应等级加成', 'sea_bridge': '为周边所有区域提供对应等级加成' };
 const BUILDINGS = {
-    'plaza': { name: '主广场', cost: 0, costType: 'culture', costValue: 100, icons: ['🏛️'], type: 'district', baseYield: { food: 10, industry: 10 }, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.JUNGLE, TERRAIN.TUNDRA, TERRAIN.TAIGA, TERRAIN.OASIS, TERRAIN.WASTELAND, TERRAIN.DESERT, TERRAIN.POLAR, TERRAIN.TERRACE, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `【主广场】\n花费: 100🎭\n基础: 10🌾 10🔨\n功能: 内政中心\n限制: 最多建造3个(赫斯提亚+2)` },
-    'farm': { name: '农业区', cost: 50, icons: ['🌽', '🚜', '🏢'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.JUNGLE, TERRAIN.TAIGA, TERRAIN.OASIS, TERRAIN.WASTELAND, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `【农业区】\n人造毗邻加成:\n+1/2/3🌾: 梯田, 运河...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3🌾: 同类区域 (随等级提升)\n科研储备加成 (Lv3):\n每存储100🔬，+1🌾（无上限）` },
-    'mine': { name: '工业区', cost: 50, icons: [MINE_GEAR_ICON, '🏗️', '🏭'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.TUNDRA, TERRAIN.TAIGA, TERRAIN.DESERT, TERRAIN.WASTELAND, TERRAIN.JUNGLE, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `【工业区】\n人造毗邻加成:\n+1/2/3🔨: 矿山, 伐木场, 泥炭提取场...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3🔨: 同类区域 (随等级提升)\n科研储备加成 (Lv3):\n每存储100🔬，+1🔨（无上限）` },
-    'market': { name: '市场区', cost: 50, icons: ['💰', '🏪', '🏦'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.DESERT, TERRAIN.WASTELAND, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.TAIGA, TERRAIN.JUNGLE, TERRAIN.TUNDRA, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `【市场区】\n人造毗邻加成:\n+1/2/3💰: 隧道, 驯鹿牧场, 牧场...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3💰: 同类区域 (随等级提升)\n科研储备加成 (Lv3):\n每存储100🔬，+1💰（无上限）` },
-    'campus': { name: '科研区', cost: 50, icons: ['📖', '🏫', '⚛️'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.TUNDRA, TERRAIN.TAIGA, TERRAIN.DESERT, TERRAIN.WASTELAND, TERRAIN.POLAR, TERRAIN.JUNGLE, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `【科研区】\n人造毗邻加成:\n+1/2/3🔬: 极低科考站, 极光观察塔...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3🔬: 同类区域 (随等级提升)\n<span class="text-red-400">注意: Lv3不获得科研储备加成(除非托特信仰)</span>` },
-    'entertainment_complex': { name: '娱乐区', cost: 50, icons: ['🎡', '🎢', '🏰'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.JUNGLE, TERRAIN.TUNDRA, TERRAIN.TAIGA, TERRAIN.DESERT, TERRAIN.WASTELAND, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `【娱乐区】\n人造毗邻加成:\n+1/2/3🎭: 旅游景区, 滑雪场...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3🎭: 同类区域 (随等级提升)\n科研储备加成 (Lv3):\n每存储100🔬，+1🎭（无上限）` },
-    'harbor': { name: '港口', cost: 30, icons: ['⚓'], type: 'engineering', baseYield: { food: 1 }, reqTerrain: [TERRAIN.COAST, TERRAIN.WIND_FARM], desc: `【港口】\n花费: 30🔨\n基础: 1🌾\n效果:\n为区域提供毗邻收益` },
-    'sea_bridge': { name: '跨海大桥', cost: 30, icons: ['🌉'], type: 'engineering', baseYield: {}, reqTerrain: [TERRAIN.OCEAN, TERRAIN.COAST], desc: `【跨海大桥】\n花费: 30🔨\n效果:\n为区域提供毗邻收益\n连接陆地与岛屿` },
-    'bridge': { name: '跨湖大桥', cost: 30, icons: ['🌉', '🌉', '🌉'], type: 'engineering', baseYield: {}, reqTerrain: [TERRAIN.LAKE], desc: `【跨湖大桥】\n花费: 30🔨\n效果:\n为区域提供毗邻收益` },
-    'fishery': { name: '捕鱼场', cost: 30, icons: ['🐟'], type: 'engineering', baseYield: { food: 1, gold: 1 }, reqTerrain: [TERRAIN.LAKE], desc: `【捕鱼场】\n花费: 30🔨\n基础: 1🌾 1💰\n加成: 为农业区，市场区提供毗邻收益` },
-    'lake_reserve': { name: '湖泊保护区', cost: 30, icons: ['🦦'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.LAKE], desc: `【湖泊保护区】\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
-    'swamp_reserve': { name: '沼泽保护区', cost: 30, icons: ['🐸'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.SWAMP], desc: `【沼泽保护区】\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
-    'oasis_reserve': { name: '绿洲保护区', cost: 30, icons: ['🌴'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.OASIS], desc: `【绿洲保护区】\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
-    'oasis_cistern': { name: '绿洲蓄水池', cost: 30, icons: ['🏺'], type: 'engineering', baseYield: { food: 2 }, reqTerrain: [TERRAIN.OASIS], desc: `【绿洲蓄水池】\n花费: 30🔨\n基础: 2🌾\n加成: 为农业区提供毗邻收益` }
+    'plaza': { name: '主广场', cost: 0, costType: 'culture', costValue: 100, icons: ['🏛️'], type: 'district', baseYield: { food: 10, industry: 10 }, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.JUNGLE, TERRAIN.TUNDRA, TERRAIN.TAIGA, TERRAIN.OASIS, TERRAIN.WASTELAND, TERRAIN.DESERT, TERRAIN.POLAR, TERRAIN.TERRACE, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `主广场\n花费: 100🎭\n基础: 10🌾 10🔨\n功能: 内政中心\n限制: 最多建造3个(赫斯提亚+2)` },
+    'farm': { name: '农业区', cost: 50, icons: ['🌽', '🚜', '🏢'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.JUNGLE, TERRAIN.TAIGA, TERRAIN.OASIS, TERRAIN.WASTELAND, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `农业区\n人造毗邻加成:\n+1/2/3🌾: 梯田, 运河...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3🌾: 同类区域 (随等级提升)\n科研储备加成 (Lv3):\n每存储100🔬，+1🌾（无上限）` },
+    'mine': { name: '工业区', cost: 50, icons: [MINE_GEAR_ICON, '🏗️', '🏭'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.TUNDRA, TERRAIN.TAIGA, TERRAIN.DESERT, TERRAIN.WASTELAND, TERRAIN.JUNGLE, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `工业区\n人造毗邻加成:\n+1/2/3🔨: 矿山, 伐木场, 泥炭提取场...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3🔨: 同类区域 (随等级提升)\n科研储备加成 (Lv3):\n每存储100🔬，+1🔨（无上限）` },
+    'market': { name: '市场区', cost: 50, icons: ['💰', '🏪', '🏦'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.DESERT, TERRAIN.WASTELAND, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.TAIGA, TERRAIN.JUNGLE, TERRAIN.TUNDRA, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `市场区\n人造毗邻加成:\n+1/2/3💰: 隧道, 驯鹿牧场, 牧场...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3💰: 同类区域 (随等级提升)\n科研储备加成 (Lv3):\n每存储100🔬，+1💰（无上限）` },
+    'campus': { name: '科研区', cost: 50, icons: ['📖', '🏫', '⚛️'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.TUNDRA, TERRAIN.TAIGA, TERRAIN.DESERT, TERRAIN.WASTELAND, TERRAIN.POLAR, TERRAIN.JUNGLE, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `科研区\n人造毗邻加成:\n+1/2/3🔬: 极低科考站, 极光观察塔...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3🔬: 同类区域 (随等级提升)\n<span class="text-red-400">注意: Lv3不获得科研储备加成(除非托特信仰)</span>` },
+    'entertainment_complex': { name: '娱乐区', cost: 50, icons: ['🎡', '🎢', '🏰'], type: 'district', baseYield: {}, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.FOREST, TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD, TERRAIN.JUNGLE, TERRAIN.TUNDRA, TERRAIN.TAIGA, TERRAIN.DESERT, TERRAIN.WASTELAND, TERRAIN.MANGROVE, TERRAIN.CACTUS_DESERT, TERRAIN.FERTILE_SOIL], desc: `娱乐区\n人造毗邻加成:\n+1/2/3🎭: 旅游景区, 滑雪场...\n(随区域等级+1/+2/+3)\n区域毗邻加成:\n+1~3🎭: 同类区域 (随等级提升)\n科研储备加成 (Lv3):\n每存储100🔬，+1🎭（无上限）` },
+    'harbor': { name: '港口', cost: 30, icons: ['⚓'], type: 'engineering', baseYield: { food: 1 }, reqTerrain: [TERRAIN.COAST, TERRAIN.WIND_FARM], desc: `港口\n花费: 30🔨\n基础: 1🌾\n效果:\n为区域提供毗邻收益` },
+    'sea_bridge': { name: '跨海大桥', cost: 30, icons: ['🌉'], type: 'engineering', baseYield: {}, reqTerrain: [TERRAIN.OCEAN, TERRAIN.COAST], desc: `跨海大桥\n花费: 30🔨\n效果:\n为区域提供毗邻收益\n连接陆地与岛屿` },
+    'bridge': { name: '跨湖大桥', cost: 30, icons: ['🌉', '🌉', '🌉'], type: 'engineering', baseYield: {}, reqTerrain: [TERRAIN.LAKE], desc: `跨湖大桥\n花费: 30🔨\n效果:\n为区域提供毗邻收益` },
+    'fishery': { name: '捕鱼场', cost: 30, icons: ['🐟'], type: 'engineering', baseYield: { food: 1, gold: 1 }, reqTerrain: [TERRAIN.LAKE], desc: `捕鱼场\n花费: 30🔨\n基础: 1🌾 1💰\n加成: 为农业区，市场区提供毗邻收益` },
+    'lake_reserve': { name: '湖泊保护区', cost: 30, icons: ['🦦'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.LAKE], desc: `湖泊保护区\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
+    'swamp_reserve': { name: '沼泽保护区', cost: 30, icons: ['🐍'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.SWAMP], desc: `沼泽保护区\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
+    'oasis_reserve': { name: '绿洲保护区', cost: 30, icons: ['🦚'], type: 'engineering', baseYield: { science: 1, culture: 1 }, reqTerrain: [TERRAIN.OASIS], desc: `绿洲保护区\n花费: 30🔨\n基础: 1🔬 1🎭\n加成: 为科研区，娱乐区提供毗邻收益` },
+    'oasis_cistern': { name: '绿洲蓄水池', cost: 30, icons: ['🏺'], type: 'engineering', baseYield: { food: 2 }, reqTerrain: [TERRAIN.OASIS], desc: `绿洲蓄水池\n花费: 30🔨\n基础: 2🌾\n加成: 为农业区提供毗邻收益` }
 };
 // 人造工程：特殊工程建筑 + 工程地貌；区域（农场/工业/市场/科研/娱乐/广场）不算
 function isEngineeringTile(t) {
@@ -2285,8 +2315,8 @@ function isEngineeringTile(t) {
 
 
 const ACTIONS = {
-    'make_ocean_manannan': { name: '深海隐匿', icon: '🌊', tooltip: '<b>马纳南神迹</b><br>消耗: 30💰<br>效果: 沿海变深海<br>信徒专属能力', cost: { gold: 30 }, reqTerrain: [TERRAIN.COAST], toTerrain: TERRAIN.OCEAN },
-   'make_mountain_cailleach': { name: '创造山脉', icon: '🏔️', tooltip: '<b>凯利赫神迹</b><br>消耗: 50💰<br>效果: 干草地(寒)变山脉<br>信徒专属能力', cost: { gold: 50 }, reqTerrain: [TERRAIN.DRY_GRASS_COLD], toTerrain: TERRAIN.MOUNTAIN },
+    'make_ocean_manannan': { name: '深海隐匿', icon: '🌊', tooltip: '<b>深海隐匿</b><br>消耗: 30💰<br>效果: 沿海变深海<br>信徒专属能力', cost: { gold: 30 }, reqTerrain: [TERRAIN.COAST], toTerrain: TERRAIN.OCEAN },
+   'make_mountain_cailleach': { name: '创造山脉', icon: '🏔️', tooltip: '<b>创造山脉</b><br>消耗: 50💰<br>效果: 干草地(寒)变山脉<br>信徒专属能力', cost: { gold: 50 }, reqTerrain: [TERRAIN.DRY_GRASS_COLD], toTerrain: TERRAIN.MOUNTAIN },
     'plant_cactus': { name: '种仙人掌', icon: ICONS.act_cactus, tooltip: '<b>种仙人掌</b><br>消耗: 5🌾<br>效果: 沙漠变仙人掌群<br>为农业区提供毗邻收益', cost: { food: 5 }, reqTerrain: [TERRAIN.DESERT], toTerrain: TERRAIN.CACTUS_DESERT },
     'chop_cactus': { name: '砍伐', icon: ICONS.act_chop, tooltip: '<b>砍伐</b><br>消耗: 10💰<br>效果: +5🌾, 仙人掌群变沙漠', cost: { gold: 10 }, gain: { food: 5 }, reqTerrain: [TERRAIN.CACTUS_DESERT], toTerrain: TERRAIN.DESERT },
     'irrigate': { name: '滴灌', icon: ICONS.act_water, tooltip: '<b>滴灌</b><br>消耗: 10🌾<br>效果: 沙漠变干草地(热)', cost: { food: 10 }, reqTerrain: [TERRAIN.DESERT], toTerrain: TERRAIN.DRY_GRASS_TROP },
@@ -2294,7 +2324,7 @@ const ACTIONS = {
     'make_oasis_dry': { name: '人造绿洲', icon: ICONS.oasis, tooltip: '<b>人造绿洲</b><br>消耗: 5🌾 5🔨<br>效果: 干草地(热)变绿洲<br>为农业区提供毗邻收益', cost: { food: 5, industry: 5 }, reqTerrain: [TERRAIN.DRY_GRASS_TROP], toTerrain: TERRAIN.OASIS },
     'scorch': { name: '收割', icon: HARVEST_ICON_SVG, tooltip: '<b>收割</b><br>消耗: 10💰<br>效果: +5🌾, 变干草地', cost: { gold: 10 }, gain: { food: 5 }, reqTerrain: [TERRAIN.GRASS, TERRAIN.BRUSH], toTerrain: TERRAIN.DRY_GRASS_TEMP }, 
     'chop': { name: '伐木', icon: ICONS.act_chop, tooltip: '<b>伐木</b><br>消耗: 20💰<br>效果: +10🔨, 变干草地', cost: { gold: 20 }, gain: { industry: 10 }, reqTerrain: [TERRAIN.FOREST, TERRAIN.JUNGLE, TERRAIN.TAIGA], toTerrain: TERRAIN.DRY_GRASS_TEMP },
-    'burn_forest': { name: '放火烧林', icon: ICONS.act_fire, tooltip: '<b>放火烧林</b><br>消耗: 10💰<br>效果: 点燃森林/针叶林，2-3回合后变荒地，持续3回合<br>荒地期间建造农业区可获草木灰 +1🌾奖励<br>火势不会蔓延', cost: { gold: 10 }, reqTerrain: [TERRAIN.FOREST, TERRAIN.TAIGA] },
+    'burn_forest': { name: '放火烧林', icon: ICONS.act_fire, tooltip: '<b>放火烧林</b><br>消耗: 10💰<br>效果: 点燃森林/针叶林，2-3回合后变荒地，持续3回合；灌木丛5回合后恢复原树林<br>荒地期间建造农业区可获草木灰 +1🌾奖励<br>火势不会蔓延', cost: { gold: 10 }, reqTerrain: [TERRAIN.FOREST, TERRAIN.TAIGA] },
     'make_wetland_grass': { name: '人造湿地', icon: '🦢', tooltip: '<b>人造湿地</b><br>消耗: 10🔨<br>效果: 温带草地变湿地', cost: { industry: 10 }, reqTerrain: [TERRAIN.GRASS], toTerrain: TERRAIN.WETLAND },
     'make_shrub_temp': { name: '种植灌木', icon: SHRUB_TEMP_ICON_SVG, tooltip: '<b>种植灌木</b><br>消耗: 5🌾<br>效果: 温带草地/干草地变灌木丛（温带）', cost: { food: 5 }, reqTerrain: [TERRAIN.GRASS], toTerrain: TERRAIN.SHRUB_TEMP },
     'make_shrub_trop': { name: '种植灌木', icon: SHRUB_TROP_ICON_SVG, tooltip: '<b>种植灌木</b><br>消耗: 5🌾<br>效果: 稀树草原/热带干草地变灌木丛（热带）', cost: { food: 5 }, reqTerrain: [TERRAIN.BRUSH], toTerrain: TERRAIN.SHRUB_TROP },
@@ -2302,8 +2332,8 @@ const ACTIONS = {
     'clear_shrub': { name: '清除灌丛', icon: ICONS.act_chop, tooltip: '<b>清除灌丛</b><br>消耗: 10💰<br>效果: +5🔨，变对应干草地', cost: { gold: 10 }, gain: { industry: 5 }, reqTerrain: [TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP, TERRAIN.SHRUB_COLD], toTerrain: TERRAIN.DRY_GRASS_TEMP },
     'make_peat_bog': { name: '人造泥炭沼泽', icon: '🦆', tooltip: '<b>人造泥炭沼泽</b><br>消耗: 10🔨<br>效果: 干草地(寒带)变泥炭沼泽', cost: { industry: 10 }, reqTerrain: [TERRAIN.DRY_GRASS_COLD], toTerrain: TERRAIN.PEAT_BOG },
     'make_swamp_savanna': { name: '人造沼泽', icon: ICONS.act_swamp, tooltip: '<b>人造沼泽</b><br>消耗: 10🔨<br>效果: 稀树草原变沼泽<br>(热带季节性湿地)', cost: { industry: 10 }, reqTerrain: [TERRAIN.BRUSH], toTerrain: TERRAIN.SWAMP },
-    'improve_soil_temp': { name: '温带改良', icon: ICONS.act_soil, tooltip: '<b>温带土壤改良</b><br>消耗: 5🌾<br>效果: 干草地(温)变草地', cost: { food: 5 }, reqTerrain: [TERRAIN.DRY_GRASS_TEMP], toTerrain: TERRAIN.GRASS },
-    'improve_soil_trop': { name: '热带改良', icon: ICONS.act_soil, tooltip: '<b>热带土壤改良</b><br>消耗: 5🌾<br>效果: 干草地(热)变稀树草原', cost: { food: 5 }, reqTerrain: [TERRAIN.DRY_GRASS_TROP], toTerrain: TERRAIN.BRUSH },
+    'improve_soil_temp': { name: '温带土壤改良', icon: ICONS.act_soil, tooltip: '<b>温带土壤改良</b><br>消耗: 5🌾<br>效果: 干草地(温)变草地', cost: { food: 5 }, reqTerrain: [TERRAIN.DRY_GRASS_TEMP], toTerrain: TERRAIN.GRASS },
+    'improve_soil_trop': { name: '热带土壤改良', icon: ICONS.act_soil, tooltip: '<b>热带土壤改良</b><br>消耗: 5🌾<br>效果: 干草地(热)变稀树草原', cost: { food: 5 }, reqTerrain: [TERRAIN.DRY_GRASS_TROP], toTerrain: TERRAIN.BRUSH },
     'improve_tundra': { name: '苔原改良', icon: ICONS.act_soil, tooltip: '<b>苔原改良</b><br>消耗: 10🌾<br>效果: 苔原变干草地(寒)<br>可种树、开凿湖泊或人造泥炭沼泽', cost: { food: 10 }, reqTerrain: [TERRAIN.TUNDRA], toTerrain: TERRAIN.DRY_GRASS_COLD },
     'dig_lake': { name: '开凿湖泊', icon: ICONS.act_water, tooltip: '<b>开凿湖泊</b><br>消耗: 10🔨<br>效果: 干草地/苔原变湖泊', cost: { industry: 10 }, reqTerrain: [...ALL_DRY_GRASS, TERRAIN.TUNDRA], toTerrain: TERRAIN.LAKE },
     'plant': { name: '植树', icon: ICONS.act_plant, tooltip: '<b>植树</b><br>消耗: 10🌾<br>效果: 恢复树林', cost: { food: 10 }, reqTerrain: [TERRAIN.GRASS, TERRAIN.BRUSH, TERRAIN.DRY_GRASS_COLD], toTerrain: TERRAIN.FOREST }, 
@@ -2313,14 +2343,14 @@ const ACTIONS = {
   'plant_lotus': { name: '种莲花', icon: '🪷', tooltip: '<b>种莲花</b><br>消耗: 5🌾<br>效果: 热带湖泊变莲花湖<br>为娱乐区提供毗邻加成', cost: { food: 5 }, reqTerrain: [TERRAIN.LAKE] },
     'plant_mangrove': { name: '种红树林', icon: ICONS.act_plant, tooltip: '<b>种红树林</b><br>消耗: 10🌾<br>效果: 在热带沿海旁生成红树林<br>可用于热带海边盐沼', cost: { food: 10 }, reqTerrain: [TERRAIN.DRY_GRASS_TROP, TERRAIN.SWAMP, TERRAIN.BRUSH, TERRAIN.SALT_MARSH], toTerrain: TERRAIN.MANGROVE },
     'chop_mangrove': { name: '伐木', icon: ICONS.act_chop, tooltip: '<b>伐木</b><br>消耗: 20💰<br>效果: +10🔨, 变干草地', cost: { gold: 20 }, gain: { industry: 10 }, reqTerrain: [TERRAIN.MANGROVE], toTerrain: TERRAIN.DRY_GRASS_TROP },
-    'make_terrace': { name: '修筑梯田', icon: ICONS.act_terrace, tooltip: '<b>梯田</b><br>消耗: 30🔨<br>基础: 2🌾<br>加成: 为农业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MOUNTAIN, TERRAIN.ROCKY], toTerrain: TERRAIN.TERRACE },
-    'build_mine': { name: '建设矿山', icon: ICONS.act_mine, tooltip: '<b>矿山</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MOUNTAIN], toTerrain: TERRAIN.MINING_SITE },
+    'make_terrace': { name: '梯田', icon: ICONS.act_terrace, tooltip: '<b>梯田</b><br>消耗: 30🔨<br>基础: 2🌾<br>加成: 为农业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MOUNTAIN, TERRAIN.ROCKY], toTerrain: TERRAIN.TERRACE },
+    'build_mine': { name: '矿山', icon: ICONS.act_mine, tooltip: '<b>矿山</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MOUNTAIN], toTerrain: TERRAIN.MINING_SITE },
     'make_tunnel': { name: '开山隧道', icon: ICONS.act_tunnel, tooltip: '<b>开山隧道</b><br>消耗: 30🔨<br>效果:<br>为区域提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MOUNTAIN], toTerrain: TERRAIN.TUNNEL },
-    'make_observatory': { name: '建天文台', icon: ICONS.act_obs, tooltip: '<b>天文台</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MOUNTAIN], toTerrain: TERRAIN.OBSERVATORY },
+    'make_observatory': { name: '天文台', icon: ICONS.act_obs, tooltip: '<b>天文台</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MOUNTAIN], toTerrain: TERRAIN.OBSERVATORY },
     'make_tourist_spot': { name: '滑雪场', icon: ICONS.ski_resort, tooltip: '<b>滑雪场</b><br>消耗: 30🔨<br>基础: 2🎭<br>加成: 为娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MOUNTAIN], toTerrain: TERRAIN.SKI_RESORT },
     'make_wind': { name: '海上风电', icon: ICONS.act_wind, tooltip: '<b>海上风电</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.COAST], toTerrain: TERRAIN.WIND_FARM },
-    'dig_canal': { name: '开凿运河', icon: ICONS.act_canal, tooltip: '<b>运河</b><br>消耗: 30🔨<br>效果:<br>为区域提供毗邻收益', cost: { industry: 30 }, reqTerrain: ALL_DRY_GRASS, toTerrain: TERRAIN.CANAL },
-    'build_solar': { name: '太阳能站', icon: ICONS.act_solar, tooltip: '<b>太阳能发电站</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.DESERT], toTerrain: TERRAIN.SOLAR_FARM },
+    'dig_canal': { name: '运河', icon: ICONS.act_canal, tooltip: '<b>运河</b><br>消耗: 30🔨<br>效果:<br>为区域提供毗邻收益', cost: { industry: 30 }, reqTerrain: ALL_DRY_GRASS, toTerrain: TERRAIN.CANAL },
+    'build_solar': { name: '太阳能发电站', icon: ICONS.act_solar, tooltip: '<b>太阳能发电站</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.DESERT], toTerrain: TERRAIN.SOLAR_FARM },
     'build_polar_station': { name: '极地科考站', icon: ICONS.act_polar, tooltip: '<b>极地科考站</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.POLAR], toTerrain: TERRAIN.POLAR_STATION },
     'build_aurora_tower': { name: '极光观察塔', icon: ICONS.act_aurora, tooltip: '<b>极光观察塔</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.POLAR], toTerrain: TERRAIN.AURORA_TOWER },
     'build_reindeer': { name: '驯鹿牧场', icon: ICONS.act_reindeer, tooltip: '<b>驯鹿牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.TUNDRA, TERRAIN.SHRUB_COLD], toTerrain: TERRAIN.REINDEER_PASTURE },
@@ -2338,47 +2368,179 @@ const ACTIONS = {
     'build_orchard': { name: '果园', icon: ICONS.act_orchard, tooltip: '<b>果园</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.FOREST], toTerrain: TERRAIN.ORCHARD },
     'build_plantation': { name: '种植园', icon: ICONS.act_plantation, tooltip: '<b>种植园</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.JUNGLE], toTerrain: TERRAIN.PLANTATION },
     'build_floating_garden': { name: '浮田', icon: ICONS.act_float, tooltip: '<b>浮田</b><br>消耗: 30🔨<br>基础: 2🌾<br>加成: 为农业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SWAMP, TERRAIN.LAKE], toTerrain: TERRAIN.FLOATING_GARDEN },
-    'build_bog_iron': { name: '沼铁采集', icon: ICONS.act_bog, tooltip: '<b>沼铁采集厂</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SWAMP], toTerrain: TERRAIN.BOG_IRON },
-    'build_coastal_fishery': { name: '沿海捕鱼', icon: ICONS.act_coastal, tooltip: '<b>沿海捕鱼场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.COAST], toTerrain: TERRAIN.COASTAL_FISHERY },
+    'build_bog_iron': { name: '沼铁采集厂', icon: ICONS.act_bog, tooltip: '<b>沼铁采集厂</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SWAMP], toTerrain: TERRAIN.BOG_IRON },
+    'build_coastal_fishery': { name: '沿海捕鱼场', icon: ICONS.act_coastal, tooltip: '<b>沿海捕鱼场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.COAST], toTerrain: TERRAIN.COASTAL_FISHERY },
     'build_windmill': { name: '风车田', icon: ICONS.act_windmill, tooltip: '<b>风车田</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.TUNDRA], toTerrain: TERRAIN.WINDMILL_FIELD },
     'build_racecourse': { name: '赛马场', icon: ICONS.act_race, tooltip: '<b>赛马场</b><br>消耗: 30🔨<br>基础: 1🎭 1💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.GRASS], toTerrain: TERRAIN.RACECOURSE },
     'build_safari': { name: '游猎营地', icon: ICONS.act_safari, tooltip: '<b>游猎营地</b><br>消耗: 30🔨<br>基础: 1🎭 1💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.BRUSH], toTerrain: TERRAIN.SAFARI_CAMP },
     'build_floating_resort': { name: '海上度假屋', icon: ICONS.act_floating_resort, tooltip: '<b>海上度假屋</b><br>消耗: 30🔨<br>基础: 1🎭 1💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.COAST], toTerrain: TERRAIN.FLOATING_RESORT },
     'build_ice_sculpture': { name: '冰雕公园', icon: ICONS.act_ice_sculpture, tooltip: '<b>冰雕公园</b><br>消耗: 30🔨<br>基础: 2🎭<br>加成: 为娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.TUNDRA], toTerrain: TERRAIN.ICE_SCULPTURE_PARK },
-    'build_paleontology': { name: '冻土挖掘', icon: ICONS.act_paleontology, tooltip: '<b>冻土古生物挖掘场</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.TUNDRA], toTerrain: TERRAIN.PALEONTOLOGY_DIG },
+    'build_paleontology': { name: '猛犸遗迹', icon: ICONS.act_paleontology, tooltip: '<b>猛犸遗迹</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.TUNDRA], toTerrain: TERRAIN.PALEONTOLOGY_DIG },
     'build_quarry': { name: '采石场', icon: ICONS.act_quarry, tooltip: '<b>采石场</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.ROCKY], toTerrain: TERRAIN.QUARRY },
     'build_geopark': { name: '地质公园', icon: ICONS.act_geopark, tooltip: '<b>地质公园</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.ROCKY], toTerrain: TERRAIN.GEOPARK },
     'build_treehouse': { name: '树屋度假村', icon: ICONS.act_treehouse, tooltip: '<b>树屋度假村</b><br>消耗: 30🔨<br>基础: 1🎭 1💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.FOREST, TERRAIN.JUNGLE], toTerrain: TERRAIN.TREEHOUSE_RESORT },
-    'build_crab': { name: '蟹类养殖', icon: ICONS.act_crab, tooltip: '<b>蟹类养殖场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MANGROVE], toTerrain: TERRAIN.CRAB_FARM },
+    'build_crab': { name: '蟹类养殖场', icon: ICONS.act_crab, tooltip: '<b>蟹类养殖场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MANGROVE], toTerrain: TERRAIN.CRAB_FARM },
     'build_kiln': { name: '红树林炭窑', icon: ICONS.act_kiln, tooltip: '<b>红树林炭窑</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MANGROVE], toTerrain: TERRAIN.MANGROVE_KILN },
-    'build_mangrove_res': { name: '红树林保护', icon: ICONS.act_mangrove_res, tooltip: '<b>红树林保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MANGROVE], toTerrain: TERRAIN.MANGROVE_RESERVE },
-    'build_geothermal': { name: '地热发电', icon: ICONS.act_geothermal, tooltip: '<b>地热发电站</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.HOT_SPRING], toTerrain: TERRAIN.GEOTHERMAL_PLANT },
-    'build_hotspring': { name: '温泉度假', icon: ICONS.act_hotspring, tooltip: '<b>温泉度假村</b><br>消耗: 30🔨<br>基础: 1🎭 1💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.HOT_SPRING], toTerrain: TERRAIN.HOT_SPRING_RESORT },
-    'build_thermophile': { name: '嗜热菌实验', icon: ICONS.act_thermophile, tooltip: '<b>嗜热菌实验室</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.HOT_SPRING], toTerrain: TERRAIN.THERMOPHILE_LAB },
-    'build_cellar': { name: '地窖陈酿', icon: ICONS.act_cellar, tooltip: '<b>地窖陈酿库</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.CAVE], toTerrain: TERRAIN.CELLAR_VAULT },
+    'build_mangrove_res': { name: '红树林保护区', icon: ICONS.act_mangrove_res, tooltip: '<b>红树林保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MANGROVE], toTerrain: TERRAIN.MANGROVE_RESERVE },
+    'build_geothermal': { name: '地热发电站', icon: ICONS.act_geothermal, tooltip: '<b>地热发电站</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.HOT_SPRING], toTerrain: TERRAIN.GEOTHERMAL_PLANT },
+    'build_hotspring': { name: '温泉度假村', icon: ICONS.act_hotspring, tooltip: '<b>温泉度假村</b><br>消耗: 30🔨<br>基础: 1🎭 1💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.HOT_SPRING], toTerrain: TERRAIN.HOT_SPRING_RESORT },
+    'build_thermophile': { name: '嗜热菌实验室', icon: ICONS.act_thermophile, tooltip: '<b>嗜热菌实验室</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.HOT_SPRING], toTerrain: TERRAIN.THERMOPHILE_LAB },
+    'build_cellar': { name: '地窖陈酿库', icon: ICONS.act_cellar, tooltip: '<b>地窖陈酿库</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.CAVE], toTerrain: TERRAIN.CELLAR_VAULT },
     'build_fungal': { name: '真菌农场', icon: ICONS.act_fungal, tooltip: '<b>真菌农场</b><br>消耗: 30🔨<br>基础: 2🌾<br>加成: 为农业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.CAVE], toTerrain: TERRAIN.FUNGAL_FARM },
-    'build_deep_lab': { name: '深地实验', icon: ICONS.act_deep_lab, tooltip: '<b>深地实验室</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.CAVE], toTerrain: TERRAIN.DEEP_EARTH_LAB },
+    'build_deep_lab': { name: '深地实验室', icon: ICONS.act_deep_lab, tooltip: '<b>深地实验室</b><br>消耗: 30🔨<br>基础: 2🔬<br>加成: 为科研区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.CAVE], toTerrain: TERRAIN.DEEP_EARTH_LAB },
     'build_cloudberry': { name: '云莓种植园', icon: ICONS.act_cloudberry, tooltip: '<b>云莓种植园</b><br>消耗: 30🔨<br>基础: 2💰<br>加成: 为市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.PEAT_BOG], toTerrain: TERRAIN.CLOUDBERRY_PLANTATION },
     'build_peat_reserve': { name: '泥炭沼泽保护区', icon: ICONS.act_peat_reserve, tooltip: '<b>泥炭沼泽保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.PEAT_BOG], toTerrain: TERRAIN.PEAT_BOG_RESERVE },
     'build_alpaca': { name: '羊驼牧场', icon: ICONS.act_alpaca, tooltip: '<b>羊驼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.ROCKY, TERRAIN.MOUNTAIN], toTerrain: TERRAIN.ALPACA_RANCH },
     'build_winery': { name: '酿酒厂', icon: ICONS.act_winery, tooltip: '<b>酿酒厂</b><br>消耗: 30🔨<br>基础: 2🎭 2💰<br>加成: 为娱乐区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.DRY_GRASS_TEMP], toTerrain: TERRAIN.WINERY }, 
     'build_salt_pan': { name: '盐田', icon: SALT_PAN_ICON_SVG, tooltip: '<b>盐田</b><br>消耗: 30🔨<br>基础: 2💰<br>加成: 为市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PAN },
-    'build_salt_pasture': { name: '盐沼牧场', icon: ICONS.saltpasture, tooltip: '<b>盐沼牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PASTURE },
+    'build_salt_pasture': { name: '绵羊牧场', icon: ICONS.saltpasture, tooltip: '<b>绵羊牧场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_PASTURE },
 'build_salt_reserve': { name: '盐沼保护区', icon: ICONS.salt_marsh_reserve, tooltip: '<b>盐沼保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH], toTerrain: TERRAIN.SALT_MARSH_RESERVE },
 'build_mountain_reserve': { name: '山脉保护区', icon: ICONS.mountain_reserve_temperate, tooltip: '<b>山脉保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.MOUNTAIN], toTerrain: TERRAIN.MOUNTAIN_RESERVE },
     'build_wetland_canal': { name: '水牛牧场', icon: ICONS.wetland_canal, tooltip: '<b>水牛牧场</b><br>消耗: 30🔨<br>基础: 2🌾<br>加成: 为农业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.WETLAND], toTerrain: TERRAIN.WETLAND_CANAL },
     'build_reed': { name: '芦苇场', icon: ICONS.reedbed, tooltip: '<b>芦苇场</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SALT_MARSH, TERRAIN.WETLAND], toTerrain: TERRAIN.REED_BED },
+    'build_taiga_reserve': { name: '针叶林保护区', icon: ICONS.act_taiga_reserve, tooltip: '<b>针叶林保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.TAIGA], toTerrain: TERRAIN.TAIGA_RESERVE },
+    'build_forest_reserve': { name: '森林保护区', icon: ICONS.act_forest_reserve, tooltip: '<b>森林保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.FOREST], toTerrain: TERRAIN.FOREST_RESERVE },
+    'build_jungle_reserve': { name: '雨林保护区', icon: ICONS.act_jungle_reserve, tooltip: '<b>雨林保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.JUNGLE], toTerrain: TERRAIN.JUNGLE_RESERVE },
     'build_wetland_reserve': { name: '湿地保护区', icon: ICONS.wetland_reserve, tooltip: '<b>湿地保护区</b><br>消耗: 30🔨<br>基础: 1🔬 1🎭<br>加成: 为科研区，娱乐区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.WETLAND], toTerrain: TERRAIN.WETLAND_RESERVE },
     'build_apiary': { name: '养蜂场', icon: ICONS.apiary, tooltip: '<b>养蜂场</b><br>消耗: 30🔨<br>基础: 1🌾 1💰<br>加成: 为农业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_TROP], toTerrain: TERRAIN.APIARY },
     'build_dye_garden': { name: '染料园', icon: DYE_GARDEN_ICON_SVG, tooltip: '<b>染料园</b><br>消耗: 30🔨<br>基础: 2💰<br>加成: 为市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SHRUB_TROP], toTerrain: TERRAIN.DYE_GARDEN },
     'build_firewood': { name: '薪柴场', icon: ICONS.firewood_camp, tooltip: '<b>薪柴场</b><br>消耗: 30🔨<br>基础: 2🔨<br>加成: 为工业区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SHRUB_TEMP, TERRAIN.SHRUB_COLD], toTerrain: TERRAIN.FIREWOOD_CAMP },
-    'build_resin': { name: '树脂采集场', icon: RESIN_ICON_SVG, tooltip: '<b>树脂采集场</b><br>消耗: 30🔨<br>基础: 1🔨 1💰<br>加成: 为工业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SHRUB_TROP], toTerrain: TERRAIN.RESIN_CAMP },
+    'build_resin': { name: '树脂采集场', icon: '🍯', tooltip: '<b>树脂采集场</b><br>消耗: 30🔨<br>基础: 1🔨 1💰<br>加成: 为工业区，市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SHRUB_TROP], toTerrain: TERRAIN.RESIN_CAMP },
   'build_blueberry': { name: '蓝莓种植园', icon: ICONS.act_blueberry, tooltip: '<b>蓝莓种植园</b><br>消耗: 30🔨<br>基础: 2💰<br>加成: 为市场区提供毗邻收益', cost: { industry: 30 }, reqTerrain: [TERRAIN.SHRUB_COLD], toTerrain: TERRAIN.BLUEBERRY_PLANTATION },
-    'make_desert_set': { name: '赛特荒漠化', icon: ICONS.act_set_desert, tooltip: '<b>赛特神迹</b><br>消耗: 30💰<br>效果: 热带地形变沙漠<br>信徒专属能力', cost: { gold: 30 }, reqTerrain: [TERRAIN.JUNGLE, TERRAIN.BRUSH, TERRAIN.SHRUB_TROP, TERRAIN.MANGROVE, TERRAIN.DRY_GRASS_TROP], toTerrain: TERRAIN.DESERT },
-    'make_coast_poseidon': { name: '波塞冬之怒', icon: ICONS.act_poseidon, tooltip: '<b>波塞冬神迹</b><br>消耗: 30💰<br>效果: 平地变沿海<br>信徒专属能力', cost: { gold: 30 }, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.DESERT, TERRAIN.TUNDRA, TERRAIN.POLAR, TERRAIN.WASTELAND, TERRAIN.SWAMP], toTerrain: TERRAIN.COAST },
+    'make_desert_set': { name: '赛特荒漠化', icon: ICONS.act_set_desert, tooltip: '<b>赛特荒漠化</b><br>消耗: 30💰<br>效果: 热带地形变沙漠<br>信徒专属能力', cost: { gold: 30 }, reqTerrain: [TERRAIN.JUNGLE, TERRAIN.BRUSH, TERRAIN.SHRUB_TROP, TERRAIN.MANGROVE, TERRAIN.DRY_GRASS_TROP], toTerrain: TERRAIN.DESERT },
+    'make_coast_poseidon': { name: '波塞冬之怒', icon: ICONS.act_poseidon, tooltip: '<b>波塞冬之怒</b><br>消耗: 30💰<br>效果: 平地变沿海<br>信徒专属能力', cost: { gold: 30 }, reqTerrain: [TERRAIN.GRASS, ...ALL_DRY_GRASS, TERRAIN.BRUSH, TERRAIN.DESERT, TERRAIN.TUNDRA, TERRAIN.POLAR, TERRAIN.WASTELAND, TERRAIN.SWAMP], toTerrain: TERRAIN.COAST },
     'build_pyramid': { name: '永恒金字塔', icon: ICONS.act_pyramid, cost: { gold: 10000 }, reqTerrain: [TERRAIN.DESERT], toTerrain: TERRAIN.ETERNA_PYRAMID, tooltip: '奇观胜利' }
 };
 
+
+
+// ==================== src/03e-expedition-data.js：长船远征数据（独立小游戏） ====================
+// ==================== src/03e-expedition-data.js：长船远征（独立小游戏数据） ====================
+// 该模块只服务于远征系统。删除 03e / 22e 以及入口按钮即可完全移除，不影响主游戏。
+
+const EXPEDITION_MAX_HAND = 5;
+const EXPEDITION_MAX_ENERGY = 3;
+
+const EXPEDITION_HEROES = [
+    {
+        id: 'sigurd', name: '希格德', title: '屠龙者', icon: '🗡️', rarity: 'orange',
+        atk: 4, hp: 11, armor: 0, cost: 2,
+        traitKey: 'dragonslayer',
+        trait: '对巨蛇/龙类伤害 +2'
+    },
+    {
+        id: 'brynhildr', name: '布伦希尔德', title: '盾墙', icon: '🛡️', rarity: 'purple',
+        atk: 2, hp: 15, armor: 1, cost: 2,
+        traitKey: 'shieldwall',
+        trait: '每场战斗首次受伤 -3'
+    },
+    {
+        id: 'tyr', name: '提尔', title: '战誓', icon: '⚔️', rarity: 'purple',
+        atk: 3, hp: 10, armor: 1, cost: 3,
+        traitKey: 'oath',
+        trait: '有队友倒下时，攻击 +1'
+    },
+    {
+        id: 'freyr', name: '弗雷', title: '丰饶', icon: '🌿', rarity: 'blue',
+        atk: 2, hp: 12, armor: 0, cost: 2,
+        traitKey: 'regrowth',
+        trait: '每回合结束时回复 1 生命'
+    },
+    {
+        id: 'lagertha', name: '拉葛莎', title: '盾女', icon: '🛡️', rarity: 'purple',
+        atk: 3, hp: 14, armor: 1, cost: 3,
+        traitKey: 'shieldwall',
+        trait: '每场战斗首次受伤 -3'
+    },
+    {
+        id: 'egil', name: '埃吉尔', title: '狂战士', icon: '🪓', rarity: 'orange',
+        atk: 5, hp: 10, armor: 0, cost: 3,
+        traitKey: 'berserk',
+        trait: '生命低于一半时，攻击 +2'
+    },
+    {
+        id: 'hildr', name: '希尔德', title: '女武神', icon: '🦅', rarity: 'purple',
+        atk: 3, hp: 12, armor: 1, cost: 3,
+        traitKey: 'valkyrie',
+        trait: '击杀怪物后回复 2 生命'
+    },
+    {
+        id: 'starkad', name: '斯塔卡德', title: '老战士', icon: '⚔️', rarity: 'orange',
+        atk: 4, hp: 13, armor: 1, cost: 4,
+        traitKey: 'veteran',
+        trait: '每场战斗第一次攻击 +2'
+    }
+];
+
+const EXPEDITION_EQUIPMENT = [
+    { id: 'axe', name: '维京战斧', icon: '🪓', desc: '攻击 +2', atk: 2, hp: 0, armor: 0, starter: true },
+    { id: 'round_shield', name: '圆盾', icon: '🛡️', desc: '护甲 +2', atk: 0, hp: 0, armor: 2, starter: true },
+    { id: 'helm', name: '渡鸦头盔', icon: '⛑️', desc: '生命 +3', atk: 0, hp: 3, armor: 0, starter: true },
+    { id: 'rune_charm', name: '符文护符', icon: '🔮', desc: '护甲 +1，首次受伤 -2', atk: 0, hp: 0, armor: 1, firstHitReduce: 2 },
+    { id: 'hunting_bow', name: '猎弓', icon: '🏹', desc: '攻击 +1；远程：主动攻击不受反击', atk: 1, hp: 0, armor: 0, ranged: true, starter: true },
+    { id: 'wolf_cloak', name: '狼皮斗篷', icon: '🐺', desc: '生命 +2，护甲 +1', atk: 0, hp: 2, armor: 1 },
+    { id: 'throwing_spear', name: '投掷矛', icon: '🔱', desc: '攻击 +2；远程：主动攻击不受反击', atk: 2, hp: 0, armor: 0, ranged: true }
+];
+
+const EXPEDITION_CARDS = [
+    { id: 'fireball', name: '火球', icon: '🔥', cost: 1, target: 'enemy', effect: { type: 'damage', amount: 2, ignoreArmor: false }, text: '对一个怪物造成 2 伤害' },
+    { id: 'axe_strike', name: '斧击', icon: '🪓', cost: 1, target: 'enemy', effect: { type: 'damage', amount: 3, ignoreArmor: false }, text: '对一个怪物造成 3 伤害' },
+    { id: 'heal', name: '治愈之手', icon: '💚', cost: 1, target: 'hero', effect: { type: 'heal', amount: 3 }, text: '恢复一个英雄 3 生命' },
+    { id: 'shield', name: '盾墙', icon: '🛡️', cost: 1, target: 'hero', effect: { type: 'armor', amount: 2 }, text: '一个英雄护甲 +2' },
+    { id: 'war_cry', name: '战吼', icon: '📣', cost: 1, target: 'hero', effect: { type: 'atk', amount: 2 }, text: '一个英雄攻击 +2' },
+    { id: 'weaken', name: '削弱', icon: '🌀', cost: 1, target: 'enemy', effect: { type: 'atkDown', amount: 2 }, text: '一个怪物攻击 -2' },
+    { id: 'draw', name: '渡鸦报信', icon: '🐦‍⬛', cost: 0, target: 'none', effect: { type: 'draw', amount: 2 }, text: '抽 2 张牌' },
+    { id: 'lightning', name: '雷击', icon: '⚡', cost: 2, target: 'none', effect: { type: 'damageAll', amount: 1 }, text: '对所有怪物造成 1 伤害' },
+    { id: 'rally', name: '重整队形', icon: '🌱', cost: 1, target: 'none', effect: { type: 'healAll', amount: 1 }, text: '所有英雄恢复 1 生命' },
+    { id: 'pierce', name: '破甲', icon: '🎯', cost: 1, target: 'none', effect: { type: 'pierceNext' }, text: '下一次英雄攻击无视护甲' },
+    { id: 'guard', name: '结阵', icon: '🧿', cost: 1, target: 'none', effect: { type: 'armorAll', amount: 1 }, text: '所有英雄护甲 +1' },
+    { id: 'rune_blast', name: '符文爆发', icon: '🔮', cost: 2, target: 'enemy', effect: { type: 'damage', amount: 4, ignoreArmor: true }, text: '对一个怪物造成 4 伤害，无视护甲' }
+];
+
+const EXPEDITION_MONSTERS = [
+    {
+        id: 'frost_giant', name: '冰霜巨人', icon: '🧊', rarity: 'orange', atk: 4, hp: 12, armor: 2,
+        tags: ['giant'], traitKey: 'frostArmor', skillName: '寒冰护甲', trait: '每回合首次受伤 -1', loot: 'throwing_spear'
+    },
+    {
+        id: 'draugr', name: '亡灵战士', icon: '💀', rarity: 'blue', atk: 3, hp: 6, armor: 0,
+        tags: ['undead'], traitKey: 'deathBurst', skillName: '死亡爆发', trait: '死亡时对正对位英雄造成 2 伤害', loot: 'rune_charm'
+    },
+    {
+        id: 'sea_serpent', name: '海巨蛇', icon: '🐍', rarity: 'purple', atk: 5, hp: 9, armor: 1,
+        tags: ['serpent', 'dragon'], traitKey: 'regenerate', skillName: '再生', trait: '每回合结束回复 2 生命', loot: 'throwing_spear'
+    },
+    {
+        id: 'dire_wolf', name: '霜狼', icon: '🐺', rarity: 'blue', image: 'assets/expedition/frost_wolf.png', atk: 4, hp: 7, armor: 0,
+        tags: ['beast'], traitKey: 'enrage', skillName: '狂怒', trait: '生命低于一半时，攻击 +1', loot: 'wolf_cloak'
+    },
+    {
+        id: 'stone_troll', name: '石巨魔', icon: '🪨', rarity: 'orange', atk: 3, hp: 14, armor: 3,
+        tags: ['giant'], traitKey: 'stoneSkin', skillName: '坚硬皮肤', trait: '护甲 3', loot: 'wolf_cloak'
+    },
+    {
+        id: 'valkyrie', name: '堕落女武神', icon: '🦅', rarity: 'purple', atk: 5, hp: 8, armor: 1,
+        tags: ['undead'], traitKey: 'fear', skillName: '恐惧', trait: '攻击英雄时伤害 +1', loot: 'rune_charm'
+    }
+];
+
+const EXPEDITION_TARGETS = [
+    {
+        id: 'monastery', name: '海岸修道院', icon: '⛪', risk: '低', reward: '金币、文化',
+        encounters: ['draugr', 'dire_wolf', 'valkyrie']
+    },
+    {
+        id: 'troll_cave', name: '巨魔洞窟', icon: '🪨', risk: '中', reward: '寒铁、圣物碎片',
+        encounters: ['stone_troll', 'frost_giant', 'sea_serpent']
+    },
+    {
+        id: 'serpent_island', name: '蛇岛', icon: '🐍', risk: '高', reward: '稀有战利品',
+        encounters: ['sea_serpent', 'valkyrie', 'frost_giant']
+    }
+];
+
+// 卡画预留字段：后续给卡牌/装备/怪物补 image 路径即可，不需要改 UI。
+// 例：{ ..., image: 'assets/expedition/fireball.png' }
 
 
 // ==================== src/03b-validate.js：启动数据自检 ====================
@@ -10980,6 +11142,9 @@ const TERRAIN_ICONS = {    [TERRAIN.FOREST]: ICONS.broadleaf,
     [TERRAIN.REED_BED]: ICONS.reedbed,
     [TERRAIN.WETLAND]: ICONS.wetland,
     [TERRAIN.WETLAND_RESERVE]: ICONS.wetland_reserve,
+    [TERRAIN.TAIGA_RESERVE]: ICONS.taiga_reserve,
+    [TERRAIN.FOREST_RESERVE]: ICONS.forest_reserve,
+    [TERRAIN.JUNGLE_RESERVE]: ICONS.jungle_reserve,
     [TERRAIN.WETLAND_CANAL]: ICONS.wetland_canal,
     [TERRAIN.SHRUB_TEMP]: ICONS.shrub_temp,
     [TERRAIN.SHRUB_TROP]: ICONS.shrub_trop,
@@ -11329,25 +11494,6 @@ function drawDyeGardenIcon(ctx, x, y, size) {
     ctx.restore();
 }
 
-function drawResinIcon(ctx, x, y, size) {
-    ctx.save();
-    const s = size * 0.3;
-    ctx.fillStyle = '#f59e0b';
-    ctx.beginPath();
-    ctx.moveTo(x, y - s * 1.2);
-    ctx.quadraticCurveTo(x + s * 1.1, y + s * 0.1, x, y + s * 1.0);
-    ctx.quadraticCurveTo(x - s * 1.1, y + s * 0.1, x, y - s * 1.2);
-    ctx.fill();
-    ctx.fillStyle = '#4d7c0f';
-    ctx.beginPath();
-    ctx.ellipse(x - s * 0.85, y - s * 0.55, s * 0.45, s * 0.22, -0.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#65a30d';
-    ctx.beginPath();
-    ctx.ellipse(x + s * 0.85, y - s * 0.55, s * 0.45, s * 0.22, 0.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-}
 
 function getMountainReserveIcon(t) {
     const lat = (t.r - CONFIG.map.offsetY) / CONFIG.map.height;
@@ -11439,6 +11585,7 @@ function drawHex(ctx, q, r, t, activeGods = null, phase = 'all') {
     if (t.type === TERRAIN.MOUNTAIN_RESERVE) icon = getMountainReserveIcon(t);
     if (!icon) {
         icon = TERRAIN_ICONS[t.type] || null;
+        if (t.type === TERRAIN.MOUNTAIN && !t.improvement && getTerrainClimateLabel(t) === '寒带') icon = ICONS.mountain_snow;
         // 湖泊上的捕鱼场/湖泊保护区没有登记在 BUILDINGS 图标表里，单独兜底
         if (!icon && t.type === TERRAIN.LAKE) {
             if (t.improvement === 'fishery') icon = ICONS.fishery;
@@ -11507,7 +11654,10 @@ if (t.type === TERRAIN.LAKE && t.hasLotus && !t.improvement) {
         drawDyeGardenIcon(ctx, p.x, p.y, size);
         icon = null;
     } else if (t.type === TERRAIN.RESIN_CAMP) {
-        drawResinIcon(ctx, p.x, p.y, size);
+        if (!drawEmojiIcon(ctx, '🍯', p.x, p.y, size * 0.7)) {
+            ctx.font = `${size * 0.65}px "Segoe UI Emoji",Arial`;
+            ctx.fillText('🍯', p.x, p.y);
+        }
         icon = null;
     }
     }
@@ -12253,9 +12403,21 @@ function showCurrentSongName() {
 
 function showMsg(msg, type) { const div = document.createElement('div'); const color = type === 'err' ? 'border-red-500 text-red-200' : (type === 'warning' ? 'border-yellow-500 text-yellow-200' : (type === 'info' ? 'border-sky-500 text-sky-200' : 'border-green-500 text-green-200')); div.className = `bg-slate-800 border ${color} px-3 py-2 rounded shadow mb-2 pop-in`; div.innerHTML = msg; document.getElementById('notification-area').appendChild(div); setTimeout(() => div.remove(), 10000); }
 
-function showDisasterForecast(text) {
-    const prefix = getActiveGods().has('morrigan') ? '🔮 莫瑞甘预言' : '⚠️ 灾害预警';
-    showMsg(prefix + '：' + text, "warning");
+function showDisasterForecast(text, sourceTile = null) {
+    const activeGods = getActiveGods();
+    const morrigan = activeGods.has('morrigan');
+    const band = sourceTile ? getTerrainClimateLabel(sourceTile) : '';
+    const headline = band ? band + '即将发生自然灾害' : '即将发生自然灾害';
+    if (morrigan) {
+        showMsg(`🔮 莫瑞甘预言：${headline}：${text}`, 'warning');
+    } else {
+        showMsg(`⚠️ ${headline}：${text}`, 'warning');
+    }
+}
+
+function showDisasterOccurrence(icon, label, sourceTile) {
+    const band = sourceTile ? getTerrainClimateLabel(sourceTile) : '';
+    showMsg(`${icon} ${band}出现${label}！`, 'err');
 }
 
 // ==================== 游戏内确认框（替代浏览器原生 confirm） ====================
@@ -12315,7 +12477,7 @@ function showPopTooltip(e) {
     const activeGods = getActiveGods();
     const flags = getGodFlags(activeGods);
     const sacrificeGod = typeof getPopulationSacrificeGod === 'function' ? getPopulationSacrificeGod(activeGods) : null;
-    const deadInfo = `<div class="text-xs text-amber-300 mt-1">🏺 亡者: ${state.deadPopulation || 0}（因饥饿或献祭损失的人口）</div>`;
+    const deadInfo = `<div class="text-xs text-amber-300 mt-1">👻 亡者: ${state.deadPopulation || 0}（因饥饿或献祭损失的人口）</div>`;
 
     // 严霜之神：冬季献祭
     if (sacrificeGod === 'itztlacoliuhqui') {
@@ -12988,6 +13150,9 @@ function performAction(key) {
     else if (key === 'build_salt_pan') { t.type = TERRAIN.SALT_PAN; }
     else if (key === 'build_salt_pasture') { t.type = TERRAIN.SALT_PASTURE; }
     else if (key === 'build_reed') { t.type = TERRAIN.REED_BED; }
+    else if (key === 'build_taiga_reserve') { t.type = TERRAIN.TAIGA_RESERVE; }
+    else if (key === 'build_forest_reserve') { t.type = TERRAIN.FOREST_RESERVE; }
+    else if (key === 'build_jungle_reserve') { t.type = TERRAIN.JUNGLE_RESERVE; }
     else if (key === 'build_wetland_reserve') { t.type = TERRAIN.WETLAND_RESERVE; }
     else if (key === 'build_wetland_canal') { t.type = TERRAIN.WETLAND_CANAL; }
     else if (key === 'build_apiary') { t.type = TERRAIN.APIARY; }
@@ -13019,7 +13184,7 @@ const MARKET_ADJACENT_TERRAINS = new Set([TERRAIN.REINDEER_PASTURE, TERRAIN.PAST
 const CAMPUS_ADJACENT_TERRAINS = new Set([TERRAIN.POLAR_STATION, TERRAIN.AURORA_TOWER, TERRAIN.OBSERVATORY, TERRAIN.PALEONTOLOGY_DIG, TERRAIN.GEOPARK, TERRAIN.THERMOPHILE_LAB, TERRAIN.DEEP_EARTH_LAB, TERRAIN.MANGROVE]);
 const ENTERTAINMENT_ADJACENT_TERRAINS = new Set([TERRAIN.AURORA_TOWER, TERRAIN.TOURIST_SPOT, TERRAIN.RACECOURSE, TERRAIN.SAFARI_CAMP, TERRAIN.FLOATING_RESORT, TERRAIN.SKI_RESORT, TERRAIN.ICE_SCULPTURE_PARK, TERRAIN.GEOPARK, TERRAIN.TREEHOUSE_RESORT, TERRAIN.HOT_SPRING_RESORT, TERRAIN.WINERY]);
 const RESERVE_IMPROVEMENTS = new Set(['swamp_reserve', 'lake_reserve', 'oasis_reserve']);
-const RESERVE_TERRAINS = new Set([TERRAIN.MANGROVE_RESERVE, TERRAIN.PEAT_BOG_RESERVE, TERRAIN.WETLAND_RESERVE, TERRAIN.SALT_MARSH_RESERVE, TERRAIN.MOUNTAIN_RESERVE]);
+const RESERVE_TERRAINS = new Set([TERRAIN.MANGROVE_RESERVE, TERRAIN.PEAT_BOG_RESERVE, TERRAIN.WETLAND_RESERVE, TERRAIN.SALT_MARSH_RESERVE, TERRAIN.MOUNTAIN_RESERVE, TERRAIN.TAIGA_RESERVE, TERRAIN.FOREST_RESERVE, TERRAIN.JUNGLE_RESERVE]);
 // 区域主类型（荷鲁斯的任意毗邻区域加成 / 同类区域判定共用）
 const MAIN_DISTRICTS = ['farm', 'mine', 'market', 'campus', 'entertainment_complex'];
 function getHarborLikeBonus(district, n, gods) {
@@ -14620,8 +14785,8 @@ function getMiracleBlockedReason(key, gods) {
 
 function renderMiracleCards(container, activeGods) {
     const status = [];
-    if (state.miracle.disasterDouble) status.push(state.miracle.disasterDouble2 ? '灾厄2 +50🎭' : '灾厄 ×2');
-    if (state.miracle.disasterHalf) status.push(state.miracle.disasterHalf2 ? '庇护2 +50🎭' : '庇护 无灾害');
+    if (state.miracle.disasterDouble) status.push(state.miracle.disasterDouble2 ? '灾厄2 +30🎭' : '灾厄 ×2');
+    if (state.miracle.disasterHalf) status.push(state.miracle.disasterHalf2 ? '庇护2 +60🎭' : '庇护 无灾害');
     if (state.miracle.gaDuration) status.push(state.miracle.gaDuration2 ? '庆典2 +1回合/人口+2💰' : '庆典 +1回合');
     if (state.miracle.explorerCapacity) status.push(state.miracle.explorerExtra ? '寻踪2 50%' : '寻踪 +1探险家');
     if (state.miracle.villageFriendship) status.push(state.miracle.villageFriendship2 ? '归化2 吸纳100' : '归化 村庄100');
@@ -14738,10 +14903,10 @@ function useMiracle(key) {
     } else {
         if (key === 'disasterDouble') {
             state.miracle.disasterDouble2 = true;
-            showMsg('🌪️ 灾厄2阶段：每次触发自然灾害 +50🎭。', 'warning');
+            showMsg('🌪️ 灾厄2阶段：每次触发自然灾害 +30🎭。', 'warning');
         } else if (key === 'disasterHalf') {
             state.miracle.disasterHalf2 = true;
-            showMsg('🛡️ 庇护2阶段：每次阻挡灾害 +50🎭。', 'success');
+            showMsg('🛡️ 庇护2阶段：每次阻挡灾害 +60🎭。', 'success');
         } else if (key === 'gaDuration') {
             state.miracle.gaDuration2 = true;
             showMsg('✨ 庆典2阶段：黄金时代期间每个人口 +2💰。', 'success');
@@ -15771,6 +15936,8 @@ else if (lat < 0.72) {
     removeOrphanCoasts();
     // 后期大陆/绿洲/海岸生成可能覆盖火山周围，最后再补一次火山沃土
     applyVolcanicFertileSoilToMap();
+    restoreSouthernTundraPatch();
+    applySpecialIceTiles();
 
     calculateIncome(); 
     draw(); 
@@ -15847,7 +16014,7 @@ function spawnLocustSwarm(countDisaster = true) {
     for (let i = 0; i < initialCount; i++) {
         state.disasters.locusts.push({ q: shuffled[i].q, r: shuffled[i].r, slow: 0 });
     }
-    showDisasterForecast('🦗 蝗群从农业区附近的灌草丛中升起...');
+    showDisasterOccurrence('🦗', '蝗灾', shuffled[0]);
     if (countDisaster) {
         grantDisasterMiracleCulture('triggered');
         fireGodEvent('onDisaster', { activeGods: getActiveGods() });
@@ -15873,7 +16040,7 @@ function scheduleLocustSwarm(timer = 3) {
     const source = nearSources[Math.floor(Math.random() * nearSources.length)];
     source.pendingDisasterType = 'locust';
     source.pendingDisasterTimer = Math.max(1, Math.floor(timer));
-    showDisasterForecast(`🦗 蝗虫在灌草丛中产卵，${source.pendingDisasterTimer} 回合后孵化...`);
+    showDisasterForecast(`🦗 蝗虫在灌草丛中产卵，${source.pendingDisasterTimer} 回合后孵化...`, source);
     return true;
 }
 
@@ -15999,11 +16166,11 @@ function grantDisasterMiracleCulture(kind) {
         state.shop.rhadamanthusGold = (state.shop.rhadamanthusGold || 0) + 1;
     }
     if (kind === 'blocked' && state.miracle.disasterHalf2) {
-        state.resources.culture += 50;
-        showMsg('🛡️ 庇护2阶段：灾害被阻止，文化 +50🎭。', 'success');
+        state.resources.culture += 60;
+        showMsg('🛡️ 庇护2阶段：灾害被阻止，文化 +60🎭。', 'success');
     } else if (kind === 'triggered' && state.miracle.disasterDouble2) {
-        state.resources.culture += 50;
-        showMsg('🌪️ 灾厄2阶段：灾害触发，文化 +50🎭。', 'warning');
+        state.resources.culture += 30;
+        showMsg('🌪️ 灾厄2阶段：灾害触发，文化 +30🎭。', 'warning');
     }
 }
 
@@ -16341,16 +16508,20 @@ function triggerGrassFire(tile) {
 function settleFireToWasteland(tile) {
     if (!tile) return;
     const original = tile.originalTypeForRegrowth || tile.originalType || tile.type;
+    const wasGrassFire = tile.fireKind === 'grass';
     tile.fireKind = null;
     tile.type = TERRAIN.WASTELAND;
     tile.isForestAsh = true;
     tile.hasWoodAsh = false;
     tile.isGrassAsh = true;
-    tile.fireWastelandTurns = 3;
+    // 草原大火：荒地2回合后恢复原草地/灌木丛；森林大火仍走3回合荒地→灌木→森林
+    tile.fireWastelandTurns = wasGrassFire ? 0 : 3;
     tile.fireAshTurns = 0;
-    tile.fireJustBurned = true;
+    tile.fireJustBurned = !wasGrassFire;
     tile.forestRegrowTurns = 0;
     tile.forestRegrowJustStarted = false;
+    tile.grassRecoverTurns = wasGrassFire ? 2 : 0;
+    tile.grassRecoverJustStarted = wasGrassFire;
     tile.originalTypeForRegrowth = original;
 }
 
@@ -16482,11 +16653,11 @@ function processPendingDisasters(activeGods) {
                 else if (t.pendingDisasterType === 'stampede') triggerStampedeCluster(t);
                 else if (t.pendingDisasterType === 'fire') { 
                     triggerForestFire(t);
-                    showMsg("🔥 森林大火爆发！", "err");
+                    showMsg("🔥 森林大火爆发！灌木丛5回合后恢复为原树林。", "err");
                 }
                 else if (t.pendingDisasterType === 'grassfire') {
                     triggerGrassFire(t);
-                    showMsg("🔥 草原大火爆发！", "err");
+                    showMsg("🔥 草原大火爆发！2回合后恢复为原草地/灌木丛。", "err");
                 }
                 else if (t.pendingDisasterType === 'locust') {
                     spawnLocustSwarm(false);
@@ -16608,7 +16779,20 @@ function processEnvironmentTurn(activeGods) {
             }
         }
 
-        // 草原大火灾后：荒地 1 回合 → 草木灰；若未建区域，再过 2 回合恢复原草地
+        // 草原大火灾后：荒地 2 回合后恢复原草地/灌木丛
+        if (t.grassRecoverJustStarted) {
+            t.grassRecoverJustStarted = false;
+        } else if (t.grassRecoverTurns > 0) {
+            t.grassRecoverTurns--;
+            if (t.grassRecoverTurns <= 0) {
+                const keepWoodAsh = t.improvement === 'farm' && t.hasWoodAsh;
+                t.type = t.originalTypeForRegrowth || TERRAIN.GRASS;
+                t.isForestAsh = false;
+                t.isGrassAsh = false;
+                t.originalTypeForRegrowth = null;
+                if (!keepWoodAsh) t.hasWoodAsh = false;
+            }
+        }
         if (t.fireJustBurned) {
             t.fireJustBurned = false;
         } else if (t.isForestAsh && (t.fireWastelandTurns > 0 || t.fireAshTurns > 0)) {
@@ -16620,9 +16804,9 @@ function processEnvironmentTurn(activeGods) {
                 const keepWoodAsh = t.improvement === 'farm' && t.hasWoodAsh;
                 const original = t.originalTypeForRegrowth;
                 if ([TERRAIN.FOREST, TERRAIN.TAIGA].includes(original)) {
-                    // 森林烧毁后：荒地 → 灌木丛6回合 → 对应树林
+                    // 森林烧毁后：荒地 → 灌木丛5回合 → 原树林
                     t.type = getShrubTypeByLatitude(t);
-                    t.forestRegrowTurns = 6;
+                    t.forestRegrowTurns = 5;
                     t.forestRegrowJustStarted = true;
                     t.isForestAsh = false;
                     t.isGrassAsh = false;
@@ -16637,7 +16821,7 @@ function processEnvironmentTurn(activeGods) {
             }
         }
 
-        // 森林大火后的灌木丛过渡：6回合后恢复对应树林
+        // 森林大火后的灌木丛过渡：5回合后恢复原树林
         if (t.forestRegrowJustStarted) {
             t.forestRegrowJustStarted = false;
         } else if (t.forestRegrowTurns > 0) {
@@ -16746,9 +16930,7 @@ function processEnvironmentTurn(activeGods) {
             else if (!t.pendingDisasterType && rollDisasterTrigger(DISASTER_BASE_CHANCES.volcano * getVolcanoEruptionChanceMultiplier())) {
                 t.pendingDisasterType = 'volcano';
                 t.pendingDisasterTimer = 3;
-                if (getActiveGods().has('morrigan')) {
-                    showDisasterForecast("大地震颤，火山即将爆发...");
-                }
+                showDisasterForecast("大地震颤，火山即将爆发...", t);
             }
         }
     }); 
@@ -16777,9 +16959,7 @@ function processFireResults(env) {
             const target = forests[Math.floor(Math.random() * forests.length)];
             target.pendingDisasterType = 'fire';
             target.pendingDisasterTimer = 3;
-            if (getActiveGods().has('morrigan')) {
-                showDisasterForecast("烈火将在森林中燃起...");
-            }
+            showDisasterForecast("烈火将在森林中燃起...", target);
         }
     }
 
@@ -16792,9 +16972,7 @@ function processFireResults(env) {
             const target = grasslands[Math.floor(Math.random() * grasslands.length)];
             target.pendingDisasterType = 'grassfire';
             target.pendingDisasterTimer = 3;
-            if (getActiveGods().has('morrigan')) {
-                showDisasterForecast("草原深处升起热浪，野火即将蔓延...");
-            }
+            showDisasterForecast("草原深处升起热浪，野火即将蔓延...", target);
         }
     }
 }
@@ -16993,7 +17171,7 @@ function maybeSpawnDisasters(activeGods, currentBlizzardTiles) {
             const start = potentialSpawns[Math.floor(Math.random() * potentialSpawns.length)];
             start.pendingDisasterType = 'typhoon';
             start.pendingDisasterTimer = 3; 
-            showDisasterForecast("热带洋面正在积蓄风暴... (3回合)");
+            showDisasterForecast("洋面正在积蓄风暴... (3回合)", start);
         }
     }
     // 春 龙卷风
@@ -17014,13 +17192,13 @@ function maybeSpawnDisasters(activeGods, currentBlizzardTiles) {
                 const start = coldTiles[Math.floor(Math.random() * coldTiles.length)];
                 start.pendingDisasterType = 'blizzard';
                 start.pendingDisasterTimer = 3;
-                showDisasterForecast("极地寒流正在聚集...");
+                showDisasterForecast("寒流正在聚集...", start);
             }
         }
     }
 
-    // 生成沙尘暴
-    if (rollDisasterTrigger(DISASTER_BASE_CHANCES.sandstorm)) { 
+    // 生成沙尘暴：春季/夏季
+    if ((state.season === 0 || state.season === 1) && rollDisasterTrigger(DISASTER_BASE_CHANCES.sandstorm)) { 
         const desertTiles = Array.from(state.map.values()).filter(t => 
             (t.type === TERRAIN.DESERT || t.type === TERRAIN.CACTUS_DESERT) 
             && !t.sandstormTurns && !t.improvement
@@ -17029,7 +17207,7 @@ function maybeSpawnDisasters(activeGods, currentBlizzardTiles) {
             const start = desertTiles[Math.floor(Math.random() * desertTiles.length)];
             start.pendingDisasterType = 'sandstorm';
             start.pendingDisasterTimer = 3;
-            showDisasterForecast("沙漠深处风沙骤起...");
+            showDisasterForecast("沙漠深处风沙骤起...", start);
         }
     }
 
@@ -17082,7 +17260,7 @@ function maybeSpawnDisasters(activeGods, currentBlizzardTiles) {
             const start = brushTiles[Math.floor(Math.random() * brushTiles.length)];
             start.pendingDisasterType = 'stampede';
             start.pendingDisasterTimer = 3;
-            showDisasterForecast("远方兽群开始躁动...");
+            showDisasterForecast("远方兽群开始躁动...", start);
         }
     }
 
@@ -17663,6 +17841,18 @@ const ENGINEERING_TERRAIN_ICONS = {
     [TERRAIN.TURKEY_RANCH]: ICONS.turkey,
     [TERRAIN.GOAT_RANCH]: ICONS.goat,
     [TERRAIN.SALT_MARSH_RESERVE]: ICONS.salt_marsh_reserve,
+    [TERRAIN.SALT_PAN]: ICONS.saltpan,
+    [TERRAIN.SALT_PASTURE]: ICONS.saltpasture,
+    [TERRAIN.REED_BED]: ICONS.reedbed,
+    [TERRAIN.WETLAND_RESERVE]: ICONS.wetland_reserve,
+    [TERRAIN.APIARY]: ICONS.apiary,
+    [TERRAIN.DYE_GARDEN]: ICONS.dye_garden,
+    [TERRAIN.FIREWOOD_CAMP]: ICONS.firewood_camp,
+    [TERRAIN.RESIN_CAMP]: ICONS.resin_camp,
+    [TERRAIN.BLUEBERRY_PLANTATION]: ICONS.blueberry_plantation,
+    [TERRAIN.TAIGA_RESERVE]: ICONS.taiga_reserve,
+    [TERRAIN.FOREST_RESERVE]: ICONS.forest_reserve,
+    [TERRAIN.JUNGLE_RESERVE]: ICONS.jungle_reserve,
     [TERRAIN.MOUNTAIN_RESERVE]: ICONS.mountain_reserve_temperate,
     [TERRAIN.CAMEL_RANCH]: ICONS.camel,
     [TERRAIN.DATE_PALM]: ICONS.date,
@@ -17700,7 +17890,7 @@ const ENGINEERING_TERRAIN_ICONS = {
 };
 
 function getEmpireProjectCounts() {
-    const districtKeys = ['plaza', 'farm', 'mine', 'market', 'campus', 'entertainment_complex'];
+    const districtKeys = ['plaza', 'farm', 'mine', 'campus', 'entertainment_complex', 'market'];
     const districts = districtKeys.map(key => ({
         key,
         name: BUILDINGS[key] ? BUILDINGS[key].name : key,
@@ -17807,6 +17997,1179 @@ function closeEngineeringPanel() {
 }
 
 
+// ==================== src/22e-expedition.js：长船远征（独立 3v3 小游戏） ====================
+// ==================== src/22e-expedition.js：长船远征（独立 3v3 小游戏） ====================
+// 独立模块：只使用本文件与 03e-expedition-data.js 的数据。
+// 删除本模块、数据模块和入口按钮即可移除，不影响主游戏。
+
+let expeditionModalEl = null;
+
+function getExpeditionState() {
+    if (!state.expedition) {
+        state.expedition = {
+            phase: 'setup',
+            selectedHeroIds: [],
+            targetId: 'monastery',
+            equipment: {},
+            encounterIndex: 0,
+            battle: null,
+            result: null,
+            renown: 0,
+            armory: [],
+            roster: ['sigurd', 'brynhildr', 'tyr'],
+            plunder: 4,
+            shopOpen: true,
+            panel: 'expedition',
+            heroSlots: [null, null, null],
+            pickerSlot: null
+        };
+    }
+    const ex = state.expedition;
+    if (!Array.isArray(ex.selectedHeroIds)) ex.selectedHeroIds = [];
+    if (!ex.equipment || typeof ex.equipment !== 'object') ex.equipment = {};
+    if (!ex.targetId) ex.targetId = 'monastery';
+    if (!Array.isArray(ex.armory)) ex.armory = [];
+    if (!Array.isArray(ex.roster) || !ex.roster.length) ex.roster = ['sigurd', 'brynhildr', 'tyr'];
+    ex.roster = ex.roster.filter(id => EXPEDITION_HEROES.some(h => h.id === id));
+    ex.selectedHeroIds = ex.selectedHeroIds.filter(id => ex.roster.includes(id));
+    if (typeof ex.plunder !== 'number') ex.plunder = 4;
+    if (typeof ex.shopOpen !== 'boolean') ex.shopOpen = true;
+    if (ex.panel !== 'shop') ex.panel = 'expedition';
+    if (ex.phase === 'battle' && ex.panel === 'shop') ex.panel = 'expedition';
+    if (!Array.isArray(ex.heroSlots) || ex.heroSlots.length !== 3) {
+        const prev = Array.isArray(ex.selectedHeroIds) ? ex.selectedHeroIds : [];
+        ex.heroSlots = [0, 1, 2].map(i => prev[i] || null);
+    }
+    ex.heroSlots = ex.heroSlots.slice(0, 3).map(id => ex.roster.includes(id) ? id : null);
+    if (ex.pickerSlot !== 0 && ex.pickerSlot !== 1 && ex.pickerSlot !== 2) ex.pickerSlot = null;
+    ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
+    return ex;
+}
+
+function expeditionHeroById(id) {
+    return EXPEDITION_HEROES.find(h => h.id === id) || EXPEDITION_HEROES[0];
+}
+
+function expeditionEquipmentById(id) {
+    return EXPEDITION_EQUIPMENT.find(e => e.id === id) || null;
+}
+
+function expeditionMonsterById(id) {
+    return EXPEDITION_MONSTERS.find(m => m.id === id) || EXPEDITION_MONSTERS[0];
+}
+
+function expeditionCardById(id) {
+    return EXPEDITION_CARDS.find(c => c.id === id) || null;
+}
+
+function expeditionTargetById(id) {
+    return EXPEDITION_TARGETS.find(t => t.id === id) || EXPEDITION_TARGETS[0];
+}
+
+function expeditionAvailableEquipment() {
+    const ex = getExpeditionState();
+    return EXPEDITION_EQUIPMENT.filter(e => e.starter || ex.armory.includes(e.id));
+}
+
+function expeditionArt(item, cls = '') {
+    const rarity = item && item.rarity ? 'exp-rarity-' + item.rarity : 'exp-rarity-blue';
+    if (item && item.image) {
+        return `<img src="${item.image}" alt="${item.name || ''}" class="exp-art ${rarity} ${cls}" draggable="false">`;
+    }
+    return `<span class="exp-art exp-emoji ${rarity} ${cls}">${(item && item.icon) || '🃏'}</span>`;
+}
+
+function ensureExpeditionStyle() {
+    if (document.getElementById('expedition-style')) return;
+    const style = document.createElement('style');
+    style.id = 'expedition-style';
+    style.textContent = `
+        #expedition-modal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: rgba(2, 6, 23, .82); backdrop-filter: blur(6px); }
+        #expedition-modal.hidden { display: none; }
+        .exp-shell { position: relative; width: min(760px, 96vw); height: min(850px, 96vh); display: flex; flex-direction: column; overflow: hidden; border-radius: 1rem; border: 1px solid #0e7490; background: radial-gradient(circle at 50% 0%, #12324a 0%, #0b1220 55%, #070b14 100%); box-shadow: 0 24px 80px rgba(0,0,0,.7); color: #e2e8f0; }
+        .exp-header { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border-bottom: 1px solid #164e63; background: rgba(8, 47, 73, .5); }
+        .exp-title { font-weight: 800; color: #67e8f9; letter-spacing: .04em; }
+        .exp-tabs { display: flex; gap: .35rem; margin-left: auto; }
+        .exp-tab { border: 1px solid #334155; background: #0f172a; color: #cbd5e1; border-radius: .45rem; padding: .35rem .6rem; font-size: .72rem; font-weight: 800; }
+        .exp-tab:hover { border-color: #67e8f9; color: #e0f2fe; }
+        .exp-tab.active { background: #164e63; border-color: #22d3ee; color: #cffafe; }
+        .exp-tab:disabled { opacity: .35; cursor: not-allowed; }
+        .exp-close { margin-left: .4rem !important; }
+        .exp-enemy-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+        .exp-sub { font-size: .72rem; color: #94a3b8; }
+        .exp-close { margin-left: auto; color: #94a3b8; font-size: 1.5rem; line-height: 1; padding: .1rem .45rem; border-radius: .4rem; }
+        .exp-close:hover { color: white; background: rgba(255,255,255,.08); }
+        .exp-body { flex: 1; overflow: auto; padding: .8rem 1rem 1rem; }
+        .exp-grid { display: grid; gap: .65rem; }
+        .exp-section-title { color: #67e8f9; font-weight: 800; font-size: .8rem; letter-spacing: .05em; border-bottom: 1px solid #164e63; padding-bottom: .25rem; margin: .5rem 0 .55rem; }
+        .exp-card { border: 1px solid #334155; border-radius: .7rem; background: linear-gradient(180deg, rgba(30,41,59,.95), rgba(15,23,42,.95)); padding: .55rem; position: relative; }
+        .exp-card.selected { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,.28), 0 0 18px rgba(34,211,238,.18); }
+        .exp-card.clickable { cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+        .exp-card.clickable:hover { transform: translateY(-2px); border-color: #67e8f9; }
+        .exp-art { width: 3.8rem; height: 3.8rem; display: flex; align-items: center; justify-content: center; object-fit: cover; box-sizing: border-box; border-radius: .7rem; border: 2px solid transparent; background: rgba(15,23,42,.75); }
+        .exp-art.exp-rarity-blue { border-color: #3b82f6; box-shadow: 0 0 10px rgba(59,130,246,.25); }
+        .exp-art.exp-rarity-purple { border-color: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.28); }
+        .exp-art.exp-rarity-orange { border-color: #f97316; box-shadow: 0 0 10px rgba(249,115,22,.3); }
+        .exp-art.exp-rarity-red { border-color: #ef4444; box-shadow: 0 0 12px rgba(239,68,68,.38); }
+        .exp-emoji { font-size: 2.25rem; line-height: 1; }
+        .exp-name { font-size: .82rem; font-weight: 800; color: #f1f5f9; }
+        .exp-meta { font-size: .66rem; color: #94a3b8; }
+        .exp-stat { display: inline-flex; align-items: center; gap: .12rem; font-size: .72rem; font-weight: 800; }
+        .exp-badge { min-width: 1.3rem; height: 1.3rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 0 .25rem; font-size: .68rem; font-weight: 900; }
+        .exp-atk { background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; }
+        .exp-hp { background: #14532d; color: #bbf7d0; border: 1px solid #22c55e; }
+        .exp-armor { background: #1e3a8a; color: #bfdbfe; border: 1px solid #60a5fa; }
+        .exp-cost { position: absolute; top: .35rem; right: .35rem; width: 1.35rem; height: 1.35rem; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #1d4ed8; color: white; font-weight: 900; font-size: .72rem; border: 1px solid #93c5fd; }
+        .exp-heroes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; }
+        .exp-hero-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; align-items: stretch; }
+        .exp-hero-slot { min-height: 10rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border-style: dashed; border-color: #475569; background: rgba(15,23,42,.45); }
+        .exp-hero-slot.filled { align-items: stretch; justify-content: flex-start; border-style: solid; border-color: #0e7490; }
+        .exp-hero-slot.empty:hover { border-color: #22d3ee; background: rgba(8,47,73,.45); }
+        .exp-slot-plus { font-size: 2rem; line-height: 1; color: #67e8f9; }
+        .exp-slot-label { font-size: .72rem; font-weight: 800; color: #e2e8f0; margin-top: .2rem; }
+        .exp-slot-hint { font-size: .6rem; color: #94a3b8; text-align: center; margin-top: .2rem; }
+        .exp-picker-mask { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.78); backdrop-filter: blur(3px); }
+        .exp-picker { width: min(700px, 96%); max-height: 88%; overflow: auto; border: 1px solid #0e7490; border-radius: .8rem; background: radial-gradient(circle at 50% 0%, #12324a, #0b1220 70%); box-shadow: 0 24px 70px rgba(0,0,0,.65); }
+        .exp-picker-body { padding: .8rem; }
+        .exp-picker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+        .exp-picker-card { cursor: pointer; }
+        .exp-picker-card:hover { border-color: #67e8f9; transform: translateY(-2px); }
+        .exp-battlefield { display: grid; grid-template-columns: 16rem 11rem 16rem; gap: .75rem; align-items: stretch; justify-content: center; width: fit-content; max-width: 100%; margin: 0 auto; min-height: 21rem; }
+        .exp-side { min-width: 0; }
+        .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
+        .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 9.2rem; }
+        .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { gap: .7rem; }
+        .exp-battlefield .exp-art { width: 5rem; height: 5rem; font-size: 3.8rem; }
+        .exp-unit-top { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: .45rem; }
+        .exp-unit-main { display: flex; align-items: flex-start; gap: .55rem; }
+        .exp-portrait { flex: 0 0 5rem; }
+        .exp-unit-side { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+        .exp-unit-side .exp-unit-name { margin-top: 0; text-align: right; }
+        .exp-unit-side .exp-compact-stats { width: 5.8rem; align-self: flex-end; }
+        .exp-mirrored .exp-unit-main { flex-direction: row-reverse; }
+        .exp-mirrored .exp-unit-side { align-items: flex-start; }
+        .exp-mirrored .exp-unit-side .exp-unit-name { text-align: left; }
+        .exp-mirrored .exp-unit-side .exp-compact-stats { align-self: flex-start; }
+        .exp-portrait { flex: 0 0 auto; }
+        .exp-compact-stats { display: flex; flex-direction: column; align-items: stretch; gap: .34rem; width: 5.8rem; min-width: 0; justify-self: end; }
+        .exp-compact-stat { display: grid; grid-template-columns: 1rem minmax(0, 1fr); align-items: center; gap: .2rem; font-size: .7rem; color: #94a3b8; line-height: 1.2; }
+        .exp-compact-stat b { font-size: .76rem; font-weight: 900; line-height: 1.1; justify-self: end; }
+        .exp-hp-bar { width: 100%; height: .3rem; margin-top: .22rem; border-radius: 999px; background: #1e293b; overflow: hidden; }
+        .exp-hp-fill { display: block; height: 100%; border-radius: 999px; transition: width .2s ease, background .2s ease; }
+        .exp-hp-fill.high { background: #22c55e; }
+        .exp-hp-fill.mid { background: #facc15; }
+        .exp-hp-fill.low { background: #ef4444; }
+        .exp-stat-icon { font-size: .86rem; line-height: 1; width: 1rem; text-align: center; }
+        .exp-mirrored .exp-unit-top { grid-template-columns: 1fr auto; }
+        .exp-mirrored .exp-portrait { grid-column: 2; grid-row: 1; }
+        .exp-mirrored .exp-compact-stats { grid-column: 1; grid-row: 1; align-items: stretch; justify-self: start; }
+        .exp-mirrored .exp-compact-stat b { justify-self: start; }
+        .exp-hero-card .exp-compact-stat { display: flex; flex-direction: row-reverse; justify-content: flex-start; }
+        .exp-hero-card .exp-compact-stat b { justify-self: auto; }
+        .exp-mirrored .exp-unit-name, .exp-mirrored .exp-unit-meta { text-align: right; }
+        .exp-unit-name { font-size: .86rem; font-weight: 900; margin-top: .3rem; color: #f8fafc; line-height: 1.15; }
+        .exp-info-box { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .3rem .4rem; font-size: .62rem; color: #cbd5e1; line-height: 1.35; min-height: 2.3rem; margin-top: .3rem; }
+        .exp-unit-meta { font-size: .65rem; color: #94a3b8; margin-top: .15rem; line-height: 1.25; }
+        .exp-center { display: flex; flex-direction: column; gap: .45rem; min-width: 0; align-self: stretch; }
+        .exp-center .exp-status { flex-direction: column; align-items: stretch; text-align: center; gap: .25rem; }
+        .exp-center .exp-prompt { line-height: 1.35; }
+        .exp-center .exp-log { width: 100%; }
+        .exp-stats-vertical { display: flex; flex-direction: column; gap: .18rem; margin-top: .35rem; }
+        .exp-stat-line { display: flex; align-items: center; justify-content: space-between; gap: .35rem; font-size: .7rem; color: #cbd5e1; }
+        .exp-stat-label { color: #94a3b8; font-weight: 700; }
+        .exp-hero-card { min-height: 8rem; }
+        .exp-hero-card.dead { opacity: .38; filter: grayscale(1); }
+        .exp-hero-card.attacked { opacity: .48; filter: grayscale(1); }
+        .exp-card.exp-hit { animation: exp-hit-shake .38s ease; }
+        .exp-damage-pop { position: absolute; top: -.45rem; right: .55rem; z-index: 8; color: #fca5a5; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.9); pointer-events: none; animation: exp-damage-pop .72s ease-out forwards; }
+        @keyframes exp-hit-shake { 0%,100% { transform: translateX(0); } 18% { transform: translateX(-7px) rotate(-.5deg); } 36% { transform: translateX(6px) rotate(.4deg); } 54% { transform: translateX(-4px); } 72% { transform: translateX(3px); } 86% { transform: translateX(-1px); } }
+        @keyframes exp-hit-flash { from { opacity: .9; } to { opacity: 0; } }
+        @keyframes exp-damage-pop { 0% { opacity: 1; transform: translateY(0) scale(.8); } 100% { opacity: 0; transform: translateY(-26px) scale(1.15); } }
+        .exp-monster-card.exp-boss { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,.25), 0 0 22px rgba(245,158,11,.12); }
+        .exp-boss-tag { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; }
+        .exp-hero-card.attacker { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,.25); }
+        .exp-monsters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+        .exp-monster-card { min-height: 8rem; }
+        .exp-enemy-preview .exp-art { width: 5.2rem; height: 5.2rem; font-size: 4rem; border-radius: .8rem; }
+        .exp-enemy-preview .exp-portrait { flex: 0 0 5.2rem; }
+        .exp-monster-card.dead { opacity: .35; filter: grayscale(1); }
+        .exp-monster-card.targetable { cursor: pointer; }
+        .exp-battlefield.attacking .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
+        .exp-monster-card.targetable:hover { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.3), 0 0 26px rgba(251,191,36,.24); transform: translateY(-2px); background: linear-gradient(180deg, rgba(71,85,105,.98), rgba(15,23,42,.98)); }
+        .exp-battlefield-old { display: flex; flex-direction: column; gap: .45rem; min-height: 21rem; }
+        .exp-vsline { height: 1px; background: linear-gradient(90deg, transparent, #0e7490, transparent); margin: .2rem 0; }
+        .exp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; justify-content: center; font-size: .72rem; color: #cbd5e1; min-height: 2rem; }
+        .exp-stat-box { border: 1px solid #334155; background: rgba(15,23,42,.75); padding: .2rem .5rem; border-radius: .4rem; }
+        .exp-log { flex: 1; font-size: .7rem; color: #94a3b8; min-height: 14rem; max-height: none; overflow: auto; border: 1px dashed #334155; border-radius: .45rem; padding: .35rem .5rem; background: rgba(2,6,23,.35); }
+        .exp-hand { display: flex; gap: .45rem; overflow-x: auto; padding: .2rem .1rem .45rem; min-height: 7.4rem; }
+        .exp-hand-card { flex: 0 0 7.6rem; min-height: 6.8rem; cursor: pointer; transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease; }
+        .exp-hand-card:hover { border-color: #67e8f9; transform: translateY(-2px); }
+        .exp-hand-card.selected { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.35), 0 0 18px rgba(251,191,36,.25); transform: translateY(-2px); }
+        .exp-hand-card.disabled { opacity: .45; cursor: not-allowed; }
+        .exp-hand-card.disabled:hover { transform: none; border-color: #334155; }
+        .exp-battlefield.targeting-enemy .exp-monster-card.targetable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
+        .exp-battlefield.targeting-hero .exp-hero-card.clickable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
+        .exp-battlefield.targeting-enemy .exp-monster-card.targetable:hover,
+        .exp-battlefield.targeting-hero .exp-hero-card.clickable:hover { border-color: #fde68a; box-shadow: 0 0 0 2px rgba(253,230,138,.6), 0 0 30px rgba(250,204,21,.35); }
+        .exp-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding-top: .25rem; }
+        .exp-btn { border: 1px solid #0e7490; background: #164e63; color: #cffafe; font-weight: 800; border-radius: .5rem; padding: .45rem .8rem; font-size: .78rem; transition: .12s; }
+        .exp-btn:hover { background: #155e75; transform: translateY(-1px); }
+        .exp-btn.primary { background: #0891b2; border-color: #67e8f9; color: white; }
+        .exp-btn.danger { background: #7f1d1d; border-color: #ef4444; color: #fecaca; }
+        .exp-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+        .exp-prompt { color: #fde68a; font-size: .74rem; text-align: center; }
+        .exp-select { width: 100%; margin-top: .3rem; border-radius: .4rem; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: .7rem; padding: .28rem; }
+        .exp-target-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+        .exp-target-card { cursor: pointer; }
+        .exp-target-card.selected { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.22); }
+        .exp-footer { padding: .55rem 1rem; border-top: 1px solid #164e63; background: rgba(8,47,73,.35); font-size: .68rem; color: #94a3b8; }
+        .exp-result { max-width: 36rem; margin: 2rem auto; text-align: center; }
+        .exp-loot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; text-align: left; }
+        .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+        .exp-shop-card { text-align: left; }
+        .exp-owned-list { display: flex; flex-direction: column; gap: .35rem; }
+        .exp-owned-row { display: flex; align-items: center; gap: .5rem; border: 1px solid #334155; background: rgba(15,23,42,.55); border-radius: .45rem; padding: .3rem .45rem; }
+        .exp-owned-row .exp-select { margin-top: 0; flex: 1; }
+        .exp-owned-row span { flex: 0 0 7rem; }
+        .exp-loot-card { text-align: center; }
+        @media (max-width: 700px) {
+            .exp-shell { height: 96vh; }
+            .exp-heroes, .exp-monsters, .exp-target-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+            .exp-battlefield { grid-template-columns: 1fr; }
+            .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
+            .exp-hand-card { flex-basis: 7rem; }
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+function ensureExpeditionModal() {
+    ensureExpeditionStyle();
+    if (expeditionModalEl && document.body.contains(expeditionModalEl)) return expeditionModalEl;
+    expeditionModalEl = document.createElement('div');
+    expeditionModalEl.id = 'expedition-modal';
+    expeditionModalEl.className = 'hidden';
+    document.body.appendChild(expeditionModalEl);
+    return expeditionModalEl;
+}
+
+function openExpedition() {
+    ensureExpeditionModal();
+    const ex = getExpeditionState();
+    if (ex.phase === 'battle' && !ex.battle) ex.phase = 'setup';
+    if (!ex.panel) ex.panel = 'expedition';
+    expeditionModalEl.classList.remove('hidden');
+    renderExpedition();
+}
+
+function closeExpedition() {
+    if (expeditionModalEl) expeditionModalEl.classList.add('hidden');
+}
+
+function setExpeditionPanel(panel) {
+    const ex = getExpeditionState();
+    ex.pickerSlot = null;
+    if (panel === 'shop' && ex.phase === 'battle') {
+        showMsg('战斗中无法打开英雄商店。', 'warning');
+        return;
+    }
+    ex.panel = panel === 'shop' ? 'shop' : 'expedition';
+    renderExpedition();
+}
+
+function resetExpeditionSetup() {
+    const ex = getExpeditionState();
+    ex.phase = 'setup';
+    ex.panel = 'expedition';
+    ex.pickerSlot = null;
+    ex.heroSlots = [null, null, null];
+    ex.selectedHeroIds = [];
+    ex.equipment = {};
+    ex.encounterIndex = 0;
+    ex.battle = null;
+    ex.result = null;
+    renderExpedition();
+}
+
+function toggleExpeditionHero(id) {
+    const ex = getExpeditionState();
+    const slot = ex.heroSlots.indexOf(id);
+    if (slot >= 0) {
+        ex.heroSlots[slot] = null;
+    } else {
+        const empty = ex.heroSlots.indexOf(null);
+        if (empty >= 0) ex.heroSlots[empty] = id;
+    }
+    ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
+    renderExpedition();
+}
+
+function expeditionSlotLabel(index) {
+    return ['左路', '中路', '右路'][index] || '位置';
+}
+
+function openExpeditionHeroPicker(index) {
+    const ex = getExpeditionState();
+    ex.pickerSlot = index;
+    renderExpedition();
+}
+
+function closeExpeditionHeroPicker() {
+    getExpeditionState().pickerSlot = null;
+    renderExpedition();
+}
+
+function assignExpeditionHeroToSlot(slotIndex, heroId) {
+    const ex = getExpeditionState();
+    if (!ex.roster.includes(heroId)) return;
+    const oldSlot = ex.heroSlots.indexOf(heroId);
+    if (oldSlot >= 0 && oldSlot !== slotIndex) ex.heroSlots[oldSlot] = null;
+    ex.heroSlots[slotIndex] = heroId;
+    ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
+    ex.pickerSlot = null;
+    renderExpedition();
+}
+
+function expeditionHeroPower(h) {
+    return (h.atk || 0) * 3 + (h.hp || 0) + (h.armor || 0) * 2;
+}
+
+function autoPlaceExpeditionHeroes() {
+    const ex = getExpeditionState();
+    const sorted = ex.roster.map(expeditionHeroById).sort((a, b) => expeditionHeroPower(b) - expeditionHeroPower(a) || (b.atk || 0) - (a.atk || 0) || (b.hp || 0) - (a.hp || 0));
+    const top = sorted.slice(0, 3);
+    ex.heroSlots = [top[1] ? top[1].id : null, top[0] ? top[0].id : null, top[2] ? top[2].id : null];
+    ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
+    ex.pickerSlot = null;
+    renderExpedition();
+}
+
+function clearExpeditionHeroSlot(slotIndex) {
+    const ex = getExpeditionState();
+    ex.heroSlots[slotIndex] = null;
+    ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
+    ex.pickerSlot = null;
+    renderExpedition();
+}
+
+function selectExpeditionTarget(id) {
+    const ex = getExpeditionState();
+    ex.targetId = id;
+    renderExpedition();
+}
+
+function setExpeditionEquipment(heroId, equipmentId) {
+    const ex = getExpeditionState();
+    if (!equipmentId) delete ex.equipment[heroId];
+    else ex.equipment[heroId] = equipmentId;
+    renderExpedition();
+}
+
+function createExpeditionHero(heroId) {
+    const base = expeditionHeroById(heroId);
+    const ex = getExpeditionState();
+    const eq = expeditionEquipmentById(ex.equipment[heroId]);
+    const maxHp = base.hp + (eq ? eq.hp || 0 : 0);
+    return {
+        id: base.id,
+        name: base.name,
+        title: base.title,
+        icon: base.icon,
+        image: base.image || '',
+        rarity: base.rarity || 'blue',
+        traitKey: base.traitKey,
+        trait: base.trait,
+        atk: base.atk + (eq ? eq.atk || 0 : 0),
+        hp: maxHp,
+        maxHp,
+        armor: base.armor + (eq ? eq.armor || 0 : 0),
+        baseArmor: base.armor + (eq ? eq.armor || 0 : 0),
+        equipmentId: eq ? eq.id : null,
+        equipmentName: eq ? eq.name : '',
+        pierce: eq ? eq.pierce || 0 : 0,
+        ranged: !!(eq && eq.ranged),
+        firstHitReduce: eq ? eq.firstHitReduce || 0 : 0,
+        firstHitUsed: false,
+        shieldwallUsed: false,
+        veteranUsed: false,
+        attacked: false,
+        alive: true
+    };
+}
+
+function createExpeditionMonster(monsterId, isBoss = false) {
+    const base = expeditionMonsterById(monsterId);
+    const bossAtk = isBoss ? 1 : 0;
+    const bossHp = isBoss ? base.hp : 0;
+    const bossArmor = isBoss ? 1 : 0;
+    return {
+        id: base.id,
+        name: base.name,
+        icon: base.icon,
+        image: base.image || '',
+        rarity: isBoss ? 'red' : (base.rarity || 'blue'),
+        tags: base.tags || [],
+        traitKey: base.traitKey,
+        skillName: base.skillName || '技能',
+        trait: base.trait,
+        loot: base.loot || null,
+        isBoss,
+        atk: base.atk + bossAtk,
+        baseAtk: base.atk + bossAtk,
+        hp: base.hp + bossHp,
+        maxHp: base.hp + bossHp,
+        armor: base.armor + bossArmor,
+        baseArmor: base.armor + bossArmor,
+        alive: true
+    };
+}
+
+function shuffleExpedition(array) {
+    const a = array.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+}
+
+function drawExpeditionCards(count) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b) return;
+    for (let i = 0; i < count; i++) {
+        if (!b.deck.length) {
+            b.deck = shuffleExpedition(b.discard.splice(0));
+        }
+        if (!b.deck.length) break;
+        const id = b.deck.pop();
+        if (b.hand.length < EXPEDITION_MAX_HAND) b.hand.push(id);
+    }
+}
+
+function buildExpeditionBattle() {
+    const ex = getExpeditionState();
+    const target = expeditionTargetById(ex.targetId);
+    const monsterIds = target.encounters.slice(0, 3);
+    const heroes = ex.heroSlots.map(createExpeditionHero);
+    const monsters = monsterIds.map((id, i) => createExpeditionMonster(id, i === 1));
+    const b = {
+        heroes,
+        monsters,
+        deck: shuffleExpedition(EXPEDITION_CARDS.map(c => c.id)),
+        hand: [],
+        discard: [],
+        energy: 1,
+        maxEnergy: EXPEDITION_MAX_ENERGY,
+        round: 1,
+        selectedAttacker: null,
+        pendingCard: null,
+        pierceNext: false,
+        firstHitMonsters: {},
+        hitFx: { hero: null, monster: null },
+        log: [`⚔️ 单场遭遇：${target.name}`]
+    };
+    ex.battle = b;
+    ex.phase = 'battle';
+    drawExpeditionCards(4);
+}
+
+function startExpedition() {
+    const ex = getExpeditionState();
+    ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
+    if (ex.heroSlots.some(id => !id) || ex.selectedHeroIds.length !== 3) {
+        showMsg('请选择 3 名半神后再出征。', 'warning');
+        return;
+    }
+    ex.encounterIndex = 0;
+    ex.result = null;
+    ex.panel = 'expedition';
+    ex.pickerSlot = null;
+    buildExpeditionBattle();
+    renderExpedition();
+}
+
+function expeditionLog(text) {
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    b.log.push(text);
+    if (b.log.length > 6) b.log.shift();
+}
+
+function expeditionFirstAliveHeroIndex(heroes) {
+    return heroes.findIndex(h => h.alive);
+}
+
+function expeditionMonsterTargetIndex(heroes, monsterIndex) {
+    if (heroes[monsterIndex] && heroes[monsterIndex].alive) return monsterIndex;
+    return expeditionFirstAliveHeroIndex(heroes);
+}
+
+function expeditionDamageMonster(index, amount, options = {}) {
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    const m = b.monsters[index];
+    if (!m || !m.alive || amount <= 0) return;
+    let remaining = amount;
+    if (!options.ignoreArmor) {
+        let armor = m.armor;
+        if (options.pierce) armor = Math.max(0, armor - options.pierce);
+        const absorbed = Math.min(armor, remaining);
+        m.armor = Math.max(0, m.armor - absorbed);
+        remaining -= absorbed;
+    }
+    // 冰霜巨人：每回合首次受伤 -1
+    if (m.traitKey === 'frostArmor' && !b.firstHitMonsters[m.id]) {
+        b.firstHitMonsters[m.id] = true;
+        remaining = Math.max(0, remaining - 1);
+    }
+    b.hitFx = b.hitFx || { hero: null, monster: null };
+    b.hitFx.monster = { index, amount: remaining };
+    m.hp -= remaining;
+    expeditionLog(`🗡️ ${m.name} 受到 ${remaining} 伤害`);
+    if (m.hp <= 0) {
+        m.hp = 0;
+        m.alive = false;
+        expeditionLog(`☠️ ${m.name} 被击倒`);
+        if (m.traitKey === 'deathBurst') {
+            const ti = index < b.heroes.length ? index : expeditionFirstAliveHeroIndex(b.heroes);
+            if (ti >= 0) {
+                expeditionDamageHero(ti, 2);
+                expeditionLog(`💥 ${m.name} 的亡语爆发`);
+            }
+        }
+    }
+}
+
+function expeditionDamageHero(index, amount, options = {}) {
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    const h = b.heroes[index];
+    if (!h || !h.alive || amount <= 0) return;
+    let remaining = amount;
+    if (h.traitKey === 'shieldwall' && !h.shieldwallUsed) {
+        h.shieldwallUsed = true;
+        remaining = Math.max(0, remaining - 3);
+        expeditionLog(`🛡️ ${h.name} 的盾墙抵挡了伤害`);
+    }
+    if (h.firstHitReduce && !h.firstHitUsed) {
+        h.firstHitUsed = true;
+        remaining = Math.max(0, remaining - h.firstHitReduce);
+    }
+    const absorbed = Math.min(h.armor, remaining);
+    h.armor -= absorbed;
+    remaining -= absorbed;
+    b.hitFx = b.hitFx || { hero: null, monster: null };
+    b.hitFx.hero = { index, amount: remaining };
+    h.hp -= remaining;
+    expeditionLog(`💥 ${h.name} 受到 ${remaining} 伤害`);
+    if (h.hp <= 0) {
+        h.hp = 0;
+        h.alive = false;
+        expeditionLog(`☠️ ${h.name} 倒下了`);
+    }
+}
+
+function expeditionAllMonstersDead() {
+    const b = getExpeditionState().battle;
+    return b && b.monsters.every(m => !m.alive);
+}
+
+function expeditionAllHeroesDead() {
+    const b = getExpeditionState().battle;
+    return b && b.heroes.every(h => !h.alive);
+}
+
+function expeditionCheckBattleEnd() {
+    const ex = getExpeditionState();
+    if (!ex.battle) return true;
+    if (ex.phase === 'result' || ex.phase === 'defeat') return true;
+    const allMonstersDead = expeditionAllMonstersDead();
+    const bossDead = ex.battle.monsters.length >= 2 && !ex.battle.monsters[1].alive;
+    // 击杀中间首领即可获胜；全灭也视为胜利
+    if (allMonstersDead || bossDead) {
+        const drops = [...new Set(ex.battle.monsters.filter(m => !m.alive && m.loot).map(m => m.loot))];
+        drops.forEach(id => { if (!ex.armory.includes(id)) ex.armory.push(id); });
+        ex.phase = 'result';
+        ex.result = {
+            target: expeditionTargetById(ex.targetId),
+            loot: drops,
+            renown: 1
+        };
+        ex.renown = (ex.renown || 0) + 1;
+        ex.plunder = (ex.plunder || 0) + 3;
+        return true;
+    }
+    if (expeditionAllHeroesDead()) {
+        ex.phase = 'defeat';
+        ex.result = { target: expeditionTargetById(ex.targetId) };
+        return true;
+    }
+    return false;
+}
+
+function expeditionHeroClick(index) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || ex.phase !== 'battle') return;
+    if (b.pendingCard != null) {
+        const card = expeditionCardById(b.hand[b.pendingCard]);
+        if (card && card.target === 'hero') resolveExpeditionCard(index, 'hero');
+        return;
+    }
+    const h = b.heroes[index];
+    if (!h || !h.alive || h.attacked) return;
+    b.selectedAttacker = b.selectedAttacker === index ? null : index;
+    renderExpedition();
+}
+
+function expeditionEnemyClick(index) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || ex.phase !== 'battle') return;
+    if (b.pendingCard != null) {
+        const card = expeditionCardById(b.hand[b.pendingCard]);
+        if (card && card.target === 'enemy') resolveExpeditionCard(index, 'enemy');
+        return;
+    }
+    if (b.selectedAttacker == null) return;
+    expeditionHeroAttack(b.selectedAttacker, index);
+}
+
+function expeditionHeroAttack(heroIndex, monsterIndex) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b) return;
+    const h = b.heroes[heroIndex];
+    const m = b.monsters[monsterIndex];
+    if (!h || !h.alive || !m || !m.alive || h.attacked) return;
+    h.attacked = true;
+    b.selectedAttacker = null;
+    let atk = h.atk;
+    if (h.traitKey === 'dragonslayer' && m.tags.some(t => t === 'serpent' || t === 'dragon')) {
+        atk += 2;
+        expeditionLog(`🐉 ${h.name} 的屠龙者生效`);
+    }
+    if (h.traitKey === 'oath' && b.heroes.some(x => !x.alive)) {
+        atk += 1;
+        expeditionLog(`⚔️ ${h.name} 的战誓生效`);
+    }
+    if (h.traitKey === 'berserk' && h.hp < h.maxHp / 2) {
+        atk += 2;
+        expeditionLog(`🪓 ${h.name} 的狂怒生效`);
+    }
+    if (h.traitKey === 'veteran' && !h.veteranUsed) {
+        h.veteranUsed = true;
+        atk += 2;
+        expeditionLog(`⚔️ ${h.name} 的老兵经验生效`);
+    }
+    const ignoreArmor = b.pierceNext;
+    const pierce = ignoreArmor ? 99 : h.pierce;
+    b.pierceNext = false;
+    expeditionDamageMonster(monsterIndex, atk, { pierce });
+    if (!m.alive && h.traitKey === 'valkyrie') {
+        h.hp = Math.min(h.maxHp, h.hp + 2);
+        expeditionLog(`🦅 ${h.name} 击杀后回复 2 生命`);
+    }
+    if (m.alive) {
+        if (h.ranged) {
+            expeditionLog(`🏹 ${h.name} 远程攻击，未受反击`);
+        } else {
+            expeditionDamageHero(heroIndex, m.atk);
+        }
+    }
+    if (expeditionCheckBattleEnd()) {
+        renderExpedition();
+        return;
+    }
+    renderExpedition();
+}
+
+function playExpeditionCard(handIndex) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || ex.phase !== 'battle') return;
+    const card = expeditionCardById(b.hand[handIndex]);
+    if (!card) return;
+    if (b.pendingCard === handIndex) {
+        b.pendingCard = null;
+        renderExpedition();
+        return;
+    }
+    if (b.energy < card.cost) {
+        showMsg('能量不足。', 'warning');
+        return;
+    }
+    if (card.target === 'none') {
+        b.energy -= card.cost;
+        b.hand.splice(handIndex, 1);
+        b.discard.push(card.id);
+        applyExpeditionCardEffect(card);
+        if (expeditionCheckBattleEnd()) {
+            renderExpedition();
+            return;
+        }
+        renderExpedition();
+        return;
+    }
+    b.pendingCard = handIndex;
+    renderExpedition();
+}
+
+function cancelExpeditionCard() {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b) return;
+    b.pendingCard = null;
+    b.selectedAttacker = null;
+    renderExpedition();
+}
+
+function resolveExpeditionCard(targetIndex, targetType) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || b.pendingCard == null) return;
+    const handIndex = b.pendingCard;
+    const card = expeditionCardById(b.hand[handIndex]);
+    if (!card || card.target !== targetType) return;
+    if (b.energy < card.cost) return;
+    if (targetType === 'enemy' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].alive)) return;
+    if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive)) return;
+    b.energy -= card.cost;
+    b.hand.splice(handIndex, 1);
+    b.discard.push(card.id);
+    b.pendingCard = null;
+    b.selectedAttacker = null;
+    applyExpeditionCardEffect(card, targetIndex, targetType);
+    if (expeditionCheckBattleEnd()) {
+        renderExpedition();
+        return;
+    }
+    renderExpedition();
+}
+
+function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    const e = card.effect || {};
+    if (e.type === 'damage') {
+        expeditionDamageMonster(targetIndex, e.amount, { ignoreArmor: !!e.ignoreArmor });
+    } else if (e.type === 'heal') {
+        const h = b.heroes[targetIndex];
+        if (h && h.alive) h.hp = Math.min(h.maxHp, h.hp + e.amount);
+    } else if (e.type === 'armor') {
+        const h = b.heroes[targetIndex];
+        if (h && h.alive) h.armor += e.amount;
+    } else if (e.type === 'atk') {
+        const h = b.heroes[targetIndex];
+        if (h && h.alive) h.atk += e.amount;
+    } else if (e.type === 'atkDown') {
+        const m = b.monsters[targetIndex];
+        if (m && m.alive) m.atk = Math.max(0, m.atk - e.amount);
+    } else if (e.type === 'draw') {
+        drawExpeditionCards(e.amount);
+    } else if (e.type === 'damageAll') {
+        b.monsters.forEach((m, i) => { if (m.alive) expeditionDamageMonster(i, e.amount); });
+    } else if (e.type === 'healAll') {
+        b.heroes.forEach(h => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + e.amount); });
+    } else if (e.type === 'pierceNext') {
+        b.pierceNext = true;
+    } else if (e.type === 'armorAll') {
+        b.heroes.forEach(h => { if (h.alive) h.armor += e.amount; });
+    }
+    expeditionLog(`✨ 使用 ${card.name}`);
+}
+
+function endExpeditionTurn() {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || ex.phase !== 'battle') return;
+    b.selectedAttacker = null;
+    b.pendingCard = null;
+    // 怪物阶段：左到右，优先对位，对位死亡则打最左存活英雄
+    b.firstHitMonsters = {};
+    b.monsters.forEach((m, i) => {
+        if (!m.alive) return;
+        const ti = expeditionMonsterTargetIndex(b.heroes, i);
+        if (ti < 0) return;
+        let dmg = m.atk;
+        if (m.traitKey === 'enrage' && m.hp < m.maxHp / 2) dmg += 1;
+        if (m.traitKey === 'fear') dmg += 1;
+        expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
+        expeditionDamageHero(ti, dmg);
+    });
+    if (expeditionCheckBattleEnd()) {
+        renderExpedition();
+        return;
+    }
+    // 回合结束效果
+    b.heroes.forEach(h => {
+        if (h.alive && h.traitKey === 'regrowth') h.hp = Math.min(h.maxHp, h.hp + 1);
+    });
+    b.monsters.forEach(m => {
+        if (m.alive && m.traitKey === 'regenerate') m.hp = Math.min(m.maxHp, m.hp + 2);
+    });
+    b.heroes.forEach(h => { h.attacked = false; });
+    b.round++;
+    b.energy = Math.min(b.maxEnergy, b.energy + 1);
+    b.pierceNext = false;
+    drawExpeditionCards(1);
+    expeditionCheckBattleEnd();
+    renderExpedition();
+}
+
+function nextExpeditionEncounter() {
+    const ex = getExpeditionState();
+    ex.encounterIndex++;
+    buildExpeditionBattle();
+    renderExpedition();
+}
+
+function closeExpeditionResult() {
+    closeExpedition();
+    const ex = getExpeditionState();
+    if (ex.phase === 'result' || ex.phase === 'defeat') ex.phase = 'setup';
+    renderExpedition();
+}
+
+function renderExpedition() {
+    ensureExpeditionModal();
+    const ex = getExpeditionState();
+    const header = `
+        <div class="exp-header">
+            <span class="text-2xl">🛶</span>
+            <div>
+                <div class="exp-title">长船远征</div>
+                <div class="exp-sub">半神 3v3 · 劫掠 · 战利品</div>
+            </div>
+            <div class="exp-tabs">
+                <button class="exp-tab ${ex.panel !== 'shop' ? 'active' : ''}" onclick="setExpeditionPanel('expedition')">⚔️ 远征</button>
+                <button class="exp-tab ${ex.panel === 'shop' ? 'active' : ''}" onclick="setExpeditionPanel('shop')" ${ex.phase === 'battle' ? 'disabled' : ''}>🏪 英雄商店</button>
+            </div>
+            <button class="exp-close" onclick="closeExpedition()">×</button>
+        </div>`;
+    let body = '';
+    if (ex.panel === 'shop' && ex.phase !== 'battle') body = renderExpeditionShop();
+    else if (ex.phase === 'setup') body = renderExpeditionSetup();
+    else if (ex.phase === 'battle') body = renderExpeditionBattle();
+    else if (ex.phase === 'between') body = renderExpeditionBetween();
+    else if (ex.phase === 'result') body = renderExpeditionResult();
+    else if (ex.phase === 'defeat') body = renderExpeditionDefeat();
+    else body = renderExpeditionSetup();
+    expeditionModalEl.innerHTML = `<div class="exp-shell">${header}<div class="exp-body">${body}</div><div class="exp-footer">独立远征系统 · 失败不会永久损失英雄 · 卡画位置已预留</div>${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
+    const hitFx = ex.battle && ex.battle.hitFx;
+    if (hitFx && (hitFx.hero || hitFx.monster)) {
+        setTimeout(() => {
+            if (ex.battle && ex.battle.hitFx === hitFx) ex.battle.hitFx = { hero: null, monster: null };
+        }, 520);
+    }
+}
+
+function renderExpeditionHeroSlot(index) {
+    const ex = getExpeditionState();
+    const id = ex.heroSlots[index];
+    if (!id) {
+        return `<div class="exp-card exp-hero-slot empty" onclick="openExpeditionHeroPicker(${index})">
+            <div class="exp-slot-plus">＋</div>
+            <div class="exp-slot-label">${expeditionSlotLabel(index)}</div>
+            <div class="exp-slot-hint">点击选择英雄</div>
+        </div>`;
+    }
+    const h = expeditionHeroById(id);
+    const eq = expeditionEquipmentById(ex.equipment[id]);
+    return `<div class="exp-card exp-hero-card exp-hero-slot filled clickable" onclick="openExpeditionHeroPicker(${index})">
+        <div class="exp-unit-main">
+            <div class="exp-portrait">${expeditionArt(h)}</div>
+            <div class="exp-unit-side">
+                <div class="exp-unit-name">${h.name}</div>
+                ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
+            </div>
+        </div>
+        ${eq ? `<div class="exp-unit-meta">装备：${eq.icon} ${eq.name}</div>` : ''}
+        <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
+        <div class="exp-slot-hint">${expeditionSlotLabel(index)} · 点击更换</div>
+    </div>`;
+}
+
+function renderExpeditionSetup() {
+    const ex = getExpeditionState();
+    const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
+        <div class="flex items-center gap-2">${expeditionArt(t, 'text-4xl')}<div><div class="exp-name">${t.name}</div><div class="exp-meta">风险：${t.risk} · ${t.reward}</div></div></div>
+        <div class="exp-meta mt-2">敌方：${t.encounters.map((id, i) => (i === 1 ? '【首领】' : '') + expeditionMonsterById(id).name).join(' → ')}</div>
+    </div>`).join('');
+    const target = expeditionTargetById(ex.targetId);
+    const preview = target.encounters.map((id, i) => {
+        const m = createExpeditionMonster(id, i === 1);
+        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''}">
+            <div class="exp-unit-main">
+                <div class="exp-portrait">${expeditionArt(m)}</div>
+                <div class="exp-unit-side">
+                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
+                    ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.maxHp)}
+                </div>
+            </div>
+            <div class="exp-info-box"><b>${m.skillName}</b>：${m.trait}</div>
+        </div>`;
+    }).join('');
+    const slots = [0, 1, 2].map(renderExpeditionHeroSlot).join('');
+    const placed = ex.heroSlots.filter(Boolean).length;
+    return `<div class="exp-section-title">选择劫掠目标</div>
+        <div class="exp-target-grid">${targets}</div>
+        <div class="exp-section-title">进入战斗 · 敌方阵容</div>
+        <div class="exp-enemy-preview">${preview}</div>
+        <div class="exp-section-title">布置英雄（${placed}/3）</div>
+        <div class="exp-hero-slots">${slots}</div>
+        <div class="exp-actions mt-3">
+            <button class="exp-btn primary" onclick="startExpedition()" ${placed !== 3 ? 'disabled' : ''}>开始战斗</button>
+            <button class="exp-btn" onclick="autoPlaceExpeditionHeroes()">自动布阵</button>
+            <button class="exp-btn" onclick="setExpeditionPanel('shop')">🏪 英雄商店</button>
+            <button class="exp-btn" onclick="resetExpeditionSetup()">重置</button>
+        </div>
+        <div class="exp-prompt mt-2">点击空框选择英雄，位置对应敌方左/中/右；击杀中间首领即可获胜。</div>`;
+}
+
+function renderExpeditionShop() {
+    const ex = getExpeditionState();
+    const candidates = EXPEDITION_HEROES.filter(h => !ex.roster.includes(h.id));
+    const shopCards = candidates.length ? candidates.map(h => {
+        const cost = h.cost || 2;
+        return `<div class="exp-card exp-shop-card">
+            <div class="exp-unit-main">
+                <div class="exp-portrait">${expeditionArt(h)}</div>
+                <div class="exp-unit-side">
+                    <div class="exp-unit-name">${h.name}</div>
+                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
+                </div>
+            </div>
+            <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
+            <button class="exp-btn primary w-full mt-2" onclick="recruitExpeditionHero('${h.id}', ${cost})" ${ex.plunder < cost ? 'disabled' : ''}>招募 · ${cost}🪙</button>
+        </div>`;
+    }).join('') : '<div class="exp-meta">所有英雄都已招募</div>';
+    const ownedRows = ex.roster.map(heroId => {
+        const h = expeditionHeroById(heroId);
+        const eqId = ex.equipment[h.id] || '';
+        const used = new Set(Object.entries(ex.equipment).filter(([hid]) => hid !== h.id).map(([, eid]) => eid));
+        const opts = expeditionAvailableEquipment().map(e => `<option value="${e.id}" ${e.id === eqId ? 'selected' : ''} ${used.has(e.id) ? 'disabled' : ''}>${e.icon} ${e.name}（${e.desc}）</option>`).join('');
+        return `<div class="exp-owned-row">
+            <span class="text-sm font-bold">${h.icon} ${h.name}</span>
+            <select class="exp-select" onchange="setExpeditionEquipment('${h.id}', this.value)">
+                <option value="">无装备</option>${opts}
+            </select>
+        </div>`;
+    }).join('');
+    return `<div class="exp-section-title">英雄商店 <span class="text-amber-300">🪙 ${ex.plunder}</span></div>
+        <div class="exp-shop-grid">${shopCards}</div>
+        <div class="exp-section-title">更换装备</div>
+        <div class="exp-owned-list">${ownedRows}</div>
+        <div class="exp-actions mt-3">
+            <button class="exp-btn primary" onclick="setExpeditionPanel('expedition')">返回远征</button>
+        </div>
+        <div class="exp-prompt mt-2">远征胜利获得远征币；装备可在这里为已有英雄更换。</div>`;
+}
+
+function recruitExpeditionHero(id, cost) {
+    const ex = getExpeditionState();
+    if (ex.roster.includes(id)) return;
+    const price = Math.max(0, Number(cost) || 0);
+    if (ex.plunder < price) {
+        showMsg('远征币不足。', 'warning');
+        return;
+    }
+    ex.plunder -= price;
+    ex.roster.push(id);
+    renderExpedition();
+}
+
+function renderExpeditionHeroPicker() {
+    const ex = getExpeditionState();
+    const slot = ex.pickerSlot;
+    if (slot == null) return '';
+    const cards = ex.roster.map(heroId => {
+        const h = expeditionHeroById(heroId);
+        const otherSlot = ex.heroSlots.findIndex((id, i) => i !== slot && id === h.id);
+        const current = ex.heroSlots[slot] === h.id;
+        return `<div class="exp-card exp-picker-card" onclick="assignExpeditionHeroToSlot(${slot}, '${h.id}')">
+            <div class="exp-unit-main">
+                <div class="exp-portrait">${expeditionArt(h)}</div>
+                <div class="exp-unit-side">
+                    <div class="exp-unit-name">${h.name}</div>
+                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
+                </div>
+            </div>
+            <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
+            <div class="exp-slot-hint">${current ? '当前在此位置' : (otherSlot >= 0 ? '点击移动到此处' : '点击放到此位置')}</div>
+        </div>`;
+    }).join('');
+    return `<div class="exp-picker-mask" onclick="closeExpeditionHeroPicker()">
+        <div class="exp-picker" onclick="event.stopPropagation()">
+            <div class="exp-header" style="padding:.65rem .8rem;">
+                <div>
+                    <div class="exp-title">选择英雄 · ${expeditionSlotLabel(slot)}</div>
+                    <div class="exp-sub">点击英雄放入该位置，可与怪物一一对位</div>
+                </div>
+                <button class="exp-close" onclick="closeExpeditionHeroPicker()">×</button>
+            </div>
+            <div class="exp-picker-body">
+                <div class="exp-picker-grid">${cards}</div>
+                <div class="exp-actions mt-3">
+                    ${ex.heroSlots[slot] ? `<button class="exp-btn danger" onclick="clearExpeditionHeroSlot(${slot})">清空此位置</button>` : ''}
+                    <button class="exp-btn" onclick="closeExpeditionHeroPicker()">取消</button>
+                </div>
+            </div>
+        </div>
+    </div>`;
+}
+
+function expeditionStatsHtml(atk, armor, hp, maxHp) {
+    const hpPct = maxHp > 0 ? Math.max(0, Math.min(100, hp / maxHp * 100)) : 0;
+    const hpLevel = hpPct <= 25 ? 'low' : (hpPct <= 50 ? 'mid' : 'high');
+    const hpText = hpLevel === 'low' ? 'text-red-300' : (hpLevel === 'mid' ? 'text-yellow-300' : 'text-green-300');
+    return `<div class="exp-compact-stats">
+        <div class="exp-compact-stat"><span class="exp-stat-icon">⚔️</span><b class="text-red-300">${atk}</b></div>
+        <div class="exp-compact-stat"><span class="exp-stat-icon">🛡️</span><b class="text-blue-300">${armor}</b></div>
+        <div class="exp-compact-stat"><span class="exp-stat-icon">❤️</span><b class="${hpText}">${hp}/${maxHp}</b></div>
+    </div>
+    <div class="exp-hp-bar"><span class="exp-hp-fill ${hpLevel}" style="width:${hpPct}%"></span></div>`;
+}
+
+function expeditionUnitStatsHtml(h) {
+    return expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp);
+}
+
+function renderExpeditionBattle() {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b) return renderExpeditionSetup();
+    const target = expeditionTargetById(ex.targetId);
+    const cards = b.hand.map((id, i) => {
+        const c = expeditionCardById(id);
+        if (!c) return '';
+        const disabled = b.energy < c.cost ? 'disabled' : '';
+        const selected = b.pendingCard === i ? 'selected' : '';
+        return `<div class="exp-card exp-hand-card ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
+            <span class="exp-cost">${c.cost}</span>
+            <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
+            <div class="exp-meta mt-1">${c.text}</div>
+        </div>`;
+    }).join('');
+    const monsterCards = b.monsters.map((m, i) => {
+        const hitM = b.hitFx && b.hitFx.monster && b.hitFx.monster.index === i;
+        return `<div class="exp-card exp-monster-card exp-mirrored ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${hitM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
+        ${hitM ? `<span class="exp-damage-pop">${b.hitFx.monster.amount > 0 ? '-' + b.hitFx.monster.amount : '格挡'}</span>` : ''}
+        <div class="exp-unit-main">
+            <div class="exp-portrait">${expeditionArt(m)}</div>
+            <div class="exp-unit-side">
+                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
+                ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.maxHp)}
+            </div>
+        </div>
+        <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}</div>
+    </div>`;
+    }).join('');
+    const heroCards = b.heroes.map((h, i) => {
+        const hitH = b.hitFx && b.hitFx.hero && b.hitFx.hero.index === i;
+        return `<div class="exp-card exp-hero-card ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${hitH ? 'exp-hit' : ''}" onclick="expeditionHeroClick(${i})">
+        ${hitH ? `<span class="exp-damage-pop">${b.hitFx.hero.amount > 0 ? '-' + b.hitFx.hero.amount : '格挡'}</span>` : ''}
+        <div class="exp-unit-main">
+            <div class="exp-portrait">${expeditionArt(h)}</div>
+            <div class="exp-unit-side">
+                <div class="exp-unit-name">${h.name}</div>
+                ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp)}
+            </div>
+        </div>
+        <div class="exp-info-box">${h.equipmentName ? '【' + h.equipmentName + (h.ranged ? '·远程' : '') + '】' : ''}<b>${h.title}</b>：${h.trait}</div>
+    </div>`;
+    }).join('');
+    const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
+    const targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
+    const prompt = b.pendingCard != null
+        ? '选择卡牌目标（可取消）'
+        : (b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
+    return `<div class="exp-battlefield ${b.selectedAttacker != null ? 'attacking' : ''} ${targetedClass}">
+        <div class="exp-side">
+            <div class="exp-section-title">我方半神</div>
+            <div class="exp-heroes">${heroCards}</div>
+        </div>
+        <div class="exp-center">
+            <div class="exp-status">
+                <span class="exp-stat-box">回合 ${b.round}</span>
+                <span class="exp-stat-box">能量 ${b.energy}/${b.maxEnergy}</span>
+                <span class="exp-stat-box">牌库 ${b.deck.length}</span>
+            </div>
+            <div class="exp-prompt">${prompt}</div>
+            <div class="exp-log">${b.log.slice(-6).join('<br>')}</div>
+        </div>
+        <div class="exp-side">
+            <div class="exp-section-title">敌方 · ${target.name} · 击杀中间首领获胜</div>
+            <div class="exp-monsters">${monsterCards}</div>
+        </div>
+    </div>
+    <div class="exp-section-title">手牌</div>
+    <div class="exp-hand">${cards || '<div class="exp-meta">手牌为空</div>'}</div>
+    <div class="exp-actions">
+        <button class="exp-btn primary" onclick="endExpeditionTurn()">结束回合</button>
+        ${b.pendingCard != null ? '<button class="exp-btn" onclick="cancelExpeditionCard()">取消释放</button>' : ''}
+        <button class="exp-btn danger" onclick="resetExpeditionSetup()">撤退</button>
+    </div>`;
+}
+
+function renderExpeditionBetween() {
+    const ex = getExpeditionState();
+    const target = expeditionTargetById(ex.targetId);
+    return `<div class="exp-result">
+        <div class="text-5xl">🏆</div>
+        <h3 class="text-xl font-bold text-cyan-300 mt-2">第 ${ex.encounterIndex + 1} 场胜利</h3>
+        <p class="text-sm text-gray-300 mt-2">${target.name} 的下一段航路已经出现。</p>
+        <div class="exp-actions mt-4">
+            <button class="exp-btn primary" onclick="nextExpeditionEncounter()">继续远征</button>
+            <button class="exp-btn" onclick="resetExpeditionSetup()">返航整备</button>
+        </div>
+    </div>`;
+}
+
+function renderExpeditionResult() {
+    const ex = getExpeditionState();
+    const target = ex.result ? ex.result.target : expeditionTargetById(ex.targetId);
+    const loot = ex.result && Array.isArray(ex.result.loot) ? ex.result.loot : [];
+    const lootHtml = loot.length
+        ? loot.map(id => {
+            const eq = expeditionEquipmentById(id);
+            if (!eq) return '';
+            return `<div class="exp-card exp-loot-card">${expeditionArt(eq)}<div class="exp-unit-name">${eq.name}</div><div class="exp-info-box">${eq.desc}</div></div>`;
+        }).join('')
+        : '<div class="exp-meta">本次没有装备掉落</div>';
+    return `<div class="exp-result">
+        <div class="text-5xl">🛶</div>
+        <h3 class="text-2xl font-bold text-amber-300 mt-2">远征完成</h3>
+        <p class="text-sm text-gray-300 mt-2">你洗劫了${target.name}，带着战利品返回长船。</p>
+        <div class="exp-card mt-3 text-left">
+            <div class="exp-name">战利品</div>
+            <div class="exp-meta mt-1">${target.reward}</div>
+            <div class="exp-meta mt-1">远征声望：${ex.renown || 0} · 远征币：${ex.plunder || 0}（+3）</div>
+        </div>
+        <div class="exp-section-title mt-3">劫掠品 · 装备</div>
+        <div class="exp-loot-grid">${lootHtml}</div>
+        <p class="exp-meta mt-2">掉落装备已收入军械库，下次远征可穿戴。</p>
+        <div class="exp-actions mt-4">
+            <button class="exp-btn primary" onclick="resetExpeditionSetup()">再次远征</button>
+            <button class="exp-btn" onclick="closeExpedition()">关闭</button>
+        </div>
+    </div>`;
+}
+
+function renderExpeditionDefeat() {
+    return `<div class="exp-result">
+        <div class="text-5xl">🌫️</div>
+        <h3 class="text-2xl font-bold text-rose-300 mt-2">远征失败</h3>
+        <p class="text-sm text-gray-300 mt-2">长船退回雾中。英雄受伤，但没有永久损失。</p>
+        <div class="exp-actions mt-4">
+            <button class="exp-btn primary" onclick="resetExpeditionSetup()">重新编队</button>
+            <button class="exp-btn" onclick="closeExpedition()">关闭</button>
+        </div>
+    </div>`;
+}
+
+
 // ==================== src/23-main.js：启动流程与全局监听 ====================
 // ==================== src/23-main.js：启动流程与全局监听 ====================
 // Init Game
@@ -17839,11 +19202,7 @@ function triggerTyphoon(startTile = null) {
     
     state.disasters.typhoons.push(start);
     
-    if (!startTile) {
-        showMsg(`🌀 气象警报：热带洋面突发强台风！`, "err");
-    } else {
-        showMsg(`🌀 预言成真：莫瑞甘的风暴已形成！`, "err");
-    }
+    showDisasterOccurrence('🌀', '强台风', start);
 }
 
 function triggerTornado() {
@@ -17859,7 +19218,7 @@ function triggerTornado() {
     start.tornadoTurns = 2 + Math.floor(Math.random() * 3);
     
     state.disasters.tornadoes.push(start);
-    showMsg(`🌪️ 警报：陆地上生成了龙卷风！`, "err");
+    showDisasterOccurrence('🌪️', '龙卷风', start);
     createParticles(start.q, start.r, '#4b5563'); 
 }
 
