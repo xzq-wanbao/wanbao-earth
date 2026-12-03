@@ -18521,6 +18521,9 @@ function expeditionFirstAliveHeroIndex(heroes) {
 
 function expeditionMonsterTargetIndex(heroes, monsterIndex) {
     if (heroes[monsterIndex] && heroes[monsterIndex].alive) return monsterIndex;
+    // 对位死亡后优先打中路；中路也死了再打上路，最后才轮到下路
+    if (heroes[1] && heroes[1].alive) return 1;
+    if (heroes[0] && heroes[0].alive) return 0;
     return expeditionFirstAliveHeroIndex(heroes);
 }
 
