@@ -2472,16 +2472,6 @@ const EXPEDITION_HEROES = [
     }
 ];
 
-const EXPEDITION_EQUIPMENT = [
-    { id: 'axe', name: '维京战斧', icon: '🪓', desc: '攻击 +2', atk: 2, hp: 0, armor: 0, starter: true },
-    { id: 'round_shield', name: '圆盾', icon: '🛡️', desc: '护甲 +2', atk: 0, hp: 0, armor: 2, starter: true },
-    { id: 'helm', name: '渡鸦头盔', icon: '⛑️', desc: '生命 +3', atk: 0, hp: 3, armor: 0, starter: true },
-    { id: 'rune_charm', name: '符文护符', icon: '🔮', desc: '护甲 +1，首次受伤 -2', atk: 0, hp: 0, armor: 1, firstHitReduce: 2 },
-    { id: 'hunting_bow', name: '猎弓', icon: '🏹', desc: '攻击 +1；远程：主动攻击不受反击', atk: 1, hp: 0, armor: 0, ranged: true, starter: true },
-    { id: 'wolf_cloak', name: '狼皮斗篷', icon: '🐺', desc: '生命 +2，护甲 +1', atk: 0, hp: 2, armor: 1 },
-    { id: 'throwing_spear', name: '投掷矛', icon: '🔱', desc: '攻击 +2；远程：主动攻击不受反击', atk: 2, hp: 0, armor: 0, ranged: true }
-];
-
 const EXPEDITION_CARDS = [
     { id: 'fireball', name: '火球', icon: '🔥', cost: 1, target: 'enemy', effect: { type: 'damage', amount: 2, ignoreArmor: false }, text: '对一个怪物造成 2 伤害' },
     { id: 'axe_strike', name: '斧击', icon: '🪓', cost: 1, target: 'enemy', effect: { type: 'damage', amount: 3, ignoreArmor: false }, text: '对一个怪物造成 3 伤害' },
@@ -2500,27 +2490,27 @@ const EXPEDITION_CARDS = [
 const EXPEDITION_MONSTERS = [
     {
         id: 'frost_giant', name: '冰霜巨人', icon: '🧊', image: 'assets/expedition/frost_giant.png', rarity: 'orange', atk: 4, hp: 12, armor: 2,
-        tags: ['giant'], traitKey: 'frostArmor', skillName: '寒冰护甲', trait: '每回合首次受伤 -1', loot: 'throwing_spear'
+        tags: ['giant'], traitKey: 'frostArmor', skillName: '寒冰护甲', trait: '每回合首次受伤 -1'
     },
     {
         id: 'draugr', name: '亡灵战士', icon: '💀', image: 'assets/expedition/draugr.png', rarity: 'blue', atk: 3, hp: 6, armor: 0,
-        tags: ['undead'], traitKey: 'deathBurst', skillName: '死亡爆发', trait: '死亡时对正对位英雄造成 2 伤害', loot: 'rune_charm'
+        tags: ['undead'], traitKey: 'deathBurst', skillName: '死亡爆发', trait: '死亡时对正对位英雄造成 2 伤害'
     },
     {
         id: 'sea_serpent', name: '海巨蛇', icon: '🐍', rarity: 'purple', atk: 5, hp: 9, armor: 1,
-        tags: ['serpent', 'dragon'], traitKey: 'regenerate', skillName: '再生', trait: '每回合结束回复 2 生命', loot: 'throwing_spear'
+        tags: ['serpent', 'dragon'], traitKey: 'regenerate', skillName: '再生', trait: '每回合结束回复 2 生命'
     },
     {
         id: 'dire_wolf', name: '霜狼', icon: '🐺', rarity: 'blue', image: 'assets/expedition/frost_wolf.png', atk: 4, hp: 7, armor: 0,
-        tags: ['beast'], traitKey: 'enrage', skillName: '狂怒', trait: '生命低于一半时，攻击 +1', loot: 'wolf_cloak'
+        tags: ['beast'], traitKey: 'enrage', skillName: '狂怒', trait: '生命低于一半时，攻击 +1'
     },
     {
         id: 'stone_troll', name: '石巨魔', icon: '🪨', image: 'assets/expedition/stone_troll.png', rarity: 'orange', atk: 3, hp: 14, armor: 3,
-        tags: ['giant'], traitKey: 'stoneSkin', skillName: '坚硬皮肤', trait: '护甲 3', loot: 'wolf_cloak'
+        tags: ['giant'], traitKey: 'stoneSkin', skillName: '坚硬皮肤', trait: '护甲 3'
     },
     {
         id: 'valkyrie', name: '堕落女武神', icon: '🦅', image: 'assets/expedition/fallen_valkyrie.png', rarity: 'purple', atk: 5, hp: 8, armor: 1,
-        tags: ['undead'], traitKey: 'fear', skillName: '恐惧', trait: '攻击英雄时伤害 +1', loot: 'rune_charm'
+        tags: ['undead'], traitKey: 'fear', skillName: '恐惧', trait: '攻击英雄时伤害 +1'
     }
 ];
 
@@ -18010,12 +18000,11 @@ function getExpeditionState() {
             phase: 'setup',
             selectedHeroIds: [],
             targetId: 'monastery',
-            equipment: {},
+            deckIds: EXPEDITION_CARDS.slice(0, 10).map(c => c.id),
             encounterIndex: 0,
             battle: null,
             result: null,
             renown: 0,
-            armory: [],
             roster: ['sigurd', 'brynhildr', 'tyr'],
             plunder: 4,
             shopOpen: true,
@@ -18026,16 +18015,17 @@ function getExpeditionState() {
     }
     const ex = state.expedition;
     if (!Array.isArray(ex.selectedHeroIds)) ex.selectedHeroIds = [];
-    if (!ex.equipment || typeof ex.equipment !== 'object') ex.equipment = {};
     if (!ex.targetId) ex.targetId = 'monastery';
-    if (!Array.isArray(ex.armory)) ex.armory = [];
     if (!Array.isArray(ex.roster) || !ex.roster.length) ex.roster = ['sigurd', 'brynhildr', 'tyr'];
     ex.roster = ex.roster.filter(id => EXPEDITION_HEROES.some(h => h.id === id));
     ex.selectedHeroIds = ex.selectedHeroIds.filter(id => ex.roster.includes(id));
     if (typeof ex.plunder !== 'number') ex.plunder = 4;
     if (typeof ex.shopOpen !== 'boolean') ex.shopOpen = true;
-    if (ex.panel !== 'shop') ex.panel = 'expedition';
-    if (ex.phase === 'battle' && ex.panel === 'shop') ex.panel = 'expedition';
+    if (!['shop', 'deck'].includes(ex.panel)) ex.panel = 'expedition';
+    if (ex.phase === 'battle' && ['shop', 'deck'].includes(ex.panel)) ex.panel = 'expedition';
+    if (!Array.isArray(ex.deckIds)) ex.deckIds = EXPEDITION_CARDS.slice(0, 10).map(c => c.id);
+    ex.deckIds = ex.deckIds.filter(id => EXPEDITION_CARDS.some(c => c.id === id)).slice(0, 10);
+    if (!ex.deckIds.length) ex.deckIds = EXPEDITION_CARDS.slice(0, 10).map(c => c.id);
     if (!Array.isArray(ex.heroSlots) || ex.heroSlots.length !== 3) {
         const prev = Array.isArray(ex.selectedHeroIds) ? ex.selectedHeroIds : [];
         ex.heroSlots = [0, 1, 2].map(i => prev[i] || null);
@@ -18050,10 +18040,6 @@ function expeditionHeroById(id) {
     return EXPEDITION_HEROES.find(h => h.id === id) || EXPEDITION_HEROES[0];
 }
 
-function expeditionEquipmentById(id) {
-    return EXPEDITION_EQUIPMENT.find(e => e.id === id) || null;
-}
-
 function expeditionMonsterById(id) {
     return EXPEDITION_MONSTERS.find(m => m.id === id) || EXPEDITION_MONSTERS[0];
 }
@@ -18064,11 +18050,6 @@ function expeditionCardById(id) {
 
 function expeditionTargetById(id) {
     return EXPEDITION_TARGETS.find(t => t.id === id) || EXPEDITION_TARGETS[0];
-}
-
-function expeditionAvailableEquipment() {
-    const ex = getExpeditionState();
-    return EXPEDITION_EQUIPMENT.filter(e => e.starter || ex.armory.includes(e.id));
 }
 
 function expeditionArt(item, cls = '') {
@@ -18244,6 +18225,10 @@ function ensureExpeditionStyle() {
         .exp-result { max-width: 36rem; margin: 2rem auto; text-align: center; }
         .exp-loot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; text-align: left; }
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+        .exp-deck-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+        .exp-deck-card { cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+        .exp-deck-card:hover { transform: translateY(-2px); border-color: #67e8f9; }
+        .exp-deck-card.selected { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,.25); }
         .exp-shop-card { text-align: left; }
         .exp-owned-list { display: flex; flex-direction: column; gap: .35rem; }
         .exp-owned-row { display: flex; align-items: center; gap: .5rem; border: 1px solid #334155; background: rgba(15,23,42,.55); border-radius: .45rem; padding: .3rem .45rem; }
@@ -18252,7 +18237,7 @@ function ensureExpeditionStyle() {
         .exp-loot-card { text-align: center; }
         @media (max-width: 700px) {
             .exp-shell { height: 96vh; }
-            .exp-heroes, .exp-monsters, .exp-target-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+            .exp-heroes, .exp-monsters, .exp-target-grid, .exp-deck-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
             .exp-battlefield { grid-template-columns: 1fr; }
             .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
             .exp-hand-card { flex-basis: 7rem; }
@@ -18287,11 +18272,26 @@ function closeExpedition() {
 function setExpeditionPanel(panel) {
     const ex = getExpeditionState();
     ex.pickerSlot = null;
-    if (panel === 'shop' && ex.phase === 'battle') {
-        showMsg('战斗中无法打开英雄商店。', 'warning');
+    if (['shop', 'deck'].includes(panel) && ex.phase === 'battle') {
+        showMsg('战斗中无法打开英雄商店或牌库管理。', 'warning');
         return;
     }
-    ex.panel = panel === 'shop' ? 'shop' : 'expedition';
+    ex.panel = ['shop', 'deck'].includes(panel) ? panel : 'expedition';
+    renderExpedition();
+}
+
+function toggleExpeditionDeckCard(cardId) {
+    const ex = getExpeditionState();
+    if (ex.phase === 'battle') return;
+    if (!EXPEDITION_CARDS.some(c => c.id === cardId)) return;
+    const idx = ex.deckIds.indexOf(cardId);
+    if (idx >= 0) {
+        if (ex.deckIds.length <= 1) return showMsg('牌库至少保留 1 张牌。', 'warning');
+        ex.deckIds.splice(idx, 1);
+    } else {
+        if (ex.deckIds.length >= 10) return showMsg('牌库最多携带 10 张牌。', 'warning');
+        ex.deckIds.push(cardId);
+    }
     renderExpedition();
 }
 
@@ -18302,7 +18302,6 @@ function resetExpeditionSetup() {
     ex.pickerSlot = null;
     ex.heroSlots = [null, null, null];
     ex.selectedHeroIds = [];
-    ex.equipment = {};
     ex.encounterIndex = 0;
     ex.battle = null;
     ex.result = null;
@@ -18376,18 +18375,8 @@ function selectExpeditionTarget(id) {
     renderExpedition();
 }
 
-function setExpeditionEquipment(heroId, equipmentId) {
-    const ex = getExpeditionState();
-    if (!equipmentId) delete ex.equipment[heroId];
-    else ex.equipment[heroId] = equipmentId;
-    renderExpedition();
-}
-
 function createExpeditionHero(heroId) {
     const base = expeditionHeroById(heroId);
-    const ex = getExpeditionState();
-    const eq = expeditionEquipmentById(ex.equipment[heroId]);
-    const maxHp = base.hp + (eq ? eq.hp || 0 : 0);
     return {
         id: base.id,
         name: base.name,
@@ -18397,16 +18386,14 @@ function createExpeditionHero(heroId) {
         rarity: base.rarity || 'blue',
         traitKey: base.traitKey,
         trait: base.trait,
-        atk: base.atk + (eq ? eq.atk || 0 : 0),
-        hp: maxHp,
-        maxHp,
-        armor: base.armor + (eq ? eq.armor || 0 : 0),
-        baseArmor: base.armor + (eq ? eq.armor || 0 : 0),
-        equipmentId: eq ? eq.id : null,
-        equipmentName: eq ? eq.name : '',
-        pierce: eq ? eq.pierce || 0 : 0,
-        ranged: !!(eq && eq.ranged),
-        firstHitReduce: eq ? eq.firstHitReduce || 0 : 0,
+        atk: base.atk,
+        hp: base.hp,
+        maxHp: base.hp,
+        armor: base.armor,
+        baseArmor: base.armor,
+        pierce: 0,
+        ranged: false,
+        firstHitReduce: 0,
         firstHitUsed: false,
         shieldwallUsed: false,
         veteranUsed: false,
@@ -18430,7 +18417,6 @@ function createExpeditionMonster(monsterId, isBoss = false) {
         traitKey: base.traitKey,
         skillName: base.skillName || '技能',
         trait: base.trait,
-        loot: base.loot || null,
         isBoss,
         atk: base.atk + bossAtk,
         baseAtk: base.atk + bossAtk,
@@ -18475,7 +18461,7 @@ function buildExpeditionBattle() {
     const b = {
         heroes,
         monsters,
-        deck: shuffleExpedition(EXPEDITION_CARDS.map(c => c.id)),
+        deck: shuffleExpedition((ex.deckIds.length ? ex.deckIds : EXPEDITION_CARDS.slice(0, 10).map(c => c.id)).slice()),
         hand: [],
         discard: [],
         energy: 1,
@@ -18490,7 +18476,7 @@ function buildExpeditionBattle() {
     };
     ex.battle = b;
     ex.phase = 'battle';
-    drawExpeditionCards(4);
+    drawExpeditionCards(3);
 }
 
 function startExpedition() {
@@ -18615,12 +18601,9 @@ function expeditionCheckBattleEnd() {
     const bossDead = ex.battle.monsters.length >= 2 && !ex.battle.monsters[1].alive;
     // 击杀中间首领即可获胜；全灭也视为胜利
     if (allMonstersDead || bossDead) {
-        const drops = [...new Set(ex.battle.monsters.filter(m => !m.alive && m.loot).map(m => m.loot))];
-        drops.forEach(id => { if (!ex.armory.includes(id)) ex.armory.push(id); });
         ex.phase = 'result';
         ex.result = {
             target: expeditionTargetById(ex.targetId),
-            loot: drops,
             renown: 1
         };
         ex.renown = (ex.renown || 0) + 1;
@@ -18873,13 +18856,15 @@ function renderExpedition() {
                 <div class="exp-sub">半神 3v3 · 劫掠 · 战利品</div>
             </div>
             <div class="exp-tabs">
-                <button class="exp-tab ${ex.panel !== 'shop' ? 'active' : ''}" onclick="setExpeditionPanel('expedition')">⚔️ 远征</button>
+                <button class="exp-tab ${!['shop', 'deck'].includes(ex.panel) ? 'active' : ''}" onclick="setExpeditionPanel('expedition')">⚔️ 远征</button>
                 <button class="exp-tab ${ex.panel === 'shop' ? 'active' : ''}" onclick="setExpeditionPanel('shop')" ${ex.phase === 'battle' ? 'disabled' : ''}>🏪 英雄商店</button>
+                <button class="exp-tab ${ex.panel === 'deck' ? 'active' : ''}" onclick="setExpeditionPanel('deck')" ${ex.phase === 'battle' ? 'disabled' : ''}>🃏 牌库管理</button>
             </div>
             <button class="exp-close" onclick="closeExpedition()">×</button>
         </div>`;
     let body = '';
     if (ex.panel === 'shop' && ex.phase !== 'battle') body = renderExpeditionShop();
+    else if (ex.panel === 'deck' && ex.phase !== 'battle') body = renderExpeditionDeck();
     else if (ex.phase === 'setup') body = renderExpeditionSetup();
     else if (ex.phase === 'battle') body = renderExpeditionBattle();
     else if (ex.phase === 'between') body = renderExpeditionBetween();
@@ -18906,7 +18891,6 @@ function renderExpeditionHeroSlot(index) {
         </div>`;
     }
     const h = expeditionHeroById(id);
-    const eq = expeditionEquipmentById(ex.equipment[id]);
     return `<div class="exp-card exp-hero-card exp-hero-slot filled clickable" onclick="openExpeditionHeroPicker(${index})">
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
@@ -18915,7 +18899,6 @@ function renderExpeditionHeroSlot(index) {
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
             </div>
         </div>
-        ${eq ? `<div class="exp-unit-meta">装备：${eq.icon} ${eq.name}</div>` : ''}
         <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
         <div class="exp-slot-hint">${expeditionSlotLabel(index)} · 点击更换</div>
     </div>`;
@@ -18957,6 +18940,26 @@ function renderExpeditionSetup() {
         <div class="exp-prompt mt-2">点击空框选择英雄，位置对应敌方左/中/右；击杀中间首领即可获胜。</div>`;
 }
 
+function renderExpeditionDeck() {
+    const ex = getExpeditionState();
+    const cards = EXPEDITION_CARDS.map(card => {
+        const selected = ex.deckIds.includes(card.id);
+        return `<div class="exp-card exp-deck-card ${selected ? 'selected' : ''}" onclick="toggleExpeditionDeckCard('${card.id}')">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">${card.icon}</span>
+                <span class="font-bold">${card.name}</span>
+                <span class="text-xs text-cyan-300 ml-auto">${card.cost} 能量</span>
+            </div>
+            <div class="exp-info-box">${card.text}</div>
+            <div class="exp-slot-hint">${selected ? '已加入牌库 · 点击移除' : '点击加入牌库'}</div>
+        </div>`;
+    }).join('');
+    return `<div class="exp-section-title">牌库管理 <span class="text-amber-300">${ex.deckIds.length}/10</span></div>
+        <div class="exp-prompt mb-2">每局最多携带 10 张牌；开局抽 3 张，每回合抽 1 张。</div>
+        <div class="exp-deck-grid">${cards}</div>
+        <div class="exp-actions mt-3"><button class="exp-btn primary" onclick="setExpeditionPanel('expedition')">返回远征</button></div>`;
+}
+
 function renderExpeditionShop() {
     const ex = getExpeditionState();
     const candidates = EXPEDITION_HEROES.filter(h => !ex.roster.includes(h.id));
@@ -18974,26 +18977,12 @@ function renderExpeditionShop() {
             <button class="exp-btn primary w-full mt-2" onclick="recruitExpeditionHero('${h.id}', ${cost})" ${ex.plunder < cost ? 'disabled' : ''}>招募 · ${cost}🪙</button>
         </div>`;
     }).join('') : '<div class="exp-meta">所有英雄都已招募</div>';
-    const ownedRows = ex.roster.map(heroId => {
-        const h = expeditionHeroById(heroId);
-        const eqId = ex.equipment[h.id] || '';
-        const used = new Set(Object.entries(ex.equipment).filter(([hid]) => hid !== h.id).map(([, eid]) => eid));
-        const opts = expeditionAvailableEquipment().map(e => `<option value="${e.id}" ${e.id === eqId ? 'selected' : ''} ${used.has(e.id) ? 'disabled' : ''}>${e.icon} ${e.name}（${e.desc}）</option>`).join('');
-        return `<div class="exp-owned-row">
-            <span class="text-sm font-bold">${h.icon} ${h.name}</span>
-            <select class="exp-select" onchange="setExpeditionEquipment('${h.id}', this.value)">
-                <option value="">无装备</option>${opts}
-            </select>
-        </div>`;
-    }).join('');
     return `<div class="exp-section-title">英雄商店 <span class="text-amber-300">🪙 ${ex.plunder}</span></div>
         <div class="exp-shop-grid">${shopCards}</div>
-        <div class="exp-section-title">更换装备</div>
-        <div class="exp-owned-list">${ownedRows}</div>
         <div class="exp-actions mt-3">
             <button class="exp-btn primary" onclick="setExpeditionPanel('expedition')">返回远征</button>
         </div>
-        <div class="exp-prompt mt-2">远征胜利获得远征币；装备可在这里为已有英雄更换。</div>`;
+        <div class="exp-prompt mt-2">远征胜利获得远征币，可在这里招募新英雄。</div>`;
 }
 
 function recruitExpeditionHero(id, cost) {
@@ -19106,7 +19095,6 @@ function renderExpeditionBattle() {
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp)}
             </div>
         </div>
-        ${h.equipmentName ? `<div class="exp-unit-meta">装备：${h.equipmentName}${h.ranged ? ' · 远程' : ''}</div>` : ''}
         <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
     </div>`;
     }).join('');
@@ -19161,14 +19149,6 @@ function renderExpeditionBetween() {
 function renderExpeditionResult() {
     const ex = getExpeditionState();
     const target = ex.result ? ex.result.target : expeditionTargetById(ex.targetId);
-    const loot = ex.result && Array.isArray(ex.result.loot) ? ex.result.loot : [];
-    const lootHtml = loot.length
-        ? loot.map(id => {
-            const eq = expeditionEquipmentById(id);
-            if (!eq) return '';
-            return `<div class="exp-card exp-loot-card">${expeditionArt(eq)}<div class="exp-unit-name">${eq.name}</div><div class="exp-info-box">${eq.desc}</div></div>`;
-        }).join('')
-        : '<div class="exp-meta">本次没有装备掉落</div>';
     return `<div class="exp-result">
         <div class="text-5xl">🛶</div>
         <h3 class="text-2xl font-bold text-amber-300 mt-2">远征完成</h3>
@@ -19178,9 +19158,6 @@ function renderExpeditionResult() {
             <div class="exp-meta mt-1">${target.reward}</div>
             <div class="exp-meta mt-1">远征声望：${ex.renown || 0} · 远征币：${ex.plunder || 0}（+3）</div>
         </div>
-        <div class="exp-section-title mt-3">劫掠品 · 装备</div>
-        <div class="exp-loot-grid">${lootHtml}</div>
-        <p class="exp-meta mt-2">掉落装备已收入军械库，下次远征可穿戴。</p>
         <div class="exp-actions mt-4">
             <button class="exp-btn primary" onclick="resetExpeditionSetup()">再次远征</button>
             <button class="exp-btn" onclick="closeExpedition()">关闭</button>
