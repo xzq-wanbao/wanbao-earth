@@ -2436,49 +2436,49 @@ const EXPEDITION_MAX_ENERGY = 3;
 const EXPEDITION_HEROES = [
     {
         id: 'sigurd', name: '希格德', title: '屠龙者', icon: '🗡️', rarity: 'orange',
-        atk: 4, hp: 11, armor: 0, cost: 2,
+        atk: 4, hp: 17, armor: 3, cost: 2, role: 'warrior',
         traitKey: 'dragonslayer',
         trait: '对巨蛇/龙类伤害 +2'
     },
     {
         id: 'brynhildr', name: '布伦希尔德', title: '盾墙', icon: '🛡️', rarity: 'purple',
-        atk: 2, hp: 15, armor: 1, cost: 2,
+        atk: 2, hp: 22, armor: 7, cost: 2, role: 'tank',
         traitKey: 'shieldwall',
         trait: '每场战斗首次受伤 -3'
     },
     {
         id: 'tyr', name: '提尔', title: '战誓', icon: '⚔️', rarity: 'purple',
-        atk: 3, hp: 10, armor: 1, cost: 3,
+        atk: 3, hp: 17, armor: 3, cost: 3, role: 'warrior',
         traitKey: 'oath',
         trait: '有队友倒下时，攻击 +1'
     },
     {
         id: 'freyr', name: '弗雷', title: '丰饶', icon: '🌿', rarity: 'blue',
-        atk: 2, hp: 12, armor: 0, cost: 2,
+        atk: 6, hp: 12, armor: 1, cost: 2, role: 'mage',
         traitKey: 'regrowth',
         trait: '每回合结束时回复 1 生命'
     },
     {
         id: 'lagertha', name: '拉葛莎', title: '盾女', icon: '🛡️', rarity: 'purple',
-        atk: 3, hp: 14, armor: 1, cost: 3,
+        atk: 3, hp: 20, armor: 6, cost: 3, role: 'tank',
         traitKey: 'shieldwall',
         trait: '每场战斗首次受伤 -3'
     },
     {
         id: 'egil', name: '埃吉尔', title: '狂战士', icon: '🪓', rarity: 'orange',
-        atk: 5, hp: 10, armor: 0, cost: 3,
+        atk: 8, hp: 11, armor: 1, cost: 3, role: 'assassin',
         traitKey: 'berserk',
         trait: '生命低于一半时，攻击 +2'
     },
     {
         id: 'hildr', name: '希尔德', title: '女武神', icon: '🦅', rarity: 'purple',
-        atk: 3, hp: 12, armor: 1, cost: 3,
+        atk: 3, hp: 16, armor: 3, cost: 3, role: 'warrior',
         traitKey: 'valkyrie',
         trait: '击杀怪物后回复 2 生命'
     },
     {
         id: 'starkad', name: '斯塔卡德', title: '老战士', icon: '⚔️', rarity: 'orange',
-        atk: 4, hp: 13, armor: 1, cost: 4,
+        atk: 5, hp: 13, armor: 2, cost: 4, role: 'archer',
         traitKey: 'veteran',
         trait: '每场战斗第一次攻击 +2'
     }
@@ -2511,27 +2511,27 @@ const EXPEDITION_CARDS = [
 
 const EXPEDITION_MONSTERS = [
     {
-        id: 'frost_giant', name: '冰霜巨人', icon: '🧊', image: 'assets/expedition/frost_giant.png', rarity: 'orange', atk: 4, hp: 12, armor: 2,
+        id: 'frost_giant', name: '冰霜巨人', icon: '🧊', image: 'assets/expedition/frost_giant.png', rarity: 'orange', atk: 4, hp: 12, armor: 4,
         tags: ['giant'], traitKey: 'frostArmor', skillName: '寒冰护甲', trait: '每回合首次受伤 -1'
     },
     {
-        id: 'draugr', name: '亡灵战士', icon: '💀', image: 'assets/expedition/draugr.png', rarity: 'blue', atk: 3, hp: 6, armor: 0,
+        id: 'draugr', name: '亡灵战士', icon: '💀', image: 'assets/expedition/draugr.png', rarity: 'blue', atk: 3, hp: 6, armor: 1,
         tags: ['undead'], traitKey: 'deathBurst', skillName: '死亡爆发', trait: '死亡时对正对位英雄造成 2 伤害'
     },
     {
-        id: 'sea_serpent', name: '海巨蛇', icon: '🐍', rarity: 'purple', atk: 5, hp: 9, armor: 1,
+        id: 'sea_serpent', name: '海巨蛇', icon: '🐍', rarity: 'purple', atk: 5, hp: 9, armor: 2,
         tags: ['serpent', 'dragon'], traitKey: 'regenerate', skillName: '再生', trait: '每回合结束回复 2 生命'
     },
     {
-        id: 'dire_wolf', name: '霜狼', icon: '🐺', rarity: 'blue', image: 'assets/expedition/frost_wolf.png', atk: 4, hp: 7, armor: 0,
+        id: 'dire_wolf', name: '霜狼', icon: '🐺', rarity: 'blue', image: 'assets/expedition/frost_wolf.png', atk: 4, hp: 7, armor: 1,
         tags: ['beast'], traitKey: 'enrage', skillName: '狂怒', trait: '生命低于一半时，攻击 +1'
     },
     {
-        id: 'stone_troll', name: '石巨魔', icon: '🪨', image: 'assets/expedition/stone_troll.png', rarity: 'orange', atk: 3, hp: 14, armor: 3,
+        id: 'stone_troll', name: '石巨魔', icon: '🪨', image: 'assets/expedition/stone_troll.png', rarity: 'orange', atk: 3, hp: 14, armor: 5,
         tags: ['giant'], traitKey: 'stoneSkin', skillName: '坚硬皮肤', trait: '护甲 3'
     },
     {
-        id: 'valkyrie', name: '堕落女武神', icon: '🦅', image: 'assets/expedition/fallen_valkyrie.png', rarity: 'purple', atk: 5, hp: 8, armor: 1,
+        id: 'valkyrie', name: '堕落女武神', icon: '🦅', image: 'assets/expedition/fallen_valkyrie.png', rarity: 'purple', atk: 5, hp: 8, armor: 2,
         tags: ['undead'], traitKey: 'fear', skillName: '恐惧', trait: '攻击英雄时伤害 +1'
     }
 ];
@@ -18406,6 +18406,8 @@ function createExpeditionHero(heroId) {
         icon: base.icon,
         image: base.image || '',
         rarity: base.rarity || 'blue',
+        role: base.role || 'warrior',
+        ranged: !!(base.ranged || ['mage', 'archer'].includes(base.role)),
         traitKey: base.traitKey,
         trait: base.trait,
         atk: base.atk,
@@ -18414,7 +18416,6 @@ function createExpeditionHero(heroId) {
         armor: base.armor,
         baseArmor: base.armor,
         pierce: 0,
-        ranged: false,
         firstHitReduce: 0,
         firstHitUsed: false,
         shieldwallUsed: false,
@@ -18429,7 +18430,7 @@ function createExpeditionMonster(monsterId, isBoss = false) {
     const bossAtk = isBoss ? 1 : 0;
     const baseHp = base.hp * 2;
     const bossHp = isBoss ? baseHp : 0;
-    const bossArmor = isBoss ? 1 : 0;
+    const bossArmor = isBoss ? 3 : 0;
     return {
         id: base.id,
         name: base.name,
