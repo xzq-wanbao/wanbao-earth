@@ -18056,6 +18056,7 @@ function getExpeditionState() {
             deckFilterCost: 0,
             deckFilterRarity: 'all',
             deckFilterType: 'all',
+            showBattleDeck: false,
             encounterIndex: 0,
             battle: null,
             result: null,
@@ -18084,6 +18085,7 @@ function getExpeditionState() {
     if (![0, 1, 2, 3].includes(ex.deckFilterCost)) ex.deckFilterCost = 0;
     if (!['all', 'rare', 'epic', 'legendary', 'mythic'].includes(ex.deckFilterRarity)) ex.deckFilterRarity = 'all';
     if (!ex.deckFilterType) ex.deckFilterType = 'all';
+    if (typeof ex.showBattleDeck !== 'boolean') ex.showBattleDeck = false;
     if (!Array.isArray(ex.heroSlots) || ex.heroSlots.length !== 3) {
         const prev = Array.isArray(ex.selectedHeroIds) ? ex.selectedHeroIds : [];
         ex.heroSlots = [0, 1, 2].map(i => prev[i] || null);
@@ -18139,6 +18141,11 @@ function ensureExpeditionStyle() {
         .exp-close { margin-left: auto; color: #94a3b8; font-size: 1.5rem; line-height: 1; padding: .1rem .45rem; border-radius: .4rem; }
         .exp-close:hover { color: white; background: rgba(255,255,255,.08); }
         .exp-body { flex: 1; overflow: auto; padding: .8rem 1rem 1rem; }
+        .exp-battle-shell .exp-body { overflow: hidden; display: flex; flex-direction: column; padding: .5rem .8rem .4rem; }
+        .exp-battle-shell .exp-battlefield { flex: 1; min-height: 0; }
+        .exp-battle-shell .exp-hand { flex: 0 0 auto; min-height: 6.7rem; }
+        .exp-battle-header { min-height: 2.4rem; padding: .4rem .75rem; align-items: center; }
+        .exp-battle-round { font-size: 1.05rem; font-weight: 900; color: #fde68a; letter-spacing: .06em; }
         .exp-grid { display: grid; gap: .65rem; }
         .exp-section-title { color: #67e8f9; font-weight: 800; font-size: .8rem; letter-spacing: .05em; border-bottom: 1px solid #164e63; padding-bottom: .25rem; margin: .5rem 0 .55rem; }
         .exp-card { border: 1px solid #334155; border-radius: .7rem; background: linear-gradient(180deg, rgba(30,41,59,.95), rgba(15,23,42,.95)); padding: .55rem; position: relative; }
@@ -18276,6 +18283,16 @@ function ensureExpeditionStyle() {
         .exp-stat-box { border: 1px solid #334155; background: rgba(15,23,42,.75); padding: .2rem .5rem; border-radius: .4rem; }
         .exp-log { flex: 1; font-size: .7rem; color: #94a3b8; min-height: 14rem; max-height: none; overflow: auto; border: 1px dashed #334155; border-radius: .45rem; padding: .35rem .5rem; background: rgba(2,6,23,.35); }
         .exp-hand { display: flex; gap: .45rem; overflow-x: auto; padding: .2rem .1rem .45rem; min-height: 7.4rem; }
+        .exp-hand-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+        .exp-hand-head .exp-section-title { margin-bottom: .1rem; }
+        .exp-deck-toggle { border: 1px solid #22d3ee; background: #0e7490; color: #cffafe; border-radius: .45rem; padding: .25rem .55rem; font-size: .68rem; font-weight: 800; }
+        .exp-deck-toggle:hover { background: #155e75; }
+        .exp-deck-peek { position: absolute; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.72); }
+        .exp-deck-peek-panel { width: min(34rem, 94%); max-height: 72%; padding: .8rem; border: 1px solid #22d3ee; border-radius: .7rem; background: #0b1220; box-shadow: 0 20px 60px rgba(0,0,0,.75); }
+        .exp-deck-peek-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .55rem; color: #fde68a; }
+        .exp-deck-peek-list { display: flex; flex-wrap: wrap; gap: .4rem; max-height: 16rem; overflow: hidden; }
+        .exp-deck-peek-card { display: inline-flex; align-items: center; gap: .25rem; border: 1px solid #334155; background: #0f172a; border-radius: .35rem; padding: .25rem .45rem; font-size: .7rem; }
+        .exp-deck-peek-card b { color: #67e8f9; font-size: .62rem; }
         .exp-hand-card { flex: 0 0 7.6rem; min-height: 6.8rem; cursor: pointer; transition: transform .12s ease, border-color .12s ease, box-shadow .12s ease; }
         .exp-hand-card:hover { border-color: #67e8f9; transform: translateY(-2px); }
         .exp-hand-card.selected { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.35), 0 0 18px rgba(251,191,36,.25); transform: translateY(-2px); }
@@ -18573,6 +18590,7 @@ function buildExpeditionBattle() {
     };
     ex.battle = b;
     ex.phase = 'battle';
+    ex.showBattleDeck = false;
     drawExpeditionCards(3);
 }
 
@@ -19114,7 +19132,12 @@ function closeExpeditionResult() {
 function renderExpedition() {
     ensureExpeditionModal();
     const ex = getExpeditionState();
-    const header = `
+    const header = ex.phase === 'battle'
+        ? `<div class="exp-header exp-battle-header">
+            <div class="exp-battle-round">回合 ${ex.battle ? ex.battle.round : 1}</div>
+            <button class="exp-close" onclick="closeExpedition()">×</button>
+        </div>`
+        : `
         <div class="exp-header">
             <span class="text-2xl">🛶</span>
             <div>
@@ -19137,7 +19160,9 @@ function renderExpedition() {
     else if (ex.phase === 'result') body = renderExpeditionResult();
     else if (ex.phase === 'defeat') body = renderExpeditionDefeat();
     else body = renderExpeditionSetup();
-    expeditionModalEl.innerHTML = `<div class="exp-shell">${header}<div class="exp-body">${body}</div><div class="exp-footer">独立远征系统 · 失败不会永久损失英雄 · 卡画位置已预留</div>${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
+    const battleMode = ex.phase === 'battle';
+    const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 失败不会永久损失英雄 · 卡画位置已预留</div>`;
+    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
     refreshExpeditionStatusBars();
     const hitFx = ex.battle && ex.battle.hitFx;
     if (hitFx && (hitFx.hero || hitFx.monster || (hitFx.heroes && hitFx.heroes.length))) {
@@ -19382,6 +19407,12 @@ function refreshExpeditionStatusBars() {
     });
 }
 
+function toggleBattleDeckPeek() {
+    const ex = getExpeditionState();
+    ex.showBattleDeck = !ex.showBattleDeck;
+    renderExpedition();
+}
+
 function renderExpeditionBattle() {
     const ex = getExpeditionState();
     const b = ex.battle;
@@ -19434,16 +19465,20 @@ function renderExpeditionBattle() {
     const prompt = b.pendingCard != null
         ? '选择卡牌目标（可取消）'
         : (b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
+    const deckCards = b.deck.map(id => expeditionCardById(id)).filter(Boolean);
+    const deckPeek = ex.showBattleDeck ? `<div class="exp-deck-peek" onclick="toggleBattleDeckPeek()">
+        <div class="exp-deck-peek-panel" onclick="event.stopPropagation()">
+            <div class="exp-deck-peek-head"><b>牌库剩余 ${deckCards.length} 张</b><button class="exp-close" onclick="toggleBattleDeckPeek()">×</button></div>
+            <div class="exp-deck-peek-list">${deckCards.length ? deckCards.map(c => `<span class="exp-deck-peek-card">${c.icon} ${c.name}<b>${c.cost}</b></span>`).join('') : '<span class="exp-meta">牌库为空</span>'}</div>
+        </div>
+    </div>` : '';
     return `<div class="exp-battlefield ${b.selectedAttacker != null ? 'attacking' : ''} ${targetedClass}">
         <div class="exp-side">
-            <div class="exp-section-title">我方半神</div>
             <div class="exp-heroes">${heroCards}</div>
         </div>
         <div class="exp-center">
             <div class="exp-status">
-                <span class="exp-stat-box">回合 ${b.round}</span>
                 <span class="exp-stat-box">能量 ${b.energy}/${b.maxEnergy}</span>
-                <span class="exp-stat-box">牌库 ${b.deck.length}</span>
             </div>
             <div class="exp-prompt">${prompt}</div>
             <div class="exp-log">${b.log.slice(-6).join('<br>')}</div>
@@ -19454,12 +19489,12 @@ function renderExpeditionBattle() {
             </div>
         </div>
         <div class="exp-side">
-            <div class="exp-section-title">敌方 · ${target.name} · 击杀中间首领获胜</div>
             <div class="exp-monsters">${monsterCards}</div>
         </div>
     </div>
-    <div class="exp-section-title">手牌</div>
+    <div class="exp-hand-head"><div class="exp-section-title">手牌</div><button class="exp-deck-toggle" onclick="toggleBattleDeckPeek()">🃏 牌库 ${b.deck.length}</button></div>
     <div class="exp-hand">${cards || '<div class="exp-meta">手牌为空</div>'}</div>
+    ${deckPeek}
 `;
 }
 
