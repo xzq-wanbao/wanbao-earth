@@ -3791,6 +3791,7 @@ function createInitialState() {
             liberaWreath: false,
             liberaFood: 0,
             pomonaKnife: false,
+            pomonaBasket: false,
             freeHarborBuilds: 0,
             fidesPact: false,
             neptuneCoasts: 0,
@@ -6107,9 +6108,10 @@ const SHOP_ITEMS = [
   { id: 'lupercus_horn', name: '卢佩耳库斯的「狼牙哨」', image: '卢佩耳库斯的狼牙哨.png', icon: '🐺', rarity: 'rare', tags: ['disaster','torrid'], use: 'active', desc: '可主动在稀树草原引发一次兽潮，视为自然灾害' },
   { id: 'pluto_ferry_coin', name: '普鲁托的「渡冥铜币」', image: '普鲁托的渡冥铜币.png', icon: '💰', rarity: 'rare', tags: ['death'], use: 'passive', desc: '每回合使 1 人口死亡；人口只剩 1 时不再减少' },
   { id: 'fortuna_oracle_box', name: '福尔图娜的「神谕盲盒」', image: '福尔图娜的神谕盲盒.png', icon: '🔮', rarity: 'legendary', tags: ['blind','refresh','discount'], use: 'active', desc: '下一次刷新时，商店必定出现 1 个神话盲盒（9 折）' },
-  { id: 'flora_seed_bag', name: '芙萝拉的「百花播撒囊」', icon: '🌸', rarity: 'rare', tags: ['bonus','culture','temperate','terrain'], use: 'limited', desc: '可将温带草地或灌木丛改造为花丛（3 次），每次 +20🎭；毗邻花丛的区域获得双倍毗邻加成' },
-  { id: 'frost_pine_seed', name: '阿奎罗的「霜松树种」', icon: '🌲', rarity: 'rare', tags: ['frigid','terrain'], use: 'passive', desc: '苔原上可进行「植树」：花费 10🌾 将苔原改造为针叶林' },
-  { id: 'silvanus_acorn_bag', name: '西尔瓦努斯的「橡实播种囊」', icon: '🌳', rarity: 'rare', tags: ['industry','temperate','terrain'], use: 'passive', desc: '立即将温带灌木丛改造为森林；毗邻森林的工业区获得毗邻加成' },
+  { id: 'flora_seed_bag', name: '芙萝拉的「百花播撒囊」', image: '芙萝拉的百花播撒囊.png', icon: '🌸', rarity: 'rare', tags: ['bonus','culture','temperate','terrain'], use: 'limited', desc: '可将温带草地或灌木丛改造为花丛（3 次），每次 +20🎭；毗邻花丛的区域获得双倍毗邻加成' },
+  { id: 'frost_pine_seed', name: '阿奎罗的「霜松树种」', image: '阿奎罗的霜松树种.png', icon: '🌲', rarity: 'rare', tags: ['frigid','terrain'], use: 'passive', desc: '苔原上可进行「植树」：花费 10🌾 将苔原改造为针叶林' },
+  { id: 'silvanus_acorn_bag', name: '西尔瓦努斯的「橡实播种囊」', image: '西尔瓦努斯的橡实播种囊.png', icon: '🌳', rarity: 'rare', tags: ['industry','temperate','terrain'], use: 'passive', desc: '立即将温带灌木丛改造为森林；毗邻森林的工业区获得毗邻加成' },
+  { id: 'pomona_harvest_basket', name: '波莫娜的「秋实果篮」', image: '波莫娜的秋实果篮.png', icon: '🧺', rarity: 'legendary', tags: ['autumn','terrain','food','bonus'], use: 'passive', desc: '秋季到来时，森林随机生成 5 个果园' },
   { id: 'aurora_jar', name: '奥罗拉的「晨露金瓶」', image: '奥罗拉的晨露金瓶.png', icon: '🏺', rarity: 'rare', tags: ['daynight','time','food'], use: 'passive', desc: '奇数回合（昼）期间，所有农业区 +1🌾，每过一年该加成额外 +1🌾' },
   { id: 'somnus_pillow', name: '索姆努斯的「眠夜枕巾」', image: '索姆努斯的眠夜枕巾.png', icon: '🛏️', rarity: 'rare', tags: ['daynight','bonus'], use: 'passive', desc: '奇数回合（昼）所有区域产出 +3；偶数回合（夜）期间，所有区域产出 -2' },
   { id: 'calendar_slab', name: '密涅瓦的「历法石板」', image: '密涅瓦的历法石板.png', icon: '📅', rarity: 'rare', tags: ['time','science'], use: 'passive', desc: '每过一年，立即 +2 × 当前已持有圣物数量🔬' },
@@ -6183,6 +6185,7 @@ const SHOP_ITEM_REVOKE_FLAGS = {
   flora_seed_bag: { shop: { flowerBag: false, flowerCharges: 0, flowerCulture: 0 } },
   frost_pine_seed: { shop: { frostPine: false } },
   silvanus_acorn_bag: { shop: { acornBag: false, acornForests: 0 } },
+  pomona_harvest_basket: { shop: { pomonaBasket: false } },
   aurora_jar: { shop: { auroraJar: false } },
   somnus_pillow: { shop: { somnusPillow: false } },
   calendar_slab: { shop: { calendarSlab: false, calendarScience: 0 } },
@@ -7597,6 +7600,10 @@ const SHOP_ITEM_EFFECTS = {
     state.shop.pomonaKnife = true;
     return '果园毗邻加成翻倍';
   },
+  pomona_harvest_basket(item) {
+    state.shop.pomonaBasket = true;
+    return '秋季到来时，森林随机生成 5 个果园';
+  },
   neptune_trident(item) {
     const coasts = transformCoastToDryGrass();
     state.shop.neptuneCoasts = coasts;
@@ -8879,6 +8886,9 @@ const SHOP_ITEM_STATUS = {
   },
   pomona_knife(item) {
     return '持续生效：果园毗邻加成翻倍';
+  },
+  pomona_harvest_basket(item) {
+    return state.shop.pomonaBasket ? '持续生效：秋季到来时，森林随机生成 5 个果园' : '未生效';
   },
   fides_pact(item) {
     return state.shop.fidesPact ? '主动：吸纳村庄后村庄继续存在' : '已生效';
@@ -17344,6 +17354,26 @@ function applySeasonSundial(season) {
     showMsg(`🕛 维尔图努斯的四季日晷：${SEASONS[season].name}季到来，+50${seasonGain[1]}。`, 'success');
 }
 
+function applyPomonaHarvestBasket() {
+    if (!state.shop.pomonaBasket) return 0;
+    const forests = [];
+    state.map.forEach(t => {
+        if (t.type === TERRAIN.FOREST && !t.improvement && !t.village && !t.isCapital) forests.push(t);
+    });
+    for (let i = forests.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [forests[i], forests[j]] = [forests[j], forests[i]];
+    }
+    const picked = forests.slice(0, 5);
+    picked.forEach(t => { t.type = TERRAIN.ORCHARD; });
+    if (picked.length) {
+        showMsg(`🍎 波莫娜的「秋实果篮」：秋季到来，${picked.length} 片森林变为果园。`, 'success');
+        if (typeof calculateIncome === 'function') calculateIncome();
+        if (typeof draw === 'function') draw();
+    }
+    return picked.length;
+}
+
 function advanceSeason(activeGods) {
     if (isSeasonAdvanceLocked(activeGods)) return;
     const seasonDuration = getSeasonDuration(activeGods);
@@ -17359,7 +17389,10 @@ function advanceSeason(activeGods) {
         }
         state.season = (state.season + 1) % 4;
         state.seasonTurn = 1;
-        if (state.season === 2) clearLocusts();
+        if (state.season === 2) {
+            clearLocusts();
+            applyPomonaHarvestBasket();
+        }
         if (state.season === 0 && typeof applyShopYearStart === 'function') applyShopYearStart();
         showMsg(`季节更替: ${SEASONS[state.season].name}季`, "warning");
         // 「维尔图努斯的四季日晷」：季节更替时 +50 当前季节对应资源
