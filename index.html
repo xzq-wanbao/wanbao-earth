@@ -18552,7 +18552,7 @@ function buildExpeditionBattle() {
         freeCasting: false,
         pierceNext: false,
         firstHitMonsters: {},
-        hitFx: { hero: null, monster: null },
+        hitFx: { hero: null, monster: null, heroes: [], monsters: [] },
         log: [`⚔️ 单场遭遇：${target.name}`]
     };
     ex.battle = b;
@@ -18621,9 +18621,11 @@ function expeditionDamageMonster(index, amount, options = {}) {
         remaining = Math.max(0, remaining - 1);
     }
     if (remaining <= 0) return;
-    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [] };
+    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [] };
     if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
+    if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
     b.hitFx.monster = { index, amount: remaining };
+    if (!b.hitFx.monsters.some(x => x.index === index)) b.hitFx.monsters.push({ index, amount: remaining });
     m.hp -= remaining;
     expeditionLog(`🗡️ ${m.name} 受到 ${remaining} 伤害`);
     if (m.hp <= 0) {
@@ -19114,7 +19116,7 @@ function renderExpedition() {
     const hitFx = ex.battle && ex.battle.hitFx;
     if (hitFx && (hitFx.hero || hitFx.monster || (hitFx.heroes && hitFx.heroes.length))) {
         setTimeout(() => {
-            if (ex.battle && ex.battle.hitFx === hitFx) ex.battle.hitFx = { hero: null, monster: null, heroes: [] };
+            if (ex.battle && ex.battle.hitFx === hitFx) ex.battle.hitFx = { hero: null, monster: null, heroes: [], monsters: [] };
         }, 520);
     }
 }
@@ -19339,9 +19341,9 @@ function renderExpeditionBattle() {
         </div>`;
     }).join('');
     const monsterCards = b.monsters.map((m, i) => {
-        const hitM = b.hitFx && b.hitFx.monster && b.hitFx.monster.index === i;
+        const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
         return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
-        ${hitM ? `<span class="exp-damage-pop">${b.hitFx.monster.amount > 0 ? '-' + b.hitFx.monster.amount : '格挡'}</span>` : ''}
+        ${hitM ? `<span class="exp-damage-pop">${hitM.amount > 0 ? '-' + hitM.amount : '格挡'}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
