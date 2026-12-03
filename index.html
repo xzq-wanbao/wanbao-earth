@@ -18189,6 +18189,10 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-hero-card { border-color: #22c55e; }
         .exp-battlefield .exp-hero-card.attacked { opacity: 1; filter: none; border-color: #475569; }
         .exp-battlefield .exp-hero-card.dead { border-color: #334155; }
+        .exp-battlefield .exp-monster-card { border-color: #22c55e; }
+        .exp-battlefield .exp-monster-card.exp-boss { border-color: #f59e0b; }
+        .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
+        .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
         .exp-card.exp-hit { animation: exp-hit-shake .38s ease; }
         .exp-damage-pop { position: absolute; top: -.45rem; right: .55rem; z-index: 8; color: #fca5a5; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.9); pointer-events: none; animation: exp-damage-pop .72s ease-out forwards; }
         @keyframes exp-hit-shake { 0%,100% { transform: translateX(0); } 18% { transform: translateX(-7px) rotate(-.5deg); } 36% { transform: translateX(6px) rotate(.4deg); } 54% { transform: translateX(-4px); } 72% { transform: translateX(3px); } 86% { transform: translateX(-1px); } }
@@ -18435,6 +18439,7 @@ function createExpeditionMonster(monsterId, isBoss = false) {
         maxHp: base.hp + bossHp,
         armor: base.armor + bossArmor,
         baseArmor: base.armor + bossArmor,
+        attacked: false,
         alive: true
     };
 }
@@ -18814,6 +18819,7 @@ function endExpeditionTurn() {
         if (m.traitKey === 'fear') dmg += 1;
         expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
         expeditionDamageHero(ti, dmg);
+        m.attacked = true;
     });
     if (expeditionCheckBattleEnd()) {
         renderExpedition();
@@ -19070,7 +19076,7 @@ function renderExpeditionBattle() {
     }).join('');
     const monsterCards = b.monsters.map((m, i) => {
         const hitM = b.hitFx && b.hitFx.monster && b.hitFx.monster.index === i;
-        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${hitM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
+        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
         ${hitM ? `<span class="exp-damage-pop">${b.hitFx.monster.amount > 0 ? '-' + b.hitFx.monster.amount : '格挡'}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
