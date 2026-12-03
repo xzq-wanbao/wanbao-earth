@@ -18142,7 +18142,7 @@ function ensureExpeditionStyle() {
         .exp-side { min-width: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 10rem; }
-        .exp-battlefield .exp-hero-card { min-height: 0; }
+        .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { gap: .7rem; }
         .exp-battlefield .exp-art { width: 5.5rem; height: 5.5rem; font-size: 4.2rem; }
         .exp-battlefield .exp-portrait { flex: 0 0 5.5rem; }
@@ -18189,7 +18189,6 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-hero-card { border-color: #22c55e; }
         .exp-battlefield .exp-hero-card.attacked { opacity: 1; filter: none; border-color: #475569; }
         .exp-battlefield .exp-hero-card.dead { border-color: #334155; }
-        .exp-battlefield .exp-monster-card { border-color: #22c55e; }
         .exp-battlefield .exp-monster-card.exp-boss { border-color: #f59e0b; }
         .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
         .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
@@ -18819,6 +18818,8 @@ function endExpeditionTurn() {
         if (m.traitKey === 'fear') dmg += 1;
         expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
         expeditionDamageHero(ti, dmg);
+        const hero = b.heroes[ti];
+        if (hero && hero.alive) expeditionDamageMonster(i, hero.atk);
         m.attacked = true;
     });
     if (expeditionCheckBattleEnd()) {
