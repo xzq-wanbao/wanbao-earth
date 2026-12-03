@@ -2489,8 +2489,8 @@ const EXPEDITION_CARDS = [
     { id: 'axe_strike', name: '斧击', icon: '🪓', cost: 1, target: 'enemy', effect: { type: 'damage', amount: 4, ignoreArmor: false }, text: '对一个怪物造成 4 伤害' },
     { id: 'heal', name: '治愈之手', icon: '💚', cost: 1, target: 'hero', effect: { type: 'heal', amount: 6 }, text: '恢复一个英雄 6 生命' },
     { id: 'shield', name: '盾墙', icon: '🛡️', cost: 1, target: 'hero', effect: { type: 'armor', amount: 5 }, text: '一个英雄护甲 +5' },
-    { id: 'war_cry', name: '战吼', icon: '📣', cost: 1, target: 'hero', effect: { type: 'atk', amount: 2 }, text: '一个英雄攻击 +2' },
-    { id: 'weaken', name: '削弱', icon: '🌀', cost: 1, target: 'enemy', effect: { type: 'atkDown', amount: 2 }, text: '一个怪物攻击 -2' },
+    { id: 'war_cry', name: '战吼', icon: '📣', cost: 1, target: 'hero', effect: { type: 'atk', amount: 3 }, text: '本回合一个英雄攻击 +3' },
+    { id: 'weaken', name: '削弱', icon: '🌀', cost: 1, target: 'enemy', effect: { type: 'atkDown', amount: 2 }, text: '本回合一个怪物攻击 -2' },
     { id: 'draw', name: '渡鸦报信', icon: '🐦‍⬛', cost: 1, target: 'none', effect: { type: 'draw', amount: 2 }, text: '抽 2 张牌' },
     { id: 'lightning', name: '雷击', icon: '⚡', cost: 1, target: 'none', effect: { type: 'damageAll', amount: 2 }, text: '对所有怪物造成 2 伤害' },
     { id: 'rally', name: '重整队形', icon: '🌱', cost: 1, target: 'none', effect: { type: 'healAll', amount: 3 }, text: '所有英雄恢复 3 生命' },
@@ -2500,13 +2500,13 @@ const EXPEDITION_CARDS = [
     { id: 'flame_storm', name: '烈焰风暴', icon: '🌋', cost: 2, target: 'none', effect: { type: 'damageAll', amount: 2 }, text: '对所有怪物造成 2 伤害' },
     { id: 'poison_blade', name: '毒刃', icon: '🗡️', cost: 1, target: 'enemy', effect: { type: 'burn', amount: 1, turns: 3 }, text: '中毒 3 回合，每回合造成 1 伤害' },
     { id: 'sunder', name: '碎甲', icon: '🪓', cost: 1, target: 'enemy', effect: { type: 'armorDown', amount: 3 }, text: '目标护甲 -3' },
-    { id: 'focus', name: '战斗专注', icon: '🎯', cost: 1, target: 'hero', effect: { type: 'atk', amount: 3 }, text: '一个英雄攻击 +3' },
+    { id: 'focus', name: '战斗专注', icon: '🎯', cost: 1, target: 'hero', effect: { type: 'atk', amount: 3 }, text: '本回合一个英雄攻击 +3' },
     { id: 'iron_wall', name: '铁壁', icon: '🛡️', cost: 1, target: 'none', effect: { type: 'armorAll', amount: 2 }, text: '所有英雄护甲 +2' },
-    { id: 'healing_rain', name: '治疗之雨', icon: '💧', cost: 2, target: 'none', effect: { type: 'healAll', amount: 2 }, text: '所有英雄恢复 2 生命' },
-    { id: 'insight', name: '战术洞察', icon: '📜', cost: 1, target: 'none', effect: { type: 'draw', amount: 3 }, text: '抽 3 张牌' },
+    { id: 'healing_rain', name: '治疗之雨', icon: '💧', cost: 2, target: 'none', effect: { type: 'regenAll', amount: 3, turns: 3 }, text: '所有英雄每回合恢复 3 生命，持续 3 回合' },
+    { id: 'insight', name: '战术洞察', icon: '📜', cost: 1, target: 'none', effect: { type: 'drawFree', amount: 1 }, text: '抽 1 张牌并免费打出' },
     { id: 'frost_nova', name: '冰霜新星', icon: '❄️', cost: 2, target: 'none', effect: { type: 'stunAll', turns: 1 }, text: '所有怪物下回合无法行动' },
-    { id: 'inspire', name: '鼓舞', icon: '📣', cost: 2, target: 'none', effect: { type: 'atkAll', amount: 1 }, text: '所有英雄攻击 +1' },
-    { id: 'execute', name: '处决', icon: '⚔️', cost: 3, target: 'enemy', effect: { type: 'damage', amount: 7, ignoreArmor: false }, text: '对一个怪物造成 7 伤害' }
+    { id: 'inspire', name: '鼓舞', icon: '📣', cost: 1, target: 'none', effect: { type: 'atkAll', amount: 1 }, text: '本回合所有英雄攻击 +1' },
+    { id: 'execute', name: '处决', icon: '⚔️', cost: 3, target: 'enemy', effect: { type: 'damage', amount: 10, ignoreArmor: false, requireLowHp: true }, text: '对一个半血以下怪物造成 10 伤害' }
 ];
 
 const EXPEDITION_MONSTERS = [
@@ -18427,7 +18427,8 @@ function createExpeditionHero(heroId) {
 function createExpeditionMonster(monsterId, isBoss = false) {
     const base = expeditionMonsterById(monsterId);
     const bossAtk = isBoss ? 1 : 0;
-    const bossHp = isBoss ? base.hp : 0;
+    const baseHp = base.hp * 2;
+    const bossHp = isBoss ? baseHp : 0;
     const bossArmor = isBoss ? 1 : 0;
     return {
         id: base.id,
@@ -18442,8 +18443,8 @@ function createExpeditionMonster(monsterId, isBoss = false) {
         isBoss,
         atk: base.atk + bossAtk,
         baseAtk: base.atk + bossAtk,
-        hp: base.hp + bossHp,
-        maxHp: base.hp + bossHp,
+        hp: baseHp + bossHp,
+        maxHp: baseHp + bossHp,
         armor: base.armor + bossArmor,
         baseArmor: base.armor + bossArmor,
         attacked: false,
@@ -18463,15 +18464,17 @@ function shuffleExpedition(array) {
 function drawExpeditionCards(count) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b) return;
+    if (!b) return [];
+    const drawn = [];
     for (let i = 0; i < count; i++) {
         if (!b.deck.length) {
             b.deck = shuffleExpedition(b.discard.splice(0));
         }
         if (!b.deck.length) break;
         const id = b.deck.pop();
-        if (b.hand.length < EXPEDITION_MAX_HAND) b.hand.push(id);
+        if (b.hand.length < EXPEDITION_MAX_HAND) { b.hand.push(id); drawn.push(id); }
     }
+    return drawn;
 }
 
 function buildExpeditionBattle() {
@@ -18491,6 +18494,8 @@ function buildExpeditionBattle() {
         round: 1,
         selectedAttacker: null,
         pendingCard: null,
+        pendingFree: false,
+        freeCasting: false,
         pierceNext: false,
         firstHitMonsters: {},
         hitFx: { hero: null, monster: null },
@@ -18725,15 +18730,18 @@ function playExpeditionCard(handIndex) {
     if (!card) return;
     if (b.pendingCard === handIndex) {
         b.pendingCard = null;
+        b.pendingFree = false;
         renderExpedition();
         return;
     }
-    if (b.energy < card.cost) {
+    const freePending = b.pendingFree && b.pendingCard === handIndex;
+    if (!freePending && b.energy < card.cost) {
         showMsg('能量不足。', 'warning');
         return;
     }
     if (card.target === 'none') {
-        b.energy -= card.cost;
+        b.energy -= freePending ? 0 : card.cost;
+        b.pendingFree = false;
         b.hand.splice(handIndex, 1);
         b.discard.push(card.id);
         applyExpeditionCardEffect(card);
@@ -18753,6 +18761,7 @@ function cancelExpeditionCard() {
     const b = ex.battle;
     if (!b) return;
     b.pendingCard = null;
+    b.pendingFree = false;
     b.selectedAttacker = null;
     renderExpedition();
 }
@@ -18764,10 +18773,13 @@ function resolveExpeditionCard(targetIndex, targetType) {
     const handIndex = b.pendingCard;
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card || card.target !== targetType) return;
-    if (b.energy < card.cost) return;
     if (targetType === 'enemy' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].alive)) return;
     if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive)) return;
-    b.energy -= card.cost;
+    if (card.effect && card.effect.requireLowHp && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
+    const effectiveCost = b.pendingFree ? 0 : card.cost;
+    if (b.energy < effectiveCost) return;
+    b.energy -= effectiveCost;
+    b.pendingFree = false;
     b.hand.splice(handIndex, 1);
     b.discard.push(card.id);
     b.pendingCard = null;
@@ -18798,7 +18810,27 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'armorBySlot') {
         b.heroes.forEach((h, i) => { if (h.alive) h.armor += (i === 1 ? e.middle : e.side); });
     } else if (e.type === 'atkAll') {
-        b.heroes.forEach(h => { if (h.alive) h.atk += e.amount; });
+        b.heroes.forEach(h => { if (h.alive) { h.atk += e.amount; h.tempAtk = (h.tempAtk || 0) + e.amount; } });
+    } else if (e.type === 'regenAll') {
+        b.heroes.forEach(h => { if (h.alive) { h.regenTurns = e.turns; h.regenAmount = e.amount; } });
+    } else if (e.type === 'drawFree') {
+        const drawn = drawExpeditionCards(1);
+        const id = drawn[0];
+        const idx = id ? b.hand.indexOf(id) : -1;
+        const freeCard = id ? expeditionCardById(id) : null;
+        if (idx >= 0 && freeCard) {
+            if (freeCard.target === 'none') {
+                b.hand.splice(idx, 1);
+                b.discard.push(freeCard.id);
+                const wasCasting = b.freeCasting;
+                b.freeCasting = true;
+                applyExpeditionCardEffect(freeCard);
+                b.freeCasting = wasCasting;
+            } else {
+                b.pendingCard = idx;
+                b.pendingFree = true;
+            }
+        }
     } else if (e.type === 'stunAll') {
         b.monsters.forEach(m => { if (m.alive) m.stunTurns = Math.max(m.stunTurns || 0, e.turns); });
     } else if (e.type === 'armor') {
@@ -18806,10 +18838,10 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (h && h.alive) h.armor += e.amount;
     } else if (e.type === 'atk') {
         const h = b.heroes[targetIndex];
-        if (h && h.alive) h.atk += e.amount;
+        if (h && h.alive) { h.atk += e.amount; h.tempAtk = (h.tempAtk || 0) + e.amount; }
     } else if (e.type === 'atkDown') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive) m.atk = Math.max(0, m.atk - e.amount);
+        if (m && m.alive) { const before = m.atk; m.atk = Math.max(0, m.atk - e.amount); m.tempAtkDown = (m.tempAtkDown || 0) + (before - m.atk); }
     } else if (e.type === 'draw') {
         drawExpeditionCards(e.amount);
     } else if (e.type === 'damageAll') {
@@ -18873,7 +18905,17 @@ function endExpeditionTurn() {
     b.monsters.forEach(m => {
         if (m.alive && m.traitKey === 'regenerate') m.hp = Math.min(m.maxHp, m.hp + 2);
     });
+    b.heroes.forEach(h => {
+        if (h.alive && h.regenTurns > 0) {
+            h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
+            h.regenTurns--;
+        }
+    });
+    b.heroes.forEach(h => { if (h.tempAtk) { h.atk = Math.max(0, h.atk - h.tempAtk); h.tempAtk = 0; } });
+    b.monsters.forEach(m => { if (m.tempAtkDown) { m.atk += m.tempAtkDown; m.tempAtkDown = 0; } });
     b.heroes.forEach(h => { h.attacked = false; });
+    b.pendingFree = false;
+    b.freeCasting = false;
     b.round++;
     b.energy = Math.min(b.maxEnergy, b.energy + 1);
     b.pierceNext = false;
@@ -19113,7 +19155,8 @@ function renderExpeditionBattle() {
     const cards = b.hand.map((id, i) => {
         const c = expeditionCardById(id);
         if (!c) return '';
-        const disabled = b.energy < c.cost ? 'disabled' : '';
+        const freePending = b.pendingFree && b.pendingCard === i;
+        const disabled = !freePending && b.energy < c.cost ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
         return `<div class="exp-card exp-hand-card ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
             <span class="exp-cost">${c.cost}</span>
