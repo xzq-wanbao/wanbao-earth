@@ -18144,7 +18144,9 @@ function ensureExpeditionStyle() {
         .exp-battle-shell .exp-body { overflow: hidden; display: flex; flex-direction: column; padding: .5rem .8rem .4rem; }
         .exp-battle-shell .exp-battlefield { flex: 1; min-height: 0; }
         .exp-battle-shell .exp-hand { flex: 0 0 auto; min-height: 6.7rem; }
-        .exp-battle-header { min-height: 2.4rem; padding: .4rem .75rem; align-items: center; }
+        .exp-battle-shell { width: min(980px, 97vw); height: min(900px, 97vh); }
+        .exp-battle-header { min-height: 2.4rem; padding: .4rem .75rem; align-items: center; justify-content: flex-start; }
+        .exp-battle-header .exp-close { margin-left: 0 !important; }
         .exp-battle-round { font-size: 1.05rem; font-weight: 900; color: #fde68a; letter-spacing: .06em; }
         .exp-grid { display: grid; gap: .65rem; }
         .exp-section-title { color: #67e8f9; font-weight: 800; font-size: .8rem; letter-spacing: .05em; border-bottom: 1px solid #164e63; padding-bottom: .25rem; margin: .5rem 0 .55rem; }
@@ -18184,7 +18186,7 @@ function ensureExpeditionStyle() {
         .exp-picker-card .exp-portrait { flex: 0 0 5.5rem; }
         .exp-picker-card .exp-unit-side { position: relative; min-height: 5.5rem; box-sizing: border-box; padding-bottom: .45rem; }
         .exp-picker-card .exp-hp-bar { position: absolute; left: 0; right: 0; bottom: 2px; margin-top: 0; }
-        .exp-battlefield { display: grid; grid-template-columns: 16rem 11rem 16rem; gap: .75rem; align-items: stretch; justify-content: center; width: fit-content; max-width: 100%; margin: 0 auto; min-height: 21rem; }
+        .exp-battlefield { display: grid; grid-template-columns: minmax(0, 1fr) 11.5rem minmax(0, 1fr); gap: .8rem; align-items: stretch; justify-content: center; width: 100%; max-width: 100%; margin: 0 auto; min-height: 21rem; }
         .exp-side { min-width: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 10rem; }
@@ -18283,10 +18285,11 @@ function ensureExpeditionStyle() {
         .exp-stat-box { border: 1px solid #334155; background: rgba(15,23,42,.75); padding: .2rem .5rem; border-radius: .4rem; }
         .exp-log { flex: 1; font-size: .7rem; color: #94a3b8; min-height: 14rem; max-height: none; overflow: auto; border: 1px dashed #334155; border-radius: .45rem; padding: .35rem .5rem; background: rgba(2,6,23,.35); }
         .exp-hand { display: flex; gap: .45rem; overflow-x: auto; padding: .2rem .1rem .45rem; min-height: 7.4rem; }
-        .exp-hand-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-        .exp-hand-head .exp-section-title { margin-bottom: .1rem; }
-        .exp-deck-toggle { border: 1px solid #22d3ee; background: #0e7490; color: #cffafe; border-radius: .45rem; padding: .25rem .55rem; font-size: .68rem; font-weight: 800; }
-        .exp-deck-toggle:hover { background: #155e75; }
+        .exp-hand-area { display: flex; align-items: stretch; gap: .6rem; }
+        .exp-hand-main { flex: 1; min-width: 0; }
+        .exp-deck-rail { flex: 0 0 3.7rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; border: 1px solid #22d3ee; border-radius: .6rem; background: linear-gradient(180deg, #0e7490, #155e75); color: #ecfeff; font-size: 1rem; font-weight: 900; letter-spacing: .22em; writing-mode: vertical-rl; text-orientation: upright; cursor: pointer; }
+        .exp-deck-rail:hover { background: linear-gradient(180deg, #0891b2, #0e7490); }
+        .exp-deck-rail b { writing-mode: horizontal-tb; color: #fde68a; font-size: .78rem; letter-spacing: 0; }
         .exp-deck-peek { position: absolute; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.72); }
         .exp-deck-peek-panel { width: min(34rem, 94%); max-height: 72%; padding: .8rem; border: 1px solid #22d3ee; border-radius: .7rem; background: #0b1220; box-shadow: 0 20px 60px rgba(0,0,0,.75); }
         .exp-deck-peek-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: .55rem; color: #fde68a; }
@@ -19492,8 +19495,13 @@ function renderExpeditionBattle() {
             <div class="exp-monsters">${monsterCards}</div>
         </div>
     </div>
-    <div class="exp-hand-head"><div class="exp-section-title">手牌</div><button class="exp-deck-toggle" onclick="toggleBattleDeckPeek()">🃏 牌库 ${b.deck.length}</button></div>
-    <div class="exp-hand">${cards || '<div class="exp-meta">手牌为空</div>'}</div>
+    <div class="exp-hand-area">
+        <div class="exp-hand-main">
+            <div class="exp-section-title">手牌</div>
+            <div class="exp-hand">${cards || '<div class="exp-meta">手牌为空</div>'}</div>
+        </div>
+        <button class="exp-deck-rail" onclick="toggleBattleDeckPeek()"><span>牌库</span><b>${b.deck.length}</b></button>
+    </div>
     ${deckPeek}
 `;
 }
