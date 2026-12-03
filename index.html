@@ -1356,7 +1356,19 @@ const EMOJI_IMAGES = {
   "🫎": 'assets/emoji/peat_moose_noto_1face.png',
   "🐆": 'assets/emoji/1f406.png',
   "🐒": 'assets/emoji/1f412.png',
-  "🐻": 'assets/emoji/1f43b.png'
+  "🐻": 'assets/emoji/1f43b.png',
+  "🗡️": 'assets/emoji/1f5e1.png',
+  "⚔️": 'assets/emoji/2694.png',
+  "💚": 'assets/emoji/1f49a.png',
+  "📣": 'assets/emoji/1f4e3.png',
+  "🎯": 'assets/emoji/1f3af.png',
+  "🧿": 'assets/emoji/1f9ff.png',
+  "⛪": 'assets/emoji/26ea.png',
+  "🃏": 'assets/emoji/1f0cf.png',
+  "💥": 'assets/emoji/1f4a5.png',
+  "🐉": 'assets/emoji/1f409.png',
+  "👹": 'assets/emoji/1f479.png',
+  "❤️": 'assets/emoji/2764.png'
 };
 
 
@@ -2473,18 +2485,28 @@ const EXPEDITION_HEROES = [
 ];
 
 const EXPEDITION_CARDS = [
-    { id: 'fireball', name: '火球', icon: '🔥', cost: 1, target: 'enemy', effect: { type: 'damage', amount: 2, ignoreArmor: false }, text: '对一个怪物造成 2 伤害' },
-    { id: 'axe_strike', name: '斧击', icon: '🪓', cost: 1, target: 'enemy', effect: { type: 'damage', amount: 3, ignoreArmor: false }, text: '对一个怪物造成 3 伤害' },
-    { id: 'heal', name: '治愈之手', icon: '💚', cost: 1, target: 'hero', effect: { type: 'heal', amount: 3 }, text: '恢复一个英雄 3 生命' },
-    { id: 'shield', name: '盾墙', icon: '🛡️', cost: 1, target: 'hero', effect: { type: 'armor', amount: 2 }, text: '一个英雄护甲 +2' },
+    { id: 'fireball', name: '火球', icon: '🔥', cost: 1, target: 'enemy', effect: { type: 'burn', amount: 2, turns: 3 }, text: '灼烧 3 回合，每回合造成 2 伤害' },
+    { id: 'axe_strike', name: '斧击', icon: '🪓', cost: 1, target: 'enemy', effect: { type: 'damage', amount: 4, ignoreArmor: false }, text: '对一个怪物造成 4 伤害' },
+    { id: 'heal', name: '治愈之手', icon: '💚', cost: 1, target: 'hero', effect: { type: 'heal', amount: 6 }, text: '恢复一个英雄 6 生命' },
+    { id: 'shield', name: '盾墙', icon: '🛡️', cost: 1, target: 'hero', effect: { type: 'armor', amount: 5 }, text: '一个英雄护甲 +5' },
     { id: 'war_cry', name: '战吼', icon: '📣', cost: 1, target: 'hero', effect: { type: 'atk', amount: 2 }, text: '一个英雄攻击 +2' },
     { id: 'weaken', name: '削弱', icon: '🌀', cost: 1, target: 'enemy', effect: { type: 'atkDown', amount: 2 }, text: '一个怪物攻击 -2' },
-    { id: 'draw', name: '渡鸦报信', icon: '🐦‍⬛', cost: 0, target: 'none', effect: { type: 'draw', amount: 2 }, text: '抽 2 张牌' },
-    { id: 'lightning', name: '雷击', icon: '⚡', cost: 2, target: 'none', effect: { type: 'damageAll', amount: 1 }, text: '对所有怪物造成 1 伤害' },
-    { id: 'rally', name: '重整队形', icon: '🌱', cost: 1, target: 'none', effect: { type: 'healAll', amount: 1 }, text: '所有英雄恢复 1 生命' },
+    { id: 'draw', name: '渡鸦报信', icon: '🐦‍⬛', cost: 1, target: 'none', effect: { type: 'draw', amount: 2 }, text: '抽 2 张牌' },
+    { id: 'lightning', name: '雷击', icon: '⚡', cost: 1, target: 'none', effect: { type: 'damageAll', amount: 2 }, text: '对所有怪物造成 2 伤害' },
+    { id: 'rally', name: '重整队形', icon: '🌱', cost: 1, target: 'none', effect: { type: 'healAll', amount: 3 }, text: '所有英雄恢复 3 生命' },
     { id: 'pierce', name: '破甲', icon: '🎯', cost: 1, target: 'none', effect: { type: 'pierceNext' }, text: '下一次英雄攻击无视护甲' },
-    { id: 'guard', name: '结阵', icon: '🧿', cost: 1, target: 'none', effect: { type: 'armorAll', amount: 1 }, text: '所有英雄护甲 +1' },
-    { id: 'rune_blast', name: '符文爆发', icon: '🔮', cost: 2, target: 'enemy', effect: { type: 'damage', amount: 4, ignoreArmor: true }, text: '对一个怪物造成 4 伤害，无视护甲' }
+    { id: 'guard', name: '结阵', icon: '🧿', cost: 1, target: 'none', effect: { type: 'armorBySlot', middle: 3, side: 2 }, text: '中间英雄护甲 +3，两边英雄护甲 +2' },
+    { id: 'rune_blast', name: '符文爆发', icon: '🔮', cost: 2, target: 'enemy', effect: { type: 'damage', amount: 6, ignoreArmor: true }, text: '对一个怪物造成 6 伤害，无视护甲' },
+    { id: 'flame_storm', name: '烈焰风暴', icon: '🌋', cost: 2, target: 'none', effect: { type: 'damageAll', amount: 2 }, text: '对所有怪物造成 2 伤害' },
+    { id: 'poison_blade', name: '毒刃', icon: '🗡️', cost: 1, target: 'enemy', effect: { type: 'burn', amount: 1, turns: 3 }, text: '中毒 3 回合，每回合造成 1 伤害' },
+    { id: 'sunder', name: '碎甲', icon: '🪓', cost: 1, target: 'enemy', effect: { type: 'armorDown', amount: 3 }, text: '目标护甲 -3' },
+    { id: 'focus', name: '战斗专注', icon: '🎯', cost: 1, target: 'hero', effect: { type: 'atk', amount: 3 }, text: '一个英雄攻击 +3' },
+    { id: 'iron_wall', name: '铁壁', icon: '🛡️', cost: 1, target: 'none', effect: { type: 'armorAll', amount: 2 }, text: '所有英雄护甲 +2' },
+    { id: 'healing_rain', name: '治疗之雨', icon: '💧', cost: 2, target: 'none', effect: { type: 'healAll', amount: 2 }, text: '所有英雄恢复 2 生命' },
+    { id: 'insight', name: '战术洞察', icon: '📜', cost: 1, target: 'none', effect: { type: 'draw', amount: 3 }, text: '抽 3 张牌' },
+    { id: 'frost_nova', name: '冰霜新星', icon: '❄️', cost: 2, target: 'none', effect: { type: 'stunAll', turns: 1 }, text: '所有怪物下回合无法行动' },
+    { id: 'inspire', name: '鼓舞', icon: '📣', cost: 2, target: 'none', effect: { type: 'atkAll', amount: 1 }, text: '所有英雄攻击 +1' },
+    { id: 'execute', name: '处决', icon: '⚔️', cost: 3, target: 'enemy', effect: { type: 'damage', amount: 7, ignoreArmor: false }, text: '对一个怪物造成 7 伤害' }
 ];
 
 const EXPEDITION_MONSTERS = [
@@ -18767,6 +18789,18 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'heal') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) h.hp = Math.min(h.maxHp, h.hp + e.amount);
+    } else if (e.type === 'burn') {
+        const m = b.monsters[targetIndex];
+        if (m && m.alive) { m.burnTurns = e.turns; m.burnDamage = e.amount; }
+    } else if (e.type === 'armorDown') {
+        const m = b.monsters[targetIndex];
+        if (m && m.alive) m.armor = Math.max(0, m.armor - e.amount);
+    } else if (e.type === 'armorBySlot') {
+        b.heroes.forEach((h, i) => { if (h.alive) h.armor += (i === 1 ? e.middle : e.side); });
+    } else if (e.type === 'atkAll') {
+        b.heroes.forEach(h => { if (h.alive) h.atk += e.amount; });
+    } else if (e.type === 'stunAll') {
+        b.monsters.forEach(m => { if (m.alive) m.stunTurns = Math.max(m.stunTurns || 0, e.turns); });
     } else if (e.type === 'armor') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) h.armor += e.amount;
@@ -18799,7 +18833,24 @@ function endExpeditionTurn() {
     // 怪物阶段：左到右，优先对位，对位死亡则打最左存活英雄
     b.firstHitMonsters = {};
     b.monsters.forEach((m, i) => {
+        if (!m.alive || !(m.burnTurns > 0)) return;
+        const burnDmg = m.burnDamage || 1;
+        m.burnTurns--;
+        expeditionLog(`🔥 ${m.name} 灼烧受到 ${burnDmg} 伤害`);
+        expeditionDamageMonster(i, burnDmg, { ignoreArmor: true });
+    });
+    if (expeditionCheckBattleEnd()) {
+        renderExpedition();
+        return;
+    }
+    b.monsters.forEach((m, i) => {
         if (!m.alive) return;
+        if (m.stunTurns > 0) {
+            m.stunTurns--;
+            m.attacked = true;
+            expeditionLog(`❄️ ${m.name} 被冻结，跳过行动`);
+            return;
+        }
         const ti = expeditionMonsterTargetIndex(b.heroes, i);
         if (ti < 0) return;
         let dmg = m.atk;
@@ -19081,7 +19132,7 @@ function renderExpeditionBattle() {
                 ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.maxHp)}
             </div>
         </div>
-        <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}</div>
+        <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}${m.burnTurns ? `<br><span class="text-orange-300">🔥 灼烧 ${m.burnTurns} 回合</span>` : ''}${m.stunTurns ? `<br><span class="text-sky-300">❄️ 冻结 ${m.stunTurns} 回合</span>` : ''}</div>
     </div>`;
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
