@@ -19065,7 +19065,7 @@ function renderExpeditionBattle() {
     }).join('');
     const monsterCards = b.monsters.map((m, i) => {
         const hitM = b.hitFx && b.hitFx.monster && b.hitFx.monster.index === i;
-        return `<div class="exp-card exp-monster-card exp-mirrored ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${hitM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
+        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${hitM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
         ${hitM ? `<span class="exp-damage-pop">${b.hitFx.monster.amount > 0 ? '-' + b.hitFx.monster.amount : '格挡'}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
