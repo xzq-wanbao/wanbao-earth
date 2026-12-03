@@ -2490,10 +2490,10 @@ const EXPEDITION_CARDS = [
     {"id":"axe_strike","name":"斧击","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":false},"text":"对一个怪物造成 6 伤害","rarity":"rare","tags":["攻击"]},
     {"id":"heal","name":"治愈之手","icon":"💚","cost":1,"target":"hero","effect":{"type":"heal","amount":6},"text":"恢复一个英雄 6 生命","rarity":"rare","tags":["治疗"]},
     {"id":"shield","name":"盾墙","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armor","amount":6},"text":"一个英雄护甲 +6","rarity":"rare","tags":["护盾"]},
-    {"id":"war_cry","name":"战吼","icon":"📣","cost":1,"target":"hero","effect":{"type":"atk","amount":6},"text":"本回合一个英雄攻击 +6","rarity":"rare","tags":["强化"]},
-    {"id":"weaken","name":"削弱","icon":"🌀","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":6},"text":"本回合一个怪物攻击 -6","rarity":"rare","tags":["削弱"]},
+    {"id":"war_cry","name":"战吼","icon":"📣","cost":1,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一个英雄攻击 +4","rarity":"rare","tags":["强化"]},
+    {"id":"weaken","name":"削弱","icon":"🌀","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":2},"text":"本回合一个怪物攻击 -2","rarity":"rare","tags":["削弱"]},
     {"id":"draw","name":"渡鸦报信","icon":"🐦‍⬛","cost":1,"target":"none","effect":{"type":"draw","amount":2},"text":"抽 2 张牌","rarity":"rare","tags":["抽牌"]},
-    {"id":"lightning","name":"雷击","icon":"⚡","cost":1,"target":"none","effect":{"type":"damageAll","amount":2},"text":"对所有怪物造成 2 伤害","rarity":"rare","tags":["攻击"]},
+    {"id":"lightning","name":"雷击","icon":"⚡","cost":1,"target":"none","effect":{"type":"damageAllBoss","amount":2,"bossAmount":3},"text":"对所有敌人造成 2 伤害（对首领 3 伤害）","rarity":"rare","tags":["攻击"]},
     {"id":"rally","name":"重整队形","icon":"🌱","cost":1,"target":"none","effect":{"type":"healAll","amount":2},"text":"所有英雄恢复 2 生命","rarity":"rare","tags":["治疗"]},
     {"id":"pierce","name":"破甲","icon":"🎯","cost":1,"target":"none","effect":{"type":"pierceNext"},"text":"下一次英雄攻击无视护甲","rarity":"rare","tags":["强化"]},
     {"id":"guard","name":"结阵","icon":"🧿","cost":1,"target":"none","effect":{"type":"armorBySlot","middle":3,"side":2},"text":"中间英雄护甲 +3，两边英雄护甲 +2","rarity":"rare","tags":["护盾"]},
@@ -2506,7 +2506,7 @@ const EXPEDITION_CARDS = [
     {"id":"healing_rain","name":"治疗之雨","icon":"💧","cost":2,"target":"none","effect":{"type":"regenAll","amount":1,"turns":3},"text":"所有英雄每回合恢复 1 生命，持续 3 回合","rarity":"legendary","tags":["治疗"]},
     {"id":"insight","name":"战术洞察","icon":"📜","cost":1,"target":"none","effect":{"type":"drawFree","amount":1},"text":"抽 1 张牌并免费打出","rarity":"mythic","tags":["抽牌"]},
     {"id":"frost_nova","name":"冰霜新星","icon":"❄️","cost":2,"target":"none","effect":{"type":"stunAll","turns":1},"text":"所有怪物下回合无法行动","rarity":"legendary","tags":["冻结"]},
-    {"id":"inspire","name":"鼓舞","icon":"📣","cost":1,"target":"none","effect":{"type":"atkAll","amount":2},"text":"本回合所有英雄攻击 +2","rarity":"rare","tags":["强化"]},
+    {"id":"inspire","name":"鼓舞","icon":"📣","cost":1,"target":"none","effect":{"type":"atkAllCommander","amount":1,"commanderAmount":2},"text":"本回合所有英雄攻击 +1（统帅 +2）","rarity":"rare","tags":["强化"]},
     {"id":"execute","name":"处决","icon":"⚔️","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false,"requireLowHp":true},"text":"对一个半血以下怪物造成 15 伤害","rarity":"mythic","tags":["攻击"]},
     {"id":"shield_bash","name":"盾牌打击","icon":"🛡️","cost":1,"target":"enemy","effect":{"type":"damageByArmor"},"text":"造成自身最高护甲等额伤害","rarity":"epic","tags":["护盾","攻击"]},
     {"id":"heavy_blow","name":"重击","icon":"🪓","cost":2,"target":"enemy","effect":{"type":"damage","amount":10,"ignoreArmor":false},"text":"对一个怪物造成 10 伤害","rarity":"epic","tags":["攻击"]},
@@ -2519,10 +2519,10 @@ const EXPEDITION_CARDS = [
     {"id":"fire_wall","name":"火墙","icon":"🔥","cost":2,"target":"none","effect":{"type":"burnAll","turns":2},"text":"所有敌人灼烧 2 回合，每回合 -8% 最大生命，期间无法回血","rarity":"epic","tags":["灼烧"]},
     {"id":"holy_barrier","name":"神圣壁垒","icon":"🛡️","cost":2,"target":"none","effect":{"type":"armorAll","amount":3},"text":"所有英雄护甲 +3","rarity":"epic","tags":["护盾"]},
     {"id":"heal_light","name":"治疗之光","icon":"💚","cost":2,"target":"hero","effect":{"type":"heal","amount":10},"text":"恢复一个英雄 10 生命","rarity":"epic","tags":["治疗"]},
-    {"id":"blood_flask","name":"血瓶","icon":"🩸","cost":1,"target":"hero","effect":{"type":"heal","amount":6},"text":"恢复一个英雄 6 生命","rarity":"rare","tags":["治疗"]},
+    {"id":"blood_flask","name":"血瓶","icon":"🩸","cost":1,"target":"none","effect":{"type":"teamHeal","amount":6},"text":"为队伍恢复 6 生命（随机分配，溢出转移）","rarity":"rare","tags":["治疗"]},
     {"id":"bless_strength","name":"力量祝福","icon":"📣","cost":2,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一个英雄攻击 +4","rarity":"epic","tags":["强化"]},
     {"id":"gale_slash","name":"疾风斩","icon":"🌀","cost":1,"target":"none","effect":{"type":"bleedAll","turns":1},"text":"所有怪物流血 1 回合，每回合 -10% 最大生命","rarity":"rare","tags":["流血"]},
-    {"id":"iron_armor","name":"铁甲","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armor","amount":6},"text":"一个英雄护甲 +6","rarity":"rare","tags":["护盾"]},
+    {"id":"iron_armor","name":"铁甲","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorRegen","amount":3,"turns":3},"text":"一名英雄每回合获得 3 护甲，持续 3 回合","rarity":"rare","tags":["护盾"]},
     {"id":"thorns","name":"荆棘","icon":"🧿","cost":2,"target":"none","effect":{"type":"armorAll","amount":3},"text":"所有英雄护甲 +3","rarity":"epic","tags":["护盾"]},
     {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":8,"heal":7},"text":"对一个怪物造成 8 伤害，并为一个英雄恢复 7 生命","rarity":"mythic","tags":["攻击","治疗"]},
     {"id":"thunder","name":"雷霆一击","icon":"⚡","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false},"text":"对一个怪物造成 15 伤害","rarity":"legendary","tags":["攻击"]},
@@ -2530,11 +2530,11 @@ const EXPEDITION_CARDS = [
     {"id":"plague","name":"瘟疫","icon":"☠️","cost":2,"target":"none","effect":{"type":"poisonAll","amount":1,"turns":3},"text":"所有怪物中毒 3 回合，伤害依次递减","rarity":"mythic","tags":["中毒"]},
     {"id":"laceration","name":"裂伤","icon":"🩸","cost":2,"target":"enemy","effect":{"type":"bleed","turns":3},"text":"流血 3 回合，每回合 -10% 最大生命","rarity":"epic","tags":["流血"]},
     {"id":"concuss","name":"眩晕打击","icon":"💫","cost":2,"target":"enemy","effect":{"type":"stun","turns":2},"text":"目标冻结 2 回合，无法行动","rarity":"epic","tags":["冻结"]},
-    {"id":"hold_line","name":"坚守","icon":"🛡️","cost":1,"target":"none","effect":{"type":"armorAll","amount":2},"text":"所有英雄护甲 +2","rarity":"rare","tags":["护盾"]},
+    {"id":"hold_line","name":"坚守","icon":"🛡️","cost":1,"target":"none","effect":{"type":"armorAllCommander","amount":2,"commanderAmount":3},"text":"所有英雄护甲 +2（统帅 +3）","rarity":"rare","tags":["护盾"]},
     {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":3},"text":"本回合所有英雄攻击 +3","rarity":"legendary","tags":["强化"]},
     {"id":"flame_orb","name":"烈焰弹","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","turns":2},"text":"灼烧 2 回合，每回合 -8% 最大生命，期间无法回血","rarity":"rare","tags":["灼烧"]},
     {"id":"ice_shard","name":"冰锥","icon":"❄️","cost":1,"target":"enemy","effect":{"type":"weak","turns":1},"text":"目标虚弱 1 回合，攻击降低 25%","rarity":"rare","tags":["虚弱"]},
-    {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healAll","amount":2},"text":"所有英雄恢复 2 生命","rarity":"rare","tags":["治疗"]},
+    {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healAllCommander","amount":2,"commanderAmount":3},"text":"所有英雄恢复 2 生命（统帅恢复 3 生命）","rarity":"rare","tags":["治疗"]},
     {"id":"bulwark","name":"壁垒","icon":"🧿","cost":2,"target":"hero","effect":{"type":"armor","amount":10},"text":"一个英雄护甲 +10","rarity":"legendary","tags":["护盾"]},
     {"id":"double_strike","name":"二连击","icon":"⚔️","cost":2,"target":"none","effect":{"type":"damageMulti","amount":5,"count":2},"text":"对 2 个怪物各造成 5 伤害","rarity":"legendary","tags":["攻击"]}
 ];
@@ -18238,6 +18238,7 @@ function ensureExpeditionStyle() {
         @keyframes exp-damage-pop { 0% { opacity: 1; transform: translateY(0) scale(.8); } 100% { opacity: 0; transform: translateY(-26px) scale(1.15); } }
         .exp-monster-card.exp-boss { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,.25), 0 0 22px rgba(245,158,11,.12); }
         .exp-boss-tag { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; }
+        .exp-commander-tag { display: inline-block; background: #164e63; color: #cffafe; border: 1px solid #22d3ee; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; }
         .exp-hero-card.attacker { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,.25); }
         .exp-monsters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
         .exp-monster-card { min-height: 8rem; }
@@ -18944,6 +18945,26 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         drawExpeditionCards(e.amount);
     } else if (e.type === 'damageAll') {
         b.monsters.forEach((m, i) => { if (m.alive) expeditionDamageMonster(i, e.amount); });
+    } else if (e.type === 'damageAllBoss') {
+        b.monsters.forEach((m, i) => { if (m.alive) expeditionDamageMonster(i, i === 1 ? (e.bossAmount || e.amount) : e.amount); });
+    } else if (e.type === 'teamHeal') {
+        let remaining = e.amount || 0;
+        while (remaining > 0) {
+            const candidates = b.heroes.filter(h => h.alive && h.hp < h.maxHp);
+            if (!candidates.length) break;
+            const h = candidates[Math.floor(Math.random() * candidates.length)];
+            h.hp++;
+            remaining--;
+        }
+    } else if (e.type === 'armorRegen') {
+        const h = b.heroes[targetIndex];
+        if (h && h.alive) { h.armorRegenTurns = e.turns; h.armorRegenAmount = e.amount; }
+    } else if (e.type === 'healAllCommander') {
+        b.heroes.forEach((h, i) => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + (i === 1 ? (e.commanderAmount || e.amount) : e.amount)); });
+    } else if (e.type === 'armorAllCommander') {
+        b.heroes.forEach((h, i) => { if (h.alive) h.armor += (i === 1 ? (e.commanderAmount || e.amount) : e.amount); });
+    } else if (e.type === 'atkAllCommander') {
+        b.heroes.forEach((h, i) => { if (h.alive) { const add = i === 1 ? (e.commanderAmount || e.amount) : e.amount; h.atk += add; h.tempAtk = (h.tempAtk || 0) + add; } });
     } else if (e.type === 'healAll') {
         b.heroes.forEach(h => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + e.amount); });
     } else if (e.type === 'pierceNext') {
@@ -19025,6 +19046,7 @@ function endExpeditionTurn() {
             h.regenTurns--;
         }
     });
+    b.heroes.forEach(h => { if (h.alive && h.armorRegenTurns > 0) { h.armor += h.armorRegenAmount || 0; h.armorRegenTurns--; } });
     b.heroes.forEach(h => { if (h.tempAtk) { h.atk = Math.max(0, h.atk - h.tempAtk); h.tempAtk = 0; } });
     b.monsters.forEach(m => { if (m.tempAtkDown) { m.atk += m.tempAtkDown; m.tempAtkDown = 0; } });
     b.heroes.forEach(h => { h.attacked = false; });
@@ -19102,7 +19124,7 @@ function renderExpeditionHeroSlot(index) {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${h.name}</div>
+                <div class="exp-unit-name">${index === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
             </div>
         </div>
@@ -19327,7 +19349,7 @@ function renderExpeditionBattle() {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${h.name}</div>
+                <div class="exp-unit-name">${i === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp)}
             </div>
         </div>
