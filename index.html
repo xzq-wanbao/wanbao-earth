@@ -18944,6 +18944,7 @@ function buildExpeditionBattle() {
     const monsterIds = target.encounters.slice(0, 3);
     const heroes = ex.heroSlots.map(createExpeditionHero);
     const monsters = monsterIds.map((id, i) => createExpeditionMonster(id, i === 1, i === 1 ? target.bossPoints : target.monsterPoints, target.atkCap));
+    heroes.forEach((h, i) => { h.isCommander = i === 1; });
     const b = {
         heroes,
         monsters,
@@ -20227,15 +20228,19 @@ function renderExpeditionBattle() {
     }).join('');
     const monsterCards = b.monsters.map((m, i) => {
         if (m.isHero) {
-            return `<div class="exp-card exp-monster-card exp-cross-unit">
+            const crossHit = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.heroes || []).find(x => x.index === i) || null);
+            const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
+            return `<div class="exp-card exp-hero-card ${m.alive ? '' : 'dead'} ${m.attacked ? 'attacked' : ''} ${crossHitClass}">
+                ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(m)}</div>
                     <div class="exp-unit-side">
-                        <div class="exp-unit-name">${m.name}</div>
+                        <div class="exp-unit-name">${m.isCommander ? '<span class="exp-commander-tag">统帅</span>' : ''}${m.name}${expeditionClassTagHtml(m)}</div>
                         ${expeditionStatsHtml(expeditionHeroAtkValue(m), m.armor, m.hp, m.maxHp, m.attackIcon || '⚔️', m.baseAtk)}
                     </div>
                 </div>
-                <div class="exp-info-box"><b>${m.title || '英雄'}</b>：${m.trait}</div>
+                ${expeditionStatusBarHtml(expeditionHeroStatusChips(m))}
+                <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(m)}</div><div><b>${m.title || '英雄'}</b>：${m.trait}</div></div>
             </div>`;
         }
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
@@ -20255,15 +20260,19 @@ function renderExpeditionBattle() {
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
         if (h.isMonster) {
-            return `<div class="exp-card exp-hero-card exp-cross-unit">
+            const crossHit = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.monsters || []).find(x => x.index === i) || null);
+            const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
+            return `<div class="exp-card exp-monster-card ${h.isBoss ? 'exp-boss' : ''} ${h.alive ? '' : 'dead'} ${h.attacked ? 'attacked' : ''} ${crossHitClass}">
+                ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(h)}</div>
                     <div class="exp-unit-side">
-                        <div class="exp-unit-name">${h.name}</div>
+                        <div class="exp-unit-name">${h.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${h.name}${h.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
                         ${expeditionStatsHtml(expeditionMonsterAtkValue(h), h.armor, h.hp, h.maxHp, '⚔️', h.baseAtk)}
                     </div>
                 </div>
-                <div class="exp-info-box"><b>${h.skillName || '技能'}</b>：${h.trait}</div>
+                ${expeditionStatusBarHtml(expeditionMonsterStatusChips(h))}
+                <div class="exp-info-box"><div class="exp-class-desc">${h.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${h.skillName || '技能'}</b>：${h.trait}</div></div>
             </div>`;
         }
         const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
@@ -20273,7 +20282,7 @@ function renderExpeditionBattle() {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${i === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}${expeditionClassTagHtml(h)}</div>
+                <div class="exp-unit-name">${h.isCommander ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}${expeditionClassTagHtml(h)}</div>
                 ${expeditionStatsHtml(expeditionHeroAtkValue(h), h.armor, h.hp, h.maxHp, h.attackIcon || '⚔️', h.baseAtk)}
             </div>
         </div>
