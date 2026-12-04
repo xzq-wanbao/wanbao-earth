@@ -18129,13 +18129,8 @@ function getExpeditionState() {
     if (typeof ex.shopOpen !== 'boolean') ex.shopOpen = true;
     if (!['shop', 'deck'].includes(ex.panel)) ex.panel = 'expedition';
     if (ex.phase === 'battle' && ['shop', 'deck'].includes(ex.panel)) ex.panel = 'expedition';
-    if (!Array.isArray(ex.deckIds)) ex.deckIds = expeditionDefaultDeckIds();
     ex.unlockedCards = ex.unlockedCards.filter(id => EXPEDITION_CARDS.some(c => c.id === id && c.mythic === true));
-    ex.deckIds = ex.deckIds.filter(id => {
-        const card = EXPEDITION_CARDS.find(c => c.id === id);
-        return card && (card.mythic !== true || ex.unlockedCards.includes(id));
-    }).slice(0, EXPEDITION_MAX_DECK);
-    if (!ex.deckIds.length) ex.deckIds = expeditionDefaultDeckIds();
+    ex.deckIds = expeditionDefaultDeckIds();
     if (!ex.deckFilterCostMigrated) {
         if (ex.deckFilterCost === 0) ex.deckFilterCost = -1;
         ex.deckFilterCostMigrated = true;
@@ -18679,7 +18674,7 @@ function ensureExpeditionStyle() {
         .exp-loot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; text-align: left; }
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
         .exp-deck-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
-        .exp-deck-card { cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+        .exp-deck-card { cursor: default; transition: border-color .12s ease; }
         .exp-upgrade-box { border: 1px solid #164e63; background: rgba(8,47,73,.45); border-radius: .35rem; padding: .3rem; margin-top: .3rem; cursor: default; }
         .exp-upgrade-title { font-size: .62rem; font-weight: 800; color: #67e8f9; margin-bottom: .2rem; }
         .exp-upgrade-current { font-size: .58rem; color: #c4b5fd; margin-bottom: .2rem; }
@@ -18690,6 +18685,7 @@ function ensureExpeditionStyle() {
         .exp-upgrade-btn.epic { border-color: #7e22ce; }
         .exp-upgrade-btn.epic b, .exp-upgrade-title.epic { color: #c084fc; }
         .exp-upgrade-btn.legendary { border-color: #d97706; }
+        .exp-upgrade-btn.active { background: #164e63; box-shadow: 0 0 0 2px rgba(34,211,238,.45); border-color: #22d3ee; }
         .exp-upgrade-title.legendary { color: #fbbf24; }
         .exp-upgrade-btn span { color: #cbd5e1; }
         .exp-upgrade-done { font-size: .6rem; color: #86efac; }
@@ -18698,7 +18694,7 @@ function ensureExpeditionStyle() {
         .exp-glossary summary { cursor: pointer; color: #67e8f9; font-size: .68rem; font-weight: 800; }
         .exp-glossary-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .25rem .7rem; margin-top: .3rem; font-size: .6rem; color: #cbd5e1; line-height: 1.35; }
         .exp-glossary-grid b { color: #fde68a; }
-        .exp-deck-card:hover { transform: translateY(-2px); border-color: #67e8f9; }
+        .exp-deck-card:hover { border-color: #67e8f9; }
         .exp-deck-card.selected { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,.25); }
         .exp-deck-card.exp-rarity-rare { border-color: #22d3ee !important; }
         .exp-deck-card.exp-rarity-epic { border-color: #a855f7 !important; box-shadow: 0 0 0 1px rgba(168,85,247,.18); }
@@ -19889,7 +19885,7 @@ function renderExpeditionDeck() {
     const typeFilters = ['all', '灼烧', '流血', '虚弱', '冻结', '护盾', '治疗', '攻击', '强化', '削弱', '抽牌', '嘲讽', '控制'];
     const filterBtn = (kind, value, label, active) => `<button class="exp-filter-btn ${active ? 'active' : ''}" onclick="setExpeditionDeckFilter('${kind}', '${value}')">${label}</button>`;
     const filtered = EXPEDITION_CARDS.filter(base => {
-        if (base.mythic === true && !ex.unlockedCards.includes(base.id)) return false;
+        if (base.mythic === true) return false;
         const effective = expeditionCardById(base.id);
         if (ex.deckFilterCost >= 0 && effective.cost !== ex.deckFilterCost) return false;
         if (ex.deckFilterRarity !== 'all' && effective.rarity !== ex.deckFilterRarity) return false;
@@ -19901,7 +19897,7 @@ function renderExpeditionDeck() {
         const selected = ex.deckIds.includes(card.id);
         const choices = ex.cardUpgrades[base.id] || {};
         const tier = choices[2] ? 2 : (choices[1] ? 1 : 0);
-        const nextTier = tier < 2 ? tier + 1 : 0;
+        const nextTier = tier === 0 ? 1 : 2;
         const routeOptions = nextTier ? expeditionCardUpgradeOptions(base.id, nextTier) : [];
         const routeName = { epic: '进化', power: '强化', secondary: expeditionCardIsOffensive(base) ? '流血' : '守护' };
         const currentRoute = tier === 2
@@ -19914,11 +19910,11 @@ function renderExpeditionDeck() {
                 <div class="exp-upgrade-title ${tierClass}">${upgradeTitle} · <span class="text-emerald-300">免费</span></div>
                 ${currentRoute}
                 <div class="exp-upgrade-options">
-                    ${routeOptions.map(opt => `<button class="exp-upgrade-btn ${tierClass}" onclick="event.stopPropagation(); upgradeExpeditionCard('${base.id}', ${nextTier}, '${opt.key}')">${opt.label ? `<b>${opt.label}</b>` : ''}<span>${opt.desc}</span></button>`).join('')}
+                    ${routeOptions.map(opt => `<button class="exp-upgrade-btn ${tierClass} ${choices[2] === opt.key ? 'active' : ''}" onclick="event.stopPropagation(); upgradeExpeditionCard('${base.id}', ${nextTier}, '${opt.key}')">${opt.label ? `<b>${opt.label}</b>` : `<b>${opt.key === 'power' ? '传说 1' : '传说 2'}</b>`}<span>${opt.desc}</span></button>`).join('')}
                 </div>
             </div>`
             : `<div class="exp-upgrade-box exp-upgrade-top" onclick="event.stopPropagation()">已升至顶级</div>`;
-        return `<div class="exp-card exp-deck-card exp-rarity-${card.rarity} ${selected ? 'selected' : ''}" onclick="toggleExpeditionDeckCard('${card.id}')">
+        return `<div class="exp-card exp-deck-card exp-rarity-${card.rarity} ${selected ? 'selected' : ''}">
             <div class="flex items-center gap-2">
                 <span class="text-2xl">${card.icon}</span>
                 <span class="font-bold">${card.name}</span>
@@ -19928,7 +19924,6 @@ function renderExpeditionDeck() {
             <div class="exp-info-box">${card.text}</div>
             <div class="exp-card-tags">${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
             ${routesHtml}
-            <div class="exp-slot-hint">${selected ? '已加入牌库 · 点击移除' : '点击加入牌库'}</div>
         </div>`;
     }).join('');
     return `<div class="exp-section-title">牌库管理 <span class="text-amber-300">${ex.deckIds.length}/${EXPEDITION_MAX_DECK}</span></div>
@@ -19960,7 +19955,7 @@ function upgradeExpeditionCard(cardId, tier, choice) {
         if (choice !== 'epic' || choices[1]) return;
         choices[1] = 'epic';
     } else {
-        if (!choices[1] || choices[2] || (choice !== 'power' && choice !== 'secondary')) return;
+        if (!choices[1] || (choice !== 'power' && choice !== 'secondary')) return;
         choices[2] = choice;
     }
     ex.cardUpgrades[cardId] = choices;
@@ -20305,6 +20300,8 @@ function renderExpeditionDefeat() {
         </div>
     </div>`;
 }
+
+
 
 
 // ==================== src/23-main.js：启动流程与全局监听 ====================
