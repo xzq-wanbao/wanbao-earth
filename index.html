@@ -2490,17 +2490,17 @@ const EXPEDITION_CARDS = [
 ];
 
 const EXPEDITION_MONSTERS = [
-    {"id":"frost_giant","name":"冰霜巨人","icon":"🧊","image":"assets/expedition/frost_giant.png","rarity":"orange","atk":10,"hp":75,"armor":55,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1"},
-    {"id":"draugr","name":"亡灵战士","icon":"💀","image":"assets/expedition/draugr.png","rarity":"blue","atk":5,"hp":50,"armor":0,"tags":["undead"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"死亡时对正对位英雄造成 5 伤害"},
-    {"id":"sea_serpent","name":"海巨蛇","icon":"🐍","rarity":"purple","atk":18,"hp":75,"armor":39,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束治疗 2 生命"},
-    {"id":"dire_wolf","name":"霜狼","icon":"🐺","rarity":"blue","image":"assets/expedition/frost_wolf.png","atk":10,"hp":70,"armor":30,"tags":["beast"],"traitKey":"enrage","skillName":"狂怒","trait":"生命低于一半时，攻击 +5"},
-    {"id":"stone_troll","name":"石巨魔","icon":"🪨","image":"assets/expedition/stone_troll.png","rarity":"orange","atk":8,"hp":75,"armor":59,"tags":["giant"],"traitKey":"stoneSkin","skillName":"坚硬皮肤","trait":"护甲 3"},
-    {"id":"valkyrie","name":"堕落女武神","icon":"🦅","image":"assets/expedition/fallen_valkyrie.png","rarity":"purple","atk":10,"hp":50,"armor":10,"tags":["undead"],"traitKey":"battleFury","skillName":"恐惧","trait":"每次攻击后攻击力 +1"},
-    {"id":"bog_hydra","name":"沼泽九头蛇","icon":"🐍","rarity":"purple","atk":12,"hp":80,"armor":15,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束治疗 2 生命"},
-    {"id":"gorgon_queen","name":"蛇发女王","icon":"🐍","rarity":"orange","atk":14,"hp":90,"armor":20,"tags":["serpent","undead"],"traitKey":"fear","skillName":"恐惧","trait":"攻击英雄时伤害 +1"},
-    {"id":"drowned_king","name":"沉船鬼王","icon":"👑","rarity":"orange","atk":18,"hp":100,"armor":30,"tags":["undead","giant"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"死亡时对正对位英雄造成 5 伤害"},
-    {"id":"frost_jarl","name":"霜巨人领主","icon":"🧊","rarity":"orange","atk":20,"hp":120,"armor":60,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1"},
-    {"id":"abyss_leviathan","name":"深渊利维坦","icon":"🐋","rarity":"orange","atk":22,"hp":130,"armor":45,"tags":["serpent","dragon"],"traitKey":"enrage","skillName":"深渊狂怒","trait":"生命低于一半时，攻击 +5"}
+    {"id":"frost_giant","name":"冰霜巨人","icon":"🧊","image":"assets/expedition/frost_giant.png","rarity":"orange","atk":10,"hp":75,"armor":55,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1","combatType":"melee"},
+    {"id":"draugr","name":"亡灵战士","icon":"💀","image":"assets/expedition/draugr.png","rarity":"blue","atk":5,"hp":50,"armor":0,"tags":["undead"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"死亡时对正对位英雄造成 5 伤害","combatType":"melee"},
+    {"id":"sea_serpent","name":"海巨蛇","icon":"🐍","rarity":"purple","atk":18,"hp":75,"armor":39,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束治疗 2 生命","combatType":"ranged"},
+    {"id":"dire_wolf","name":"霜狼","icon":"🐺","rarity":"blue","image":"assets/expedition/frost_wolf.png","atk":10,"hp":70,"armor":30,"tags":["beast"],"traitKey":"enrage","skillName":"狂怒","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
+    {"id":"stone_troll","name":"石巨魔","icon":"🪨","image":"assets/expedition/stone_troll.png","rarity":"orange","atk":8,"hp":75,"armor":59,"tags":["giant"],"traitKey":"stoneSkin","skillName":"坚硬皮肤","trait":"护甲 3","combatType":"melee"},
+    {"id":"valkyrie","name":"堕落女武神","icon":"🦅","image":"assets/expedition/fallen_valkyrie.png","rarity":"purple","atk":10,"hp":50,"armor":10,"tags":["undead"],"traitKey":"battleFury","skillName":"恐惧","trait":"每次攻击后攻击力 +1","combatType":"ranged"},
+    {"id":"bog_hydra","name":"沼泽九头蛇","icon":"🐍","rarity":"purple","atk":12,"hp":80,"armor":15,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束治疗 2 生命","combatType":"ranged"},
+    {"id":"gorgon_queen","name":"蛇发女王","icon":"🐍","rarity":"orange","atk":14,"hp":90,"armor":20,"tags":["serpent","undead"],"traitKey":"fear","skillName":"恐惧","trait":"攻击英雄时伤害 +1","combatType":"ranged"},
+    {"id":"drowned_king","name":"沉船鬼王","icon":"👑","rarity":"orange","atk":18,"hp":100,"armor":30,"tags":["undead","giant"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"死亡时对正对位英雄造成 5 伤害","combatType":"melee"},
+    {"id":"frost_jarl","name":"霜巨人领主","icon":"🧊","rarity":"orange","atk":20,"hp":120,"armor":60,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1","combatType":"melee"},
+    {"id":"abyss_leviathan","name":"深渊利维坦","icon":"🐋","rarity":"orange","atk":22,"hp":130,"armor":45,"tags":["serpent","dragon"],"traitKey":"enrage","skillName":"深渊狂怒","trait":"生命低于一半时，攻击 +5","combatType":"ranged"}
 ];
 
 const EXPEDITION_TARGETS = [
@@ -18544,6 +18544,9 @@ function ensureExpeditionStyle() {
         @keyframes exp-damage-pop { 0% { opacity: 1; transform: translateY(0) scale(.8); } 100% { opacity: 0; transform: translateY(-26px) scale(1.15); } }
         .exp-monster-card.exp-boss { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,.25), 0 0 22px rgba(245,158,11,.12); }
         .exp-boss-tag { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; }
+        .exp-combat-tag { display: inline-block; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; border: 1px solid currentColor; }
+        .exp-combat-tag.melee { color: #fca5a5; background: #450a0a; }
+        .exp-combat-tag.ranged { color: #7dd3fc; background: #082f49; }
         .exp-commander-tag { display: inline-block; background: #164e63; color: #cffafe; border: 1px solid #22d3ee; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; }
         .exp-hero-card.attacker { border-color: #f59e0b; box-shadow: 0 0 0 2px rgba(245,158,11,.25); }
         .exp-monsters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
@@ -18869,6 +18872,8 @@ function createExpeditionMonster(monsterId, isBoss = false, points = null, atkCa
         image: base.image || '',
         rarity: isBoss ? 'red' : (base.rarity || 'blue'),
         tags: base.tags || [],
+        combatType: base.combatType || 'melee',
+        ranged: base.combatType === 'ranged',
         traitKey: base.traitKey,
         skillName: base.skillName || '技能',
         trait: base.trait,
@@ -19266,6 +19271,8 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
     if (m.alive) {
         if (h.ranged || (h.classKey === 'runecarver' && h.atk > 0)) {
             expeditionLog(`🏹 ${h.name} 远程攻击，未受反击`);
+        } else if (m.ranged) {
+            expeditionLog(`🏹 ${m.name} 是远程单位，不会反击`);
         } else {
             expeditionDamageHero(heroIndex, expeditionMonsterAtkValue(m));
         }
@@ -19645,7 +19652,7 @@ function endExpeditionTurn() {
             expeditionDamageMonster(i, hero.thornsAmount, { ignoreArmor: true, statusDamage: true });
             expeditionLog(`🧿 ${hero.name} 的荆棘反伤 ${hero.thornsAmount} 点`);
         }
-        if (hero && hero.alive && !hero.ranged && (hero.classKey === 'berserker' || hero.classKey === 'ironshield')) {
+        if (hero && hero.alive && !hero.ranged && !m.ranged && (hero.classKey === 'berserker' || hero.classKey === 'ironshield')) {
             const counter = expeditionHeroAtkValue(hero) + (hero.classKey === 'ironshield' ? 2 : 0);
             expeditionDamageMonster(i, counter);
             expeditionLog(`⚔️ ${hero.name} 反击造成 ${counter} 伤害`);
@@ -19792,7 +19799,7 @@ function renderExpeditionSetup() {
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(m)}</div>
                 <div class="exp-unit-side">
-                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
+                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}${m.name}</div>
                     ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
                 </div>
             </div>
@@ -20105,7 +20112,7 @@ function renderExpeditionBattle() {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
+                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}${m.name}</div>
                 ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
             </div>
         </div>
