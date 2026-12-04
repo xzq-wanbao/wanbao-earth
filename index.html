@@ -19081,6 +19081,14 @@ function expeditionTransferBurnOnDeath(monster, index) {
     monster.burnStacks = [];
 }
 
+function expeditionApplyActiveCardHit(m, options = {}) {
+    const b = getExpeditionState().battle;
+    if (!m || !m.alive || !b || !b.activeCardId || options.statusDamage) return;
+    m.cardDamagedRound = b.round;
+    const bonus = b.cardBurnBonus && b.cardBurnBonus[b.activeCardId];
+    if (bonus) expeditionAddBurnStack(m, bonus.amount, bonus.turns || 2);
+}
+
 function expeditionDamageMonster(index, amount, options = {}) {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -19113,6 +19121,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
             const existing = b.hitFx.monsters.find(x => x.index === index);
             if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
         }
+        expeditionApplyActiveCardHit(m, options);
         return;
     }
     const fx = { index, amount: remaining, armorAbsorbed };
@@ -19134,11 +19143,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
             }
         }
     }
-    if (m.alive && b.activeCardId && !options.statusDamage) {
-        m.cardDamagedRound = b.round;
-        const bonus = b.cardBurnBonus && b.cardBurnBonus[b.activeCardId];
-        if (bonus) expeditionAddBurnStack(m, bonus.amount, bonus.turns || 2);
-    }
+    expeditionApplyActiveCardHit(m, options);
 }
 
 function expeditionDamageHero(index, amount, options = {}) {
