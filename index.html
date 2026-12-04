@@ -2497,7 +2497,8 @@ const EXPEDITION_CARDS = [
     {"id":"valhalla_song","name":"瓦尔哈拉战歌","icon":"📣","cost":1,"target":"none","effect":{"type":"warSong","amount":3},"text":"本回合所有英雄攻击 +3，并无视反击","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化"]},
     {"id":"idun_apple","name":"伊登的永生之果","icon":"🍎","cost":2,"target":"deadHero","effect":{"type":"revive","percent":0.5},"text":"复活一名阵亡英雄，使其恢复 50% 最大生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","复活"]},
     {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":2,"target":"none","effect":{"type":"jormungandr","amount":10,"extra":1},"text":"对所有怪物造成 10 点伤害；若击杀一名怪物，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击"]},
-    {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁目标所有护甲；若目标原本无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]}
+    {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁目标所有护甲；若目标原本无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
+    {"id":"muspelheim_flame","name":"穆斯贝尔之焰","icon":"🔥","cost":2,"target":"none","effect":{"type":"muspelheim","amount":5,"turns":3},"text":"对所有怪物施加灼烧 5（持续 3 回合）；怪物死亡时，将剩余灼烧转移给一名随机怪物","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧"]}
 ];
 
 const EXPEDITION_MONSTERS = [
@@ -19054,6 +19055,23 @@ function expeditionMonsterTargetIndex(heroes, monsterIndex) {
     return expeditionFirstAliveHeroIndex(heroes);
 }
 
+function expeditionTransferBurnOnDeath(monster, index) {
+    if (!monster || !monster.burnTransfer) return;
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    const stacks = (monster.burnStacks || []).filter(stack => stack.turns > 0 && stack.amount > 0);
+    if (!stacks.length) return;
+    const candidates = b.monsters.map((m, i) => ({ m, i })).filter(x => x.i !== index && x.m.alive && !x.m.isHero);
+    if (!candidates.length) return;
+    const target = candidates[Math.floor(Math.random() * candidates.length)].m;
+    const amount = stacks.reduce((sum, stack) => sum + stack.amount, 0);
+    const turns = Math.max(...stacks.map(stack => stack.turns));
+    target.burnTransfer = true;
+    expeditionAddBurnStack(target, amount, turns);
+    expeditionLog(`🔥 ${monster.name} 的剩余灼烧转移给 ${target.name}`);
+    monster.burnStacks = [];
+}
+
 function expeditionDamageMonster(index, amount, options = {}) {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -19097,6 +19115,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
     if (m.hp <= 0) {
         m.hp = 0;
         m.alive = false;
+        expeditionTransferBurnOnDeath(m, index);
         expeditionLog(`☠️ ${m.name} 被击倒`);
         if (m.traitKey === 'deathBurst') {
             const ti = index < b.heroes.length ? index : expeditionFirstAliveHeroIndex(b.heroes);
@@ -19580,6 +19599,13 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                 if (m.alive) expeditionAddBleedStack(m, e.bleedAmount || 5, e.bleedTurns || 3);
             }
         }
+    } else if (e.type === 'muspelheim') {
+        b.monsters.forEach(m => {
+            if (m.alive && !m.isHero) {
+                expeditionAddBurnStack(m, e.amount || 5, e.turns || 3);
+                m.burnTransfer = true;
+            }
+        });
     } else if (e.type === 'fimbulwinter') {
         const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
         const allocation = new Map();
