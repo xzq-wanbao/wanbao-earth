@@ -19835,6 +19835,7 @@ function finishExpeditionTurn(b) {
     b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
+    b.log = [`⚔️ 第 ${b.round} 回合开始`];
     b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') h.armor += 5; });
     b.maxEnergy = EXPEDITION_MAX_ENERGY;
     b.energy = b.maxEnergy;
