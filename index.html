@@ -2487,10 +2487,12 @@ const EXPEDITION_CARDS = [
     {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":3},"text":"本回合所有英雄攻击 +3","rarity":"rare","mythic":true,"tags":["强化"]},
     {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄治疗 8 生命","rarity":"rare","mythic":true,"tags":["治疗"]},
     {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名怪物造成 3 伤害","rarity":"rare","tags":["攻击"]},
-    {"id":"mjolnir","name":"雷神之锤·米约尔尼尔","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"mjolnir","amount":20},"text":"对一名怪物造成 20 伤害；若击杀目标，将此牌移回手牌且本回合能量消耗为 0","rarity":"mythic","mythic":true,"trueMythic":true,"tags":["攻击","神话"],"replaceId":"axe_strike"},
-    {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"使一名英雄与一名怪物交换位置；怪物会互相攻击，友方英雄不会互相攻击；下回合开始时换回","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制","神话"]},
-    {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽 1 回合、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘","神话"]},
-    {"id":"valkyrie_verdict","name":"瓦尔基里的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机怪物造成 8 点伤害，重复 5 次；若击杀目标，额外追加 2 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","神话"]}
+    {"id":"mjolnir","name":"雷神之锤·米约尔尼尔","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"mjolnir","amount":20},"text":"对一名怪物造成 20 伤害；若击杀目标，将此牌移回手牌且本回合能量消耗为 0","rarity":"mythic","mythic":true,"trueMythic":true,"tags":["攻击"],"replaceId":"axe_strike"},
+    {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"使一名英雄与一名怪物交换位置；怪物会互相攻击，友方英雄不会互相攻击；下回合开始时换回","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制"]},
+    {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽 1 回合、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘"]},
+    {"id":"valkyrie_verdict","name":"瓦尔基里的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机怪物造成 8 点伤害，重复 5 次；若击杀目标，额外追加 2 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
+    {"id":"fimbulwinter","name":"芬布尔之冬绝望","icon":"❄️","cost":2,"target":"none","effect":{"type":"fimbulwinter","amount":20,"fearTurns":2},"text":"对所有怪物随机分配 20 点伤害，并施加恐惧（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","冻结"]},
+    {"id":"odin_ravens","name":"奥丁的双鸦之眼","icon":"🐦‍⬛","cost":0,"target":"none","effect":{"type":"drawMythicPriority","amount":2,"discount":1},"text":"抽 2 张牌（神话牌优先），抽到的牌能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]}
 ];
 
 const EXPEDITION_MONSTERS = [
@@ -18199,7 +18201,7 @@ function expeditionCardUpgradeOverride(cardId, tier, choice) {
             1: { epic: { effect: { type: 'atkDown', amount: 3 }, text: '本回合一名怪物攻击 -3' } },
             2: {
                 power: { effect: { type: 'atkDown', amount: 3 }, cost: 0, optionText: '此牌能量降为 0；本回合一名怪物攻击 -3', text: '本回合一名怪物攻击 -3', clearExtras: true },
-                secondary: { effect: { type: 'atkDown', amount: 3, fearTurns: 1 }, text: '本回合一名怪物攻击 -3，施加恐惧 1', clearExtras: true }
+                secondary: { effect: { type: 'atkDown', amount: 3, fearTurns: 1 }, text: '本回合一名怪物攻击 -3，并施加恐惧（1 回合）', clearExtras: true }
             }
         },
         draw: {
@@ -19491,7 +19493,32 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const b = getExpeditionState().battle;
     if (!b) return;
     const e = card.effect || {};
-    if (e.type === 'tyrOath') {
+    if (e.type === 'fimbulwinter') {
+        let remaining = e.amount || 20;
+        let guard = 0;
+        while (remaining > 0 && guard < 40) {
+            const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
+            if (!alive.length) break;
+            const pick = alive[Math.floor(Math.random() * alive.length)];
+            expeditionDamageMonster(pick.i, 1);
+            remaining--;
+            guard++;
+        }
+        b.monsters.forEach(m => { if (m.alive && !m.isHero) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns || 2); });
+    } else if (e.type === 'drawMythicPriority') {
+        let drawn = 0;
+        while (drawn < (e.amount || 2)) {
+            if (!b.deck.length) b.deck = shuffleExpedition(b.discard.splice(0));
+            if (!b.deck.length) break;
+            let idx = b.deck.findIndex(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; });
+            if (idx < 0) idx = b.deck.length - 1;
+            const id = b.deck.splice(idx, 1)[0];
+            if (b.hand.length >= EXPEDITION_MAX_HAND) break;
+            b.hand.push(id);
+            b.handDiscounts.push(e.discount || 0);
+            drawn++;
+        }
+    } else if (e.type === 'tyrOath') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) {
             h.tauntTurns = Math.max(h.tauntTurns || 0, e.turns || 1);
@@ -20080,6 +20107,7 @@ function renderExpeditionShop() {
         </div>
         <div class="exp-card-tags"><span class="exp-rarity-badge mythic">神话</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
         <div class="exp-info-box">${card.text}</div>
+        <div class="exp-meta">替换：${(expeditionBaseCardById(card.replaceId) || {}).name || '牌库卡牌'}</div>
         <button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${(state.resources.gold || 0) < price ? 'disabled' : ''}>购买 · ${price}💰</button>
     </div>`).join('') : '<div class="exp-meta">所有真正的神话卡都已购买。</div>';
     return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${state.resources.gold || 0}</span></div>
