@@ -18633,7 +18633,9 @@ function ensureExpeditionStyle() {
         .exp-upgrade-btn.epic { border-color: #7e22ce; }
         .exp-upgrade-btn.epic b, .exp-upgrade-title.epic { color: #c084fc; }
         .exp-upgrade-btn.legendary { border-color: #d97706; }
-        .exp-upgrade-btn.active { background: rgba(15,23,42,.9); box-shadow: 0 0 10px rgba(34,211,238,.18); border-color: rgba(34,211,238,.5); }
+        .exp-upgrade-btn.active { background: rgba(15,23,42,.9); box-shadow: 0 0 10px rgba(245,158,11,.18); border-color: #f59e0b; }
+        .exp-upgrade-options.has-selection .exp-upgrade-btn:not(.active) { border-color: #475569; opacity: .65; }
+        .exp-upgrade-options.has-selection .exp-upgrade-btn:not(.active) span { color: #94a3b8; }
         .exp-upgrade-title.legendary { color: #fbbf24; }
         .exp-upgrade-btn span { color: #cbd5e1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.2; min-height: 2.4em; }
         .exp-upgrade-done { font-size: .6rem; color: #86efac; }
@@ -19894,7 +19896,7 @@ function renderExpeditionDeck() {
         const tierClass = nextTier === 1 ? 'epic' : 'legendary';
         const routesHtml = routeOptions.length
             ? `<div class="exp-upgrade-box" onclick="event.stopPropagation()">
-                <div class="exp-upgrade-options">
+                <div class="exp-upgrade-options ${tier === 2 && choices[2] ? 'has-selection' : ''}">
                     ${routeOptions.map(opt => `<button class="exp-upgrade-btn ${tierClass} ${choices[2] === opt.key ? 'active' : ''}" onclick="event.stopPropagation(); upgradeExpeditionCard('${base.id}', ${nextTier}, '${opt.key}')"><span>${opt.desc}</span></button>`).join('')}
                 </div>
             </div>`
