@@ -19796,9 +19796,16 @@ function endExpeditionTurn() {
     });
     b.heroes.forEach(h => { h.attacked = false; });
     if (b.lokiSwap) {
-        b.heroes[b.lokiSwap.heroIndex] = b.lokiSwap.hero;
-        b.monsters[b.lokiSwap.monsterIndex] = b.lokiSwap.monster;
-        b.lokiSwap.monster.tauntTurns = 0;
+        const swap = b.lokiSwap;
+        b.heroes[swap.heroIndex] = swap.hero;
+        b.monsters[swap.monsterIndex] = swap.monster;
+        swap.monster.tauntTurns = 0;
+        if (b.hitFx) {
+            b.hitFx.hero = null;
+            b.hitFx.heroes = (b.hitFx.heroes || []).filter(x => x.index !== swap.heroIndex);
+            b.hitFx.monster = null;
+            b.hitFx.monsters = (b.hitFx.monsters || []).filter(x => x.index !== swap.monsterIndex);
+        }
         expeditionLog('🎭 洛基的命运戏法结束，双方换回原位');
         b.lokiSwap = null;
     }
