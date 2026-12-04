@@ -19561,9 +19561,18 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'gungnir') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
-            const hadArmor = (m.armor || 0) > 0;
+            const armorBefore = m.armor || 0;
+            const hadArmor = armorBefore > 0;
             m.armor = 0;
-            if (!hadArmor) {
+            if (hadArmor) {
+                expeditionLog(`🛡️ ${m.name} 护甲 -${armorBefore}（剩余 0）`);
+                b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
+                const fx = { index: targetIndex, amount: 0, armorAbsorbed: armorBefore };
+                b.hitFx.monster = fx;
+                if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
+                const existing = b.hitFx.monsters.find(x => x.index === targetIndex);
+                if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
+            } else {
                 expeditionDamageMonster(targetIndex, e.amount || 20);
                 if (m.alive) expeditionAddBleedStack(m, e.bleedAmount || 5, e.bleedTurns || 3);
             }
