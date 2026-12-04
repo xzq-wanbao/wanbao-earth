@@ -2488,7 +2488,7 @@ const EXPEDITION_CARDS = [
     {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄治疗 8 生命","rarity":"rare","mythic":true,"tags":["治疗"]},
     {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名怪物造成 3 伤害","rarity":"rare","tags":["攻击"]},
     {"id":"mjolnir","name":"雷神之锤·米约尔尼尔","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"mjolnir","amount":20},"text":"对一名怪物造成 20 伤害；若击杀目标，将此牌移回手牌且本回合能量消耗为 0","rarity":"mythic","mythic":true,"trueMythic":true,"tags":["攻击","神话"],"replaceId":"axe_strike"},
-    {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":3,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"使一名英雄与一名怪物交换位置；怪物会互相攻击，友方英雄不会互相攻击；下回合开始时换回","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制","神话"]},
+    {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"使一名英雄与一名怪物交换位置；怪物会互相攻击，友方英雄不会互相攻击；下回合开始时换回","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制","神话"]},
     {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽 1 回合、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘","神话"]},
     {"id":"valkyrie_verdict","name":"瓦尔基里的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机怪物造成 8 点伤害，重复 5 次；若击杀目标，额外追加 2 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","神话"]}
 ];
@@ -18968,6 +18968,7 @@ function buildExpeditionBattle() {
         pierceNext: false,
         firstHitMonsters: {},
         hitFx: { hero: null, monster: null, heroes: [], monsters: [], attackers: [] },
+        prevRoundLog: [],
         log: [`⚔️ 单场遭遇：${target.name}`]
     };
     ex.battle = b;
@@ -19835,6 +19836,7 @@ function finishExpeditionTurn(b) {
     b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
+    b.prevRoundLog = b.log.slice();
     b.log = [`⚔️ 第 ${b.round} 回合开始`];
     b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') h.armor += 5; });
     b.maxEnergy = EXPEDITION_MAX_ENERGY;
@@ -20344,7 +20346,7 @@ function renderExpeditionBattle() {
                 <span class="exp-stat-box">能量 ${b.energy}/${b.maxEnergy}</span>
             </div>
             <div class="exp-prompt">${prompt}</div>
-            <div class="exp-log">${b.log.slice(-6).join('<br>')}</div>
+            <div class="exp-log">${[...(b.prevRoundLog || []), ...(b.log || [])].join('<br>')}</div>
             <div class="exp-actions exp-battle-actions">
                 <button class="exp-btn primary" onclick="endExpeditionTurn()">结束回合</button>
             </div>
