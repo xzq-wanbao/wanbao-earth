@@ -2486,7 +2486,8 @@ const EXPEDITION_CARDS = [
     {"id":"meteor","name":"陨石","icon":"🌋","cost":3,"target":"none","effect":{"type":"damageAll","amount":5},"text":"对所有怪物造成 5 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
     {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":3},"text":"本回合所有英雄攻击 +3","rarity":"rare","mythic":true,"tags":["强化"]},
     {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄治疗 8 生命","rarity":"rare","mythic":true,"tags":["治疗"]},
-    {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名怪物造成 3 伤害","rarity":"rare","tags":["攻击"]}
+    {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名怪物造成 3 伤害","rarity":"rare","tags":["攻击"]},
+    {"id":"mjolnir","name":"雷神之锤·米约尔尼尔","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"mjolnir","amount":20},"text":"对一名怪物造成 20 伤害；若击杀目标，将此牌移回手牌且本回合能量消耗为 0","rarity":"mythic","mythic":true,"trueMythic":true,"tags":["攻击","神话"]}
 ];
 
 const EXPEDITION_MONSTERS = [
@@ -18031,6 +18032,7 @@ function getExpeditionState() {
             deckSizeMigrated: true,
             cardUpgrades: {},
             unlockedCards: [],
+            mjolnirOwned: false,
             deckFilterCost: -1,
             deckFilterCostMigrated: true,
             deckFilterRarity: 'all',
@@ -18052,6 +18054,7 @@ function getExpeditionState() {
     if (!ex.equipment || typeof ex.equipment !== 'object') ex.equipment = {};
     if (!ex.cardUpgrades || typeof ex.cardUpgrades !== 'object') ex.cardUpgrades = {};
     if (!Array.isArray(ex.unlockedCards)) ex.unlockedCards = [];
+    if (typeof ex.mjolnirOwned !== 'boolean') ex.mjolnirOwned = false;
     if (!Array.isArray(ex.armory)) ex.armory = [];
     if (!ex.phase) ex.phase = 'setup';
     if (!Array.isArray(ex.selectedHeroIds)) ex.selectedHeroIds = [];
@@ -18064,6 +18067,7 @@ function getExpeditionState() {
     if (ex.phase === 'battle' && ['shop', 'deck'].includes(ex.panel)) ex.panel = 'expedition';
     ex.unlockedCards = ex.unlockedCards.filter(id => EXPEDITION_CARDS.some(c => c.id === id && c.mythic === true));
     ex.deckIds = expeditionDefaultDeckIds();
+    if (ex.mjolnirOwned) ex.deckIds = ex.deckIds.map(id => id === 'axe_strike' ? 'mjolnir' : id);
     if (!ex.deckFilterCostMigrated) {
         if (ex.deckFilterCost === 0) ex.deckFilterCost = -1;
         ex.deckFilterCostMigrated = true;
@@ -18420,6 +18424,7 @@ function ensureExpeditionStyle() {
         .exp-art.exp-rarity-purple { border-color: #a855f7; box-shadow: 0 0 10px rgba(168,85,247,.28); }
         .exp-art.exp-rarity-orange { border-color: #f97316; box-shadow: 0 0 10px rgba(249,115,22,.3); }
         .exp-art.exp-rarity-red { border-color: #ef4444; box-shadow: 0 0 12px rgba(239,68,68,.38); }
+        .exp-art.exp-rarity-mythic { border-color: #ef4444; box-shadow: 0 0 14px rgba(239,68,68,.45); }
         .exp-emoji { font-size: 2.25rem; line-height: 1; }
         .exp-name { font-size: .82rem; font-weight: 800; color: #f1f5f9; }
         .exp-meta { font-size: .66rem; color: #94a3b8; }
@@ -18638,6 +18643,7 @@ function ensureExpeditionStyle() {
         .exp-deck-card.exp-rarity-rare { border-color: #22d3ee !important; }
         .exp-deck-card.exp-rarity-epic { border-color: #a855f7 !important; box-shadow: 0 0 0 1px rgba(168,85,247,.18); }
         .exp-deck-card.exp-rarity-legendary { border-color: #f59e0b !important; box-shadow: 0 0 0 1px rgba(245,158,11,.25); }
+        .exp-deck-card.exp-rarity-mythic, .exp-hand-card.mythic, .exp-mythic-shop-card { border-color: #ef4444 !important; box-shadow: 0 0 0 2px rgba(239,68,68,.35), 0 0 18px rgba(239,68,68,.22) !important; }
         .exp-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: .25rem 0; }
         .exp-filter-label { width: 3.2rem; flex: 0 0 3.2rem; font-size: .68rem; font-weight: 800; color: #67e8f9; }
         .exp-filter-btn { border: 1px solid #334155; background: #0f172a; color: #cbd5e1; border-radius: 999px; padding: .2rem .5rem; font-size: .64rem; font-weight: 700; }
@@ -19285,6 +19291,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
 }
 
 function expeditionHandCardCost(b, handIndex, card) {
+    if (card.id === 'mjolnir' && b.mjolnirFreeRound === b.round) return 0;
     const discount = ((b.handDiscounts && b.handDiscounts[handIndex]) || 0) + (b.tempHandDiscount || 0);
     return Math.max(0, (card.cost || 0) - discount);
 }
@@ -19421,7 +19428,20 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const b = getExpeditionState().battle;
     if (!b) return;
     const e = card.effect || {};
-    if (e.type === 'damage') {
+    if (e.type === 'mjolnir') {
+        const target = b.monsters[targetIndex];
+        if (target && target.alive) {
+            expeditionDamageMonster(targetIndex, e.amount);
+            if (!target.alive) {
+                const di = b.discard.lastIndexOf(card.id);
+                if (di >= 0) b.discard.splice(di, 1);
+                b.hand.push(card.id);
+                b.handDiscounts.push(0);
+                b.mjolnirFreeRound = b.round;
+                expeditionLog(`🔨 米约尔尼尔击杀目标，返回手牌；本回合能量消耗为 0`);
+            }
+        }
+    } else if (e.type === 'damage') {
         const target = b.monsters[targetIndex];
         const damage = (e.lowHpAmount && target && target.hp <= target.maxHp / 2) ? e.lowHpAmount : e.amount;
         expeditionDamageMonster(targetIndex, damage, { ignoreArmor: !!e.ignoreArmor });
@@ -19842,7 +19862,7 @@ function renderExpeditionDeck() {
     const typeFilters = ['all', '灼烧', '流血', '虚弱', '冻结', '护盾', '治疗', '攻击', '强化', '削弱', '抽牌', '嘲讽', '控制'];
     const filterBtn = (kind, value, label, active) => `<button class="exp-filter-btn ${active ? 'active' : ''}" onclick="setExpeditionDeckFilter('${kind}', '${value}')">${label}</button>`;
     const filtered = EXPEDITION_CARDS.filter(base => {
-        if (base.mythic === true) return false;
+        if (base.mythic === true && !(base.id === 'mjolnir' && ex.mjolnirOwned)) return false;
         const effective = expeditionCardById(base.id);
         if (ex.deckFilterCost >= 0 && effective.cost !== ex.deckFilterCost) return false;
         if (ex.deckFilterRarity !== 'all' && effective.rarity !== ex.deckFilterRarity) return false;
@@ -19854,7 +19874,7 @@ function renderExpeditionDeck() {
         const selected = ex.deckIds.includes(card.id);
         const choices = ex.cardUpgrades[base.id] || {};
         const tier = choices[2] ? 2 : (choices[1] ? 1 : 0);
-        const nextTier = tier === 0 ? 1 : 2;
+        const nextTier = base.id === 'mjolnir' ? 0 : (tier === 0 ? 1 : 2);
         const routeOptions = nextTier ? expeditionCardUpgradeOptions(base.id, nextTier) : [];
         const tierClass = nextTier === 1 ? 'epic' : 'legendary';
         const routesHtml = routeOptions.length
@@ -19921,37 +19941,41 @@ function expeditionMythicCardPrice(card) {
 
 function renderExpeditionShop() {
     const ex = getExpeditionState();
-    const mythicCards = EXPEDITION_CARDS.filter(card => card.mythic === true && !ex.unlockedCards.includes(card.id));
-    const mythicHtml = mythicCards.length ? mythicCards.map(card => {
-        const price = expeditionMythicCardPrice(card);
-        return `<div class="exp-card exp-shop-card exp-mythic-shop-card">
+    const card = expeditionBaseCardById('mjolnir');
+    const price = 1000;
+    const owned = !!ex.mjolnirOwned;
+    const mythicHtml = owned
+        ? '<div class="exp-meta">已获得「雷神之锤·米约尔尼尔」；飞斧掷击已从牌库替换。</div>'
+        : `<div class="exp-card exp-shop-card exp-mythic-shop-card exp-true-mythic">
             <div class="flex items-center gap-2">
                 <span class="text-3xl">${card.icon}</span>
-                <div><div class="font-bold">${card.name}</div><div class="exp-meta">神话卡牌 · ${card.cost} 能量</div></div>
+                <div><div class="font-bold">${card.name}</div><div class="exp-meta">真正的神话 · ${card.cost} 能量</div></div>
             </div>
             <div class="exp-info-box">${card.text}</div>
             <div class="exp-card-tags">${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
-            <button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${ex.plunder < price ? 'disabled' : ''}>购买 · ${price}🪙</button>
+            <button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('mjolnir')" ${(state.resources.gold || 0) < price ? 'disabled' : ''}>购买 · ${price}💰</button>
         </div>`;
-    }).join('') : '<div class="exp-meta">所有神话卡牌都已解锁</div>';
-    return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">🪙 ${ex.plunder}</span></div>
-        <div class="exp-prompt mb-2">这里只出售神话卡牌。</div>
+    return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${state.resources.gold || 0}</span></div>
+        <div class="exp-prompt mb-2">这里只出售第一张真正的神话卡。</div>
         <div class="exp-shop-grid">${mythicHtml}</div>
-        <div class="exp-prompt mt-2">远征胜利获得远征币，可在这里购买神话卡牌。</div>`;
+        <div class="exp-prompt mt-2">购买需要 1000 主游戏金币；购买后会替换牌库中的「飞斧掷击」。</div>`;
 }
 
 function purchaseExpeditionMythicCard(cardId) {
     const ex = getExpeditionState();
-    const card = expeditionBaseCardById(cardId);
-    if (!card || card.mythic !== true || ex.unlockedCards.includes(cardId)) return;
-    const price = expeditionMythicCardPrice(card);
-    if (ex.plunder < price) {
-        showMsg('远征币不足。', 'warning');
+    if (cardId !== 'mjolnir' || ex.mjolnirOwned) return;
+    const card = expeditionBaseCardById('mjolnir');
+    const price = 1000;
+    if ((state.resources.gold || 0) < price) {
+        showMsg('金币不足，需要 1000💰。', 'warning');
         return;
     }
-    ex.plunder -= price;
-    ex.unlockedCards.push(cardId);
-    showMsg('已解锁神话卡牌：' + card.name, 'success');
+    state.resources.gold -= price;
+    ex.mjolnirOwned = true;
+    ex.deckIds = expeditionDefaultDeckIds().map(id => id === 'axe_strike' ? 'mjolnir' : id);
+    if (typeof updateUI === 'function') updateUI();
+    if (typeof autoSave === 'function') autoSave();
+    showMsg('获得真正的神话卡：' + card.name + '；牌库中的飞斧掷击已被替换。', 'success');
     renderExpedition();
 }
 function recruitExpeditionHero(id, cost) {
@@ -20098,7 +20122,7 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const disabled = !freePending && b.energy < handCost ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
-        return `<div class="exp-card exp-hand-card ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
+        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
