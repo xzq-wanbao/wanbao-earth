@@ -19926,7 +19926,7 @@ function renderExpeditionDeck() {
             ${routesHtml}
         </div>`;
     }).join('');
-    return `<div class="exp-section-title">牌库管理 <span class="text-amber-300">${ex.deckIds.length}/${EXPEDITION_MAX_DECK}</span></div>
+    return `<div class="exp-section-title">牌库管理</div>
         <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张。升级暂时免费。</div>
         <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
             <div><b>灼烧</b>：每回合损失等同灼烧层数的生命，受护甲减免，期间无法治疗。</div>
@@ -19943,7 +19943,7 @@ function renderExpeditionDeck() {
         <div class="exp-filter-row"><span class="exp-filter-label">费用</span>${costFilters.map(([label, value]) => filterBtn('cost', value, label, ex.deckFilterCost === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">类型</span>${typeFilters.map(value => filterBtn('type', value, value === 'all' ? '全部' : value, ex.deckFilterType === value)).join('')}</div>
         <div class="exp-deck-grid">${cards || '<div class="exp-meta">没有符合筛选条件的卡牌</div>'}</div>
-        <div class="exp-actions mt-3"><button class="exp-btn primary" onclick="setExpeditionPanel('expedition')">返回远征</button></div>`;
+`;
 }
 
 function upgradeExpeditionCard(cardId, tier, choice) {
@@ -20004,9 +20004,6 @@ function renderExpeditionShop() {
         <div class="exp-section-title mt-3">神话卡牌 <span class="text-fuchsia-300">仅商店购买</span></div>
         <div class="exp-prompt mb-2">神话卡牌不会出现在牌库管理中，购买后才会解锁。升级暂时免费。</div>
         <div class="exp-shop-grid">${mythicHtml}</div>
-        <div class="exp-actions mt-3">
-            <button class="exp-btn primary" onclick="setExpeditionPanel('expedition')">返回远征</button>
-        </div>
         <div class="exp-prompt mt-2">远征胜利获得远征币，可在这里招募英雄和购买神话卡牌。</div>`;
 }
 
