@@ -2533,11 +2533,11 @@ const EXPEDITION_MONSTERS = [
     {"id":"fire_giant","name":"穆斯贝尔炎魔","icon":"🌋","image":"","rarity":"orange","atk":18,"hp":115,"armor":30,"tags":["giant","fire"],"traitKey":"battleFury","skillName":"烈焰重击","trait":"每次攻击后攻击力 +1","combatType":"melee"},
     {"id":"surtr","name":"火焰巨人·苏尔特尔","icon":"🔥","image":"","rarity":"red","atk":27,"hp":170,"armor":55,"tags":["giant","fire","boss"],"traitKey":"flameFury","skillName":"炎魔之剑","trait":"每次攻击后攻击力 +2","combatType":"melee"},
     {"id":"muspel_hound","name":"熔岩猎犬","icon":"🐺","image":"","rarity":"purple","atk":14,"hp":85,"armor":15,"tags":["beast","fire"],"traitKey":"enrage","skillName":"熔火撕咬","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
-    {"id":"gleipnir_wraith","name":"锁链怨灵","icon":"⛓️","image":"","rarity":"orange","atk":18,"hp":100,"armor":25,"tags":["undead"],"traitKey":"fear","skillName":"断链哀鸣","trait":"哀鸣：攻击力 +1","combatType":"ranged"},
-    {"id":"hel_wolf","name":"冥界魔狼","icon":"🐺","image":"","rarity":"orange","atk":16,"hp":95,"armor":20,"tags":["wolf","undead"],"traitKey":"enrage","skillName":"冥界追猎","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
-    {"id":"fenrir","name":"噬神巨狼·芬里尔","icon":"🐺","image":"","rarity":"red","atk":32,"hp":220,"armor":40,"tags":["wolf","boss"],"traitKey":"devour","skillName":"格莱普尼尔之颚","trait":"每回合吞噬 1 张手牌、啃咬 10 护甲，并越来越狂暴","combatType":"melee"}
-]
-
+    {"id":"gleipnir_wraith","name":"锁链怨灵","icon":"⛓️","image":"","rarity":"orange","atk":18,"hp":150,"armor":25,"tags":["undead"],"traitKey":"wail","skillName":"断链哀鸣","trait":"哀鸣：所有英雄攻击力 -3","combatType":"ranged"},
+    {"id":"hel_wolf","name":"冥界魔狼","icon":"🐺","image":"","rarity":"orange","atk":16,"hp":180,"armor":20,"tags":["wolf","undead"],"traitKey":"enrage","skillName":"冥界追猎","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
+    {"id":"fenrir","name":"噬神巨狼·芬里尔","icon":"🐺","image":"","rarity":"red","atk":32,"hp":300,"armor":40,"tags":["wolf","boss"],"traitKey":"devour","skillName":"格莱普尼尔之颚","trait":"生命低于 25% 时，吞噬一名相邻怪物并回满生命","combatType":"melee"}
+];
+ 
 const EXPEDITION_TARGETS = [
     {"id":"monastery","stage":1,"name":"海岸修道院","icon":"⛪","risk":"极低","reward":"金币、文化","desc":"长船靠岸的第一站，劫掠沿海修士与民兵。","monsterPoints":50,"bossPoints":100,"atkCap":10,"encounters":["coastal_guard","draugr","dire_wolf"]},
     {"id":"drowned_catacomb","stage":2,"name":"沉船墓穴","icon":"⚓","risk":"低","reward":"远古遗物、幽灵船残骸","desc":"迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡。","monsterPoints":70,"bossPoints":140,"atkCap":12,"encounters":["drowned_ghost","drowned_king","valkyrie"]},
@@ -2548,11 +2548,9 @@ const EXPEDITION_TARGETS = [
     {"id":"abyss_temple","stage":7,"name":"深渊神殿","icon":"🌊","risk":"极高","reward":"深海秘藏、巨蟒之鳞","desc":"世界尽头海底的远古祭坛，尘世巨蟒耶梦加得盘绕中庭。","monsterPoints":220,"bossPoints":440,"atkCap":24,"encounters":["sea_serpent","jormungandr","abyss_leviathan"]},
     {"id":"muspelheim_forge","stage":8,"name":"穆斯贝尔海姆熔炉","icon":"🔥","risk":"极高","reward":"炎魔余烬、黑曜神铁","desc":"南方烈焰国度，火焰巨人苏尔特尔手持炎魔之剑镇守熔炉。","monsterPoints":260,"bossPoints":520,"atkCap":26,"encounters":["fire_giant","surtr","muspel_hound"]},
     {"id":"gleipnir_abyss","stage":9,"name":"格莱普尼尔之渊","icon":"🐺","risk":"绝境","reward":"诸神黄昏秘宝、断链之证","desc":"诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。","monsterPoints":320,"bossPoints":640,"atkCap":30,"encounters":["gleipnir_wraith","fenrir","hel_wolf"]}
-]
-
+];
+ 
 // 卡画预留字段：后续给卡牌/装备/怪物补 image 路径即可，不需要改 UI。
-// 例：{ ..., image: 'assets/expedition/fireball.png' }
-
 
 // ==================== src/03b-validate.js：启动数据自检 ====================
 // ==================== 启动数据自检：把配置错误尽早暴露在控制台 ====================
@@ -19068,7 +19066,8 @@ function expeditionHeroAtkValue(h) {
     if (h.traitKey === 'berserk' && h.hp < h.maxHp / 2) atk += 3;
     if (h.traitKey === 'veteran' && !h.veteranUsed) atk += 2;
     if (expeditionIsWeak(h) && h.classKey !== 'berserker') atk = Math.floor(atk * 0.75);
-    return atk;
+    if (b && b.monsters.some(m => m.alive && m.traitKey === 'wail')) atk -= 3;
+    return Math.max(0, atk);
 }
 
 function expeditionMonsterTargetIndex(heroes, monsterIndex) {
@@ -19104,6 +19103,22 @@ function expeditionApplyActiveCardHit(m, options = {}) {
     m.cardDamagedRound = b.round;
     const bonus = b.cardBurnBonus && b.cardBurnBonus[b.activeCardId];
     if (bonus) expeditionAddBurnStack(m, bonus.amount, bonus.turns || 2);
+}
+
+function expeditionFenrirDevour(fenrir, index) {
+    if (!fenrir || !fenrir.alive || fenrir.traitKey !== 'devour' || fenrir.hp >= fenrir.maxHp * 0.25) return;
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    const adjacent = [index - 1, index + 1]
+        .filter(i => i >= 0 && i < b.monsters.length)
+        .map(i => b.monsters[i])
+        .filter(m => m && m !== fenrir && m.alive && !m.isHero);
+    if (!adjacent.length) return;
+    const victim = adjacent[Math.floor(Math.random() * adjacent.length)];
+    victim.hp = 0;
+    victim.alive = false;
+    fenrir.hp = fenrir.maxHp;
+    expeditionLog('🐺 ' + fenrir.name + ' 吞噬了相邻的 ' + victim.name + '，生命回满');
 }
 
 function expeditionDamageMonster(index, amount, options = {}) {
@@ -19160,6 +19175,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
             }
         }
     }
+    if (m.alive && m.traitKey === 'devour') expeditionFenrirDevour(m, index);
     expeditionApplyActiveCardHit(m, options);
 }
 
@@ -20015,28 +20031,6 @@ function endExpeditionTurn() {
     b.pendingCard = null;
     // 怪物阶段：左到右，优先对位，对位死亡则打最左存活英雄
     b.firstHitMonsters = {};
-    const devourer = b.monsters.find(m => m.alive && m.traitKey === 'devour');
-    if (devourer) {
-        if (b.hand.length) {
-            const hi = Math.floor(Math.random() * b.hand.length);
-            const eaten = b.hand.splice(hi, 1)[0];
-            if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(hi, 1);
-            b.discard.push(eaten);
-            const eatenCard = expeditionCardById(eaten);
-            expeditionLog('🐺 ' + devourer.name + ' 吞噬了 ' + (eatenCard ? eatenCard.name : '一张牌'));
-        }
-        const aliveHeroes = b.heroes.map((h, i) => ({ h, i })).filter(x => x.h.alive && !x.h.isMonster);
-        if (aliveHeroes.length) {
-            const pick = aliveHeroes[Math.floor(Math.random() * aliveHeroes.length)].h;
-            const loss = Math.min(10, pick.armor || 0);
-            if (loss > 0) {
-                pick.armor -= loss;
-                expeditionLog('🐺 ' + devourer.name + ' 啃咬 ' + pick.name + ' 的护甲 -' + loss);
-            }
-        }
-        devourer.atk += 2;
-        expeditionLog('🐺 ' + devourer.name + ' 越战越狂暴，攻击 +2');
-    }
     b.monsters.forEach((m, i) => {
         if (!m.alive) return;
         if (Array.isArray(m.burnStacks)) {
