@@ -18609,6 +18609,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-hero-card.swap-first { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.5); }
         .exp-battlefield.targeting-heroMonster .exp-monster-card.targetable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
         .exp-cross-unit { border-style: dashed !important; }
+        .exp-monster-combat-line { margin-top: .25rem; margin-bottom: .1rem; }
         .exp-battlefield.targeting-enemy .exp-monster-card.targetable:hover,
         .exp-battlefield.targeting-hero .exp-hero-card.clickable:hover { border-color: #fde68a; box-shadow: 0 0 0 2px rgba(253,230,138,.6), 0 0 30px rgba(250,204,21,.35); }
         .exp-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding-top: .25rem; }
@@ -19907,11 +19908,12 @@ function renderExpeditionSetup() {
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(m)}</div>
                 <div class="exp-unit-side">
-                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
+                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
                     ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
                 </div>
             </div>
-            <div class="exp-info-box"><b>${m.skillName}</b>：${m.trait}</div>
+            <div class="exp-monster-combat-line"><span class="exp-combat-tag ${m.combatType === 'ranged' ? 'ranged' : 'melee'}">${m.combatType === 'ranged' ? '远程' : '近战'}</span></div>
+        <div class="exp-info-box"><b>${m.skillName}</b>：${m.trait}</div>
         </div>`;
     }).join('');
     const slots = [0, 1, 2].map(renderExpeditionHeroSlot).join('');
@@ -20230,7 +20232,7 @@ function renderExpeditionBattle() {
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(m)}</div>
                     <div class="exp-unit-side">
-                        <div class="exp-unit-name">${m.name}<span class="exp-combat-tag melee">换位英雄</span></div>
+                        <div class="exp-unit-name">${m.name}</div>
                         ${expeditionStatsHtml(expeditionHeroAtkValue(m), m.armor, m.hp, m.maxHp, m.attackIcon || '⚔️', m.baseAtk)}
                     </div>
                 </div>
@@ -20244,11 +20246,12 @@ function renderExpeditionBattle() {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
+                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
                 ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionMonsterStatusChips(m))}
+        <div class="exp-monster-combat-line"><span class="exp-combat-tag ${m.combatType === 'ranged' ? 'ranged' : 'melee'}">${m.combatType === 'ranged' ? '远程' : '近战'}</span></div>
         <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}</div>
     </div>`;
     }).join('');
@@ -20258,7 +20261,7 @@ function renderExpeditionBattle() {
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(h)}</div>
                     <div class="exp-unit-side">
-                        <div class="exp-unit-name">${h.name}<span class="exp-combat-tag melee">换位怪物</span></div>
+                        <div class="exp-unit-name">${h.name}</div>
                         ${expeditionStatsHtml(expeditionMonsterAtkValue(h), h.armor, h.hp, h.maxHp, '⚔️', h.baseAtk)}
                     </div>
                 </div>
