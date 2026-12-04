@@ -2496,7 +2496,7 @@ const EXPEDITION_CARDS = [
     {"id":"heimdall_shield","name":"海姆达尔的圣盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"immunity","charges":1},"text":"使一名英雄免疫 1 次伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"valhalla_song","name":"瓦尔哈拉战歌","icon":"📣","cost":1,"target":"none","effect":{"type":"warSong","amount":3},"text":"本回合所有英雄攻击 +3，并无视反击","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化"]},
     {"id":"idun_apple","name":"伊登的永生之果","icon":"🍎","cost":2,"target":"deadHero","effect":{"type":"revive","percent":0.5},"text":"复活一名阵亡英雄，使其恢复 50% 最大生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","复活"]},
-    {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":2,"target":"none","effect":{"type":"jormungandr","amount":10,"extra":1},"text":"对所有怪物造成 10 点伤害；若击杀一名怪物，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["攻击"]},
+    {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":2,"target":"none","effect":{"type":"jormungandr","amount":10,"extra":1},"text":"对所有怪物造成 10 点伤害；若击杀一名怪物，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击"]},
     {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁目标所有护甲；若目标原本无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]}
 ];
 
@@ -18047,6 +18047,7 @@ function getExpeditionState() {
             deckFilterCostMigrated: true,
             deckFilterRarity: 'all',
             deckFilterType: 'all',
+        shopBaseFilter: 'all',
             showBattleDeck: false,
             encounterIndex: 0,
             battle: null,
@@ -18089,6 +18090,8 @@ function getExpeditionState() {
     if (![-1, 0, 1, 2, 3].includes(ex.deckFilterCost)) ex.deckFilterCost = -1;
     if (!['all', 'rare', 'epic', 'legendary', 'mythic'].includes(ex.deckFilterRarity)) ex.deckFilterRarity = 'all';
     if (!ex.deckFilterType) ex.deckFilterType = 'all';
+    const shopBaseIds = expeditionDefaultDeckIds();
+    if (ex.shopBaseFilter !== 'all' && !shopBaseIds.includes(ex.shopBaseFilter)) ex.shopBaseFilter = 'all';
     if (typeof ex.showBattleDeck !== 'boolean') ex.showBattleDeck = false;
     if (!Array.isArray(ex.heroSlots) || ex.heroSlots.length !== 3) {
         const prev = Array.isArray(ex.selectedHeroIds) ? ex.selectedHeroIds : [];
@@ -18670,6 +18673,9 @@ function ensureExpeditionStyle() {
         .exp-filter-btn:hover { border-color: #67e8f9; }
         .exp-filter-btn.active { background: #0e7490; border-color: #67e8f9; color: white; }
         .exp-deck-cost { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; margin-left: auto; border-radius: 999px; background: #1d4ed8; border: 1px solid #60a5fa; color: white; font-size: .7rem; font-weight: 900; }
+        .exp-shop-base-filter { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .5rem; }
+        .exp-mythic-disabled { opacity: .45; filter: grayscale(.75); }
+        .exp-mythic-selected { box-shadow: 0 0 0 2px rgba(34,197,94,.55), 0 0 18px rgba(34,197,94,.18) !important; }
         .exp-deck-card.exp-rarity-mythic { display: flex; flex-direction: column; }
         .exp-deck-card.exp-rarity-mythic .exp-info-box { flex: 1; min-height: 5.4rem; }
         .exp-rarity-badge { font-size: .58rem; font-weight: 800; padding: .1rem .3rem; border-radius: .25rem; border: 1px solid currentColor; }
@@ -20163,31 +20169,64 @@ function expeditionMythicCardPrice(card) {
     return Math.max(5, (card.cost || 1) * 3);
 }
 
+function setExpeditionShopBase(baseId) {
+    const ex = getExpeditionState();
+    const ids = expeditionDefaultDeckIds();
+    ex.shopBaseFilter = baseId === 'all' || ids.includes(baseId) ? baseId : 'all';
+    renderExpedition();
+}
+
 function renderExpeditionShop() {
     const ex = getExpeditionState();
     const price = 1000;
-    const cards = EXPEDITION_CARDS.filter(card => card.trueMythic && !ex.mythicOwned[card.id]);
-    const mythicHtml = cards.length ? cards.map(card => `<div class="exp-card exp-shop-card exp-deck-card exp-rarity-mythic exp-true-mythic">
-        <div class="flex items-center gap-2">
-            <span class="text-2xl">${card.icon}</span>
-            <span class="font-bold">${card.name}</span>
-            <span class="exp-deck-cost">${card.cost}</span>
-        </div>
-        <div class="exp-card-tags"><span class="exp-rarity-badge mythic">神话</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
-        <div class="exp-info-box">${card.text}</div>
-        <div class="exp-meta">替换：${(expeditionBaseCardById(card.replaceId) || {}).name || '牌库卡牌'}</div>
-        <button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${(state.resources.gold || 0) < price ? 'disabled' : ''}>购买 · ${price}💰</button>
-    </div>`).join('') : '<div class="exp-meta">所有真正的神话卡都已购买。</div>';
+    const baseIds = expeditionDefaultDeckIds();
+    const baseFilters = [['全部', 'all'], ...baseIds.map(id => {
+        const card = expeditionBaseCardById(id);
+        return [card ? card.name : id, id];
+    })];
+    const filter = ex.shopBaseFilter || 'all';
+    const cards = EXPEDITION_CARDS.filter(card => card.trueMythic && (filter === 'all' || card.replaceId === filter));
+    const ownerForBase = (baseId) => EXPEDITION_CARDS.find(c => c.trueMythic && ex.mythicOwned[c.id] && c.replaceId === baseId);
+    const mythicHtml = cards.length ? cards.map(card => {
+        const owner = ownerForBase(card.replaceId);
+        const isSelected = !!owner && owner.id === card.id;
+        const blocked = !!owner && !isSelected;
+        const baseName = (expeditionBaseCardById(card.replaceId) || {}).name || '牌库卡牌';
+        const stateClass = isSelected ? 'exp-mythic-selected' : (blocked ? 'exp-mythic-disabled' : '');
+        const button = isSelected
+            ? '<button class="exp-btn w-full mt-2" disabled>已选择</button>'
+            : blocked
+                ? '<button class="exp-btn w-full mt-2" disabled>已选择其他神话</button>'
+                : `<button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${(state.resources.gold || 0) < price ? 'disabled' : ''}>购买 · ${price}💰</button>`;
+        return `<div class="exp-card exp-shop-card exp-deck-card exp-rarity-mythic exp-true-mythic ${stateClass}">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">${card.icon}</span>
+                <span class="font-bold">${card.name}</span>
+                <span class="exp-deck-cost">${card.cost}</span>
+            </div>
+            <div class="exp-card-tags"><span class="exp-rarity-badge mythic">神话</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
+            <div class="exp-info-box">${card.text}</div>
+            <div class="exp-meta">替换：${baseName}</div>
+            ${button}
+        </div>`;
+    }).join('') : '<div class="exp-meta">这张牌暂无神话替换。</div>';
+    const filtersHtml = baseFilters.map(([label, value]) => `<button class="exp-filter-btn ${filter === value ? 'active' : ''}" onclick="setExpeditionShopBase('${value}')">${label}</button>`).join('');
     return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${state.resources.gold || 0}</span></div>
         <div class="exp-prompt mb-2">这里只出售真正的神话卡。</div>
+        <div class="exp-shop-base-filter">${filtersHtml}</div>
         <div class="exp-shop-grid">${mythicHtml}</div>
-        <div class="exp-prompt mt-2">每张需要 1000 主游戏金币；购买后会替换牌库中对应的卡。</div>`;
+        <div class="exp-prompt mt-2">每张需要 1000 主游戏金币；同一张牌只能选择一张神话替换。</div>`;
 }
 
 function purchaseExpeditionMythicCard(cardId) {
     const ex = getExpeditionState();
     const card = expeditionBaseCardById(cardId);
     if (!card || !card.trueMythic || ex.mythicOwned[cardId]) return;
+    const owner = EXPEDITION_CARDS.find(c => c.trueMythic && ex.mythicOwned[c.id] && c.replaceId === card.replaceId);
+    if (owner) {
+        showMsg('同一张牌只能选择一张神话替换。', 'warning');
+        return;
+    }
     const price = 1000;
     if ((state.resources.gold || 0) < price) {
         showMsg('金币不足，需要 1000💰。', 'warning');
