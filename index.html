@@ -2537,30 +2537,14 @@ const EXPEDITION_CARDS = [
 ];
 
 const EXPEDITION_MONSTERS = [
-    {
-        id: 'frost_giant', name: '冰霜巨人', icon: '🧊', image: 'assets/expedition/frost_giant.png', rarity: 'orange', atk: 10, hp: 75, armor: 55,
-        tags: ['giant'], traitKey: 'frostArmor', skillName: '寒冰护甲', trait: '每回合首次受伤 -1'
-    },
-    {
-        id: 'draugr', name: '亡灵战士', icon: '💀', image: 'assets/expedition/draugr.png', rarity: 'blue', atk: 15, hp: 75, armor: 45,
-        tags: ['undead'], traitKey: 'deathBurst', skillName: '死亡爆发', trait: '死亡时对正对位英雄造成 2 伤害'
-    },
-    {
-        id: 'sea_serpent', name: '海巨蛇', icon: '🐍', rarity: 'purple', atk: 18, hp: 75, armor: 39,
-        tags: ['serpent', 'dragon'], traitKey: 'regenerate', skillName: '再生', trait: '每回合结束治疗 2 生命'
-    },
-    {
-        id: 'dire_wolf', name: '霜狼', icon: '🐺', rarity: 'blue', image: 'assets/expedition/frost_wolf.png', atk: 20, hp: 75, armor: 35,
-        tags: ['beast'], traitKey: 'enrage', skillName: '狂怒', trait: '生命低于一半时，攻击 +1'
-    },
-    {
-        id: 'stone_troll', name: '石巨魔', icon: '🪨', image: 'assets/expedition/stone_troll.png', rarity: 'orange', atk: 8, hp: 75, armor: 59,
-        tags: ['giant'], traitKey: 'stoneSkin', skillName: '坚硬皮肤', trait: '护甲 3'
-    },
-    {
-        id: 'valkyrie', name: '堕落女武神', icon: '🦅', image: 'assets/expedition/fallen_valkyrie.png', rarity: 'purple', atk: 16, hp: 75, armor: 43,
-        tags: ['undead'], traitKey: 'fear', skillName: '恐惧', trait: '攻击英雄时伤害 +1'
-    }
+    {"id":"frost_giant","name":"冰霜巨人","icon":"🧊","image":"assets/expedition/frost_giant.png","rarity":"orange","atk":10,"hp":75,"armor":55,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1"},
+    {"id":"draugr","name":"亡灵战士","icon":"💀","image":"assets/expedition/draugr.png","rarity":"blue","atk":5,"hp":50,"armor":0,"tags":["undead"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"死亡时对正对位英雄造成 2 伤害"},
+    {"id":"sea_serpent","name":"海巨蛇","icon":"🐍","rarity":"purple","atk":18,"hp":75,"armor":39,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束治疗 2 生命"},
+    {"id":"dire_wolf","name":"霜狼","icon":"🐺","rarity":"blue","image":"assets/expedition/frost_wolf.png","atk":10,"hp":70,"armor":30,"tags":["beast"],"traitKey":"enrage","skillName":"狂怒","trait":"生命低于一半时，攻击 +1"},
+    {"id":"stone_troll","name":"石巨魔","icon":"🪨","image":"assets/expedition/stone_troll.png","rarity":"orange","atk":8,"hp":75,"armor":59,"tags":["giant"],"traitKey":"stoneSkin","skillName":"坚硬皮肤","trait":"护甲 3"},
+    {"id":"valkyrie","name":"堕落女武神","icon":"🦅","image":"assets/expedition/fallen_valkyrie.png","rarity":"purple","atk":10,"hp":50,"armor":10,"tags":["undead"],"traitKey":"fear","skillName":"恐惧","trait":"攻击英雄时伤害 +1"},
+    {"id":"bog_hydra","name":"沼泽九头蛇","icon":"🐍","rarity":"purple","atk":12,"hp":80,"armor":15,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束治疗 2 生命"},
+    {"id":"gorgon_queen","name":"蛇发女王","icon":"🐍","rarity":"orange","atk":14,"hp":90,"armor":20,"tags":["serpent","undead"],"traitKey":"fear","skillName":"恐惧","trait":"攻击英雄时伤害 +1"}
 ];
 
 const EXPEDITION_TARGETS = [
@@ -2570,11 +2554,11 @@ const EXPEDITION_TARGETS = [
     },
     {
         id: 'troll_cave', name: '巨魔洞窟', icon: '🪨', risk: '中', reward: '寒铁、圣物碎片', monsterPoints: 75, bossPoints: 150, atkCap: 15,
-        encounters: ['stone_troll', 'frost_giant', 'sea_serpent']
+        encounters: ['stone_troll', 'frost_giant', 'bog_hydra']
     },
     {
         id: 'serpent_island', name: '蛇岛', icon: '🐍', risk: '高', reward: '稀有战利品', monsterPoints: 100, bossPoints: 200, atkCap: 20,
-        encounters: ['sea_serpent', 'valkyrie', 'frost_giant']
+        encounters: ['sea_serpent', 'gorgon_queen', 'frost_giant']
     }
 ];
 
@@ -18924,11 +18908,9 @@ function createExpeditionHero(heroId) {
 
 function createExpeditionMonster(monsterId, isBoss = false, points = null, atkCap = 10) {
     const base = expeditionMonsterById(monsterId);
-    const budget = Number.isFinite(points) ? points : (isBoss ? 100 : 50);
-    const cap = Number.isFinite(atkCap) ? atkCap : 10;
-    const atk = Math.max(0, Math.min(cap, Math.round((base.atk / 20) * cap)));
-    const hp = Math.ceil(budget / 2);
-    const armor = Math.max(0, budget - hp - atk * 2);
+    const atk = Math.max(0, base.atk || 0);
+    const hp = Math.max(1, base.hp || 1);
+    const armor = Math.max(0, base.armor || 0);
     return {
         id: base.id,
         name: base.name,
@@ -19834,7 +19816,6 @@ function renderExpeditionSetup() {
     const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
         <div class="flex items-center gap-2">${expeditionArt(t, 'text-4xl')}<div><div class="exp-name">${t.name}</div><div class="exp-meta">风险：${t.risk} · ${t.reward}</div></div></div>
         <div class="exp-meta mt-2">敌方：${t.encounters.map((id, i) => (i === 1 ? '【首领】' : '') + expeditionMonsterById(id).name).join(' → ')}</div>
-        <div class="exp-meta mt-1">分配点：普通 ${t.monsterPoints} / 首领 ${t.bossPoints} · 攻击上限 ${t.atkCap}</div>
     </div>`).join('');
     const target = expeditionTargetById(ex.targetId);
     const preview = target.encounters.map((id, i) => {
