@@ -18585,6 +18585,7 @@ function ensureExpeditionStyle() {
         .exp-vsline { height: 1px; background: linear-gradient(90deg, transparent, #0e7490, transparent); margin: .2rem 0; }
         .exp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; justify-content: center; font-size: .72rem; color: #cbd5e1; min-height: 2rem; }
         .exp-stat-box { border: 1px solid #334155; background: rgba(15,23,42,.75); padding: .2rem .5rem; border-radius: .4rem; }
+        .exp-log-round { display: block; font-size: .85rem; font-weight: 900; color: #fde68a; letter-spacing: .03em; margin: .12rem 0 .2rem; }
         .exp-log { flex: 1; font-size: .7rem; color: #94a3b8; min-height: 14rem; max-height: none; overflow: auto; border: 1px dashed #334155; border-radius: .45rem; padding: .35rem .5rem; background: rgba(2,6,23,.35); }
         .exp-hand { display: flex; gap: .45rem; overflow-x: auto; padding: .2rem .1rem .45rem; min-height: 7.4rem; }
         .exp-hand-area { display: flex; align-items: stretch; gap: .6rem; }
@@ -18969,7 +18970,7 @@ function buildExpeditionBattle() {
         firstHitMonsters: {},
         hitFx: { hero: null, monster: null, heroes: [], monsters: [], attackers: [] },
         prevRoundLog: [],
-        log: [`⚔️ 单场遭遇：${target.name}`]
+        log: [`<span class="exp-log-round">⚔️ 第 1 回合开始</span>`, `⚔️ 单场遭遇：${target.name}`]
     };
     ex.battle = b;
     ex.phase = 'battle';
@@ -19837,7 +19838,7 @@ function finishExpeditionTurn(b) {
     b.freeCasting = false;
     b.round++;
     b.prevRoundLog = b.log.slice();
-    b.log = [`⚔️ 第 ${b.round} 回合开始`];
+    b.log = [`<span class="exp-log-round">⚔️ 第 ${b.round} 回合开始</span>`];
     b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') h.armor += 5; });
     b.maxEnergy = EXPEDITION_MAX_ENERGY;
     b.energy = b.maxEnergy;
@@ -20071,13 +20072,14 @@ function renderExpeditionShop() {
     const ex = getExpeditionState();
     const price = 1000;
     const cards = EXPEDITION_CARDS.filter(card => card.trueMythic && !ex.mythicOwned[card.id]);
-    const mythicHtml = cards.length ? cards.map(card => `<div class="exp-card exp-shop-card exp-mythic-shop-card exp-true-mythic">
+    const mythicHtml = cards.length ? cards.map(card => `<div class="exp-card exp-shop-card exp-deck-card exp-rarity-mythic exp-true-mythic">
         <div class="flex items-center gap-2">
-            <span class="text-3xl">${card.icon}</span>
-            <div><div class="font-bold">${card.name}</div><div class="exp-meta">真正的神话 · ${card.cost} 能量</div></div>
+            <span class="text-2xl">${card.icon}</span>
+            <span class="font-bold">${card.name}</span>
+            <span class="exp-deck-cost">${card.cost}</span>
         </div>
+        <div class="exp-card-tags"><span class="exp-rarity-badge mythic">神话</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
         <div class="exp-info-box">${card.text}</div>
-        <div class="exp-card-tags">${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
         <button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${(state.resources.gold || 0) < price ? 'disabled' : ''}>购买 · ${price}💰</button>
     </div>`).join('') : '<div class="exp-meta">所有真正的神话卡都已购买。</div>';
     return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${state.resources.gold || 0}</span></div>
