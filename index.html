@@ -392,7 +392,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             </div>
         </div>
 
-        <div id="advisor-box" class="hidden absolute top-24 left-4 z-30 w-72 pointer-events-auto">
+        <div id="advisor-box" class="hidden absolute top-7 left-4 z-30 w-72 pointer-events-auto">
             <div class="bg-slate-900/95 border border-cyan-700 rounded-xl shadow-2xl p-2 backdrop-blur-sm">
                 <div id="advisor-content"></div>
             </div>
@@ -2431,152 +2431,149 @@ const ACTIONS = {
 // ==================== src/03e-expedition-data.js：长船远征（独立小游戏数据） ====================
 // 该模块只服务于远征系统。删除 03e / 22e 以及入口按钮即可完全移除，不影响主游戏。
 
-const EXPEDITION_MAX_HAND = 5;
+const EXPEDITION_MAX_HAND = 6;
+const EXPEDITION_MAX_DECK = 12;
 const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
     {
         id: 'sigurd', name: '希格德', title: '屠龙者', icon: '🗡️', rarity: 'orange',
-        atk: 4, hp: 17, armor: 3, cost: 2, role: 'warrior',
+        classKey: 'berserker', className: '狂战士', attackIcon: '🗡️',
+        atk: 10, hp: 47, armor: 8, cost: 4,
         traitKey: 'dragonslayer',
         trait: '对巨蛇/龙类伤害 +2'
     },
     {
         id: 'brynhildr', name: '布伦希尔德', title: '盾墙', icon: '🛡️', rarity: 'purple',
-        atk: 2, hp: 22, armor: 7, cost: 2, role: 'tank',
+        classKey: 'ironshield', className: '铁盾卫', attackIcon: '⚔️',
+        atk: 5, hp: 25, armor: 15, cost: 3,
         traitKey: 'shieldwall',
         trait: '每场战斗首次受伤 -3'
     },
     {
         id: 'tyr', name: '提尔', title: '战誓', icon: '⚔️', rarity: 'purple',
-        atk: 3, hp: 17, armor: 3, cost: 3, role: 'warrior',
+        classKey: 'ironshield', className: '铁盾卫', attackIcon: '⚔️',
+        atk: 6, hp: 25, armor: 13, cost: 3,
         traitKey: 'oath',
-        trait: '有队友倒下时，攻击 +1'
+        trait: '有队友倒下时，攻击 +2'
     },
     {
-        id: 'freyr', name: '弗雷', title: '丰饶', icon: '🌿', rarity: 'blue',
-        atk: 6, hp: 12, armor: 1, cost: 2, role: 'mage',
+        id: 'freyr', name: '弗雷', title: '丰饶', icon: '🌿', rarity: 'purple',
+        classKey: 'blesser', className: '祝祷者', attackIcon: '🌿',
+        atk: 8, hp: 25, armor: 9, cost: 3,
         traitKey: 'regrowth',
-        trait: '每回合结束时回复 1 生命'
+        trait: '每回合结束时治疗 2 生命'
     },
     {
-        id: 'lagertha', name: '拉葛莎', title: '盾女', icon: '🛡️', rarity: 'purple',
-        atk: 3, hp: 20, armor: 6, cost: 3, role: 'tank',
-        traitKey: 'shieldwall',
-        trait: '每场战斗首次受伤 -3'
+        id: 'lagertha', name: '拉葛莎', title: '盾女', icon: '🛡️', rarity: 'orange',
+        classKey: 'ironshield', className: '铁盾卫', attackIcon: '⚔️',
+        atk: 7, hp: 38, armor: 23, cost: 4,
+        traitKey: 'counterstrike',
+        trait: '每场战斗首次被攻击时，反击攻击者 4 点伤害'
     },
     {
         id: 'egil', name: '埃吉尔', title: '狂战士', icon: '🪓', rarity: 'orange',
-        atk: 8, hp: 11, armor: 1, cost: 3, role: 'assassin',
+        classKey: 'berserker', className: '狂战士', attackIcon: '🗡️',
+        atk: 10, hp: 49, armor: 6, cost: 4,
         traitKey: 'berserk',
-        trait: '生命低于一半时，攻击 +2'
+        trait: '生命低于一半时，攻击 +3'
     },
     {
         id: 'hildr', name: '希尔德', title: '女武神', icon: '🦅', rarity: 'purple',
-        atk: 3, hp: 16, armor: 3, cost: 3, role: 'warrior',
-        traitKey: 'valkyrie',
-        trait: '击杀怪物后回复 2 生命'
+        classKey: 'axethrower', className: '掷斧手', attackIcon: '🪓',
+        atk: 5, hp: 32, armor: 8, cost: 3,
+        traitKey: 'soulhunter',
+        trait: '每击杀一名怪物，本场战斗攻击永久 +2'
     },
     {
-        id: 'starkad', name: '斯塔卡德', title: '老战士', icon: '⚔️', rarity: 'orange',
-        atk: 5, hp: 13, armor: 2, cost: 4, role: 'archer',
-        traitKey: 'veteran',
-        trait: '每场战斗第一次攻击 +2'
+        id: 'starkad', name: '斯塔卡德', title: '符文大师', icon: '🪄', rarity: 'red',
+        classKey: 'runecarver', className: '刻符师', attackIcon: '🔮',
+        atk: 0, hp: 100, armor: 0, cost: 5,
+        traitKey: 'runeward',
+        trait: '开战时为全队提供 3 点护甲'
     }
 ];
 
+const EXPEDITION_EQUIPMENT = [
+    { id: 'axe', name: '维京战斧', icon: '🪓', desc: '攻击 +2', atk: 2, hp: 0, armor: 0, starter: true },
+    { id: 'round_shield', name: '圆盾', icon: '🛡️', desc: '护甲 +2', atk: 0, hp: 0, armor: 2, starter: true },
+    { id: 'helm', name: '渡鸦头盔', icon: '⛑️', desc: '生命 +3', atk: 0, hp: 3, armor: 0, starter: true },
+    { id: 'rune_charm', name: '符文护符', icon: '🔮', desc: '护甲 +1，首次受伤 -2', atk: 0, hp: 0, armor: 1, firstHitReduce: 2 },
+    { id: 'hunting_bow', name: '猎弓', icon: '🏹', desc: '攻击 +1；远程：主动攻击不受反击', atk: 1, hp: 0, armor: 0, ranged: true, starter: true },
+    { id: 'wolf_cloak', name: '狼皮斗篷', icon: '🐺', desc: '生命 +2，护甲 +1', atk: 0, hp: 2, armor: 1 },
+    { id: 'throwing_spear', name: '投掷矛', icon: '🔱', desc: '攻击 +2；远程：主动攻击不受反击', atk: 2, hp: 0, armor: 0, ranged: true }
+];
+
 const EXPEDITION_CARDS = [
-    {"id":"fireball","name":"火球","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","turns":3},"text":"灼烧 3 回合，每回合 -8% 最大生命，期间无法回血","rarity":"epic","tags":["灼烧"]},
-    {"id":"axe_strike","name":"斧击","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":false},"text":"对一个怪物造成 6 伤害","rarity":"rare","tags":["攻击"]},
-    {"id":"heal","name":"治愈之手","icon":"💚","cost":1,"target":"hero","effect":{"type":"heal","amount":6},"text":"恢复一个英雄 6 生命","rarity":"rare","tags":["治疗"]},
-    {"id":"shield","name":"盾墙","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armor","amount":6},"text":"一个英雄护甲 +6","rarity":"rare","tags":["护盾"]},
-    {"id":"war_cry","name":"战吼","icon":"📣","cost":1,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一个英雄攻击 +4","rarity":"rare","tags":["强化"]},
-    {"id":"weaken","name":"削弱","icon":"🌀","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":2},"text":"本回合一个怪物攻击 -2","rarity":"rare","tags":["削弱"]},
-    {"id":"draw","name":"渡鸦报信","icon":"🐦‍⬛","cost":1,"target":"none","effect":{"type":"draw","amount":2},"text":"抽 2 张牌","rarity":"rare","tags":["抽牌"]},
-    {"id":"lightning","name":"雷击","icon":"⚡","cost":1,"target":"none","effect":{"type":"damageAllBoss","amount":2,"bossAmount":3},"text":"对所有敌人造成 2 伤害（对首领 3 伤害）","rarity":"rare","tags":["攻击"]},
-    {"id":"rally","name":"重整队形","icon":"🌱","cost":1,"target":"none","effect":{"type":"healAllCommander","amount":2,"commanderAmount":3},"text":"所有英雄恢复 2 生命（统帅恢复 3 生命）","rarity":"rare","tags":["治疗"]},
-    {"id":"pierce","name":"破甲","icon":"🎯","cost":1,"target":"none","effect":{"type":"pierceNext"},"text":"下一次英雄攻击无视护甲","rarity":"rare","tags":["强化"]},
-    {"id":"guard","name":"结阵","icon":"🧿","cost":1,"target":"none","effect":{"type":"armorBySlot","middle":3,"side":2},"text":"中间英雄护甲 +3，两边英雄护甲 +2","rarity":"rare","tags":["护盾"]},
-    {"id":"rune_blast","name":"符文爆发","icon":"🔮","cost":2,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":true},"text":"对一个怪物造成 6 伤害，无视护甲","rarity":"legendary","tags":["攻击"]},
-    {"id":"flame_storm","name":"烈焰风暴","icon":"🌋","cost":2,"target":"none","effect":{"type":"burnAll","turns":3,"amount":3},"text":"对所有怪物造成 3 伤害","rarity":"legendary","tags":["灼烧"]},
-    {"id":"poison_blade","name":"毒刃","icon":"🗡️","cost":1,"target":"enemy","effect":{"type":"poison","amount":3,"turns":3},"text":"中毒 3 回合，伤害依次为 3/2/1","rarity":"epic","tags":["中毒"]},
-    {"id":"sunder","name":"碎甲","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"armorDown","amount":3},"text":"目标护甲 -3","rarity":"epic","tags":["削弱"]},
-    {"id":"focus","name":"战斗专注","icon":"🎯","cost":1,"target":"hero","effect":{"type":"focus","armor":5,"atk":1},"text":"本回合一个英雄护甲 +5，攻击 +1","rarity":"epic","tags":["护盾"]},
-    {"id":"iron_wall","name":"铁壁","icon":"🛡️","cost":2,"target":"none","effect":{"type":"armorAll","amount":10},"text":"所有英雄护甲 +10","rarity":"epic","tags":["护盾"]},
-    {"id":"healing_rain","name":"治疗之雨","icon":"💧","cost":2,"target":"none","effect":{"type":"regenAll","amount":1,"turns":3},"text":"所有英雄每回合恢复 1 生命，持续 3 回合","rarity":"legendary","tags":["治疗"]},
-    {"id":"insight","name":"战术洞察","icon":"📜","cost":1,"target":"none","effect":{"type":"drawFree","amount":1},"text":"抽 1 张牌并免费打出","rarity":"mythic","tags":["抽牌"]},
-    {"id":"frost_nova","name":"冰霜新星","icon":"❄️","cost":2,"target":"none","effect":{"type":"stunAll","turns":1},"text":"所有怪物下回合无法行动","rarity":"legendary","tags":["冻结"]},
-    {"id":"inspire","name":"鼓舞","icon":"📣","cost":1,"target":"none","effect":{"type":"atkAllCommander","amount":1,"commanderAmount":2},"text":"本回合所有英雄攻击 +1（统帅 +2）","rarity":"rare","tags":["强化"]},
-    {"id":"execute","name":"处决","icon":"⚔️","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false,"requireLowHp":true},"text":"对一个半血以下怪物造成 15 伤害","rarity":"mythic","tags":["攻击"]},
-    {"id":"shield_bash","name":"盾牌打击","icon":"🛡️","cost":1,"target":"enemy","effect":{"type":"damageByArmor"},"text":"造成自身最高护甲等额伤害","rarity":"epic","tags":["护盾","攻击"]},
-    {"id":"heavy_blow","name":"重击","icon":"🪓","cost":2,"target":"enemy","effect":{"type":"damage","amount":10,"ignoreArmor":false},"text":"对一个怪物造成 10 伤害","rarity":"epic","tags":["攻击"]},
-    {"id":"cleave","name":"横扫","icon":"🌀","cost":2,"target":"none","effect":{"type":"damageAll","amount":3},"text":"对所有怪物造成 3 伤害","rarity":"epic","tags":["攻击"]},
-    {"id":"poison_cloud","name":"毒云","icon":"☠️","cost":2,"target":"none","effect":{"type":"poisonAll","amount":2,"turns":3},"text":"所有怪物中毒 3 回合，伤害依次为 2/1/1","rarity":"epic","tags":["中毒"]},
-    {"id":"bleed_slash","name":"割裂","icon":"🩸","cost":1,"target":"enemy","effect":{"type":"bleed","turns":2},"text":"流血 2 回合，每回合 -10% 最大生命","rarity":"epic","tags":["流血"]},
-    {"id":"dismay","name":"破胆","icon":"💫","cost":1,"target":"enemy","effect":{"type":"weak","turns":2},"text":"目标虚弱 2 回合，攻击降低 25%","rarity":"epic","tags":["虚弱"]},
-    {"id":"expose","name":"破防","icon":"🎯","cost":1,"target":"enemy","effect":{"type":"vulnerable","turns":2},"text":"目标易伤 2 回合，受到伤害 +50%","rarity":"epic","tags":["易伤"]},
-    {"id":"freeze","name":"冰封","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"stun","turns":2},"text":"目标冻结 2 回合，无法行动","rarity":"epic","tags":["冻结"]},
-    {"id":"fire_wall","name":"火墙","icon":"🔥","cost":2,"target":"none","effect":{"type":"burnAll","turns":2},"text":"所有敌人灼烧 2 回合，每回合 -8% 最大生命，期间无法回血","rarity":"epic","tags":["灼烧"]},
-    {"id":"holy_barrier","name":"神圣壁垒","icon":"🛡️","cost":2,"target":"none","effect":{"type":"armorAll","amount":3},"text":"所有英雄护甲 +3","rarity":"epic","tags":["护盾"]},
-    {"id":"heal_light","name":"治疗之光","icon":"💚","cost":2,"target":"hero","effect":{"type":"heal","amount":10},"text":"恢复一个英雄 10 生命","rarity":"epic","tags":["治疗"]},
-    {"id":"blood_flask","name":"血瓶","icon":"🩸","cost":1,"target":"none","effect":{"type":"teamHeal","amount":6},"text":"为队伍恢复 6 生命（随机分配，溢出转移）","rarity":"rare","tags":["治疗"]},
-    {"id":"bless_strength","name":"力量祝福","icon":"📣","cost":2,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一个英雄攻击 +4","rarity":"epic","tags":["强化"]},
-    {"id":"gale_slash","name":"疾风斩","icon":"🌀","cost":1,"target":"none","effect":{"type":"bleedAll","turns":1},"text":"所有怪物流血 1 回合，每回合 -10% 最大生命","rarity":"rare","tags":["流血"]},
-    {"id":"iron_armor","name":"铁甲","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorRegen","amount":3,"turns":3},"text":"立即获得 3 护甲，之后 2 回合每回合获得 3 护甲","rarity":"rare","tags":["护盾"]},
-    {"id":"thorns","name":"荆棘","icon":"🧿","cost":2,"target":"none","effect":{"type":"armorAll","amount":3},"text":"所有英雄护甲 +3","rarity":"epic","tags":["护盾"]},
-    {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":8,"heal":7},"text":"对一个怪物造成 8 伤害，并为一个英雄恢复 7 生命","rarity":"mythic","tags":["攻击","治疗"]},
-    {"id":"thunder","name":"雷霆一击","icon":"⚡","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false},"text":"对一个怪物造成 15 伤害","rarity":"legendary","tags":["攻击"]},
-    {"id":"meteor","name":"陨石","icon":"🌋","cost":3,"target":"none","effect":{"type":"damageAll","amount":5},"text":"对所有怪物造成 5 伤害","rarity":"mythic","tags":["攻击"]},
-    {"id":"plague","name":"瘟疫","icon":"☠️","cost":2,"target":"none","effect":{"type":"poisonAll","amount":1,"turns":3},"text":"所有怪物中毒 3 回合，伤害依次递减","rarity":"mythic","tags":["中毒"]},
-    {"id":"laceration","name":"裂伤","icon":"🩸","cost":2,"target":"enemy","effect":{"type":"bleed","turns":3},"text":"流血 3 回合，每回合 -10% 最大生命","rarity":"epic","tags":["流血"]},
-    {"id":"concuss","name":"眩晕打击","icon":"💫","cost":2,"target":"enemy","effect":{"type":"stun","turns":2},"text":"目标冻结 2 回合，无法行动","rarity":"epic","tags":["冻结"]},
-    {"id":"hold_line","name":"坚守","icon":"🛡️","cost":1,"target":"none","effect":{"type":"armorAllCommander","amount":2,"commanderAmount":3},"text":"所有英雄护甲 +2（统帅 +3）","rarity":"rare","tags":["护盾"]},
-    {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":3},"text":"本回合所有英雄攻击 +3","rarity":"legendary","tags":["强化"]},
-    {"id":"flame_orb","name":"烈焰弹","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","turns":2},"text":"灼烧 2 回合，每回合 -8% 最大生命，期间无法回血","rarity":"rare","tags":["灼烧"]},
-    {"id":"ice_shard","name":"冰锥","icon":"❄️","cost":1,"target":"enemy","effect":{"type":"weak","turns":1},"text":"目标虚弱 1 回合，攻击降低 25%","rarity":"rare","tags":["虚弱"]},
-    {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄恢复 8 生命","rarity":"epic","tags":["治疗"]},
-    {"id":"bulwark","name":"壁垒","icon":"🧿","cost":2,"target":"hero","effect":{"type":"armor","amount":10},"text":"一个英雄护甲 +10","rarity":"legendary","tags":["护盾"]},
-    {"id":"double_strike","name":"二连击","icon":"⚔️","cost":2,"target":"none","effect":{"type":"damageMulti","amount":5,"count":2},"text":"对 2 个怪物各造成 5 伤害","rarity":"legendary","tags":["攻击"]}
+    {"id":"fireball","name":"焦油火把","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","amount":3,"turns":2},"text":"灼烧 3（持续 2 回合）","rarity":"rare","tags":["灼烧"]},
+    {"id":"axe_strike","name":"飞斧掷击","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"damage","amount":5,"ignoreArmor":false},"text":"对一名怪物造成 5 伤害","rarity":"rare","tags":["攻击"]},
+    {"id":"heal","name":"草药缝合","icon":"💚","cost":1,"target":"hero","effect":{"type":"heal","amount":6},"text":"治疗一名英雄 6 生命","rarity":"rare","tags":["治疗"]},
+    {"id":"shield","name":"木盾列阵","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armor","amount":5},"text":"一名英雄护甲 +5","rarity":"rare","tags":["护盾"]},
+    {"id":"war_cry","name":"船首战号","icon":"📣","cost":1,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一名英雄攻击 +4","rarity":"rare","tags":["强化"]},
+    {"id":"weaken","name":"严寒冻伤","icon":"🌀","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":2},"text":"本回合一名怪物攻击 -2","rarity":"rare","tags":["削弱"]},
+    {"id":"draw","name":"渡鸦引航","icon":"🐦‍⬛","cost":1,"target":"none","effect":{"type":"draw","amount":2},"text":"抽 2 张牌","rarity":"rare","tags":["抽牌"]},
+    {"id":"lightning","name":"雷击","icon":"⚡","cost":1,"target":"none","effect":{"type":"damageAllBoss","amount":2,"bossAmount":3},"text":"对所有敌人造成 2 伤害（对首领 3 伤害）","rarity":"rare","mythic":true,"tags":["攻击"]},
+    {"id":"pierce","name":"穿刺矛击","icon":"🎯","cost":1,"target":"enemy","effect":{"type":"damage","amount":4,"ignoreArmor":true},"text":"对一名怪物造成 4 伤害（无视护甲）","rarity":"rare","tags":["攻击"]},
+    {"id":"rune_blast","name":"符文爆发","icon":"🔮","cost":2,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":true},"text":"对一名怪物造成 6 伤害，无视护甲","rarity":"rare","mythic":true,"tags":["攻击"]},
+    {"id":"flame_storm","name":"烈焰风暴","icon":"🌋","cost":2,"target":"none","effect":{"type":"burnAll","amount":3,"turns":2},"text":"所有怪物灼烧 3（持续 2 回合）","rarity":"rare","mythic":true,"tags":["灼烧"]},
+    {"id":"sunder","name":"盾阵轮换","icon":"🪓","cost":1,"target":"heroSwap","effect":{"type":"swapHeroes"},"text":"使两名英雄交换位置","rarity":"rare","tags":["护盾","换位"]},
+    {"id":"healing_rain","name":"治疗之雨","icon":"💧","cost":2,"target":"none","effect":{"type":"regenAll","amount":1,"turns":3},"text":"所有英雄每回合治疗 1 生命，持续 3 回合","rarity":"rare","mythic":true,"tags":["治疗"]},
+    {"id":"insight","name":"战术洞察","icon":"📜","cost":1,"target":"none","effect":{"type":"drawFree","amount":1},"text":"抽 1 张牌并免费打出","rarity":"rare","mythic":true,"tags":["抽牌"]},
+    {"id":"frost_nova","name":"冰霜新星","icon":"❄️","cost":2,"target":"none","effect":{"type":"stunAll","turns":1},"text":"所有怪物冻结 1 回合","rarity":"rare","mythic":true,"tags":["冻结"]},
+    {"id":"execute","name":"处决","icon":"⚔️","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false,"requireLowHp":true},"text":"对一名半血以下怪物造成 15 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
+    {"id":"shield_bash","name":"盾牌打击","icon":"🛡️","cost":1,"target":"enemy","effect":{"type":"damageByArmor"},"text":"造成自身最高护甲等额伤害","rarity":"rare","mythic":true,"tags":["护盾","攻击"]},
+    {"id":"cleave","name":"长船扫荡","icon":"🌀","cost":1,"target":"none","effect":{"type":"damageAll","amount":2},"text":"对所有怪物造成 2 伤害","rarity":"rare","tags":["攻击"]},
+    {"id":"freeze","name":"冰封","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"stun","turns":2},"text":"目标冻结 2 回合","rarity":"rare","mythic":true,"tags":["冻结"]},
+    {"id":"fire_wall","name":"火墙","icon":"🔥","cost":2,"target":"none","effect":{"type":"burnAll","amount":3,"turns":2},"text":"所有敌人灼烧 3（持续 2 回合）","rarity":"rare","mythic":true,"tags":["灼烧"]},
+    {"id":"bless_strength","name":"力量祝福","icon":"📣","cost":2,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一名英雄攻击 +4","rarity":"rare","mythic":true,"tags":["强化"]},
+    {"id":"gale_slash","name":"疾风斩","icon":"🌀","cost":1,"target":"none","effect":{"type":"bleedAll","amount":2,"turns":2},"text":"所有怪物流血 2（持续 2 回合）","rarity":"rare","mythic":true,"tags":["流血"]},
+    {"id":"taunt","name":"前锋死守","icon":"📢","cost":1,"target":"hero","effect":{"type":"taunt","turns":1},"text":"给一名友方英雄附加嘲讽 1 回合","rarity":"rare","tags":["嘲讽"]},
+    {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":8,"heal":7},"text":"对一名怪物造成 8 伤害，并为一名英雄治疗 7 生命","rarity":"rare","mythic":true,"tags":["攻击","治疗"]},
+    {"id":"thunder","name":"雷霆一击","icon":"⚡","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false},"text":"对一名怪物造成 15 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
+    {"id":"meteor","name":"陨石","icon":"🌋","cost":3,"target":"none","effect":{"type":"damageAll","amount":5},"text":"对所有怪物造成 5 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
+    {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":3},"text":"本回合所有英雄攻击 +3","rarity":"rare","mythic":true,"tags":["强化"]},
+    {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄治疗 8 生命","rarity":"rare","mythic":true,"tags":["治疗"]},
+    {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名怪物造成 3 伤害","rarity":"rare","tags":["攻击"]}
 ];
 
 const EXPEDITION_MONSTERS = [
     {
-        id: 'frost_giant', name: '冰霜巨人', icon: '🧊', image: 'assets/expedition/frost_giant.png', rarity: 'orange', atk: 4, hp: 12, armor: 4,
+        id: 'frost_giant', name: '冰霜巨人', icon: '🧊', image: 'assets/expedition/frost_giant.png', rarity: 'orange', atk: 10, hp: 75, armor: 55,
         tags: ['giant'], traitKey: 'frostArmor', skillName: '寒冰护甲', trait: '每回合首次受伤 -1'
     },
     {
-        id: 'draugr', name: '亡灵战士', icon: '💀', image: 'assets/expedition/draugr.png', rarity: 'blue', atk: 3, hp: 6, armor: 1,
+        id: 'draugr', name: '亡灵战士', icon: '💀', image: 'assets/expedition/draugr.png', rarity: 'blue', atk: 15, hp: 75, armor: 45,
         tags: ['undead'], traitKey: 'deathBurst', skillName: '死亡爆发', trait: '死亡时对正对位英雄造成 2 伤害'
     },
     {
-        id: 'sea_serpent', name: '海巨蛇', icon: '🐍', rarity: 'purple', atk: 5, hp: 9, armor: 2,
-        tags: ['serpent', 'dragon'], traitKey: 'regenerate', skillName: '再生', trait: '每回合结束回复 2 生命'
+        id: 'sea_serpent', name: '海巨蛇', icon: '🐍', rarity: 'purple', atk: 18, hp: 75, armor: 39,
+        tags: ['serpent', 'dragon'], traitKey: 'regenerate', skillName: '再生', trait: '每回合结束治疗 2 生命'
     },
     {
-        id: 'dire_wolf', name: '霜狼', icon: '🐺', rarity: 'blue', image: 'assets/expedition/frost_wolf.png', atk: 4, hp: 7, armor: 1,
+        id: 'dire_wolf', name: '霜狼', icon: '🐺', rarity: 'blue', image: 'assets/expedition/frost_wolf.png', atk: 20, hp: 75, armor: 35,
         tags: ['beast'], traitKey: 'enrage', skillName: '狂怒', trait: '生命低于一半时，攻击 +1'
     },
     {
-        id: 'stone_troll', name: '石巨魔', icon: '🪨', image: 'assets/expedition/stone_troll.png', rarity: 'orange', atk: 3, hp: 14, armor: 5,
+        id: 'stone_troll', name: '石巨魔', icon: '🪨', image: 'assets/expedition/stone_troll.png', rarity: 'orange', atk: 8, hp: 75, armor: 59,
         tags: ['giant'], traitKey: 'stoneSkin', skillName: '坚硬皮肤', trait: '护甲 3'
     },
     {
-        id: 'valkyrie', name: '堕落女武神', icon: '🦅', image: 'assets/expedition/fallen_valkyrie.png', rarity: 'purple', atk: 5, hp: 8, armor: 2,
+        id: 'valkyrie', name: '堕落女武神', icon: '🦅', image: 'assets/expedition/fallen_valkyrie.png', rarity: 'purple', atk: 16, hp: 75, armor: 43,
         tags: ['undead'], traitKey: 'fear', skillName: '恐惧', trait: '攻击英雄时伤害 +1'
     }
 ];
 
 const EXPEDITION_TARGETS = [
     {
-        id: 'monastery', name: '海岸修道院', icon: '⛪', risk: '低', reward: '金币、文化',
+        id: 'monastery', name: '海岸修道院', icon: '⛪', risk: '低', reward: '金币、文化', monsterPoints: 50, bossPoints: 100, atkCap: 10,
         encounters: ['draugr', 'dire_wolf', 'valkyrie']
     },
     {
-        id: 'troll_cave', name: '巨魔洞窟', icon: '🪨', risk: '中', reward: '寒铁、圣物碎片',
+        id: 'troll_cave', name: '巨魔洞窟', icon: '🪨', risk: '中', reward: '寒铁、圣物碎片', monsterPoints: 75, bossPoints: 150, atkCap: 15,
         encounters: ['stone_troll', 'frost_giant', 'sea_serpent']
     },
     {
-        id: 'serpent_island', name: '蛇岛', icon: '🐍', risk: '高', reward: '稀有战利品',
+        id: 'serpent_island', name: '蛇岛', icon: '🐍', risk: '高', reward: '稀有战利品', monsterPoints: 100, bossPoints: 200, atkCap: 20,
         encounters: ['sea_serpent', 'valkyrie', 'frost_giant']
     }
 ];
@@ -18086,14 +18083,22 @@ function closeEngineeringPanel() {
 
 let expeditionModalEl = null;
 
+function expeditionDefaultDeckIds() {
+    return EXPEDITION_CARDS.filter(c => c.mythic !== true).slice(0, EXPEDITION_MAX_DECK).map(c => c.id);
+}
+
 function getExpeditionState() {
     if (!state.expedition) {
         state.expedition = {
             phase: 'setup',
             selectedHeroIds: [],
             targetId: 'monastery',
-            deckIds: EXPEDITION_CARDS.slice(0, 10).map(c => c.id),
-            deckFilterCost: 0,
+            deckIds: expeditionDefaultDeckIds(),
+            deckSizeMigrated: true,
+            cardUpgrades: {},
+            unlockedCards: [],
+            deckFilterCost: -1,
+            deckFilterCostMigrated: true,
             deckFilterRarity: 'all',
             deckFilterType: 'all',
             showBattleDeck: false,
@@ -18110,6 +18115,11 @@ function getExpeditionState() {
         };
     }
     const ex = state.expedition;
+    if (!ex.equipment || typeof ex.equipment !== 'object') ex.equipment = {};
+    if (!ex.cardUpgrades || typeof ex.cardUpgrades !== 'object') ex.cardUpgrades = {};
+    if (!Array.isArray(ex.unlockedCards)) ex.unlockedCards = [];
+    if (!Array.isArray(ex.armory)) ex.armory = [];
+    if (!ex.phase) ex.phase = 'setup';
     if (!Array.isArray(ex.selectedHeroIds)) ex.selectedHeroIds = [];
     if (!ex.targetId) ex.targetId = 'monastery';
     if (!Array.isArray(ex.roster) || !ex.roster.length) ex.roster = ['sigurd', 'brynhildr', 'tyr'];
@@ -18119,10 +18129,36 @@ function getExpeditionState() {
     if (typeof ex.shopOpen !== 'boolean') ex.shopOpen = true;
     if (!['shop', 'deck'].includes(ex.panel)) ex.panel = 'expedition';
     if (ex.phase === 'battle' && ['shop', 'deck'].includes(ex.panel)) ex.panel = 'expedition';
-    if (!Array.isArray(ex.deckIds)) ex.deckIds = EXPEDITION_CARDS.slice(0, 10).map(c => c.id);
-    ex.deckIds = ex.deckIds.filter(id => EXPEDITION_CARDS.some(c => c.id === id)).slice(0, 10);
-    if (!ex.deckIds.length) ex.deckIds = EXPEDITION_CARDS.slice(0, 10).map(c => c.id);
-    if (![0, 1, 2, 3].includes(ex.deckFilterCost)) ex.deckFilterCost = 0;
+    if (!Array.isArray(ex.deckIds)) ex.deckIds = expeditionDefaultDeckIds();
+    ex.unlockedCards = ex.unlockedCards.filter(id => EXPEDITION_CARDS.some(c => c.id === id && c.mythic === true));
+    let removedLockedCard = false;
+    ex.deckIds = ex.deckIds.filter(id => {
+        const card = EXPEDITION_CARDS.find(c => c.id === id);
+        const valid = card && (card.mythic !== true || ex.unlockedCards.includes(id));
+        if (!valid) removedLockedCard = true;
+        return valid;
+    }).slice(0, EXPEDITION_MAX_DECK);
+    if (removedLockedCard) {
+        const available = EXPEDITION_CARDS.filter(c => c.mythic !== true || ex.unlockedCards.includes(c.id)).map(c => c.id);
+        for (const id of available) {
+            if (ex.deckIds.length >= EXPEDITION_MAX_DECK) break;
+            if (!ex.deckIds.includes(id)) ex.deckIds.push(id);
+        }
+    }
+    if (!ex.deckIds.length) ex.deckIds = expeditionDefaultDeckIds();
+    if (!ex.deckSizeMigrated) {
+        const available = EXPEDITION_CARDS.filter(c => c.mythic !== true || ex.unlockedCards.includes(c.id)).map(c => c.id);
+        for (const id of available) {
+            if (ex.deckIds.length >= EXPEDITION_MAX_DECK) break;
+            if (!ex.deckIds.includes(id)) ex.deckIds.push(id);
+        }
+        ex.deckSizeMigrated = true;
+    }
+    if (!ex.deckFilterCostMigrated) {
+        if (ex.deckFilterCost === 0) ex.deckFilterCost = -1;
+        ex.deckFilterCostMigrated = true;
+    }
+    if (![-1, 0, 1, 2, 3].includes(ex.deckFilterCost)) ex.deckFilterCost = -1;
     if (!['all', 'rare', 'epic', 'legendary', 'mythic'].includes(ex.deckFilterRarity)) ex.deckFilterRarity = 'all';
     if (!ex.deckFilterType) ex.deckFilterType = 'all';
     if (typeof ex.showBattleDeck !== 'boolean') ex.showBattleDeck = false;
@@ -18144,8 +18180,275 @@ function expeditionMonsterById(id) {
     return EXPEDITION_MONSTERS.find(m => m.id === id) || EXPEDITION_MONSTERS[0];
 }
 
-function expeditionCardById(id) {
+function expeditionBaseCardById(id) {
     return EXPEDITION_CARDS.find(c => c.id === id) || null;
+}
+
+function expeditionCardIsOffensive(card) {
+    const tags = card.tags || [];
+    return card.target === 'enemy'
+        || ['damage', 'burn', 'bleed', 'weak', 'vulnerable', 'stun', 'damageAll', 'damageAllBoss', 'damageMulti', 'damageHeal', 'damageByArmor', 'atkDown', 'armorDown', 'bleedAll'].includes(card.effect && card.effect.type)
+        || tags.some(tag => ['攻击', '灼烧', '流血', '虚弱', '易伤', '冻结', '削弱'].includes(tag));
+}
+
+function expeditionCardPowerGain(card, tier) {
+    const type = card.effect && card.effect.type;
+    if (type === 'burn' || type === 'burnAll') return tier === 1 ? 1 : 2;
+    if (card.id === 'heal' && tier === 1) return 3;
+    return tier === 1 ? 2 : 10;
+}
+
+function expeditionCardPowerLabel(card, tier) {
+    const gain = expeditionCardPowerGain(card, tier);
+    const type = card.effect && card.effect.type;
+    if (type === 'burn' || type === 'burnAll') return '灼烧 +' + gain;
+    if (['stun', 'stunAll', 'weak', 'vulnerable'].includes(type)) {
+        return '持续 +' + (tier === 1 ? 1 : 2) + ' 回合';
+    }
+    if (type === 'draw' || type === 'drawFree') return '抽牌 +' + (tier === 1 ? 1 : 2);
+    if (['heal', 'healAll', 'teamHeal', 'healLowHpAll', 'healAllCommander', 'regenAll'].includes(type)) return '治疗 +' + gain;
+    if (['armor', 'armorAll', 'armorAllCommander', 'armorRegen', 'armorBySlot', 'focus'].includes(type)) return '护甲 +' + gain;
+    if (['atk', 'atkAll', 'atkAllCommander'].includes(type)) return '攻击 +' + gain;
+    if (type === 'thornsBuff') return '反伤 +' + gain;
+    if (type === 'fear') return '持续 +' + (tier === 1 ? 1 : 2) + ' 回合';
+    if (type === 'taunt') return '持续 +' + (tier === 1 ? 1 : 2) + ' 回合';
+    if (type === 'bleed' || type === 'bleedAll') return '流血 +' + gain;
+    return '伤害 +' + gain;
+}
+
+function expeditionPreviewUpgradedCard(cardId, tier, choice) {
+    const base = expeditionBaseCardById(cardId);
+    if (!base) return null;
+    const card = JSON.parse(JSON.stringify(base));
+    expeditionApplyCardUpgrade(card, base, 1, 'epic');
+    if (tier === 2) expeditionApplyCardUpgrade(card, base, 2, choice);
+    card.text = expeditionCardUpgradeText(card, base);
+    return card;
+}
+
+function expeditionCardUpgradeOptions(cardId, tier) {
+    const base = expeditionBaseCardById(cardId);
+    if (!base || (tier !== 1 && tier !== 2)) return [];
+    const offensive = expeditionCardIsOffensive(base);
+    if (tier === 1) {
+        const preview = expeditionPreviewUpgradedCard(cardId, 1, 'epic');
+        const ov = expeditionCardUpgradeOverride(cardId, 1, 'epic');
+        return [{ key: 'epic', label: '', desc: (ov && ov.optionText) || (preview ? preview.text : '') }];
+    }
+    return [
+        { key: 'power', label: '', desc: (() => { const ov = expeditionCardUpgradeOverride(cardId, 2, 'power'); return (ov && ov.optionText) || (expeditionPreviewUpgradedCard(cardId, 2, 'power') || {}).text || ''; })() },
+        { key: 'secondary', label: '', desc: (() => { const ov = expeditionCardUpgradeOverride(cardId, 2, 'secondary'); return (ov && ov.optionText) || (expeditionPreviewUpgradedCard(cardId, 2, 'secondary') || {}).text || ''; })() }
+    ];
+}
+
+function expeditionCardUpgradeOverride(cardId, tier, choice) {
+    const map = {
+        axe_strike: {
+            2: {
+                power: { effect: { amount: 10, lowHpAmount: 14 }, text: '对一名怪物造成 10 伤害，若其半血以下则造成 14 伤害', clearExtras: true },
+                secondary: { effect: { amount: 8, addedBleed: { amount: 2, turns: 2 } }, text: '对一名怪物造成 8 伤害，附加流血 2（2 回合）', clearExtras: true }
+            }
+        },
+        heal: {
+            2: {
+                power: { effect: { type: 'heal', amount: 14, lowHpAmount: 16 }, text: '治疗一名英雄 14 生命，若其半血以下则治疗 16 生命', clearExtras: true },
+                secondary: { effect: { type: 'teamHeal', amount: 20 }, target: 'none', text: '为队伍随机治疗 20 生命（溢出转移）', clearExtras: true }
+            }
+        },
+        fireball: {
+            2: {
+                power: { effect: { amount: 4, turns: 2 }, cost: 0, text: '灼烧 4（持续 2 回合）', optionText: '此牌能量降为 0；灼烧 4（持续 2 回合）', clearExtras: true },
+                secondary: { effect: { amount: 6, turns: 5 }, cost: 2, text: '灼烧 6（持续 5 回合）', optionText: '此牌能量增加 1；灼烧 6（持续 5 回合）', clearExtras: true }
+            }
+        },
+        shield: {
+            2: {
+                power: { effect: { type: 'armorRegen', amount: 10, regenAmount: 2, turns: 2 }, text: '立即获得 10 护甲，之后每回合获得 2 护甲（2 回合）', clearExtras: true },
+                secondary: { effect: { type: 'armor', amount: 8, adjacentAmount: 2 }, text: '一名英雄护甲 +8，相邻英雄护甲 +2', clearExtras: true }
+            }
+        },
+        war_cry: {
+            1: { epic: { effect: { amount: 5 }, text: '本回合一名英雄攻击 +5' } },
+            2: {
+                power: { effect: { type: 'atkAllCommander', amount: 2, commanderAmount: 3 }, target: 'none', text: '本回合所有英雄攻击 +2（统帅 +3）', clearExtras: true },
+                secondary: { effect: { type: 'atk', amount: 5, drawCount: 1 }, text: '本回合一名英雄攻击 +5，抽 1 张牌', clearExtras: true }
+            }
+        },
+        weaken: {
+            1: { epic: { effect: { type: 'atkDown', amount: 3 }, text: '本回合一名怪物攻击 -3' } },
+            2: {
+                power: { effect: { type: 'atkDown', amount: 3 }, cost: 0, optionText: '此牌能量降为 0；本回合一名怪物攻击 -3', text: '本回合一名怪物攻击 -3', clearExtras: true },
+                secondary: { effect: { type: 'atkDown', amount: 3, fearTurns: 1 }, text: '本回合一名怪物攻击 -3，施加恐惧 1', clearExtras: true }
+            }
+        },
+        draw: {
+            2: {
+                power: { effect: { amount: 3 }, cost: 0, text: '抽 3 张牌', optionText: '此牌能量降为 0；抽 3 张牌', clearExtras: true },
+                secondary: { effect: { amount: 2, drawDiscount: 1 }, text: '抽 2 张牌，抽到的牌能量 -1', clearExtras: true }
+            }
+        },
+        bleed_slash: {
+            1: { epic: { effect: { amount: 3, turns: 2 }, text: '流血 3（持续 2 回合）' } },
+            2: {
+                power: { effect: { amount: 4, turns: 3 }, text: '流血 4（持续 3 回合）', clearExtras: true },
+                secondary: { effect: { amount: 5, turns: 2 }, text: '流血 5（持续 2 回合）', clearExtras: true }
+            }
+        },
+        pierce: {
+            2: {
+                power: { effect: { amount: 12, ignoreArmor: true }, text: '对一名怪物造成 12 伤害（无视护甲）', clearExtras: true },
+                secondary: { effect: { type: 'damageAll', amount: 5, ignoreArmor: true }, target: 'none', text: '对所有怪物造成 5 伤害（无视护甲）', clearExtras: true }
+            }
+        },
+        sunder: {
+            1: { epic: { cost: 2, effect: { type: 'swapHeroes', armorGain: 5 }, optionText: '此牌能量增加 1；使两名英雄交换位置，各自护甲 +5', text: '使两名英雄交换位置，各自护甲 +5' } },
+            2: {
+                power: { cost: 1, effect: { type: 'swapHeroes', armorGain: 10 }, text: '使两名英雄交换位置，各自护甲 +10', clearExtras: true },
+                secondary: { cost: 2, effect: { type: 'swapHeroes', handDiscount: 1 }, optionText: '此牌能量增加 1；使两名英雄交换位置，本回合所有手牌能量 -1', text: '使两名英雄交换位置，本回合所有手牌能量 -1', clearExtras: true }
+            }
+        },
+        double_strike: {
+            1: { epic: { effect: { amount: 5 }, text: '对随机 2 名怪物造成 5 伤害' } },
+            2: {
+                power: { effect: { amount: 4, atkDownAmount: 2 }, text: '对随机 2 名怪物造成 4 伤害，并使其攻击 -2', clearExtras: true },
+                secondary: { effect: { amount: 7, ignoreArmor: true }, text: '对随机 2 名怪物造成 7 伤害（无视护甲）', clearExtras: true }
+            }
+        },
+        taunt: {
+            1: { epic: { effect: { type: 'taunt', turns: 2 }, text: '使一名友方英雄附加嘲讽（2 回合）' } },
+            2: {
+                power: { effect: { type: 'taunt', turns: 2, armorGain: 6 }, text: '使一名友方英雄附加嘲讽（2 回合），+6 护甲', clearExtras: true },
+                secondary: { effect: { type: 'taunt', turns: 2, thornsAmount: 2, thornsTurns: 2 }, text: '使一名友方英雄附加嘲讽（2 回合），附加荆棘 2（2 回合）', clearExtras: true }
+            }
+        },
+        cleave: {
+            1: { epic: { effect: { amount: 6 }, cost: 2, optionText: '此牌能量增加 1；对所有怪物造成 6 伤害', text: '对所有怪物造成 6 伤害' } },
+            2: {
+                power: { effect: { amount: 6, addedBleed: { amount: 2, turns: 2 } }, text: '对所有怪物造成 6 伤害，附加流血 2（2 回合）', clearExtras: true },
+                secondary: { effect: { type: 'damageAllBoss', amount: 15, bossAmount: 20 }, cost: 3, optionText: '此牌能量增加 1；对所有怪物造成 15 伤害（对首领 20 伤害）', text: '对所有怪物造成 15 伤害（对首领 20 伤害）', clearExtras: true }
+            }
+        }
+    };
+    return (map[cardId] && map[cardId][tier] && map[cardId][tier][choice]) || null;
+}
+
+function expeditionApplyCardUpgrade(card, base, tier, choice) {
+    const e = card.effect || (card.effect = {});
+    const gain = expeditionCardPowerGain(base, tier);
+    const type = e.type;
+    let note = '';
+    if (choice === 'power' || choice === 'epic') {
+        if (type === 'burn' || type === 'burnAll') {
+            e.amount = (e.amount || 0) + gain;
+        } else if (['stun', 'stunAll', 'weak', 'vulnerable'].includes(type)) {
+            e.turns = (e.turns || 0) + (tier === 1 ? 1 : 2);
+        } else if (type === 'draw' || type === 'drawFree') {
+            e.amount = (e.amount || 0) + (tier === 1 ? 1 : 2);
+        } else if (type === 'fear') {
+            e.turns = (e.turns || 0) + (tier === 1 ? 1 : 2);
+        } else if (type === 'taunt') {
+            e.turns = (e.turns || 0) + (tier === 1 ? 1 : 2);
+        } else if (type === 'armorBySlot') {
+            e.middle = (e.middle || 0) + gain;
+            e.side = (e.side || 0) + gain;
+        } else if (type === 'focus') {
+            e.armor = (e.armor || 0) + gain;
+        } else if (type === 'damageByArmor') {
+            e.bonus = (e.bonus || 0) + gain;
+        } else if (type === 'armorRegen') {
+            e.amount = (e.amount || 0) + gain;
+            e.regenAmount = (e.regenAmount || 0) + gain;
+        } else if (['healAllCommander', 'atkAllCommander', 'armorAllCommander'].includes(type)) {
+            e.amount = (e.amount || 0) + gain;
+            e.commanderAmount = (e.commanderAmount || 0) + gain;
+        } else if (e.amount != null) {
+            e.amount += gain;
+        } else if (e.heal != null) {
+            e.heal += gain;
+        } else {
+            e.amount = (e.amount || 0) + gain;
+        }
+        note = expeditionCardPowerLabel(base, tier);
+    } else {
+        if (expeditionCardIsOffensive(base)) {
+            e.addedBleed = { amount: tier === 1 ? 1 : 2, turns: tier === 1 ? 2 : 3 };
+            note = '附加流血 ' + e.addedBleed.amount + '（' + e.addedBleed.turns + ' 回合）';
+        } else {
+            e.bonusArmor = (e.bonusArmor || 0) + (tier === 1 ? 2 : 3);
+            note = '附加护甲 +' + e.bonusArmor;
+        }
+    }
+    const override = expeditionCardUpgradeOverride(base.id, tier, choice);
+    if (override) {
+        if (override.clearExtras) { delete e.addedBleed; delete e.bonusArmor; }
+        Object.assign(e, override.effect || {});
+        if (override.cost != null) card.cost = override.cost;
+        if (override.target) card.target = override.target;
+        if (override.text) card._upgradeTextOverride = override.text;
+    }
+    card.name = base.name + '+' + tier;
+    if (base.mythic !== true) card.rarity = tier === 2 ? 'legendary' : 'epic';
+    card.upgradeTier = tier;
+}
+
+function expeditionReplaceNumberOnce(text, oldValue, newValue) {
+    if (oldValue == null || newValue == null || oldValue === newValue) return text;
+    return text.replace(new RegExp('(^|[^\\d])' + oldValue + '(?=[^\\d]|$)'), (m, prefix) => prefix + String(newValue));
+}
+
+function expeditionCardUpgradeText(card, base) {
+    if (card._upgradeTextOverride) return card._upgradeTextOverride;
+    const e = card.effect || {};
+    const b = base.effect || {};
+    let text = base.text;
+    const extras = [];
+    if (e.type === 'armorRegen') {
+        text = '立即获得 ' + e.amount + ' 护甲，之后 ' + e.turns + ' 回合每回合获得 ' + e.regenAmount + ' 护甲';
+    } else {
+        const fields = ['amount', 'armor', 'heal', 'bossAmount', 'commanderAmount', 'atk', 'middle', 'side', 'turns'];
+        for (const field of fields) {
+            if (field === 'turns' && e.type === 'burnAll' && !base.text.includes('回合')) continue;
+            if (b[field] != null && e[field] != null) text = expeditionReplaceNumberOnce(text, b[field], e[field]);
+        }
+    }
+    if (e.type === 'burnAll' && !text.includes('回合')) extras.push('灼烧 ' + e.turns + ' 回合');
+    if (e.type === 'stunAll' && !text.includes('回合')) extras.push('冻结 ' + e.turns + ' 回合');
+    if (e.addedBleed) extras.push('附加流血 ' + e.addedBleed.amount + '（' + e.addedBleed.turns + ' 回合）');
+    if (e.bonusArmor) extras.push('护甲 +' + e.bonusArmor);
+    if (e.bonus) extras.push('额外伤害 +' + e.bonus);
+    if (extras.length) text = text.replace(/[。.]\s*$/, '') + '，' + extras.join('，');
+    return text;
+}
+
+function expeditionApplyLegendaryTags(card) {
+    const tags = new Set(card.tags || []);
+    const e = card.effect || {};
+    if (e.addedBleed || e.armorBreakBleed || e.type === 'bleed' || e.type === 'bleedAll') tags.add('流血');
+    if (e.fearTurns || e.type === 'fear') tags.add('控制');
+    if (e.type === 'burn' || e.type === 'burnAll') tags.add('灼烧');
+    if (['heal', 'teamHeal', 'healAll', 'healLowHpAll', 'regenAll'].includes(e.type)) tags.add('治疗');
+    if (['armor', 'armorAll', 'armorRegen', 'armorBySlot'].includes(e.type)) tags.add('护盾');
+    if (['damage', 'damageAll', 'damageAllBoss', 'damageMulti', 'damageHeal', 'damageByArmor'].includes(e.type)) tags.add('攻击');
+    if (e.type === 'swapHeroes') { tags.add('护盾'); tags.add('换位'); }
+    if (e.handDiscount) tags.add('强化');
+    card.tags = [...tags];
+}
+
+function expeditionCardById(id) {
+    const base = expeditionBaseCardById(id);
+    if (!base) return null;
+    const ex = getExpeditionState();
+    const choices = ex.cardUpgrades[id] || {};
+    const card = JSON.parse(JSON.stringify(base));
+    if (choices[1]) expeditionApplyCardUpgrade(card, base, 1, 'epic');
+    if (choices[2]) expeditionApplyCardUpgrade(card, base, 2, choices[2]);
+    if (choices[1] || choices[2]) card.text = expeditionCardUpgradeText(card, base);
+    if (choices[2]) expeditionApplyLegendaryTags(card);
+    return card;
+}
+
+function expeditionEquipmentById(id) {
+    return EXPEDITION_EQUIPMENT.find(e => e.id === id) || null;
 }
 
 function expeditionTargetById(id) {
@@ -18188,8 +18491,9 @@ function ensureExpeditionStyle() {
         .exp-hand-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
         .exp-hand-buttons { display: flex; align-items: center; gap: .45rem; margin-left: auto; }
         .exp-hand-buttons .exp-btn { padding: .32rem .7rem; font-size: .72rem; }
+        .exp-hand-buttons .exp-btn.danger { width: 2.6rem; flex: 0 0 2.6rem; box-sizing: border-box; padding: .32rem .15rem; font-size: .64rem; }
         .exp-battle-shell .exp-hand { min-height: 5.8rem; }
-        .exp-battle-shell .exp-hand-card { flex: 0 0 10.6rem; min-height: 5.4rem; }
+        .exp-battle-shell .exp-hand-card { flex: 0 0 8.4rem; min-height: 5.4rem; }
         .exp-battle-shell { width: min(960px, 97vw); height: auto; max-height: 97vh; }
         .exp-battle-header { min-height: 2.4rem; padding: .4rem .75rem; align-items: center; justify-content: space-between; }
         .exp-battle-header .exp-close { margin-left: auto !important; }
@@ -18261,7 +18565,16 @@ function ensureExpeditionStyle() {
         .exp-hp-fill.high { background: #22c55e; }
         .exp-hp-fill.mid { background: #facc15; }
         .exp-hp-fill.low { background: #ef4444; }
-        .exp-stat-icon { font-size: .86rem; line-height: 1; width: 1rem; text-align: center; }
+        .exp-stat-icon { font-size: .78rem; line-height: 1; min-width: 1rem; width: auto; text-align: center; white-space: nowrap; }
+        .exp-atk-arrow { font-size: .58rem; margin-left: .12rem; vertical-align: middle; font-weight: 900; }
+        .exp-atk-arrow.up { color: #4ade80; }
+        .exp-atk-arrow.down { color: #f87171; }
+        .exp-class-tag { display: inline-block; font-size: .55rem; font-weight: 800; padding: 0 .22rem; border-radius: .22rem; margin-left: .25rem; border: 1px solid #475569; background: #1e293b; color: #cbd5e1; vertical-align: middle; cursor: help; }
+        .exp-class-ironshield { border-color: #60a5fa; color: #bfdbfe; }
+        .exp-class-berserker { border-color: #f87171; color: #fecaca; }
+        .exp-class-axethrower { border-color: #fbbf24; color: #fde68a; }
+        .exp-class-runecarver { border-color: #c084fc; color: #e9d5ff; }
+        .exp-class-blesser { border-color: #86efac; color: #bbf7d0; }
         .exp-mirrored .exp-unit-top { grid-template-columns: 1fr auto; }
         .exp-mirrored .exp-portrait { grid-column: 2; grid-row: 1; }
         .exp-mirrored .exp-compact-stats { grid-column: 1; grid-row: 1; align-items: stretch; justify-self: start; }
@@ -18289,23 +18602,30 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
         .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
         .exp-card.exp-hit, .exp-hero-card.exp-hit, .exp-monster-card.exp-hit { animation: exp-hit-shake .42s ease; }
-        .exp-status-bar { height: 1.3rem; position: relative; padding: .1rem 0; }
-        .exp-status-chips { display: flex; flex-wrap: nowrap; align-items: center; gap: .18rem; height: 100%; overflow: hidden; padding-right: 1rem; }
+        .exp-status-bar { min-height: 1.5rem; height: auto; position: relative; padding: .15rem 0; margin: .1rem 0; }
+        .exp-status-chips { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem; min-height: 1.3rem; overflow: visible; padding-right: 0; }
         .exp-status-more { display: none; position: absolute; right: 0; top: .08rem; padding: .12rem .3rem; border-radius: .25rem; background: #164e63; color: #cffafe; border: 1px solid #22d3ee; font-size: .62rem; font-weight: 900; }
         .exp-status-bar.has-overflow .exp-status-more { display: block; }
         .exp-status-tooltip { display: none; position: absolute; left: 0; top: calc(100% + .2rem); z-index: 30; min-width: 100%; max-width: 16rem; padding: .35rem; border: 1px solid #22d3ee; border-radius: .4rem; background: #0b1220; box-shadow: 0 10px 30px rgba(0,0,0,.7); }
         .exp-status-tooltip .exp-status-chips { display: flex; flex-wrap: wrap; height: auto; overflow: visible; padding: 0; }
         .exp-status-bar.has-overflow:hover .exp-status-tooltip { display: block; }
-        .exp-status-chip { font-size: .6rem; line-height: 1; font-weight: 800; padding: .2rem .3rem; border-radius: .25rem; border: 1px solid currentColor; background: rgba(15,23,42,.8); white-space: nowrap; }
+        .exp-status-chip { font-size: .6rem; line-height: 1; font-weight: 800; padding: .2rem .3rem; border-radius: .25rem; border: 1px solid currentColor; background: rgba(15,23,42,.8); white-space: nowrap; cursor: help; }
         .exp-status-chip.burn { color: #fb923c; }
-        .exp-status-chip.poison { color: #4ade80; }
         .exp-status-chip.bleed { color: #f87171; }
         .exp-status-chip.weak { color: #fde047; }
         .exp-status-chip.vulnerable { color: #e879f9; }
         .exp-status-chip.stun { color: #7dd3fc; }
         .exp-status-chip.regen { color: #86efac; }
         .exp-status-chip.armor-regen { color: #67e8f9; }
+        .exp-status-chip.thorns { color: #86efac; }
+        .exp-status-chip.taunt { color: #fbbf24; }
+        .exp-status-chip.fear { color: #c4b5fd; }
         .exp-damage-pop { position: absolute; top: -.45rem; right: .55rem; z-index: 8; color: #fca5a5; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.9); pointer-events: none; animation: exp-damage-pop .72s ease-out forwards; }
+        .exp-damage-pop.armor { color: #93c5fd; font-size: .78rem; }
+        .exp-card.exp-hit.armor-hit, .exp-hero-card.exp-hit.armor-hit, .exp-monster-card.exp-hit.armor-hit { animation: exp-armor-shake .2s ease; }
+        .exp-card.exp-hit.hp-hit, .exp-hero-card.exp-hit.hp-hit, .exp-monster-card.exp-hit.hp-hit { animation: exp-hit-heavy .5s ease; }
+        @keyframes exp-armor-shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-2px); } 55% { transform: translateX(2px); } 80% { transform: translateX(-1px); } }
+        @keyframes exp-hit-heavy { 0%,100% { transform: translateX(0); } 15% { transform: translateX(-10px) rotate(-.8deg); } 32% { transform: translateX(9px) rotate(.7deg); } 50% { transform: translateX(-6px); } 68% { transform: translateX(4px); } 84% { transform: translateX(-2px); } }
         @keyframes exp-hit-shake { 0%,100% { transform: translateX(0); } 18% { transform: translateX(-7px) rotate(-.5deg); } 36% { transform: translateX(6px) rotate(.4deg); } 54% { transform: translateX(-4px); } 72% { transform: translateX(3px); } 86% { transform: translateX(-1px); } }
         @keyframes exp-hit-flash { from { opacity: .9; } to { opacity: 0; } }
         @keyframes exp-damage-pop { 0% { opacity: 1; transform: translateY(0) scale(.8); } 100% { opacity: 0; transform: translateY(-26px) scale(1.15); } }
@@ -18326,6 +18646,12 @@ function ensureExpeditionStyle() {
         .exp-monster-card.dead { opacity: .35; filter: grayscale(1); }
         .exp-monster-card.targetable { cursor: pointer; }
         .exp-battlefield.attacking .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
+        .exp-battlefield.attacking-ironshield .exp-monster-card.targetable { cursor: url("assets/emoji/2694.png") 16 16, crosshair; }
+        .exp-battlefield.attacking-berserker .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
+        .exp-battlefield.attacking-axethrower .exp-monster-card.targetable { cursor: url("assets/emoji/1fa93.png") 16 16, crosshair; }
+        .exp-battlefield.attacking-runecarver .exp-monster-card.targetable { cursor: url("assets/emoji/1f52e.png") 16 16, crosshair; }
+        .exp-battlefield.attacking-blesser .exp-monster-card.targetable { cursor: url("assets/emoji/1f52e.png") 16 16, crosshair; }
+        .exp-battlefield.attacking-blesser .exp-hero-card.clickable { cursor: url("assets/emoji/1f33f.png") 16 16, pointer; }
         .exp-monster-card.targetable:hover { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.3), 0 0 26px rgba(251,191,36,.24); transform: translateY(-2px); background: linear-gradient(180deg, rgba(71,85,105,.98), rgba(15,23,42,.98)); }
         .exp-battlefield-old { display: flex; flex-direction: column; gap: .45rem; min-height: 21rem; }
         .exp-vsline { height: 1px; background: linear-gradient(90deg, transparent, #0e7490, transparent); margin: .2rem 0; }
@@ -18351,7 +18677,8 @@ function ensureExpeditionStyle() {
         .exp-hand-card.disabled { opacity: .45; cursor: not-allowed; }
         .exp-hand-card.disabled:hover { transform: none; border-color: #334155; }
         .exp-battlefield.targeting-enemy .exp-monster-card.targetable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
-        .exp-battlefield.targeting-hero .exp-hero-card.clickable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
+        .exp-battlefield.targeting-hero .exp-hero-card.clickable, .exp-battlefield.targeting-heroSwap .exp-hero-card.clickable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
+        .exp-battlefield .exp-hero-card.swap-first { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.5); }
         .exp-battlefield.targeting-enemy .exp-monster-card.targetable:hover,
         .exp-battlefield.targeting-hero .exp-hero-card.clickable:hover { border-color: #fde68a; box-shadow: 0 0 0 2px rgba(253,230,138,.6), 0 0 30px rgba(250,204,21,.35); }
         .exp-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding-top: .25rem; }
@@ -18371,8 +18698,29 @@ function ensureExpeditionStyle() {
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
         .exp-deck-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
         .exp-deck-card { cursor: pointer; transition: transform .12s ease, border-color .12s ease; }
+        .exp-upgrade-box { border: 1px solid #164e63; background: rgba(8,47,73,.45); border-radius: .35rem; padding: .3rem; margin-top: .3rem; cursor: default; }
+        .exp-upgrade-title { font-size: .62rem; font-weight: 800; color: #67e8f9; margin-bottom: .2rem; }
+        .exp-upgrade-current { font-size: .58rem; color: #c4b5fd; margin-bottom: .2rem; }
+        .exp-upgrade-options { display: flex; flex-direction: column; gap: .22rem; }
+        .exp-upgrade-btn { display: flex; flex-direction: column; gap: .05rem; text-align: left; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: .3rem; padding: .22rem .35rem; font-size: .58rem; }
+        .exp-upgrade-btn:hover { border-color: #22d3ee; background: #164e63; }
+        .exp-upgrade-btn b { color: #fbbf24; font-size: .6rem; }
+        .exp-upgrade-btn.epic { border-color: #7e22ce; }
+        .exp-upgrade-btn.epic b, .exp-upgrade-title.epic { color: #c084fc; }
+        .exp-upgrade-btn.legendary { border-color: #d97706; }
+        .exp-upgrade-title.legendary { color: #fbbf24; }
+        .exp-upgrade-btn span { color: #cbd5e1; }
+        .exp-upgrade-done { font-size: .6rem; color: #86efac; }
+        .exp-upgrade-top { text-align: center; font-size: .64rem; font-weight: 800; color: #fbbf24; border-color: #a16207; }
+        .exp-glossary { margin: .35rem 0 .5rem; border: 1px solid #164e63; border-radius: .4rem; background: rgba(8,47,73,.5); padding: .35rem .5rem; }
+        .exp-glossary summary { cursor: pointer; color: #67e8f9; font-size: .68rem; font-weight: 800; }
+        .exp-glossary-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .25rem .7rem; margin-top: .3rem; font-size: .6rem; color: #cbd5e1; line-height: 1.35; }
+        .exp-glossary-grid b { color: #fde68a; }
         .exp-deck-card:hover { transform: translateY(-2px); border-color: #67e8f9; }
         .exp-deck-card.selected { border-color: #22d3ee; box-shadow: 0 0 0 2px rgba(34,211,238,.25); }
+        .exp-deck-card.exp-rarity-rare { border-color: #22d3ee !important; }
+        .exp-deck-card.exp-rarity-epic { border-color: #a855f7 !important; box-shadow: 0 0 0 1px rgba(168,85,247,.18); }
+        .exp-deck-card.exp-rarity-legendary { border-color: #f59e0b !important; box-shadow: 0 0 0 1px rgba(245,158,11,.25); }
         .exp-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: .25rem 0; }
         .exp-filter-label { width: 3.2rem; flex: 0 0 3.2rem; font-size: .68rem; font-weight: 800; color: #67e8f9; }
         .exp-filter-btn { border: 1px solid #334155; background: #0f172a; color: #cbd5e1; border-radius: 999px; padding: .2rem .5rem; font-size: .64rem; font-weight: 700; }
@@ -18386,6 +18734,8 @@ function ensureExpeditionStyle() {
         .exp-card-tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .3rem; }
         .exp-card-tag { font-size: .58rem; color: #bae6fd; border: 1px solid #164e63; background: rgba(8,47,73,.6); border-radius: .25rem; padding: .08rem .28rem; }
         .exp-shop-card { text-align: left; }
+        .exp-shop-card .exp-art { width: 5.5rem; height: 5.5rem; font-size: 4.2rem; border-radius: .85rem; }
+        .exp-shop-card .exp-portrait { flex: 0 0 5.5rem; }
         .exp-owned-list { display: flex; flex-direction: column; gap: .35rem; }
         .exp-owned-row { display: flex; align-items: center; gap: .5rem; border: 1px solid #334155; background: rgba(15,23,42,.55); border-radius: .45rem; padding: .3rem .45rem; }
         .exp-owned-row .exp-select { margin-top: 0; flex: 1; }
@@ -18447,7 +18797,7 @@ function toggleExpeditionDeckCard(cardId) {
         if (ex.deckIds.length <= 1) return showMsg('牌库至少保留 1 张牌。', 'warning');
         ex.deckIds.splice(idx, 1);
     } else {
-        if (ex.deckIds.length >= 10) return showMsg('牌库最多携带 10 张牌。', 'warning');
+        if (ex.deckIds.length >= EXPEDITION_MAX_DECK) return showMsg('牌库最多携带 ' + EXPEDITION_MAX_DECK + ' 张牌。', 'warning');
         ex.deckIds.push(cardId);
     }
     renderExpedition();
@@ -18479,6 +18829,23 @@ function toggleExpeditionHero(id) {
     }
     ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
     renderExpedition();
+}
+
+function expeditionClassDesc(h) {
+    const map = {
+        runecarver: '刻符师：初始0攻；每回合能量额外+1；获得攻击后远程魔法攻击，攻击图标为法球。',
+        ironshield: '铁盾卫：近战物理（受反击）；高护甲、高生命，攻击图标为交叉双剑。',
+        berserker: '狂战士：高攻近战（受反击）；低护甲，攻击图标为短剑。',
+        axethrower: '掷斧手：远程物理（不受反击）；低攻击、低护甲，攻击图标为斧。',
+        blesser: '祝祷者：中攻击、高护甲；远程魔法攻击（不受反击）；选择队友时用柳条治疗，治疗量等同于自身攻击。'
+    };
+    return (h && h.classKey && map[h.classKey]) || '';
+}
+
+function expeditionClassTagHtml(h) {
+    if (!h || !h.classKey) return '';
+    const desc = expeditionClassDesc(h);
+    return `<span class="exp-class-tag exp-class-${h.classKey}" title="${desc}">${h.className || ''}</span>`;
 }
 
 function expeditionSlotLabel(index) {
@@ -18537,38 +18904,52 @@ function selectExpeditionTarget(id) {
 
 function createExpeditionHero(heroId) {
     const base = expeditionHeroById(heroId);
+    const ex = getExpeditionState();
+    const eq = expeditionEquipmentById(ex.equipment[heroId]);
+    const maxHp = base.hp + (eq ? eq.hp || 0 : 0);
+    const atk = base.atk + (eq ? eq.atk || 0 : 0);
     return {
         id: base.id,
         name: base.name,
         title: base.title,
         icon: base.icon,
         image: base.image || '',
-        rarity: base.rarity || 'blue',
-        role: base.role || 'warrior',
-        ranged: !!(base.ranged || ['mage', 'archer'].includes(base.role)),
+        rarity: base.rarity || 'purple',
+        classKey: base.classKey || 'berserker',
+        className: base.className || '狂战士',
+        attackIcon: base.attackIcon || '⚔️',
         traitKey: base.traitKey,
         trait: base.trait,
-        atk: base.atk,
-        hp: base.hp,
-        maxHp: base.hp,
-        armor: base.armor,
-        baseArmor: base.armor,
-        pierce: 0,
-        firstHitReduce: 0,
+        atk,
+        baseAtk: atk,
+        hp: maxHp,
+        maxHp,
+        armor: base.armor + (eq ? eq.armor || 0 : 0),
+        baseArmor: base.armor + (eq ? eq.armor || 0 : 0),
+        equipmentId: eq ? eq.id : null,
+        equipmentName: eq ? eq.name : '',
+        pierce: eq ? eq.pierce || 0 : 0,
+        ranged: (base.classKey === 'axethrower') || base.classKey === 'blesser' || (base.classKey === 'runecarver' && atk > 0) || !!(eq && eq.ranged),
+        firstHitReduce: eq ? eq.firstHitReduce || 0 : 0,
         firstHitUsed: false,
         shieldwallUsed: false,
         veteranUsed: false,
+        counterstrikeUsed: false,
+        thornsTurns: 0,
+        thornsAmount: 0,
+        tauntTurns: 0,
         attacked: false,
         alive: true
     };
 }
 
-function createExpeditionMonster(monsterId, isBoss = false) {
+function createExpeditionMonster(monsterId, isBoss = false, points = null, atkCap = 10) {
     const base = expeditionMonsterById(monsterId);
-    const bossAtk = isBoss ? 1 : 0;
-    const baseHp = base.hp * 4;
-    const bossHp = isBoss ? baseHp : 0;
-    const bossArmor = isBoss ? 3 : 0;
+    const budget = Number.isFinite(points) ? points : (isBoss ? 100 : 50);
+    const cap = Number.isFinite(atkCap) ? atkCap : 10;
+    const atk = Math.max(0, Math.min(cap, Math.round((base.atk / 20) * cap)));
+    const hp = Math.ceil(budget / 2);
+    const armor = Math.max(0, budget - hp - atk * 2);
     return {
         id: base.id,
         name: base.name,
@@ -18580,12 +18961,12 @@ function createExpeditionMonster(monsterId, isBoss = false) {
         skillName: base.skillName || '技能',
         trait: base.trait,
         isBoss,
-        atk: base.atk + bossAtk,
-        baseAtk: base.atk + bossAtk,
-        hp: baseHp + bossHp,
-        maxHp: baseHp + bossHp,
-        armor: base.armor + bossArmor,
-        baseArmor: base.armor + bossArmor,
+        atk,
+        baseAtk: atk,
+        hp,
+        maxHp: hp,
+        armor,
+        baseArmor: armor,
         attacked: false,
         alive: true
     };
@@ -18600,10 +18981,11 @@ function shuffleExpedition(array) {
     return a;
 }
 
-function drawExpeditionCards(count) {
+function drawExpeditionCards(count, discount = 0) {
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b) return [];
+    if (!Array.isArray(b.handDiscounts)) b.handDiscounts = [];
     const drawn = [];
     for (let i = 0; i < count; i++) {
         if (!b.deck.length) {
@@ -18611,7 +18993,7 @@ function drawExpeditionCards(count) {
         }
         if (!b.deck.length) break;
         const id = b.deck.pop();
-        if (b.hand.length < EXPEDITION_MAX_HAND) { b.hand.push(id); drawn.push(id); }
+        if (b.hand.length < EXPEDITION_MAX_HAND) { b.hand.push(id); b.handDiscounts.push(discount); drawn.push(id); }
     }
     return drawn;
 }
@@ -18621,24 +19003,29 @@ function buildExpeditionBattle() {
     const target = expeditionTargetById(ex.targetId);
     const monsterIds = target.encounters.slice(0, 3);
     const heroes = ex.heroSlots.map(createExpeditionHero);
-    const monsters = monsterIds.map((id, i) => createExpeditionMonster(id, i === 1));
+    const runeward = heroes.some(h => h.traitKey === 'runeward');
+    if (runeward) heroes.forEach(h => { h.armor += 3; });
+    const monsters = monsterIds.map((id, i) => createExpeditionMonster(id, i === 1, i === 1 ? target.bossPoints : target.monsterPoints, target.atkCap));
     const b = {
         heroes,
         monsters,
-        deck: shuffleExpedition((ex.deckIds.length ? ex.deckIds : EXPEDITION_CARDS.slice(0, 10).map(c => c.id)).slice()),
+        deck: shuffleExpedition((ex.deckIds.length ? ex.deckIds : expeditionDefaultDeckIds()).slice()),
         hand: [],
+        handDiscounts: [],
         discard: [],
-        energy: 2,
-        maxEnergy: EXPEDITION_MAX_ENERGY,
+        energy: EXPEDITION_MAX_ENERGY + heroes.filter(h => h.classKey === 'runecarver').length,
+        maxEnergy: EXPEDITION_MAX_ENERGY + heroes.filter(h => h.classKey === 'runecarver').length,
         round: 1,
         selectedAttacker: null,
         pendingCard: null,
         pendingFree: false,
+        swapFirst: null,
+        tempHandDiscount: 0,
         freeCasting: false,
         pierceNext: false,
         firstHitMonsters: {},
         hitFx: { hero: null, monster: null, heroes: [], monsters: [] },
-        log: [`⚔️ 单场遭遇：${target.name}`]
+        log: [`⚔️ 单场遭遇：${target.name}`, ...(runeward ? ['📜 符文预兆：全队 +3 护甲'] : [])]
     };
     ex.battle = b;
     ex.phase = 'battle';
@@ -18674,22 +19061,30 @@ function expeditionFirstAliveHeroIndex(heroes) {
 
 function expeditionMonsterAtkValue(m) {
     let atk = m.atk || 0;
-    if (m.weakTurns > 0) atk = Math.floor(atk * 0.75);
+    if (m.weakTurns > 0 || expeditionIsWeak(m)) atk = Math.floor(atk * 0.75);
+    if (m.flatAtkDown) atk = Math.max(0, atk - m.flatAtkDown);
     if (m.traitKey === 'enrage' && m.hp < m.maxHp / 2) atk += 1;
     if (m.traitKey === 'fear') atk += 1;
     return atk;
 }
 
+function expeditionIsWeak(unit) {
+    return !!(unit && unit.alive !== false && unit.hp < unit.maxHp / 2);
+}
+
 function expeditionHeroAtkValue(h) {
     let atk = h.atk || 0;
     const b = getExpeditionState().battle;
-    if (h.traitKey === 'oath' && b && b.heroes.some(x => !x.alive)) atk += 1;
-    if (h.traitKey === 'berserk' && h.hp < h.maxHp / 2) atk += 2;
+    if (h.traitKey === 'oath' && b && b.heroes.some(x => !x.alive)) atk += 2;
+    if (h.traitKey === 'berserk' && h.hp < h.maxHp / 2) atk += 3;
     if (h.traitKey === 'veteran' && !h.veteranUsed) atk += 2;
+    if (expeditionIsWeak(h)) atk = Math.floor(atk * 0.75);
     return atk;
 }
 
 function expeditionMonsterTargetIndex(heroes, monsterIndex) {
+    const tauntIndex = heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
+    if (tauntIndex >= 0) return tauntIndex;
     if (heroes[monsterIndex] && heroes[monsterIndex].alive) return monsterIndex;
     // 对位死亡后优先打中路；中路也死了再打上路，最后才轮到下路
     if (heroes[1] && heroes[1].alive) return 1;
@@ -18705,24 +19100,36 @@ function expeditionDamageMonster(index, amount, options = {}) {
     let incoming = amount;
     if (!options.statusDamage && m.vulnerableTurns > 0) incoming = Math.ceil(incoming * 1.5);
     let remaining = incoming;
+    let armorAbsorbed = 0;
     if (!options.ignoreArmor) {
         let armor = m.armor;
         if (options.pierce) armor = Math.max(0, armor - options.pierce);
-        const absorbed = Math.min(armor, remaining);
-        m.armor = Math.max(0, m.armor - absorbed);
-        remaining -= absorbed;
+        armorAbsorbed = Math.min(armor, remaining);
+        m.armor = Math.max(0, m.armor - armorAbsorbed);
+        remaining -= armorAbsorbed;
     }
+    if (armorAbsorbed > 0) expeditionLog(`🛡️ ${m.name} 护甲 -${armorAbsorbed}（剩余 ${m.armor}）`);
     // 冰霜巨人：每回合首次受伤 -1
     if (m.traitKey === 'frostArmor' && !b.firstHitMonsters[m.id]) {
         b.firstHitMonsters[m.id] = true;
         remaining = Math.max(0, remaining - 1);
     }
-    if (remaining <= 0) return;
     b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [] };
     if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
     if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
-    b.hitFx.monster = { index, amount: remaining };
-    if (!b.hitFx.monsters.some(x => x.index === index)) b.hitFx.monsters.push({ index, amount: remaining });
+    if (remaining <= 0) {
+        if (armorAbsorbed > 0) {
+            const fx = { index, amount: 0, armorAbsorbed };
+            b.hitFx.monster = fx;
+            const existing = b.hitFx.monsters.find(x => x.index === index);
+            if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
+        }
+        return;
+    }
+    const fx = { index, amount: remaining, armorAbsorbed };
+    b.hitFx.monster = fx;
+    const existing = b.hitFx.monsters.find(x => x.index === index);
+    if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
     m.hp -= remaining;
     expeditionLog(`🗡️ ${m.name} 受到 ${remaining} 伤害`);
     if (m.hp <= 0) {
@@ -18757,11 +19164,22 @@ function expeditionDamageHero(index, amount, options = {}) {
     const absorbed = Math.min(h.armor, remaining);
     h.armor -= absorbed;
     remaining -= absorbed;
-    if (remaining <= 0) return;
+    if (absorbed > 0) expeditionLog(`🛡️ ${h.name} 护甲 -${absorbed}（剩余 ${h.armor}）`);
     b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [] };
     if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
-    b.hitFx.hero = { index, amount: remaining };
-    if (!b.hitFx.heroes.some(x => x.index === index)) b.hitFx.heroes.push({ index, amount: remaining });
+    if (remaining <= 0) {
+        if (absorbed > 0) {
+            const fx = { index, amount: 0, armorAbsorbed: absorbed };
+            b.hitFx.hero = fx;
+            const existing = b.hitFx.heroes.find(x => x.index === index);
+            if (existing) Object.assign(existing, fx); else b.hitFx.heroes.push(fx);
+        }
+        return;
+    }
+    const fx = { index, amount: remaining, armorAbsorbed: absorbed };
+    b.hitFx.hero = fx;
+    const existing = b.hitFx.heroes.find(x => x.index === index);
+    if (existing) Object.assign(existing, fx); else b.hitFx.heroes.push(fx);
     h.hp -= remaining;
     expeditionLog(`💥 ${h.name} 受到 ${remaining} 伤害`);
     if (h.hp <= 0) {
@@ -18806,17 +19224,71 @@ function expeditionCheckBattleEnd() {
     return false;
 }
 
+function selectExpeditionSwapHero(index) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || b.pendingCard == null) return;
+    const handIndex = b.pendingCard;
+    const card = expeditionCardById(b.hand[handIndex]);
+    const h = b.heroes[index];
+    if (!card || card.target !== 'heroSwap' || !h || !h.alive) return;
+    if (b.swapFirst == null) {
+        b.swapFirst = index;
+        renderExpedition();
+        return;
+    }
+    if (b.swapFirst === index) return;
+    const first = b.swapFirst;
+    const cost = b.pendingFree ? 0 : expeditionHandCardCost(b, handIndex, card);
+    if (b.energy < cost) return;
+    b.energy -= cost;
+    const e = card.effect || {};
+    const a = b.heroes[first];
+    const c = b.heroes[index];
+    b.heroes[first] = c;
+    b.heroes[index] = a;
+    if (e.armorGain) {
+        b.heroes[first].armor += e.armorGain;
+        b.heroes[index].armor += e.armorGain;
+    }
+    if (e.handDiscount) b.tempHandDiscount = (b.tempHandDiscount || 0) + e.handDiscount;
+    b.hand.splice(handIndex, 1);
+    if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
+    b.discard.push(card.id);
+    b.pendingCard = null;
+    b.pendingFree = false;
+    b.swapFirst = null;
+    b.selectedAttacker = null;
+    expeditionLog(`🔁 使用 ${card.name}：${a.name} 与 ${c.name} 交换位置`);
+    renderExpedition();
+}
+
 function expeditionHeroClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b || ex.phase !== 'battle') return;
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
+        if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
         if (card && card.target === 'hero') resolveExpeditionCard(index, 'hero');
         return;
     }
     const h = b.heroes[index];
-    if (!h || !h.alive || h.attacked) return;
+    if (!h || !h.alive) return;
+    if (b.selectedAttacker != null && b.selectedAttacker !== index) {
+        const healer = b.heroes[b.selectedAttacker];
+        if (healer && healer.alive && healer.classKey === 'blesser') {
+            healer.attacked = true;
+            const heal = Math.max(0, healer.atk);
+            h.hp = Math.min(h.maxHp, h.hp + heal);
+            expeditionLog(`🕊️ ${healer.name} 为 ${h.name} 治疗 ${heal} 生命`);
+            b.selectedAttacker = null;
+            renderExpedition();
+            return;
+        }
+    }
+    if (h.attacked) return;
+    if (h.atk <= 0 && h.classKey !== 'blesser') return;
     b.selectedAttacker = b.selectedAttacker === index ? null : index;
     renderExpedition();
 }
@@ -18849,13 +19321,14 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
         expeditionLog(`🐉 ${h.name} 的屠龙者生效`);
     }
     if (h.traitKey === 'oath' && b.heroes.some(x => !x.alive)) {
-        atk += 1;
+        atk += 2;
         expeditionLog(`⚔️ ${h.name} 的战誓生效`);
     }
     if (h.traitKey === 'berserk' && h.hp < h.maxHp / 2) {
-        atk += 2;
+        atk += 3;
         expeditionLog(`🪓 ${h.name} 的狂怒生效`);
     }
+    if (expeditionIsWeak(h)) atk = Math.floor(atk * 0.75);
     if (h.traitKey === 'veteran' && !h.veteranUsed) {
         h.veteranUsed = true;
         atk += 2;
@@ -18865,15 +19338,15 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
     const pierce = ignoreArmor ? 99 : h.pierce;
     b.pierceNext = false;
     expeditionDamageMonster(monsterIndex, atk, { pierce });
-    if (!m.alive && h.traitKey === 'valkyrie') {
-        h.hp = Math.min(h.maxHp, h.hp + 2);
-        expeditionLog(`🦅 ${h.name} 击杀后回复 2 生命`);
+    if (!m.alive && h.traitKey === 'soulhunter') {
+        h.atk += 2;
+        expeditionLog(`🦅 ${h.name} 猎魂生效，攻击永久 +2`);
     }
     if (m.alive) {
-        if (h.ranged) {
+        if (h.ranged || h.classKey === 'blesser' || (h.classKey === 'runecarver' && h.atk > 0)) {
             expeditionLog(`🏹 ${h.name} 远程攻击，未受反击`);
         } else {
-            expeditionDamageHero(heroIndex, m.atk);
+            expeditionDamageHero(heroIndex, expeditionMonsterAtkValue(m));
         }
     }
     if (expeditionCheckBattleEnd()) {
@@ -18881,6 +19354,11 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
         return;
     }
     renderExpedition();
+}
+
+function expeditionHandCardCost(b, handIndex, card) {
+    const discount = ((b.handDiscounts && b.handDiscounts[handIndex]) || 0) + (b.tempHandDiscount || 0);
+    return Math.max(0, (card.cost || 0) - discount);
 }
 
 function playExpeditionCard(handIndex) {
@@ -18892,18 +19370,21 @@ function playExpeditionCard(handIndex) {
     if (b.pendingCard === handIndex) {
         b.pendingCard = null;
         b.pendingFree = false;
+        b.swapFirst = null;
         renderExpedition();
         return;
     }
     const freePending = b.pendingFree && b.pendingCard === handIndex;
-    if (!freePending && b.energy < card.cost) {
+    const handCost = expeditionHandCardCost(b, handIndex, card);
+    if (!freePending && b.energy < handCost) {
         showMsg('能量不足。', 'warning');
         return;
     }
     if (card.target === 'none') {
-        b.energy -= freePending ? 0 : card.cost;
+        b.energy -= freePending ? 0 : handCost;
         b.pendingFree = false;
         b.hand.splice(handIndex, 1);
+        if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
         b.discard.push(card.id);
         applyExpeditionCardEffect(card);
         if (expeditionCheckBattleEnd()) {
@@ -18914,6 +19395,7 @@ function playExpeditionCard(handIndex) {
         return;
     }
     b.pendingCard = handIndex;
+    b.swapFirst = null;
     renderExpedition();
 }
 
@@ -18923,6 +19405,7 @@ function cancelExpeditionCard() {
     if (!b) return;
     b.pendingCard = null;
     b.pendingFree = false;
+    b.swapFirst = null;
     b.selectedAttacker = null;
     renderExpedition();
 }
@@ -18936,12 +19419,14 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (!card || card.target !== targetType) return;
     if (targetType === 'enemy' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].alive)) return;
     if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive)) return;
-    if (card.effect && card.effect.requireLowHp && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
-    const effectiveCost = b.pendingFree ? 0 : card.cost;
+    if (card.effect && card.effect.requireLowHp && targetType === 'enemy' && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
+    if (card.effect && card.effect.requireLowHp && targetType === 'hero' && b.heroes[targetIndex].hp > b.heroes[targetIndex].maxHp / 2) return;
+    const effectiveCost = b.pendingFree ? 0 : expeditionHandCardCost(b, handIndex, card);
     if (b.energy < effectiveCost) return;
     b.energy -= effectiveCost;
     b.pendingFree = false;
     b.hand.splice(handIndex, 1);
+    if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
     b.discard.push(card.id);
     b.pendingCard = null;
     b.selectedAttacker = null;
@@ -18953,34 +19438,87 @@ function resolveExpeditionCard(targetIndex, targetType) {
     renderExpedition();
 }
 
+function expeditionAddTimedStack(monster, field, amount, turns) {
+    if (!monster || !monster.alive) return;
+    if (!Array.isArray(monster[field])) monster[field] = [];
+    const addAmount = Math.max(1, amount || 1);
+    const addTurns = Math.max(1, turns || 1);
+    const existing = monster[field][0];
+    if (!existing) {
+        monster[field] = [{ amount: addAmount, turns: addTurns }];
+        return;
+    }
+    // 层数相加，回合取两者中间值（向下取整）
+    existing.amount += addAmount;
+    existing.turns = Math.max(1, Math.floor((existing.turns + addTurns) / 2));
+}
+function expeditionAddBleedStack(monster, amount, turns) {
+    expeditionAddTimedStack(monster, 'bleedStacks', amount, turns);
+}
+
+function expeditionAddBurnStack(monster, amount, turns) {
+    expeditionAddTimedStack(monster, 'burnStacks', amount, turns);
+}
+
+function expeditionStackTotal(stacks) {
+    return (Array.isArray(stacks) ? stacks : []).reduce((sum, stack) => sum + (stack.turns > 0 ? (stack.amount || 0) : 0), 0);
+}
+
+function expeditionStackTurns(stacks) {
+    return (Array.isArray(stacks) ? stacks : []).reduce((max, stack) => stack.turns > 0 ? Math.max(max, stack.turns) : max, 0);
+}
+
+function expeditionApplyCardSecondary(card, effect, targetIndex) {
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    if (effect.addedBleed) {
+        if (card.target === 'enemy') {
+            const m = b.monsters[targetIndex];
+            expeditionAddBleedStack(m, effect.addedBleed.amount, effect.addedBleed.turns);
+        } else {
+            b.monsters.forEach(m => expeditionAddBleedStack(m, effect.addedBleed.amount, effect.addedBleed.turns));
+        }
+    }
+    if (effect.bonusArmor) {
+        if (card.target === 'hero') {
+            const h = b.heroes[targetIndex];
+            if (h && h.alive) h.armor += effect.bonusArmor;
+        } else {
+            b.heroes.forEach(h => { if (h.alive) h.armor += effect.bonusArmor; });
+        }
+    }
+}
+
 function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const b = getExpeditionState().battle;
     if (!b) return;
     const e = card.effect || {};
     if (e.type === 'damage') {
-        expeditionDamageMonster(targetIndex, e.amount, { ignoreArmor: !!e.ignoreArmor });
+        const target = b.monsters[targetIndex];
+        const damage = (e.lowHpAmount && target && target.hp <= target.maxHp / 2) ? e.lowHpAmount : e.amount;
+        expeditionDamageMonster(targetIndex, damage, { ignoreArmor: !!e.ignoreArmor });
     } else if (e.type === 'heal') {
         const h = b.heroes[targetIndex];
-        if (h && h.alive) h.hp = Math.min(h.maxHp, h.hp + e.amount);
+        if (h && h.alive && (!e.requireLowHp || h.hp <= h.maxHp / 2)) {
+            const healAmount = (e.lowHpAmount && h.hp <= h.maxHp / 2) ? e.lowHpAmount : e.amount;
+            h.hp = Math.min(h.maxHp, h.hp + healAmount);
+        }
     } else if (e.type === 'burn') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive) { m.burnTurns = e.turns; m.burnDamage = e.amount; }
+        expeditionAddBurnStack(m, e.amount, e.turns);
     } else if (e.type === 'burnAll') {
-        b.monsters.forEach(m => { if (m.alive) { m.burnTurns = e.turns; m.burnDamage = e.amount; } });
-    } else if (e.type === 'poison') {
-        const m = b.monsters[targetIndex];
-        if (m && m.alive) { m.poisonTurns = e.turns; m.poisonDamage = e.amount; }
-    } else if (e.type === 'poisonAll') {
-        b.monsters.forEach(m => { if (m.alive) { m.poisonTurns = e.turns; m.poisonDamage = e.amount; } });
+        b.monsters.forEach(m => expeditionAddBurnStack(m, e.amount, e.turns));
     } else if (e.type === 'bleed') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive) { m.bleedTurns = e.turns; m.bleedDamage = e.amount; }
+        expeditionAddBleedStack(m, e.amount, e.turns);
     } else if (e.type === 'bleedAll') {
-        b.monsters.forEach(m => { if (m.alive) { m.bleedTurns = e.turns; m.bleedDamage = e.amount || 0; } });
+        b.monsters.forEach(m => expeditionAddBleedStack(m, e.amount, e.turns));
     } else if (e.type === 'damageMulti') {
-        b.monsters.filter(m => m.alive).slice(0, e.count || 1).forEach(m => {
+        const targets = b.monsters.filter(m => m.alive).sort(() => Math.random() - 0.5).slice(0, e.count || 1);
+        targets.forEach(m => {
             const idx = b.monsters.indexOf(m);
-            expeditionDamageMonster(idx, e.amount);
+            expeditionDamageMonster(idx, e.amount, { ignoreArmor: !!e.ignoreArmor });
+            if (e.atkDownAmount) m.flatAtkDown = (m.flatAtkDown || 0) + e.atkDownAmount;
         });
     } else if (e.type === 'damageHeal') {
         expeditionDamageMonster(targetIndex, e.amount);
@@ -19001,10 +19539,15 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'damageByArmor') {
         const h = b.selectedAttacker != null ? b.heroes[b.selectedAttacker] : b.heroes.filter(x => x.alive).sort((a, c) => c.armor - a.armor)[0];
         const armorDamage = h && h.alive ? Math.max(0, h.armor) : 0;
-        if (armorDamage > 0) expeditionDamageMonster(targetIndex, armorDamage);
+        const totalDamage = armorDamage + (e.bonus || 0);
+        if (totalDamage > 0) expeditionDamageMonster(targetIndex, totalDamage);
     } else if (e.type === 'armorDown') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive) m.armor = Math.max(0, m.armor - e.amount);
+        if (m && m.alive) {
+            const armorBefore = m.armor;
+            m.armor = Math.max(0, m.armor - e.amount);
+            if (e.armorBreakBleed && armorBefore > 0 && m.armor === 0) expeditionAddBleedStack(m, e.armorBreakBleed.amount, e.armorBreakBleed.turns);
+        }
     } else if (e.type === 'armorBySlot') {
         b.heroes.forEach((h, i) => { if (h.alive) h.armor += (i === 1 ? e.middle : e.side); });
     } else if (e.type === 'atkAll') {
@@ -19019,6 +19562,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (idx >= 0 && freeCard) {
             if (freeCard.target === 'none') {
                 b.hand.splice(idx, 1);
+                if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(idx, 1);
                 b.discard.push(freeCard.id);
                 const wasCasting = b.freeCasting;
                 b.freeCasting = true;
@@ -19034,14 +19578,27 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'armor') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) h.armor += e.amount;
+        if (e.adjacentAmount) {
+            b.heroes.forEach((x, i) => {
+                if (x.alive && Math.abs(i - targetIndex) === 1) x.armor += e.adjacentAmount;
+            });
+        }
     } else if (e.type === 'atk') {
         const h = b.heroes[targetIndex];
-        if (h && h.alive) { h.atk += e.amount; h.tempAtk = (h.tempAtk || 0) + e.amount; }
+        if (h && h.alive) {
+            h.atk += e.amount;
+            h.tempAtk = (h.tempAtk || 0) + e.amount;
+            if (e.armorGain) h.armor += e.armorGain;
+            if (e.drawCount) drawExpeditionCards(e.drawCount);
+        }
     } else if (e.type === 'atkDown') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive) { const before = m.atk; m.atk = Math.max(0, m.atk - e.amount); m.tempAtkDown = (m.tempAtkDown || 0) + (before - m.atk); }
+        if (m && m.alive) {
+            m.flatAtkDown = (m.flatAtkDown || 0) + e.amount;
+            if (e.fearTurns) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns);
+        }
     } else if (e.type === 'draw') {
-        drawExpeditionCards(e.amount);
+        drawExpeditionCards(e.amount, e.drawDiscount || 0);
     } else if (e.type === 'damageAll') {
         b.monsters.forEach((m, i) => { if (m.alive) expeditionDamageMonster(i, e.amount); });
     } else if (e.type === 'damageAllBoss') {
@@ -19059,9 +19616,9 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) {
             h.armor += e.amount;
-            h.armorRegenTurns = Math.max(0, (e.turns || 0) - 1);
+            h.armorRegenTurns = Math.max(0, e.turns || 0);
             h.armorRegenSkipEnd = true;
-            h.armorRegenAmount = e.amount;
+            h.armorRegenAmount = e.regenAmount ?? e.amount;
         }
     } else if (e.type === 'healAllCommander') {
         b.heroes.forEach((h, i) => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + (i === 1 ? (e.commanderAmount || e.amount) : e.amount)); });
@@ -19077,7 +19634,27 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         b.pierceNext = true;
     } else if (e.type === 'armorAll') {
         b.heroes.forEach(h => { if (h.alive) h.armor += e.amount; });
+    } else if (e.type === 'thornsBuff') {
+        const h = b.heroes[targetIndex];
+        if (h && h.alive) {
+            h.thornsAmount = (h.thornsAmount || 0) + (e.amount || 0);
+            h.thornsTurns = Math.max(h.thornsTurns || 0, e.turns || 1);
+        }
+    } else if (e.type === 'taunt') {
+        const h = b.heroes[targetIndex];
+        if (h && h.alive) {
+            h.tauntTurns = Math.max(h.tauntTurns || 0, e.turns || 1);
+            if (e.armorGain) h.armor += e.armorGain;
+            if (e.thornsAmount) {
+                h.thornsAmount = (h.thornsAmount || 0) + e.thornsAmount;
+                h.thornsTurns = Math.max(h.thornsTurns || 0, e.thornsTurns || 1);
+            }
+        }
+    } else if (e.type === 'fear') {
+        const m = b.monsters[targetIndex];
+        if (m && m.alive) m.fearTurns = Math.max(m.fearTurns || 0, e.turns || 1);
     }
+    expeditionApplyCardSecondary(card, e, targetIndex);
     expeditionLog(`✨ 使用 ${card.name}`);
 }
 
@@ -19091,24 +19668,25 @@ function endExpeditionTurn() {
     b.firstHitMonsters = {};
     b.monsters.forEach((m, i) => {
         if (!m.alive) return;
-        if (m.burnTurns > 0) {
-            const dmg = Math.max(1, Math.ceil(m.maxHp * 0.08));
-            m.burnTurns--;
-            expeditionLog(`🔥 ${m.name} 灼烧受到 ${dmg} 伤害`);
-            expeditionDamageMonster(i, dmg, { ignoreArmor: true, statusDamage: true });
+        if (Array.isArray(m.burnStacks)) {
+            for (const stack of m.burnStacks) {
+                if (!m.alive || stack.turns <= 0) continue;
+                const dmg = stack.amount || 1;
+                stack.turns--;
+                expeditionLog(`🔥 ${m.name} 灼烧受到 ${dmg} 伤害`);
+                expeditionDamageMonster(i, dmg, { statusDamage: true });
+            }
+            m.burnStacks = m.burnStacks.filter(stack => stack.turns > 0);
         }
-        if (m.alive && m.poisonTurns > 0) {
-            const dmg = m.poisonDamage || 1;
-            m.poisonTurns--;
-            m.poisonDamage = Math.max(0, (m.poisonDamage || 1) - 1);
-            expeditionLog(`☠️ ${m.name} 中毒受到 ${dmg} 伤害`);
-            expeditionDamageMonster(i, dmg, { ignoreArmor: true, statusDamage: true });
-        }
-        if (m.alive && m.bleedTurns > 0) {
-            const dmg = Math.max(1, Math.ceil(m.maxHp * 0.10));
-            m.bleedTurns--;
-            expeditionLog(`🩸 ${m.name} 流血受到 ${dmg} 伤害`);
-            expeditionDamageMonster(i, dmg, { ignoreArmor: true, statusDamage: true });
+        if (Array.isArray(m.bleedStacks)) {
+            for (const stack of m.bleedStacks) {
+                if (!m.alive || stack.turns <= 0) continue;
+                const dmg = stack.amount || 1;
+                stack.turns--;
+                expeditionLog(`🩸 ${m.name} 流血受到 ${dmg} 伤害`);
+                expeditionDamageMonster(i, dmg, { ignoreArmor: true, statusDamage: true });
+            }
+            m.bleedStacks = m.bleedStacks.filter(stack => stack.turns > 0);
         }
     });
     if (expeditionCheckBattleEnd()) {
@@ -19117,6 +19695,12 @@ function endExpeditionTurn() {
     }
     b.monsters.forEach((m, i) => {
         if (!m.alive) return;
+        if (m.fearTurns > 0) {
+            m.fearTurns--;
+            m.attacked = true;
+            expeditionLog(`💫 ${m.name} 陷入恐惧，本回合不攻击`);
+            return;
+        }
         if (m.stunTurns > 0) {
             m.stunTurns--;
             m.attacked = true;
@@ -19129,7 +19713,17 @@ function endExpeditionTurn() {
         expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
         expeditionDamageHero(ti, dmg);
         const hero = b.heroes[ti];
-        if (hero && hero.alive) expeditionDamageMonster(i, hero.atk);
+        if (hero && hero.alive && hero.thornsTurns > 0 && (hero.thornsAmount || 0) > 0) {
+            expeditionDamageMonster(i, hero.thornsAmount, { ignoreArmor: true, statusDamage: true });
+            expeditionLog(`🧿 ${hero.name} 的荆棘反伤 ${hero.thornsAmount} 点`);
+        }
+        if (hero && hero.alive && hero.traitKey === 'counterstrike' && !hero.counterstrikeUsed) {
+            hero.counterstrikeUsed = true;
+            expeditionDamageMonster(i, 4);
+            expeditionLog(`🛡️ ${hero.name} 盾反造成 4 伤害`);
+        } else if (hero && hero.alive) {
+            expeditionDamageMonster(i, expeditionHeroAtkValue(hero));
+        }
         m.attacked = true;
     });
     if (expeditionCheckBattleEnd()) {
@@ -19138,10 +19732,10 @@ function endExpeditionTurn() {
     }
     // 回合结束效果
     b.heroes.forEach(h => {
-        if (h.alive && h.traitKey === 'regrowth') h.hp = Math.min(h.maxHp, h.hp + 1);
+        if (h.alive && h.traitKey === 'regrowth') h.hp = Math.min(h.maxHp, h.hp + 2);
     });
     b.monsters.forEach(m => {
-        if (m.alive && m.traitKey === 'regenerate' && !(m.burnTurns > 0)) m.hp = Math.min(m.maxHp, m.hp + 2);
+        if (m.alive && m.traitKey === 'regenerate' && !(Array.isArray(m.burnStacks) && m.burnStacks.some(stack => stack.turns > 0))) m.hp = Math.min(m.maxHp, m.hp + 2);
     });
     b.monsters.forEach(m => { if (m.weakTurns > 0) m.weakTurns--; if (m.vulnerableTurns > 0) m.vulnerableTurns--; });
     b.heroes.forEach(h => {
@@ -19155,12 +19749,20 @@ function endExpeditionTurn() {
         if (h.alive && h.armorRegenTurns > 0) { h.armor += h.armorRegenAmount || 0; h.armorRegenTurns--; }
     });
     b.heroes.forEach(h => { if (h.tempAtk) { h.atk = Math.max(0, h.atk - h.tempAtk); h.tempAtk = 0; } });
-    b.monsters.forEach(m => { if (m.tempAtkDown) { m.atk += m.tempAtkDown; m.tempAtkDown = 0; } });
+    b.monsters.forEach(m => { m.flatAtkDown = 0; });
+    b.heroes.forEach(h => {
+        if (h.thornsTurns > 0) h.thornsTurns--;
+        if (h.tauntTurns > 0) h.tauntTurns--;
+    });
     b.heroes.forEach(h => { h.attacked = false; });
     b.pendingFree = false;
+    b.swapFirst = null;
+    b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
-    b.energy = Math.min(b.maxEnergy, b.energy + 2);
+    const runeCount = b.heroes.filter(h => h.alive && h.classKey === 'runecarver').length;
+    b.maxEnergy = EXPEDITION_MAX_ENERGY + runeCount;
+    b.energy = b.maxEnergy;
     b.pierceNext = false;
     drawExpeditionCards(2);
     expeditionCheckBattleEnd();
@@ -19239,11 +19841,10 @@ function renderExpeditionHeroSlot(index) {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${index === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
-                ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
+                <div class="exp-unit-name">${index === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}${expeditionClassTagHtml(h)}</div>
+                ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️', h.baseAtk ?? h.atk)}
             </div>
         </div>
-        ${expeditionStatusBarHtml(expeditionHeroStatusChips(h))}
         <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
         <div class="exp-slot-hint">${expeditionSlotLabel(index)} · 点击更换</div>
     </div>`;
@@ -19254,16 +19855,17 @@ function renderExpeditionSetup() {
     const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
         <div class="flex items-center gap-2">${expeditionArt(t, 'text-4xl')}<div><div class="exp-name">${t.name}</div><div class="exp-meta">风险：${t.risk} · ${t.reward}</div></div></div>
         <div class="exp-meta mt-2">敌方：${t.encounters.map((id, i) => (i === 1 ? '【首领】' : '') + expeditionMonsterById(id).name).join(' → ')}</div>
+        <div class="exp-meta mt-1">分配点：普通 ${t.monsterPoints} / 首领 ${t.bossPoints} · 攻击上限 ${t.atkCap}</div>
     </div>`).join('');
     const target = expeditionTargetById(ex.targetId);
     const preview = target.encounters.map((id, i) => {
-        const m = createExpeditionMonster(id, i === 1);
+        const m = createExpeditionMonster(id, i === 1, i === 1 ? target.bossPoints : target.monsterPoints, target.atkCap);
         return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''}">
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(m)}</div>
                 <div class="exp-unit-side">
                     <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
-                    ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp)}
+                    ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
                 </div>
             </div>
             <div class="exp-info-box"><b>${m.skillName}</b>：${m.trait}</div>
@@ -19289,7 +19891,7 @@ function setExpeditionDeckFilter(kind, value) {
     const ex = getExpeditionState();
     const prevBody = expeditionModalEl ? expeditionModalEl.querySelector('.exp-body') : null;
     const scrollTop = prevBody ? prevBody.scrollTop : 0;
-    if (kind === 'cost') ex.deckFilterCost = Number(value) || 0;
+    if (kind === 'cost') { const n = Number(value); ex.deckFilterCost = Number.isFinite(n) ? n : -1; }
     else if (kind === 'rarity') ex.deckFilterRarity = value || 'all';
     else if (kind === 'type') ex.deckFilterType = value || 'all';
     renderExpedition();
@@ -19300,19 +19902,41 @@ function setExpeditionDeckFilter(kind, value) {
 function renderExpeditionDeck() {
     const ex = getExpeditionState();
     const rarityLabels = { rare: '精良', epic: '史诗', legendary: '传说', mythic: '神话' };
-    const costFilters = [['全部', 0], ['1能量', 1], ['2能量', 2], ['3能量', 3]];
-    const rarityFilters = [['全部', 'all'], ['精良', 'rare'], ['史诗', 'epic'], ['传说', 'legendary'], ['神话', 'mythic']];
-    const typeFilters = ['all', '灼烧', '中毒', '流血', '虚弱', '易伤', '冻结', '护盾', '治疗', '攻击', '强化', '削弱', '抽牌'];
+    const costFilters = [['全部', -1], ['0能量', 0], ['1能量', 1], ['2能量', 2], ['3能量', 3]];
+    const rarityFilters = [['全部', 'all'], ['精良', 'rare'], ['史诗', 'epic'], ['传说', 'legendary']];
+    const typeFilters = ['all', '灼烧', '流血', '虚弱', '冻结', '护盾', '治疗', '攻击', '强化', '削弱', '抽牌', '嘲讽', '控制'];
     const filterBtn = (kind, value, label, active) => `<button class="exp-filter-btn ${active ? 'active' : ''}" onclick="setExpeditionDeckFilter('${kind}', '${value}')">${label}</button>`;
-    const filtered = EXPEDITION_CARDS.filter(card => {
-        if (ex.deckFilterCost && card.cost !== ex.deckFilterCost) return false;
-        if (ex.deckFilterRarity !== 'all' && card.rarity !== ex.deckFilterRarity) return false;
-        if (ex.deckFilterType !== 'all' && !(card.tags || []).includes(ex.deckFilterType)) return false;
+    const filtered = EXPEDITION_CARDS.filter(base => {
+        if (base.mythic === true && !ex.unlockedCards.includes(base.id)) return false;
+        const effective = expeditionCardById(base.id);
+        if (ex.deckFilterCost >= 0 && effective.cost !== ex.deckFilterCost) return false;
+        if (ex.deckFilterRarity !== 'all' && effective.rarity !== ex.deckFilterRarity) return false;
+        if (ex.deckFilterType !== 'all' && !(effective.tags || []).includes(ex.deckFilterType)) return false;
         return true;
     });
-    const cards = filtered.map(card => {
+    const cards = filtered.map(base => {
+        const card = expeditionCardById(base.id);
         const selected = ex.deckIds.includes(card.id);
-        return `<div class="exp-card exp-deck-card ${selected ? 'selected' : ''}" onclick="toggleExpeditionDeckCard('${card.id}')">
+        const choices = ex.cardUpgrades[base.id] || {};
+        const tier = choices[2] ? 2 : (choices[1] ? 1 : 0);
+        const nextTier = tier < 2 ? tier + 1 : 0;
+        const routeOptions = nextTier ? expeditionCardUpgradeOptions(base.id, nextTier) : [];
+        const routeName = { epic: '进化', power: '强化', secondary: expeditionCardIsOffensive(base) ? '流血' : '守护' };
+        const currentRoute = tier === 2
+            ? `<span class="exp-upgrade-current">已选：传说 · ${routeName[choices[2]] || '强化'}</span>`
+            : '';
+        const upgradeTitle = nextTier === 1 ? '史诗进化' : '传说进化';
+        const tierClass = nextTier === 1 ? 'epic' : 'legendary';
+        const routesHtml = routeOptions.length
+            ? `<div class="exp-upgrade-box" onclick="event.stopPropagation()">
+                <div class="exp-upgrade-title ${tierClass}">${upgradeTitle} · <span class="text-emerald-300">免费</span></div>
+                ${currentRoute}
+                <div class="exp-upgrade-options">
+                    ${routeOptions.map(opt => `<button class="exp-upgrade-btn ${tierClass}" onclick="event.stopPropagation(); upgradeExpeditionCard('${base.id}', ${nextTier}, '${opt.key}')">${opt.label ? `<b>${opt.label}</b>` : ''}<span>${opt.desc}</span></button>`).join('')}
+                </div>
+            </div>`
+            : `<div class="exp-upgrade-box exp-upgrade-top" onclick="event.stopPropagation()">已升至顶级</div>`;
+        return `<div class="exp-card exp-deck-card exp-rarity-${card.rarity} ${selected ? 'selected' : ''}" onclick="toggleExpeditionDeckCard('${card.id}')">
             <div class="flex items-center gap-2">
                 <span class="text-2xl">${card.icon}</span>
                 <span class="font-bold">${card.name}</span>
@@ -19321,16 +19945,53 @@ function renderExpeditionDeck() {
             </div>
             <div class="exp-info-box">${card.text}</div>
             <div class="exp-card-tags">${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
+            ${routesHtml}
             <div class="exp-slot-hint">${selected ? '已加入牌库 · 点击移除' : '点击加入牌库'}</div>
         </div>`;
     }).join('');
-    return `<div class="exp-section-title">牌库管理 <span class="text-amber-300">${ex.deckIds.length}/10</span></div>
-        <div class="exp-prompt mb-2">每局最多携带 10 张牌；开局抽 3 张，每回合抽 1 张。</div>
+    const lockedMythics = EXPEDITION_CARDS.filter(card => card.mythic === true && !ex.unlockedCards.includes(card.id)).length;
+    return `<div class="exp-section-title">牌库管理 <span class="text-amber-300">${ex.deckIds.length}/${EXPEDITION_MAX_DECK}</span></div>
+        <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张。升级暂时免费。</div>
+        ${lockedMythics ? '<div class="exp-prompt mb-2 text-amber-200">还有 ' + lockedMythics + ' 张神话卡牌未解锁，只能在英雄商店购买。</div>' : ''}
+        <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
+            <div><b>灼烧</b>：每回合损失等同灼烧层数的生命，受护甲减免，期间无法治疗。</div>
+            <div><b>流血</b>：每回合损失等同流血层数的生命，无视护甲。</div>
+            <div><b>虚弱</b>：攻击力 -25%。</div>
+            <div><b>冻结</b>：无法行动。</div>
+            <div><b>嘲讽</b>：怪物优先攻击该英雄。</div>
+            <div><b>荆棘</b>：被怪物攻击时反伤等同层数的伤害。</div>
+            <div><b>铁甲</b>：每回合获得护甲。</div>
+            <div><b>治疗</b>：每回合治疗生命。</div>
+            <div><b>恐惧</b>：本回合不会主动攻击。</div>
+        </div></details>
         <div class="exp-filter-row"><span class="exp-filter-label">费用</span>${costFilters.map(([label, value]) => filterBtn('cost', value, label, ex.deckFilterCost === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">稀有度</span>${rarityFilters.map(([label, value]) => filterBtn('rarity', value, label, ex.deckFilterRarity === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">类型</span>${typeFilters.map(value => filterBtn('type', value, value === 'all' ? '全部' : value, ex.deckFilterType === value)).join('')}</div>
         <div class="exp-deck-grid">${cards || '<div class="exp-meta">没有符合筛选条件的卡牌</div>'}</div>
         <div class="exp-actions mt-3"><button class="exp-btn primary" onclick="setExpeditionPanel('expedition')">返回远征</button></div>`;
+}
+
+function upgradeExpeditionCard(cardId, tier, choice) {
+    const ex = getExpeditionState();
+    const base = expeditionBaseCardById(cardId);
+    if (!base || (tier !== 1 && tier !== 2)) return;
+    const choices = ex.cardUpgrades[cardId] || {};
+    if (tier === 1) {
+        if (choice !== 'epic' || choices[1]) return;
+        choices[1] = 'epic';
+    } else {
+        if (!choices[1] || choices[2] || (choice !== 'power' && choice !== 'secondary')) return;
+        choices[2] = choice;
+    }
+    ex.cardUpgrades[cardId] = choices;
+    const prevBody = expeditionModalEl ? expeditionModalEl.querySelector('.exp-body') : null;
+    const scrollTop = prevBody ? prevBody.scrollTop : 0;
+    renderExpedition();
+    const nextBody = expeditionModalEl ? expeditionModalEl.querySelector('.exp-body') : null;
+    if (nextBody) nextBody.scrollTop = scrollTop;
+}
+function expeditionMythicCardPrice(card) {
+    return Math.max(5, (card.cost || 1) * 3);
 }
 
 function renderExpeditionShop() {
@@ -19342,22 +20003,52 @@ function renderExpeditionShop() {
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(h)}</div>
                 <div class="exp-unit-side">
-                    <div class="exp-unit-name">${h.name}</div>
-                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
+                    <div class="exp-unit-name">${h.name}${expeditionClassTagHtml(h)}</div>
+                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️')}
                 </div>
             </div>
             <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
             <button class="exp-btn primary w-full mt-2" onclick="recruitExpeditionHero('${h.id}', ${cost})" ${ex.plunder < cost ? 'disabled' : ''}>招募 · ${cost}🪙</button>
         </div>`;
     }).join('') : '<div class="exp-meta">所有英雄都已招募</div>';
+    const mythicCards = EXPEDITION_CARDS.filter(card => card.mythic === true && !ex.unlockedCards.includes(card.id));
+    const mythicHtml = mythicCards.length ? mythicCards.map(card => {
+        const price = expeditionMythicCardPrice(card);
+        return `<div class="exp-card exp-shop-card exp-mythic-shop-card">
+            <div class="flex items-center gap-2">
+                <span class="text-3xl">${card.icon}</span>
+                <div><div class="font-bold">${card.name}</div><div class="exp-meta">神话卡牌 · ${card.cost} 能量</div></div>
+            </div>
+            <div class="exp-info-box">${card.text}</div>
+            <div class="exp-card-tags">${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
+            <button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${ex.plunder < price ? 'disabled' : ''}>购买 · ${price}🪙</button>
+        </div>`;
+    }).join('') : '<div class="exp-meta">所有神话卡牌都已解锁</div>';
     return `<div class="exp-section-title">英雄商店 <span class="text-amber-300">🪙 ${ex.plunder}</span></div>
         <div class="exp-shop-grid">${shopCards}</div>
+        <div class="exp-section-title mt-3">神话卡牌 <span class="text-fuchsia-300">仅商店购买</span></div>
+        <div class="exp-prompt mb-2">神话卡牌不会出现在牌库管理中，购买后才会解锁。升级暂时免费。</div>
+        <div class="exp-shop-grid">${mythicHtml}</div>
         <div class="exp-actions mt-3">
             <button class="exp-btn primary" onclick="setExpeditionPanel('expedition')">返回远征</button>
         </div>
-        <div class="exp-prompt mt-2">远征胜利获得远征币，可在这里招募新英雄。</div>`;
+        <div class="exp-prompt mt-2">远征胜利获得远征币，可在这里招募英雄和购买神话卡牌。</div>`;
 }
 
+function purchaseExpeditionMythicCard(cardId) {
+    const ex = getExpeditionState();
+    const card = expeditionBaseCardById(cardId);
+    if (!card || card.mythic !== true || ex.unlockedCards.includes(cardId)) return;
+    const price = expeditionMythicCardPrice(card);
+    if (ex.plunder < price) {
+        showMsg('远征币不足。', 'warning');
+        return;
+    }
+    ex.plunder -= price;
+    ex.unlockedCards.push(cardId);
+    showMsg('已解锁神话卡牌：' + card.name, 'success');
+    renderExpedition();
+}
 function recruitExpeditionHero(id, cost) {
     const ex = getExpeditionState();
     if (ex.roster.includes(id)) return;
@@ -19383,8 +20074,8 @@ function renderExpeditionHeroPicker() {
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(h)}</div>
                 <div class="exp-unit-side">
-                    <div class="exp-unit-name">${h.name}</div>
-                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp)}
+                    <div class="exp-unit-name">${h.name}${expeditionClassTagHtml(h)}</div>
+                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️')}
                 </div>
             </div>
             <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
@@ -19411,12 +20102,19 @@ function renderExpeditionHeroPicker() {
     </div>`;
 }
 
-function expeditionStatsHtml(atk, armor, hp, maxHp) {
+function expeditionAtkArrowHtml(atk, baseAtk) {
+    if (!Number.isFinite(baseAtk) || atk === baseAtk) return '';
+    return atk > baseAtk
+        ? '<span class="exp-atk-arrow up" title="高于初始攻击">▲</span>'
+        : '<span class="exp-atk-arrow down" title="低于初始攻击">▼</span>';
+}
+
+function expeditionStatsHtml(atk, armor, hp, maxHp, attackIcon = '⚔️', baseAtk = null) {
     const hpPct = maxHp > 0 ? Math.max(0, Math.min(100, hp / maxHp * 100)) : 0;
     const hpLevel = hpPct <= 25 ? 'low' : (hpPct <= 50 ? 'mid' : 'high');
     const hpText = hpLevel === 'low' ? 'text-red-300' : (hpLevel === 'mid' ? 'text-yellow-300' : 'text-green-300');
     return `<div class="exp-compact-stats">
-        <div class="exp-compact-stat"><span class="exp-stat-icon">⚔️</span><b class="text-red-300">${atk}</b></div>
+        <div class="exp-compact-stat"><span class="exp-stat-icon">${attackIcon}</span><b class="text-red-300">${atk}${expeditionAtkArrowHtml(atk, baseAtk)}</b></div>
         <div class="exp-compact-stat"><span class="exp-stat-icon">🛡️</span><b class="text-blue-300">${armor}</b></div>
         <div class="exp-compact-stat"><span class="exp-stat-icon">❤️</span><b class="${hpText}">${hp}/${maxHp}</b></div>
     </div>
@@ -19424,28 +20122,46 @@ function expeditionStatsHtml(atk, armor, hp, maxHp) {
 }
 
 function expeditionUnitStatsHtml(h) {
-    return expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp);
+    return expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp, h.attackIcon || '⚔️', h.baseAtk);
 }
 
 function expeditionStatusBarHtml(chipsHtml) {
     return `<div class="exp-status-bar"><div class="exp-status-chips">${chipsHtml}</div><span class="exp-status-more">…</span><div class="exp-status-tooltip"><div class="exp-status-chips">${chipsHtml}</div></div></div>`;
 }
 
+function expeditionStatusChip(cls, text, title) {
+    return `<span class="exp-status-chip ${cls}" title="${title}">${text}</span>`;
+}
+
 function expeditionMonsterStatusChips(m) {
     const chips = [];
-    if (m.burnTurns > 0) chips.push(`<span class="exp-status-chip burn">灼烧${m.burnTurns}</span>`);
-    if (m.poisonTurns > 0) chips.push(`<span class="exp-status-chip poison">中毒${m.poisonTurns}</span>`);
-    if (m.weakTurns > 0) chips.push(`<span class="exp-status-chip weak">虚弱${m.weakTurns}</span>`);
-    if (m.bleedTurns > 0) chips.push(`<span class="exp-status-chip bleed">流血${m.bleedTurns}</span>`);
-    if (m.vulnerableTurns > 0) chips.push(`<span class="exp-status-chip vulnerable">易伤${m.vulnerableTurns}</span>`);
-    if (m.stunTurns > 0) chips.push(`<span class="exp-status-chip stun">冻结${m.stunTurns}</span>`);
+    if (expeditionIsWeak(m)) chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -25%'));
+    const burnGroups = {};
+    (m.burnStacks || []).forEach(stack => { if (stack.turns > 0) burnGroups[stack.turns] = (burnGroups[stack.turns] || 0) + stack.amount; });
+    Object.keys(burnGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
+        const total = burnGroups[turns];
+        chips.push(expeditionStatusChip('burn', '灼烧' + total + '（' + turns + '回合）', '灼烧：每回合受到' + total + '伤害（受护甲减免），期间无法治疗，剩余' + turns + '回合'));
+    });
+    if (m.weakTurns > 0) chips.push(expeditionStatusChip('weak', '虚弱' + m.weakTurns, '虚弱：攻击力 -25%'));
+    const bleedGroups = {};
+    (m.bleedStacks || []).forEach(stack => { if (stack.turns > 0) bleedGroups[stack.turns] = (bleedGroups[stack.turns] || 0) + stack.amount; });
+    Object.keys(bleedGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
+        const total = bleedGroups[turns];
+        chips.push(expeditionStatusChip('bleed', '流血' + total + '（' + turns + '回合）', '流血：每回合损失' + total + '生命（无视护甲），剩余' + turns + '回合'));
+    });
+    if (m.vulnerableTurns > 0) chips.push(expeditionStatusChip('vulnerable', '易伤' + m.vulnerableTurns, '易伤：受到伤害 +50%'));
+    if (m.stunTurns > 0) chips.push(expeditionStatusChip('stun', '冻结' + m.stunTurns, '冻结：无法行动'));
+    if (m.fearTurns > 0) chips.push(expeditionStatusChip('fear', '恐惧' + m.fearTurns, '恐惧：' + m.fearTurns + '回合内不会主动攻击'));
     return chips.join('');
 }
 
 function expeditionHeroStatusChips(h) {
     const chips = [];
-    if (h.regenTurns > 0) chips.push(`<span class="exp-status-chip regen">回复${h.regenTurns}</span>`);
-    if (h.armorRegenTurns > 0) chips.push(`<span class="exp-status-chip armor-regen">铁甲${h.armorRegenTurns}</span>`);
+    if (expeditionIsWeak(h)) chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -25%'));
+    if (h.regenTurns > 0) chips.push(expeditionStatusChip('regen', '治疗' + h.regenTurns, '治疗：每回合治疗生命'));
+    if (h.armorRegenTurns > 0) chips.push(expeditionStatusChip('armor-regen', '铁甲' + h.armorRegenTurns, '铁甲：每回合获得护甲'));
+    if (h.thornsTurns > 0) chips.push(expeditionStatusChip('thorns', '荆棘' + (h.thornsAmount || 0), '荆棘：被怪物攻击时反伤' + (h.thornsAmount || 0) + '点，剩余' + h.thornsTurns + '回合'));
+    if (h.tauntTurns > 0) chips.push(expeditionStatusChip('taunt', '嘲讽', '嘲讽：怪物优先攻击该英雄，剩余' + h.tauntTurns + '回合'));
     return chips.join('');
 }
 
@@ -19474,23 +20190,25 @@ function renderExpeditionBattle() {
         const c = expeditionCardById(id);
         if (!c) return '';
         const freePending = b.pendingFree && b.pendingCard === i;
-        const disabled = !freePending && b.energy < c.cost ? 'disabled' : '';
+        const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
+        const disabled = !freePending && b.energy < handCost ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
         return `<div class="exp-card exp-hand-card ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
-            <span class="exp-cost">${c.cost}</span>
+            <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
         </div>`;
     }).join('');
     const monsterCards = b.monsters.map((m, i) => {
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
-        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
-        ${hitM ? `<span class="exp-damage-pop">${hitM.amount > 0 ? '-' + hitM.amount : '格挡'}</span>` : ''}
+        const hitClassM = hitM ? (hitM.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
+        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitClassM}" onclick="expeditionEnemyClick(${i})">
+        ${hitM ? `<span class="exp-damage-pop ${hitM.amount > 0 ? 'hp' : 'armor'}">${hitM.amount > 0 ? '-' + hitM.amount : '护甲 -' + (hitM.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
                 <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
-                ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp)}
+                ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionMonsterStatusChips(m))}
@@ -19499,13 +20217,14 @@ function renderExpeditionBattle() {
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
         const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
-        return `<div class="exp-card exp-hero-card ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${hitH ? 'exp-hit' : ''}" onclick="expeditionHeroClick(${i})">
-        ${hitH ? `<span class="exp-damage-pop">${hitH.amount > 0 ? '-' + hitH.amount : '格挡'}</span>` : ''}
+        const hitClassH = hitH ? (hitH.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
+        return `<div class="exp-card exp-hero-card ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
+        ${hitH ? `<span class="exp-damage-pop ${hitH.amount > 0 ? 'hp' : 'armor'}">${hitH.amount > 0 ? '-' + hitH.amount : '护甲 -' + (hitH.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${i === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
-                ${expeditionStatsHtml(expeditionHeroAtkValue(h), h.armor, h.hp, h.maxHp)}
+                <div class="exp-unit-name">${i === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}${expeditionClassTagHtml(h)}</div>
+                ${expeditionStatsHtml(expeditionHeroAtkValue(h), h.armor, h.hp, h.maxHp, h.attackIcon || '⚔️', h.baseAtk)}
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionHeroStatusChips(h))}
@@ -19515,7 +20234,7 @@ function renderExpeditionBattle() {
     const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
     const targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
     const prompt = b.pendingCard != null
-        ? '选择卡牌目标（可取消）'
+        ? (pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : '选择卡牌目标（可取消）')
         : (b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
     const deckCards = b.deck.map(id => expeditionCardById(id)).filter(Boolean);
     const deckPeek = ex.showBattleDeck ? `<div class="exp-deck-peek" onclick="toggleBattleDeckPeek()">
@@ -19524,7 +20243,10 @@ function renderExpeditionBattle() {
             <div class="exp-deck-peek-list">${deckCards.length ? deckCards.map(c => `<span class="exp-deck-peek-card">${c.icon} ${c.name}<b>${c.cost}</b></span>`).join('') : '<span class="exp-meta">牌库为空</span>'}</div>
         </div>
     </div>` : '';
-    return `<div class="exp-battlefield ${b.selectedAttacker != null ? 'attacking' : ''} ${targetedClass}">
+    const attackingClass = (b.selectedAttacker != null && b.heroes[b.selectedAttacker])
+        ? 'attacking-' + b.heroes[b.selectedAttacker].classKey
+        : '';
+    return `<div class="exp-battlefield ${b.selectedAttacker != null ? 'attacking' : ''} ${attackingClass} ${targetedClass}">
         <div class="exp-side">
             <div class="exp-heroes">${heroCards}</div>
         </div>
