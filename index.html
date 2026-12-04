@@ -19899,7 +19899,6 @@ function renderExpeditionDeck() {
         const tier = choices[2] ? 2 : (choices[1] ? 1 : 0);
         const nextTier = tier === 0 ? 1 : 2;
         const routeOptions = nextTier ? expeditionCardUpgradeOptions(base.id, nextTier) : [];
-        const routeName = { epic: '进化', power: '强化', secondary: expeditionCardIsOffensive(base) ? '流血' : '守护' };
         const upgradeTitle = nextTier === 1 ? '史诗进化' : '';
         const tierClass = nextTier === 1 ? 'epic' : 'legendary';
         const routesHtml = routeOptions.length
