@@ -18131,29 +18131,11 @@ function getExpeditionState() {
     if (ex.phase === 'battle' && ['shop', 'deck'].includes(ex.panel)) ex.panel = 'expedition';
     if (!Array.isArray(ex.deckIds)) ex.deckIds = expeditionDefaultDeckIds();
     ex.unlockedCards = ex.unlockedCards.filter(id => EXPEDITION_CARDS.some(c => c.id === id && c.mythic === true));
-    let removedLockedCard = false;
     ex.deckIds = ex.deckIds.filter(id => {
         const card = EXPEDITION_CARDS.find(c => c.id === id);
-        const valid = card && (card.mythic !== true || ex.unlockedCards.includes(id));
-        if (!valid) removedLockedCard = true;
-        return valid;
+        return card && (card.mythic !== true || ex.unlockedCards.includes(id));
     }).slice(0, EXPEDITION_MAX_DECK);
-    if (removedLockedCard) {
-        const available = EXPEDITION_CARDS.filter(c => c.mythic !== true || ex.unlockedCards.includes(c.id)).map(c => c.id);
-        for (const id of available) {
-            if (ex.deckIds.length >= EXPEDITION_MAX_DECK) break;
-            if (!ex.deckIds.includes(id)) ex.deckIds.push(id);
-        }
-    }
     if (!ex.deckIds.length) ex.deckIds = expeditionDefaultDeckIds();
-    if (!ex.deckSizeMigrated) {
-        const available = EXPEDITION_CARDS.filter(c => c.mythic !== true || ex.unlockedCards.includes(c.id)).map(c => c.id);
-        for (const id of available) {
-            if (ex.deckIds.length >= EXPEDITION_MAX_DECK) break;
-            if (!ex.deckIds.includes(id)) ex.deckIds.push(id);
-        }
-        ex.deckSizeMigrated = true;
-    }
     if (!ex.deckFilterCostMigrated) {
         if (ex.deckFilterCost === 0) ex.deckFilterCost = -1;
         ex.deckFilterCostMigrated = true;
@@ -18303,8 +18285,8 @@ function expeditionCardUpgradeOverride(cardId, tier, choice) {
         sunder: {
             1: { epic: { cost: 2, effect: { type: 'swapHeroes', armorGain: 5 }, optionText: '此牌能量增加 1；使两名英雄交换位置，各自护甲 +5', text: '使两名英雄交换位置，各自护甲 +5' } },
             2: {
-                power: { cost: 1, effect: { type: 'swapHeroes', armorGain: 10 }, text: '使两名英雄交换位置，各自护甲 +10', clearExtras: true },
-                secondary: { cost: 2, effect: { type: 'swapHeroes', handDiscount: 1 }, optionText: '此牌能量增加 1；使两名英雄交换位置，本回合所有手牌能量 -1', text: '使两名英雄交换位置，本回合所有手牌能量 -1', clearExtras: true }
+                power: { cost: 3, effect: { type: 'swapHeroes', armorGain: 10 }, text: '使两名英雄交换位置，各自护甲 +10', clearExtras: true },
+                secondary: { cost: 3, effect: { type: 'swapHeroes', handDiscount: 1 }, optionText: '此牌能量增加 2；使两名英雄交换位置，本回合所有手牌能量 -1', text: '使两名英雄交换位置，本回合所有手牌能量 -1', clearExtras: true }
             }
         },
         double_strike: {
@@ -19949,10 +19931,8 @@ function renderExpeditionDeck() {
             <div class="exp-slot-hint">${selected ? '已加入牌库 · 点击移除' : '点击加入牌库'}</div>
         </div>`;
     }).join('');
-    const lockedMythics = EXPEDITION_CARDS.filter(card => card.mythic === true && !ex.unlockedCards.includes(card.id)).length;
     return `<div class="exp-section-title">牌库管理 <span class="text-amber-300">${ex.deckIds.length}/${EXPEDITION_MAX_DECK}</span></div>
         <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张。升级暂时免费。</div>
-        ${lockedMythics ? '<div class="exp-prompt mb-2 text-amber-200">还有 ' + lockedMythics + ' 张神话卡牌未解锁，只能在英雄商店购买。</div>' : ''}
         <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
             <div><b>灼烧</b>：每回合损失等同灼烧层数的生命，受护甲减免，期间无法治疗。</div>
             <div><b>流血</b>：每回合损失等同流血层数的生命，无视护甲。</div>
@@ -19964,8 +19944,8 @@ function renderExpeditionDeck() {
             <div><b>治疗</b>：每回合治疗生命。</div>
             <div><b>恐惧</b>：本回合不会主动攻击。</div>
         </div></details>
-        <div class="exp-filter-row"><span class="exp-filter-label">费用</span>${costFilters.map(([label, value]) => filterBtn('cost', value, label, ex.deckFilterCost === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">稀有度</span>${rarityFilters.map(([label, value]) => filterBtn('rarity', value, label, ex.deckFilterRarity === value)).join('')}</div>
+        <div class="exp-filter-row"><span class="exp-filter-label">费用</span>${costFilters.map(([label, value]) => filterBtn('cost', value, label, ex.deckFilterCost === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">类型</span>${typeFilters.map(value => filterBtn('type', value, value === 'all' ? '全部' : value, ex.deckFilterType === value)).join('')}</div>
         <div class="exp-deck-grid">${cards || '<div class="exp-meta">没有符合筛选条件的卡牌</div>'}</div>
         <div class="exp-actions mt-3"><button class="exp-btn primary" onclick="setExpeditionPanel('expedition')">返回远征</button></div>`;
