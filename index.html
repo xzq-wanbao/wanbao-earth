@@ -19254,7 +19254,7 @@ function selectExpeditionSwapHero(index) {
     if (e.handDiscount) b.tempHandDiscount = (b.tempHandDiscount || 0) + e.handDiscount;
     b.hand.splice(handIndex, 1);
     if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
-    b.discard.push(card.id);
+    b.deck.unshift(card.id);
     b.pendingCard = null;
     b.pendingFree = false;
     b.swapFirst = null;
@@ -19288,7 +19288,6 @@ function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
     b.pendingFree = false;
     b.hand.splice(handIndex, 1);
     if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
-    b.discard.push(card.id);
     b.pendingCard = null;
     b.lokiHero = null;
     b.lokiMonster = null;
@@ -19297,6 +19296,7 @@ function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
     monster.tauntTurns = 0;
     b.lokiSwap = { heroIndex, monsterIndex, hero, monster };
     applyExpeditionCardEffect(card);
+    if (!b.hand.includes(card.id)) b.deck.unshift(card.id);
     expeditionLog(`🎭 洛基的命运戏法：${hero.name} 与 ${monster.name} 交换位置，下回合换回`);
     renderExpedition();
 }
@@ -19457,7 +19457,7 @@ function playExpeditionCard(handIndex) {
         b.energy -= cost;
         b.hand.splice(nornIndex, 1);
         if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(nornIndex, 1);
-        b.discard.push(pendingCard.id);
+        b.deck.unshift(pendingCard.id);
         b.pendingCard = null;
         b.hand.push(card.id);
         b.handDiscounts.push(0);
@@ -19476,8 +19476,8 @@ function playExpeditionCard(handIndex) {
         b.pendingFree = false;
         b.hand.splice(handIndex, 1);
         if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
-        b.discard.push(card.id);
         applyExpeditionCardEffect(card);
+        if (!b.hand.includes(card.id)) b.deck.unshift(card.id);
         if (expeditionCheckBattleEnd()) {
             renderExpedition();
             return;
@@ -19521,10 +19521,10 @@ function resolveExpeditionCard(targetIndex, targetType) {
     b.pendingFree = false;
     b.hand.splice(handIndex, 1);
     if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
-    b.discard.push(card.id);
     b.pendingCard = null;
     b.selectedAttacker = null;
     applyExpeditionCardEffect(card, targetIndex, targetType);
+    if (!b.hand.includes(card.id)) b.deck.unshift(card.id);
     if (expeditionCheckBattleEnd()) {
         renderExpedition();
         return;
@@ -19841,10 +19841,10 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             if (freeCard.target === 'none') {
                 b.hand.splice(idx, 1);
                 if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(idx, 1);
-                b.discard.push(freeCard.id);
                 const wasCasting = b.freeCasting;
                 b.freeCasting = true;
                 applyExpeditionCardEffect(freeCard);
+                if (!b.hand.includes(freeCard.id)) b.deck.unshift(freeCard.id);
                 b.freeCasting = wasCasting;
             } else {
                 b.pendingCard = idx;
@@ -20273,7 +20273,7 @@ function renderExpeditionDeck() {
         </div>`;
     }).join('');
     return `<div class="exp-section-title">牌库管理</div>
-        <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张。升级暂时免费。</div>
+        <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张；打出的牌会回到牌库底部。升级暂时免费。</div>
         <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
             <div><b>灼烧</b>：每回合损失等同灼烧层数的生命，受护甲减免，期间无法治疗。</div>
             <div><b>流血</b>：每回合损失等同流血层数的生命，无视护甲。</div>
