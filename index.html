@@ -18617,7 +18617,7 @@ function ensureExpeditionStyle() {
         .exp-upgrade-title { font-size: .62rem; font-weight: 800; color: #67e8f9; margin-bottom: .2rem; }
         .exp-upgrade-current { font-size: .58rem; color: #c4b5fd; margin-bottom: .2rem; }
         .exp-upgrade-options { display: flex; flex-direction: column; gap: .22rem; }
-        .exp-upgrade-btn { display: flex; flex-direction: column; gap: .05rem; text-align: left; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: .3rem; padding: .22rem .35rem; font-size: .58rem; height: 2.95rem; box-sizing: border-box; }
+        .exp-upgrade-btn { display: flex; flex-direction: column; gap: .05rem; text-align: left; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: .3rem; padding: .22rem .35rem; font-size: .58rem; height: auto; box-sizing: border-box; }
         .exp-upgrade-btn:hover { border-color: #22d3ee; background: #164e63; }
         .exp-upgrade-btn b { color: #fbbf24; font-size: .6rem; }
         .exp-upgrade-btn.epic { border-color: #7e22ce; }
@@ -18752,8 +18752,8 @@ function expeditionClassDesc(h) {
         runecarver: '刻符师：远程单位，不可反击；攻击时对相邻怪物造成 50% 溅射伤害。',
         ironshield: '铁盾卫：近战单位，可反击；反击时伤害 +2。',
         berserker: '狂战士：近战单位，可反击；无视半血减益。',
-        axethrower: '掷斧手：远程攻击，不可反击；攻击时无视怪物护甲。',
-        blesser: '祝祷者：远程攻击，不可反击；可选择队友恢复等同于攻击力的生命。'
+        axethrower: '掷斧手：远程单位，不可反击；攻击时无视怪物护甲。',
+        blesser: '祝祷者：远程单位，不可反击；可选择队友恢复等同于攻击力的生命。'
     };
     return (h && h.classKey && map[h.classKey]) || '';
 }
