@@ -18962,6 +18962,7 @@ function buildExpeditionBattle() {
         swapFirst: null,
         lokiHero: null,
         lokiSwap: null,
+        animating: false,
         tempHandDiscount: 0,
         freeCasting: false,
         pierceNext: false,
@@ -19239,7 +19240,7 @@ function resolveLokiSwap(monsterIndex) {
 function expeditionHeroClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle') return;
+    if (!b || ex.phase !== 'battle' || b.animating) return;
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
@@ -19274,7 +19275,7 @@ function expeditionHeroClick(index) {
 function expeditionEnemyClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle') return;
+    if (!b || ex.phase !== 'battle' || b.animating) return;
     if (b.monsters[index] && b.monsters[index].isHero) return;
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
@@ -19357,7 +19358,7 @@ function expeditionHandCardCost(b, handIndex, card) {
 function playExpeditionCard(handIndex) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle') return;
+    if (!b || ex.phase !== 'battle' || b.animating) return;
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card) return;
     if (b.pendingCard === handIndex) {
@@ -19699,7 +19700,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
 function endExpeditionTurn() {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle') return;
+    if (!b || ex.phase !== 'battle' || b.animating) return;
     b.selectedAttacker = null;
     b.pendingCard = null;
     // 怪物阶段：左到右，优先对位，对位死亡则打最左存活英雄
@@ -19777,6 +19778,19 @@ function endExpeditionTurn() {
         return;
     }
     // 回合结束效果
+    if (b.lokiSwap) {
+        b.animating = true;
+        renderExpedition();
+        setTimeout(() => {
+            finishExpeditionTurn(b);
+        }, 700);
+        return;
+    }
+    finishExpeditionTurn(b);
+}
+
+function finishExpeditionTurn(b) {
+    b.animating = false;
     if (b.heroes.some(h => h.alive && h.traitKey === 'regrowth')) {
         b.heroes.forEach(h => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + 3); });
     }
