@@ -18067,7 +18067,11 @@ function getExpeditionState() {
     if (ex.phase === 'battle' && ['shop', 'deck'].includes(ex.panel)) ex.panel = 'expedition';
     ex.unlockedCards = ex.unlockedCards.filter(id => EXPEDITION_CARDS.some(c => c.id === id && c.mythic === true));
     ex.deckIds = expeditionDefaultDeckIds();
-    if (ex.mjolnirOwned) ex.deckIds = ex.deckIds.map(id => id === 'axe_strike' ? 'mjolnir' : id);
+    if (ex.mjolnirOwned) {
+        const axeIndex = ex.deckIds.indexOf('axe_strike');
+        if (axeIndex >= 0) ex.deckIds[axeIndex] = 'mjolnir';
+        else if (!ex.deckIds.includes('mjolnir')) ex.deckIds[1] = 'mjolnir';
+    }
     if (!ex.deckFilterCostMigrated) {
         if (ex.deckFilterCost === 0) ex.deckFilterCost = -1;
         ex.deckFilterCostMigrated = true;
@@ -19868,6 +19872,13 @@ function renderExpeditionDeck() {
         if (ex.deckFilterRarity !== 'all' && effective.rarity !== ex.deckFilterRarity) return false;
         if (ex.deckFilterType !== 'all' && !(effective.tags || []).includes(ex.deckFilterType)) return false;
         return true;
+    }).sort((a, b) => {
+        const ai = ex.deckIds.indexOf(a.id);
+        const bi = ex.deckIds.indexOf(b.id);
+        if (ai < 0 && bi < 0) return 0;
+        if (ai < 0) return 1;
+        if (bi < 0) return -1;
+        return ai - bi;
     });
     const cards = filtered.map(base => {
         const card = expeditionCardById(base.id);
@@ -19972,7 +19983,10 @@ function purchaseExpeditionMythicCard(cardId) {
     }
     state.resources.gold -= price;
     ex.mjolnirOwned = true;
-    ex.deckIds = expeditionDefaultDeckIds().map(id => id === 'axe_strike' ? 'mjolnir' : id);
+    ex.deckIds = expeditionDefaultDeckIds();
+    const axeIndex = ex.deckIds.indexOf('axe_strike');
+    if (axeIndex >= 0) ex.deckIds[axeIndex] = 'mjolnir';
+    else ex.deckIds[1] = 'mjolnir';
     if (typeof updateUI === 'function') updateUI();
     if (typeof autoSave === 'function') autoSave();
     showMsg('获得真正的神话卡：' + card.name + '；牌库中的飞斧掷击已被替换。', 'success');
