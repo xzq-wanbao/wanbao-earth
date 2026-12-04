@@ -19217,7 +19217,7 @@ function selectExpeditionSwapHero(index) {
 function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || b.pendingCard == null || b.lokiHero == null) return;
+    if (!b || b.pendingCard == null || (b.lokiHero == null && b.lokiMonster == null)) return;
     const handIndex = b.pendingCard;
     const card = expeditionCardById(b.hand[handIndex]);
     const heroIndex = heroIndexArg != null ? heroIndexArg : b.lokiHero;
