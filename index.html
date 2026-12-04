@@ -18972,7 +18972,6 @@ function buildExpeditionBattle() {
     const heroes = ex.heroSlots.map(createExpeditionHero);
     const monsters = monsterIds.map((id, i) => createExpeditionMonster(id, i === 1, i === 1 ? target.bossPoints : target.monsterPoints, target.atkCap));
     heroes.forEach((h, i) => { h.isCommander = i === 1; });
-    heroes.forEach(h => { if (h.traitKey === 'shieldwall') h.armor += 5; });
     const b = {
         heroes,
         monsters,
@@ -19001,6 +19000,7 @@ function buildExpeditionBattle() {
     };
     ex.battle = b;
     ex.phase = 'battle';
+    heroes.forEach(h => { if (h.traitKey === 'shieldwall') expeditionGainArmor(h, 5); });
     ex.showBattleDeck = false;
     drawExpeditionCards(3);
 }
@@ -19248,8 +19248,8 @@ function selectExpeditionSwapHero(index) {
     b.heroes[first] = c;
     b.heroes[index] = a;
     if (e.armorGain) {
-        b.heroes[first].armor += e.armorGain;
-        b.heroes[index].armor += e.armorGain;
+        expeditionGainArmor(b.heroes[first], e.armorGain);
+        expeditionGainArmor(b.heroes[index], e.armorGain);
     }
     if (e.handDiscount) b.tempHandDiscount = (b.tempHandDiscount || 0) + e.handDiscount;
     b.hand.splice(handIndex, 1);
@@ -19327,7 +19327,7 @@ function expeditionHeroClick(index) {
         if (healer && healer.alive && healer.classKey === 'blesser') {
             healer.attacked = true;
             const heal = Math.max(0, healer.atk);
-            h.hp = Math.min(h.maxHp, h.hp + heal);
+            expeditionHealHero(h, heal);
             expeditionLog(`🕊️ ${healer.name} 为 ${h.name} 治疗 ${heal} 生命`);
             b.selectedAttacker = null;
             renderExpedition();
@@ -19581,9 +19581,9 @@ function expeditionApplyCardSecondary(card, effect, targetIndex) {
     if (effect.bonusArmor) {
         if (card.target === 'hero') {
             const h = b.heroes[targetIndex];
-            if (h && h.alive) h.armor += effect.bonusArmor;
+            if (h && h.alive) expeditionGainArmor(h, effect.bonusArmor);
         } else {
-            b.heroes.forEach(h => { if (h.alive) h.armor += effect.bonusArmor; });
+            b.heroes.forEach(h => { if (h.alive) expeditionGainArmor(h, effect.bonusArmor); });
         }
     }
 }
@@ -19613,6 +19613,22 @@ function expeditionRunDamageSequence(step, interval = 600) {
     run();
 }
 
+function expeditionHealHero(h, amount) {
+    if (!h || !h.alive || amount <= 0) return 0;
+    const before = h.hp;
+    h.hp = Math.min(h.maxHp, h.hp + amount);
+    const actual = h.hp - before;
+    if (actual > 0) expeditionLog('❤️ ' + h.name + ' 恢复 ' + actual + ' 生命（' + h.hp + '/' + h.maxHp + '）');
+    return actual;
+}
+
+function expeditionGainArmor(h, amount) {
+    if (!h || !h.alive || amount <= 0) return 0;
+    h.armor += amount;
+    expeditionLog('🛡️ ' + h.name + ' 获得 ' + amount + ' 护甲（剩余 ' + h.armor + '）');
+    return amount;
+}
+
 function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -19640,8 +19656,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             if (h.alive) {
                 const missing = Math.max(0, h.maxHp - h.hp);
                 const healed = Math.min(missing, e.amount || 12);
-                h.hp += healed;
-                h.armor += (e.amount || 12) - healed;
+                const actualHeal = expeditionHealHero(h, healed);
+                if ((e.amount || 12) - actualHeal > 0) expeditionGainArmor(h, (e.amount || 12) - actualHeal);
             }
         });
     } else if (e.type === 'cleanseHealDraw') {
@@ -19653,17 +19669,17 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             h.fearTurns = 0;
             h.burnStacks = [];
             h.bleedStacks = [];
-            h.hp = Math.min(h.maxHp, h.hp + (e.heal || 15));
+            expeditionHealHero(h, e.heal || 15);
             drawExpeditionCards(e.draw || 1);
         }
     } else if (e.type === 'armorAllTaunt') {
         b.heroes.forEach(h => {
-            if (h.alive) h.armor += (h.tauntTurns > 0 ? (e.taunt || 20) : (e.base || 10));
+            if (h.alive) expeditionGainArmor(h, h.tauntTurns > 0 ? (e.taunt || 20) : (e.base || 10));
         });
     } else if (e.type === 'armorDamageRandom') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) {
-            h.armor += e.armor || 10;
+            expeditionGainArmor(h, e.armor || 10);
             const dmg = Math.floor(h.armor * (e.ratio || 0.5));
             const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
             if (dmg > 0 && alive.length) {
@@ -19696,6 +19712,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             h.alive = true;
             h.hp = Math.max(1, Math.ceil(h.maxHp * (e.percent || 0.5)));
             h.attacked = false;
+            expeditionLog('✨ ' + h.name + ' 复活，恢复 ' + h.hp + ' 生命');
         }
     } else if (e.type === 'jormungandr') {
         expeditionRunDamageSequence(() => {
@@ -19760,7 +19777,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) {
             h.tauntTurns = Math.max(h.tauntTurns || 0, e.turns || 1);
-            h.armor += e.armor || 0;
+            expeditionGainArmor(h, e.armor || 0);
             h.thornsTurns = Math.max(h.thornsTurns || 0, e.turns || 1);
             h.thornsAmount = Math.max(h.thornsAmount || 0, e.thorns || 0);
         }
@@ -19802,7 +19819,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const h = b.heroes[targetIndex];
         if (h && h.alive && (!e.requireLowHp || h.hp <= h.maxHp / 2)) {
             const healAmount = (e.lowHpAmount && h.hp <= h.maxHp / 2) ? e.lowHpAmount : e.amount;
-            h.hp = Math.min(h.maxHp, h.hp + healAmount);
+            expeditionHealHero(h, healAmount);
         }
     } else if (e.type === 'burn') {
         const m = b.monsters[targetIndex];
@@ -19830,7 +19847,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'damageHeal') {
         expeditionDamageMonster(targetIndex, e.amount);
         const hero = b.heroes.filter(h => h.alive).sort((a, c) => (a.hp / a.maxHp) - (c.hp / c.maxHp))[0];
-        if (hero) hero.hp = Math.min(hero.maxHp, hero.hp + (e.heal || 0));
+        if (hero) expeditionHealHero(hero, e.heal || 0);
     } else if (e.type === 'weak') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) m.weakTurns = Math.max(m.weakTurns || 0, e.turns);
@@ -19842,7 +19859,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (m && m.alive) m.stunTurns = Math.max(m.stunTurns || 0, e.turns);
     } else if (e.type === 'focus') {
         const h = b.heroes[targetIndex];
-        if (h && h.alive) { h.armor += e.armor || 0; h.atk += e.atk || 0; h.tempAtk = (h.tempAtk || 0) + (e.atk || 0); }
+        if (h && h.alive) { expeditionGainArmor(h, e.armor || 0); h.atk += e.atk || 0; h.tempAtk = (h.tempAtk || 0) + (e.atk || 0); }
     } else if (e.type === 'damageByArmor') {
         const h = b.selectedAttacker != null ? b.heroes[b.selectedAttacker] : b.heroes.filter(x => x.alive).sort((a, c) => c.armor - a.armor)[0];
         const armorDamage = h && h.alive ? Math.max(0, h.armor) : 0;
@@ -19856,7 +19873,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             if (e.armorBreakBleed && armorBefore > 0 && m.armor === 0) expeditionAddBleedStack(m, e.armorBreakBleed.amount, e.armorBreakBleed.turns);
         }
     } else if (e.type === 'armorBySlot') {
-        b.heroes.forEach((h, i) => { if (h.alive) h.armor += (i === 1 ? e.middle : e.side); });
+        b.heroes.forEach((h, i) => { if (h.alive) expeditionGainArmor(h, i === 1 ? e.middle : e.side); });
     } else if (e.type === 'atkAll') {
         b.heroes.forEach(h => { if (h.alive) { h.atk += e.amount; h.tempAtk = (h.tempAtk || 0) + e.amount; } });
     } else if (e.type === 'regenAll') {
@@ -19884,10 +19901,10 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         b.monsters.forEach(m => { if (m.alive) m.stunTurns = Math.max(m.stunTurns || 0, e.turns); });
     } else if (e.type === 'armor') {
         const h = b.heroes[targetIndex];
-        if (h && h.alive) h.armor += e.amount;
+        if (h && h.alive) expeditionGainArmor(h, e.amount);
         if (e.adjacentAmount) {
             b.heroes.forEach((x, i) => {
-                if (x.alive && Math.abs(i - targetIndex) === 1) x.armor += e.adjacentAmount;
+                if (x.alive && Math.abs(i - targetIndex) === 1) expeditionGainArmor(x, e.adjacentAmount);
             });
         }
     } else if (e.type === 'atk') {
@@ -19895,7 +19912,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (h && h.alive) {
             h.atk += e.amount;
             h.tempAtk = (h.tempAtk || 0) + e.amount;
-            if (e.armorGain) h.armor += e.armorGain;
+            if (e.armorGain) expeditionGainArmor(h, e.armorGain);
             if (e.drawCount) drawExpeditionCards(e.drawCount);
         }
     } else if (e.type === 'atkDown') {
@@ -19922,25 +19939,25 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'armorRegen') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) {
-            h.armor += e.amount;
+            expeditionGainArmor(h, e.amount);
             h.armorRegenTurns = Math.max(0, e.turns || 0);
             h.armorRegenSkipEnd = true;
             h.armorRegenAmount = e.regenAmount ?? e.amount;
         }
     } else if (e.type === 'healAllCommander') {
-        b.heroes.forEach((h, i) => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + (i === 1 ? (e.commanderAmount || e.amount) : e.amount)); });
+        b.heroes.forEach((h, i) => { if (h.alive) expeditionHealHero(h, i === 1 ? (e.commanderAmount || e.amount) : e.amount); });
     } else if (e.type === 'healLowHpAll') {
-        b.heroes.forEach(h => { if (h.alive && h.hp <= h.maxHp / 2) h.hp = Math.min(h.maxHp, h.hp + e.amount); });
+        b.heroes.forEach(h => { if (h.alive && h.hp <= h.maxHp / 2) expeditionHealHero(h, e.amount); });
     } else if (e.type === 'armorAllCommander') {
-        b.heroes.forEach((h, i) => { if (h.alive) h.armor += (i === 1 ? (e.commanderAmount || e.amount) : e.amount); });
+        b.heroes.forEach((h, i) => { if (h.alive) expeditionGainArmor(h, i === 1 ? (e.commanderAmount || e.amount) : e.amount); });
     } else if (e.type === 'atkAllCommander') {
         b.heroes.forEach((h, i) => { if (h.alive) { const add = i === 1 ? (e.commanderAmount || e.amount) : e.amount; h.atk += add; h.tempAtk = (h.tempAtk || 0) + add; } });
     } else if (e.type === 'healAll') {
-        b.heroes.forEach(h => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + e.amount); });
+        b.heroes.forEach(h => { if (h.alive) expeditionHealHero(h, e.amount); });
     } else if (e.type === 'pierceNext') {
         b.pierceNext = true;
     } else if (e.type === 'armorAll') {
-        b.heroes.forEach(h => { if (h.alive) h.armor += e.amount; });
+        b.heroes.forEach(h => { if (h.alive) expeditionGainArmor(h, e.amount); });
     } else if (e.type === 'thornsBuff') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) {
@@ -19951,7 +19968,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const h = b.heroes[targetIndex];
         if (h && h.alive) {
             h.tauntTurns = Math.max(h.tauntTurns || 0, e.turns || 1);
-            if (e.armorGain) h.armor += e.armorGain;
+            if (e.armorGain) expeditionGainArmor(h, e.armorGain);
             if (e.thornsAmount) {
                 h.thornsAmount = (h.thornsAmount || 0) + e.thornsAmount;
                 h.thornsTurns = Math.max(h.thornsTurns || 0, e.thornsTurns || 1);
@@ -20068,7 +20085,7 @@ function endExpeditionTurn() {
 function finishExpeditionTurn(b) {
     b.animating = false;
     if (b.heroes.some(h => h.alive && h.traitKey === 'regrowth')) {
-        b.heroes.forEach(h => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + 3); });
+        b.heroes.forEach(h => { if (h.alive) expeditionHealHero(h, 3); });
     }
     b.monsters.forEach(m => {
         if (m.alive && m.traitKey === 'regenerate' && !(Array.isArray(m.burnStacks) && m.burnStacks.some(stack => stack.turns > 0))) m.hp = Math.min(m.maxHp, m.hp + 2);
@@ -20076,13 +20093,13 @@ function finishExpeditionTurn(b) {
     b.monsters.forEach(m => { if (m.weakTurns > 0) m.weakTurns--; if (m.vulnerableTurns > 0) m.vulnerableTurns--; });
     b.heroes.forEach(h => {
         if (h.alive && h.regenTurns > 0) {
-            h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
+            expeditionHealHero(h, h.regenAmount || 0);
             h.regenTurns--;
         }
     });
     b.heroes.forEach(h => {
         if (h.armorRegenSkipEnd) { h.armorRegenSkipEnd = false; return; }
-        if (h.alive && h.armorRegenTurns > 0) { h.armor += h.armorRegenAmount || 0; h.armorRegenTurns--; }
+        if (h.alive && h.armorRegenTurns > 0) { expeditionGainArmor(h, h.armorRegenAmount || 0); h.armorRegenTurns--; }
     });
     b.heroes.forEach(h => { if (h.tempAtk) { h.atk = Math.max(0, h.atk - h.tempAtk); h.tempAtk = 0; } });
     b.monsters.forEach(m => { m.flatAtkDown = 0; });
@@ -20115,7 +20132,7 @@ function finishExpeditionTurn(b) {
     b.round++;
     b.prevRoundLog = b.log.slice();
     b.log = [`<span class="exp-log-round">⚔️ 第 ${b.round} 回合开始</span>`];
-    b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') h.armor += 5; });
+    b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') expeditionGainArmor(h, 5); });
     b.maxEnergy = EXPEDITION_MAX_ENERGY;
     b.energy = b.maxEnergy;
     b.pierceNext = false;
