@@ -2439,11 +2439,11 @@ const EXPEDITION_MAX_DECK = 12;
 const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
-    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🗡️","atk":10,"hp":47,"armor":8,"cost":4,"traitKey":"dragonslayer","trait":"对巨蛇/龙类伤害 +2"},
-    {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"purple","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":25,"armor":15,"cost":3,"traitKey":"shieldwall","trait":"每场战斗首次受伤 -3"},
-    {"id":"freyr","name":"弗雷","title":"丰饶","icon":"🌿","rarity":"purple","classKey":"blesser","className":"祝祷者","attackIcon":"🌿","atk":8,"hp":25,"armor":9,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗 2 生命"},
-    {"id":"hildr","name":"希尔德","title":"女武神","icon":"🦅","rarity":"purple","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":5,"hp":32,"armor":8,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击永久 +2"},
-    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"red","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":0,"hp":100,"armor":0,"cost":5,"traitKey":"runeward","trait":"开战时为全队提供 3 点护甲"}
+    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🗡️","atk":10,"hp":60,"armor":0,"cost":4,"traitKey":"dragonslayer","trait":"对巨蛇/龙类伤害 +2"},
+    {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"每场战斗首次受伤 -3"},
+    {"id":"freyr","name":"弗雷","title":"丰饶","icon":"🌿","rarity":"orange","classKey":"blesser","className":"祝祷者","attackIcon":"🌿","atk":5,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗 2 生命"},
+    {"id":"hildr","name":"希尔德","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":5,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击永久 +2"},
+    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"开战时为全队提供 3 点护甲"}
 ];
 
 const EXPEDITION_EQUIPMENT = [
@@ -18508,7 +18508,8 @@ function ensureExpeditionStyle() {
         .exp-stat-label { color: #94a3b8; font-weight: 700; }
         .exp-hero-card { min-height: 8rem; }
         .exp-hero-card.dead { opacity: .38; filter: grayscale(1); }
-        .exp-battlefield .exp-hero-card { border-color: #22c55e; }
+        .exp-hero-card { border-color: #f97316; }
+        .exp-battlefield .exp-hero-card { border-color: #f97316; }
         .exp-battlefield .exp-hero-card.attacked { opacity: 1; filter: none; border-color: #475569; }
         .exp-battlefield .exp-hero-card.dead { border-color: #334155; opacity: .38; filter: grayscale(1); }
         .exp-battlefield .exp-monster-card.exp-boss { border-color: #f59e0b; }
@@ -18747,11 +18748,11 @@ function toggleExpeditionHero(id) {
 
 function expeditionClassDesc(h) {
     const map = {
-        runecarver: '刻符师：初始0攻；每回合能量额外+1；获得攻击后远程魔法攻击，攻击图标为法球。',
+        runecarver: '刻符师：远程魔法攻击；对主目标造成全额伤害，邻近目标受到 50% 溅射伤害。',
         ironshield: '铁盾卫：近战物理（受反击）；高护甲、高生命，攻击图标为交叉双剑。',
         berserker: '狂战士：高攻近战（受反击）；低护甲，攻击图标为短剑。',
         axethrower: '掷斧手：远程物理（不受反击）；低攻击、低护甲，攻击图标为斧。',
-        blesser: '祝祷者：中攻击、高护甲；远程魔法攻击（不受反击）；选择队友时用柳条治疗，治疗量等同于自身攻击。'
+        blesser: '祝祷者：近战攻击（受反击）；选择队友时治疗，治疗量等同于自身攻击。'
     };
     return (h && h.classKey && map[h.classKey]) || '';
 }
@@ -18843,7 +18844,7 @@ function createExpeditionHero(heroId) {
         equipmentId: eq ? eq.id : null,
         equipmentName: eq ? eq.name : '',
         pierce: eq ? eq.pierce || 0 : 0,
-        ranged: (base.classKey === 'axethrower') || base.classKey === 'blesser' || (base.classKey === 'runecarver' && atk > 0) || !!(eq && eq.ranged),
+        ranged: (base.classKey === 'axethrower') || (base.classKey === 'runecarver' && atk > 0) || !!(eq && eq.ranged),
         firstHitReduce: eq ? eq.firstHitReduce || 0 : 0,
         firstHitUsed: false,
         shieldwallUsed: false,
@@ -18925,8 +18926,8 @@ function buildExpeditionBattle() {
         hand: [],
         handDiscounts: [],
         discard: [],
-        energy: EXPEDITION_MAX_ENERGY + heroes.filter(h => h.classKey === 'runecarver').length,
-        maxEnergy: EXPEDITION_MAX_ENERGY + heroes.filter(h => h.classKey === 'runecarver').length,
+        energy: EXPEDITION_MAX_ENERGY,
+        maxEnergy: EXPEDITION_MAX_ENERGY,
         round: 1,
         selectedAttacker: null,
         pendingCard: null,
@@ -19250,12 +19251,22 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
     const pierce = ignoreArmor ? 99 : h.pierce;
     b.pierceNext = false;
     expeditionDamageMonster(monsterIndex, atk, { pierce });
+    if (h.classKey === 'runecarver' && atk > 0) {
+        const splash = Math.floor(atk * 0.5);
+        [monsterIndex - 1, monsterIndex + 1].forEach(idx => {
+            const near = b.monsters[idx];
+            if (near && near.alive && splash > 0) {
+                expeditionDamageMonster(idx, splash);
+                expeditionLog(`🔮 ${h.name} 的符文溅射对 ${near.name} 造成 ${splash} 伤害`);
+            }
+        });
+    }
     if (!m.alive && h.traitKey === 'soulhunter') {
         h.atk += 2;
         expeditionLog(`🦅 ${h.name} 猎魂生效，攻击永久 +2`);
     }
     if (m.alive) {
-        if (h.ranged || h.classKey === 'blesser' || (h.classKey === 'runecarver' && h.atk > 0)) {
+        if (h.ranged || (h.classKey === 'runecarver' && h.atk > 0)) {
             expeditionLog(`🏹 ${h.name} 远程攻击，未受反击`);
         } else {
             expeditionDamageHero(heroIndex, expeditionMonsterAtkValue(m));
@@ -19676,8 +19687,7 @@ function endExpeditionTurn() {
     b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
-    const runeCount = b.heroes.filter(h => h.alive && h.classKey === 'runecarver').length;
-    b.maxEnergy = EXPEDITION_MAX_ENERGY + runeCount;
+    b.maxEnergy = EXPEDITION_MAX_ENERGY;
     b.energy = b.maxEnergy;
     b.pierceNext = false;
     drawExpeditionCards(2);
