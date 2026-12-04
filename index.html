@@ -19588,6 +19588,31 @@ function expeditionApplyCardSecondary(card, effect, targetIndex) {
     }
 }
 
+function expeditionRunDamageSequence(step, interval = 600) {
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    const activeCardId = b.activeCardId;
+    b.animating = true;
+    const run = () => {
+        const ex = getExpeditionState();
+        const battle = ex.battle;
+        if (!battle || ex.phase !== 'battle') { b.animating = false; return; }
+        const prevActive = battle.activeCardId;
+        battle.activeCardId = activeCardId;
+        const again = step();
+        battle.activeCardId = prevActive;
+        renderExpedition();
+        if (expeditionCheckBattleEnd()) {
+            b.animating = false;
+            renderExpedition();
+            return;
+        }
+        if (again) setTimeout(run, interval);
+        else { b.animating = false; renderExpedition(); }
+    };
+    run();
+}
+
 function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -19673,9 +19698,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             h.attacked = false;
         }
     } else if (e.type === 'jormungandr') {
-        let casts = 1;
-        let guard = 0;
-        while (casts > 0 && guard < 10) {
+        expeditionRunDamageSequence(() => {
             let kills = 0;
             b.monsters.forEach((m, i) => {
                 if (m.alive && !m.isHero) {
@@ -19683,10 +19706,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                     if (!m.alive) kills++;
                 }
             });
-            if (kills > 0) casts += e.extra || 1;
-            casts--;
-            guard++;
-        }
+            return kills > 0;
+        }, 650);
     } else if (e.type === 'gungnir') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
@@ -19744,20 +19765,22 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             h.thornsAmount = Math.max(h.thornsAmount || 0, e.thorns || 0);
         }
     } else if (e.type === 'valkyrieVerdict') {
-        let hits = e.hits || 5;
-        let guard = 0;
-        while (hits > 0 && guard < 30) {
+        let remaining = e.hits || 5;
+        let total = 0;
+        expeditionRunDamageSequence(() => {
+            if (remaining <= 0 || total >= 30) return false;
             const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
-            if (!alive.length) break;
+            if (!alive.length) { remaining = 0; return false; }
             const pick = alive[Math.floor(Math.random() * alive.length)];
             expeditionDamageMonster(pick.i, e.amount || 8);
             if (!pick.m.alive) {
-                hits += e.extraHits || 2;
-                expeditionLog(`⚔️ 瓦尔基里的裁决击杀目标，追加 2 次攻击`);
+                remaining += e.extraHits || 2;
+                expeditionLog('⚔️ 瓦尔基里的裁决击杀目标，追加 2 次攻击');
             }
-            hits--;
-            guard++;
-        }
+            remaining--;
+            total++;
+            return remaining > 0 && total < 30;
+        }, 550);
     } else if (e.type === 'mjolnir') {
         const target = b.monsters[targetIndex];
         if (target && target.alive) {
@@ -19793,11 +19816,17 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         b.monsters.forEach(m => expeditionAddBleedStack(m, e.amount, e.turns));
     } else if (e.type === 'damageMulti') {
         const targets = b.monsters.filter(m => m.alive).sort(() => Math.random() - 0.5).slice(0, e.count || 1);
-        targets.forEach(m => {
-            const idx = b.monsters.indexOf(m);
-            expeditionDamageMonster(idx, e.amount, { ignoreArmor: !!e.ignoreArmor });
-            if (e.atkDownAmount) m.flatAtkDown = (m.flatAtkDown || 0) + e.atkDownAmount;
-        });
+        let cursor = 0;
+        expeditionRunDamageSequence(() => {
+            if (cursor >= targets.length) return false;
+            const m = targets[cursor++];
+            if (m.alive) {
+                const idx = b.monsters.indexOf(m);
+                expeditionDamageMonster(idx, e.amount, { ignoreArmor: !!e.ignoreArmor });
+                if (e.atkDownAmount) m.flatAtkDown = (m.flatAtkDown || 0) + e.atkDownAmount;
+            }
+            return cursor < targets.length;
+        }, 550);
     } else if (e.type === 'damageHeal') {
         expeditionDamageMonster(targetIndex, e.amount);
         const hero = b.heroes.filter(h => h.alive).sort((a, c) => (a.hp / a.maxHp) - (c.hp / c.maxHp))[0];
