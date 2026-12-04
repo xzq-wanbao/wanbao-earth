@@ -18653,6 +18653,8 @@ function ensureExpeditionStyle() {
         .exp-filter-btn { border: 1px solid #334155; background: #0f172a; color: #cbd5e1; border-radius: 999px; padding: .2rem .5rem; font-size: .64rem; font-weight: 700; }
         .exp-filter-btn:hover { border-color: #67e8f9; }
         .exp-filter-btn.active { background: #0e7490; border-color: #67e8f9; color: white; }
+        .exp-deck-cost { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; margin-left: auto; border-radius: 999px; background: #1d4ed8; border: 1px solid #60a5fa; color: white; font-size: .7rem; font-weight: 900; }
+        .exp-deck-card.exp-rarity-mythic .exp-info-box { min-height: 5.4rem; }
         .exp-rarity-badge { font-size: .58rem; font-weight: 800; padding: .1rem .3rem; border-radius: .25rem; border: 1px solid currentColor; }
         .exp-rarity-badge.rare { color: #67e8f9; }
         .exp-rarity-badge.epic { color: #c084fc; }
@@ -19866,6 +19868,7 @@ function renderExpeditionDeck() {
     const typeFilters = ['all', '灼烧', '流血', '虚弱', '冻结', '护盾', '治疗', '攻击', '强化', '削弱', '抽牌', '嘲讽', '控制'];
     const filterBtn = (kind, value, label, active) => `<button class="exp-filter-btn ${active ? 'active' : ''}" onclick="setExpeditionDeckFilter('${kind}', '${value}')">${label}</button>`;
     const filtered = EXPEDITION_CARDS.filter(base => {
+        if (!ex.deckIds.includes(base.id)) return false;
         if (base.mythic === true && !(base.id === 'mjolnir' && ex.mjolnirOwned)) return false;
         const effective = expeditionCardById(base.id);
         if (ex.deckFilterCost >= 0 && effective.cost !== ex.deckFilterCost) return false;
@@ -19894,16 +19897,15 @@ function renderExpeditionDeck() {
                     ${routeOptions.map(opt => `<button class="exp-upgrade-btn ${tierClass} ${choices[2] === opt.key ? 'active' : ''}" onclick="event.stopPropagation(); upgradeExpeditionCard('${base.id}', ${nextTier}, '${opt.key}')"><span>${opt.desc}</span></button>`).join('')}
                 </div>
             </div>`
-            : `<div class="exp-upgrade-box exp-upgrade-top" onclick="event.stopPropagation()">已升至顶级</div>`;
+            : '';
         return `<div class="exp-card exp-deck-card exp-rarity-${card.rarity} ${selected ? 'selected' : ''}">
             <div class="flex items-center gap-2">
                 <span class="text-2xl">${card.icon}</span>
                 <span class="font-bold">${card.name}</span>
-                <span class="exp-rarity-badge ${card.rarity}">${rarityLabels[card.rarity] || '精良'}</span>
-                <span class="text-xs text-cyan-300 ml-auto">${card.cost} 能量</span>
+                <span class="exp-deck-cost">${card.cost}</span>
             </div>
+            <div class="exp-card-tags"><span class="exp-rarity-badge ${card.rarity}">${rarityLabels[card.rarity] || '精良'}</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
             <div class="exp-info-box">${card.text}</div>
-            <div class="exp-card-tags">${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
             ${routesHtml}
         </div>`;
     }).join('');
