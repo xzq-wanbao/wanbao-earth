@@ -19900,15 +19900,11 @@ function renderExpeditionDeck() {
         const nextTier = tier === 0 ? 1 : 2;
         const routeOptions = nextTier ? expeditionCardUpgradeOptions(base.id, nextTier) : [];
         const routeName = { epic: '进化', power: '强化', secondary: expeditionCardIsOffensive(base) ? '流血' : '守护' };
-        const currentRoute = tier === 2
-            ? `<span class="exp-upgrade-current">已选：传说 · ${routeName[choices[2]] || '强化'}</span>`
-            : '';
-        const upgradeTitle = nextTier === 1 ? '史诗进化' : '传说进化';
+        const upgradeTitle = nextTier === 1 ? '史诗进化' : '';
         const tierClass = nextTier === 1 ? 'epic' : 'legendary';
         const routesHtml = routeOptions.length
             ? `<div class="exp-upgrade-box" onclick="event.stopPropagation()">
-                <div class="exp-upgrade-title ${tierClass}">${upgradeTitle} · <span class="text-emerald-300">免费</span></div>
-                ${currentRoute}
+                ${upgradeTitle ? `<div class="exp-upgrade-title ${tierClass}">${upgradeTitle} · <span class="text-emerald-300">免费</span></div>` : ''}
                 <div class="exp-upgrade-options">
                     ${routeOptions.map(opt => `<button class="exp-upgrade-btn ${tierClass} ${choices[2] === opt.key ? 'active' : ''}" onclick="event.stopPropagation(); upgradeExpeditionCard('${base.id}', ${nextTier}, '${opt.key}')">${opt.label ? `<b>${opt.label}</b>` : `<b>${opt.key === 'power' ? '传说 1' : '传说 2'}</b>`}<span>${opt.desc}</span></button>`).join('')}
                 </div>
