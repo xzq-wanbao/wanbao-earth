@@ -20256,7 +20256,7 @@ function renderExpeditionHeroSlot(index) {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${index === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}${expeditionClassTagHtml(h)}</div>
+                <div class="exp-unit-name">${index === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️', h.baseAtk ?? h.atk)}
             </div>
         </div>
@@ -20277,7 +20277,7 @@ function renderExpeditionSetup() {
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(m)}</div>
                 <div class="exp-unit-side">
-                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
+                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
                     ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
                 </div>
             </div>
@@ -20512,7 +20512,7 @@ function renderExpeditionHeroPicker() {
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(h)}</div>
                 <div class="exp-unit-side">
-                    <div class="exp-unit-name">${h.name}${expeditionClassTagHtml(h)}</div>
+                    <div class="exp-unit-name">${h.name}</div>
                     ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️')}
                 </div>
             </div>
@@ -20647,7 +20647,7 @@ function renderExpeditionBattle() {
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(m)}</div>
                     <div class="exp-unit-side">
-                        <div class="exp-unit-name">${m.isCommander ? '<span class="exp-commander-tag">统帅</span>' : ''}${m.name}${expeditionClassTagHtml(m)}</div>
+                        <div class="exp-unit-name">${m.isCommander ? '<span class="exp-commander-tag">统帅</span>' : ''}${m.name}</div>
                         ${expeditionStatsHtml(expeditionHeroAtkValue(m), m.armor, m.hp, m.maxHp, m.attackIcon || '⚔️', m.baseAtk)}
                     </div>
                 </div>
@@ -20663,7 +20663,7 @@ function renderExpeditionBattle() {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
+                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
                 ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
             </div>
         </div>
@@ -20680,7 +20680,7 @@ function renderExpeditionBattle() {
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(h)}</div>
                     <div class="exp-unit-side">
-                        <div class="exp-unit-name">${h.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${h.name}${h.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
+                        <div class="exp-unit-name">${h.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${h.name}</div>
                         ${expeditionStatsHtml(expeditionMonsterAtkValue(h), h.armor, h.hp, h.maxHp, '⚔️', h.baseAtk)}
                     </div>
                 </div>
@@ -20695,7 +20695,7 @@ function renderExpeditionBattle() {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${h.isCommander ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}${expeditionClassTagHtml(h)}</div>
+                <div class="exp-unit-name">${h.isCommander ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
                 ${expeditionStatsHtml(expeditionHeroAtkValue(h), h.armor, h.hp, h.maxHp, h.attackIcon || '⚔️', h.baseAtk)}
             </div>
         </div>
