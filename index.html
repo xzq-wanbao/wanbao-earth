@@ -18553,7 +18553,7 @@ function ensureExpeditionStyle() {
         @keyframes exp-damage-pop { 0% { opacity: 1; transform: translateY(0) scale(.8); } 100% { opacity: 0; transform: translateY(-26px) scale(1.15); } }
         .exp-monster-card.exp-boss { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,.25), 0 0 22px rgba(245,158,11,.12); }
         .exp-boss-tag { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; }
-        .exp-combat-tag { display: inline-block; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; border: 1px solid currentColor; }
+        .exp-combat-tag { display: inline-block; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-left: .3rem; vertical-align: middle; border: 1px solid currentColor; }
         .exp-combat-tag.melee { color: #fca5a5; background: #450a0a; }
         .exp-combat-tag.ranged { color: #7dd3fc; background: #082f49; }
         .exp-commander-tag { display: inline-block; background: #164e63; color: #cffafe; border: 1px solid #22d3ee; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; }
@@ -19828,7 +19828,7 @@ function renderExpeditionSetup() {
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(m)}</div>
                 <div class="exp-unit-side">
-                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}${m.name}</div>
+                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
                     ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
                 </div>
             </div>
@@ -20155,7 +20155,7 @@ function renderExpeditionBattle() {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}${m.name}</div>
+                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
                 ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
             </div>
         </div>
