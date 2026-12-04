@@ -19230,7 +19230,7 @@ function resolveLokiSwap(monsterIndex) {
     b.lokiHero = null;
     b.heroes[heroIndex] = monster;
     b.monsters[monsterIndex] = hero;
-    monster.tauntTurns = Math.max(monster.tauntTurns || 0, 1);
+    monster.tauntTurns = 0;
     b.lokiSwap = { heroIndex, monsterIndex, hero, monster };
     applyExpeditionCardEffect(card);
     expeditionLog(`🎭 洛基的命运戏法：${hero.name} 与 ${monster.name} 交换位置，下回合换回`);
@@ -19819,7 +19819,6 @@ function finishExpeditionTurn(b) {
         const swap = b.lokiSwap;
         b.heroes[swap.heroIndex] = swap.hero;
         b.monsters[swap.monsterIndex] = swap.monster;
-        swap.monster.tauntTurns = 0;
         if (b.hitFx) {
             b.hitFx.hero = null;
             b.hitFx.heroes = (b.hitFx.heroes || []).filter(x => x.index !== swap.heroIndex);
