@@ -19908,12 +19908,11 @@ function renderExpeditionSetup() {
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(m)}</div>
                 <div class="exp-unit-side">
-                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
+                    <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
                     ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
                 </div>
             </div>
-            <div class="exp-monster-combat-line"><span class="exp-combat-tag ${m.combatType === 'ranged' ? 'ranged' : 'melee'}">${m.combatType === 'ranged' ? '远程' : '近战'}</span></div>
-        <div class="exp-info-box"><b>${m.skillName}</b>：${m.trait}</div>
+        <div class="exp-info-box"><div class="exp-class-desc">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName}</b>：${m.trait}</div></div>
         </div>`;
     }).join('');
     const slots = [0, 1, 2].map(renderExpeditionHeroSlot).join('');
@@ -20246,13 +20245,12 @@ function renderExpeditionBattle() {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
+                <div class="exp-unit-name">${m.isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}${m.combatType === 'ranged' ? '<span class="exp-combat-tag ranged">远程</span>' : '<span class="exp-combat-tag melee">近战</span>'}</div>
                 ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionMonsterStatusChips(m))}
-        <div class="exp-monster-combat-line"><span class="exp-combat-tag ${m.combatType === 'ranged' ? 'ranged' : 'melee'}">${m.combatType === 'ranged' ? '远程' : '近战'}</span></div>
-        <div class="exp-info-box"><b>${m.skillName || '技能'}</b>：${m.trait}</div>
+        <div class="exp-info-box"><div class="exp-class-desc">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName || '技能'}</b>：${m.trait}</div></div>
     </div>`;
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
