@@ -18633,7 +18633,7 @@ function ensureExpeditionStyle() {
         .exp-upgrade-btn.epic { border-color: #7e22ce; }
         .exp-upgrade-btn.epic b, .exp-upgrade-title.epic { color: #c084fc; }
         .exp-upgrade-btn.legendary { border-color: #d97706; }
-        .exp-upgrade-btn.active { background: #164e63; box-shadow: 0 0 0 2px rgba(34,211,238,.45); border-color: #22d3ee; }
+        .exp-upgrade-btn.active { background: rgba(15,23,42,.9); box-shadow: 0 0 10px rgba(34,211,238,.18); border-color: rgba(34,211,238,.5); }
         .exp-upgrade-title.legendary { color: #fbbf24; }
         .exp-upgrade-btn span { color: #cbd5e1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.2; min-height: 2.4em; }
         .exp-upgrade-done { font-size: .6rem; color: #86efac; }
@@ -18654,7 +18654,8 @@ function ensureExpeditionStyle() {
         .exp-filter-btn:hover { border-color: #67e8f9; }
         .exp-filter-btn.active { background: #0e7490; border-color: #67e8f9; color: white; }
         .exp-deck-cost { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; margin-left: auto; border-radius: 999px; background: #1d4ed8; border: 1px solid #60a5fa; color: white; font-size: .7rem; font-weight: 900; }
-        .exp-deck-card.exp-rarity-mythic .exp-info-box { min-height: 5.4rem; }
+        .exp-deck-card.exp-rarity-mythic { display: flex; flex-direction: column; }
+        .exp-deck-card.exp-rarity-mythic .exp-info-box { flex: 1; min-height: 5.4rem; }
         .exp-rarity-badge { font-size: .58rem; font-weight: 800; padding: .1rem .3rem; border-radius: .25rem; border: 1px solid currentColor; }
         .exp-rarity-badge.rare { color: #67e8f9; }
         .exp-rarity-badge.epic { color: #c084fc; }
