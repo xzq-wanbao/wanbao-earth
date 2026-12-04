@@ -2441,7 +2441,7 @@ const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
     {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🗡️","atk":10,"hp":60,"armor":0,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3"},
-    {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合结束时获得 5 点护甲"},
+    {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲"},
     {"id":"freyr","name":"弗雷","title":"丰饶","icon":"🌿","rarity":"orange","classKey":"blesser","className":"祝祷者","attackIcon":"🌿","atk":5,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗所有队友 3 生命"},
     {"id":"hildr","name":"希尔德","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":5,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击 +3"},
     {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1"}
@@ -18945,6 +18945,7 @@ function buildExpeditionBattle() {
     const heroes = ex.heroSlots.map(createExpeditionHero);
     const monsters = monsterIds.map((id, i) => createExpeditionMonster(id, i === 1, i === 1 ? target.bossPoints : target.monsterPoints, target.atkCap));
     heroes.forEach((h, i) => { h.isCommander = i === 1; });
+    heroes.forEach(h => { if (h.traitKey === 'shieldwall') h.armor += 5; });
     const b = {
         heroes,
         monsters,
@@ -18965,7 +18966,7 @@ function buildExpeditionBattle() {
         freeCasting: false,
         pierceNext: false,
         firstHitMonsters: {},
-        hitFx: { hero: null, monster: null, heroes: [], monsters: [] },
+        hitFx: { hero: null, monster: null, heroes: [], monsters: [], attackers: [] },
         log: [`⚔️ 单场遭遇：${target.name}`]
     };
     ex.battle = b;
@@ -19055,7 +19056,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
         b.firstHitMonsters[m.id] = true;
         remaining = Math.max(0, remaining - 1);
     }
-    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [] };
+    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
     if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
     if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
     if (remaining <= 0) {
@@ -19101,7 +19102,7 @@ function expeditionDamageHero(index, amount, options = {}) {
     h.armor -= absorbed;
     remaining -= absorbed;
     if (absorbed > 0) expeditionLog(`🛡️ ${h.name} 护甲 -${absorbed}（剩余 ${h.armor}）`);
-    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [] };
+    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], attackers: [] };
     if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
     if (remaining <= 0) {
         if (absorbed > 0) {
@@ -19747,6 +19748,12 @@ function endExpeditionTurn() {
         const ti = expeditionMonsterTargetIndex(b.heroes, i);
         if (ti < 0) return;
         let dmg = expeditionMonsterAtkValue(m);
+        const targetUnit = b.heroes[ti];
+        if (targetUnit && targetUnit.isMonster) {
+            b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
+            if (!Array.isArray(b.hitFx.attackers)) b.hitFx.attackers = [];
+            if (!b.hitFx.attackers.includes(i)) b.hitFx.attackers.push(i);
+        }
         expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
         expeditionDamageHero(ti, dmg);
         const hero = b.heroes[ti];
@@ -19773,7 +19780,6 @@ function endExpeditionTurn() {
     if (b.heroes.some(h => h.alive && h.traitKey === 'regrowth')) {
         b.heroes.forEach(h => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + 3); });
     }
-    b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') h.armor += 5; });
     b.monsters.forEach(m => {
         if (m.alive && m.traitKey === 'regenerate' && !(Array.isArray(m.burnStacks) && m.burnStacks.some(stack => stack.turns > 0))) m.hp = Math.min(m.maxHp, m.hp + 2);
     });
@@ -19805,6 +19811,7 @@ function endExpeditionTurn() {
             b.hitFx.heroes = (b.hitFx.heroes || []).filter(x => x.index !== swap.heroIndex);
             b.hitFx.monster = null;
             b.hitFx.monsters = (b.hitFx.monsters || []).filter(x => x.index !== swap.monsterIndex);
+            b.hitFx.attackers = [];
         }
         expeditionLog('🎭 洛基的命运戏法结束，双方换回原位');
         b.lokiSwap = null;
@@ -19815,6 +19822,7 @@ function endExpeditionTurn() {
     b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
+    b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') h.armor += 5; });
     b.maxEnergy = EXPEDITION_MAX_ENERGY;
     b.energy = b.maxEnergy;
     b.pierceNext = false;
@@ -19875,7 +19883,7 @@ function renderExpedition() {
     const hitFx = ex.battle && ex.battle.hitFx;
     if (hitFx && (hitFx.hero || hitFx.monster || (hitFx.heroes && hitFx.heroes.length))) {
         setTimeout(() => {
-            if (ex.battle && ex.battle.hitFx === hitFx) ex.battle.hitFx = { hero: null, monster: null, heroes: [], monsters: [] };
+            if (ex.battle && ex.battle.hitFx === hitFx) ex.battle.hitFx = { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
         }, 520);
     }
 }
@@ -20252,7 +20260,8 @@ function renderExpeditionBattle() {
         }
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
         const hitClassM = hitM ? (hitM.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitClassM}" onclick="expeditionEnemyClick(${i})">
+        const attackM = b.hitFx && Array.isArray(b.hitFx.attackers) && b.hitFx.attackers.includes(i);
+        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
         ${hitM ? `<span class="exp-damage-pop ${hitM.amount > 0 ? 'hp' : 'armor'}">${hitM.amount > 0 ? '-' + hitM.amount : '护甲 -' + (hitM.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
