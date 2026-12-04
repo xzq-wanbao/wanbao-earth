@@ -1369,7 +1369,10 @@ const EMOJI_IMAGES = {
   "🐉": 'assets/emoji/1f409.png',
   "👹": 'assets/emoji/1f479.png',
   "❤️": 'assets/emoji/2764.png',
-  "💫": 'assets/emoji/1f4ab.png'
+  "💫": 'assets/emoji/1f4ab.png',
+  "🪄": 'assets/emoji/1fa84.png',
+  "⛑️": 'assets/emoji/26d1.png',
+  "📢": 'assets/emoji/1f4e2.png'
 };
 
 
@@ -2436,62 +2439,11 @@ const EXPEDITION_MAX_DECK = 12;
 const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
-    {
-        id: 'sigurd', name: '希格德', title: '屠龙者', icon: '🗡️', rarity: 'orange',
-        classKey: 'berserker', className: '狂战士', attackIcon: '🗡️',
-        atk: 10, hp: 47, armor: 8, cost: 4,
-        traitKey: 'dragonslayer',
-        trait: '对巨蛇/龙类伤害 +2'
-    },
-    {
-        id: 'brynhildr', name: '布伦希尔德', title: '盾墙', icon: '🛡️', rarity: 'purple',
-        classKey: 'ironshield', className: '铁盾卫', attackIcon: '⚔️',
-        atk: 5, hp: 25, armor: 15, cost: 3,
-        traitKey: 'shieldwall',
-        trait: '每场战斗首次受伤 -3'
-    },
-    {
-        id: 'tyr', name: '提尔', title: '战誓', icon: '⚔️', rarity: 'purple',
-        classKey: 'ironshield', className: '铁盾卫', attackIcon: '⚔️',
-        atk: 6, hp: 25, armor: 13, cost: 3,
-        traitKey: 'oath',
-        trait: '有队友倒下时，攻击 +2'
-    },
-    {
-        id: 'freyr', name: '弗雷', title: '丰饶', icon: '🌿', rarity: 'purple',
-        classKey: 'blesser', className: '祝祷者', attackIcon: '🌿',
-        atk: 8, hp: 25, armor: 9, cost: 3,
-        traitKey: 'regrowth',
-        trait: '每回合结束时治疗 2 生命'
-    },
-    {
-        id: 'lagertha', name: '拉葛莎', title: '盾女', icon: '🛡️', rarity: 'orange',
-        classKey: 'ironshield', className: '铁盾卫', attackIcon: '⚔️',
-        atk: 7, hp: 38, armor: 23, cost: 4,
-        traitKey: 'counterstrike',
-        trait: '每场战斗首次被攻击时，反击攻击者 4 点伤害'
-    },
-    {
-        id: 'egil', name: '埃吉尔', title: '狂战士', icon: '🪓', rarity: 'orange',
-        classKey: 'berserker', className: '狂战士', attackIcon: '🗡️',
-        atk: 10, hp: 49, armor: 6, cost: 4,
-        traitKey: 'berserk',
-        trait: '生命低于一半时，攻击 +3'
-    },
-    {
-        id: 'hildr', name: '希尔德', title: '女武神', icon: '🦅', rarity: 'purple',
-        classKey: 'axethrower', className: '掷斧手', attackIcon: '🪓',
-        atk: 5, hp: 32, armor: 8, cost: 3,
-        traitKey: 'soulhunter',
-        trait: '每击杀一名怪物，本场战斗攻击永久 +2'
-    },
-    {
-        id: 'starkad', name: '斯塔卡德', title: '符文大师', icon: '🪄', rarity: 'red',
-        classKey: 'runecarver', className: '刻符师', attackIcon: '🔮',
-        atk: 0, hp: 100, armor: 0, cost: 5,
-        traitKey: 'runeward',
-        trait: '开战时为全队提供 3 点护甲'
-    }
+    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🗡️","atk":10,"hp":47,"armor":8,"cost":4,"traitKey":"dragonslayer","trait":"对巨蛇/龙类伤害 +2"},
+    {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"purple","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":25,"armor":15,"cost":3,"traitKey":"shieldwall","trait":"每场战斗首次受伤 -3"},
+    {"id":"freyr","name":"弗雷","title":"丰饶","icon":"🌿","rarity":"purple","classKey":"blesser","className":"祝祷者","attackIcon":"🌿","atk":8,"hp":25,"armor":9,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗 2 生命"},
+    {"id":"hildr","name":"希尔德","title":"女武神","icon":"🦅","rarity":"purple","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":5,"hp":32,"armor":8,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击永久 +2"},
+    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"red","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":0,"hp":100,"armor":0,"cost":5,"traitKey":"runeward","trait":"开战时为全队提供 3 点护甲"}
 ];
 
 const EXPEDITION_EQUIPMENT = [
@@ -2538,11 +2490,11 @@ const EXPEDITION_CARDS = [
 
 const EXPEDITION_MONSTERS = [
     {"id":"frost_giant","name":"冰霜巨人","icon":"🧊","image":"assets/expedition/frost_giant.png","rarity":"orange","atk":10,"hp":75,"armor":55,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1"},
-    {"id":"draugr","name":"亡灵战士","icon":"💀","image":"assets/expedition/draugr.png","rarity":"blue","atk":5,"hp":50,"armor":0,"tags":["undead"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"死亡时对正对位英雄造成 2 伤害"},
+    {"id":"draugr","name":"亡灵战士","icon":"💀","image":"assets/expedition/draugr.png","rarity":"blue","atk":5,"hp":50,"armor":0,"tags":["undead"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"死亡时对正对位英雄造成 5 伤害"},
     {"id":"sea_serpent","name":"海巨蛇","icon":"🐍","rarity":"purple","atk":18,"hp":75,"armor":39,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束治疗 2 生命"},
-    {"id":"dire_wolf","name":"霜狼","icon":"🐺","rarity":"blue","image":"assets/expedition/frost_wolf.png","atk":10,"hp":70,"armor":30,"tags":["beast"],"traitKey":"enrage","skillName":"狂怒","trait":"生命低于一半时，攻击 +1"},
+    {"id":"dire_wolf","name":"霜狼","icon":"🐺","rarity":"blue","image":"assets/expedition/frost_wolf.png","atk":10,"hp":70,"armor":30,"tags":["beast"],"traitKey":"enrage","skillName":"狂怒","trait":"生命低于一半时，攻击 +5"},
     {"id":"stone_troll","name":"石巨魔","icon":"🪨","image":"assets/expedition/stone_troll.png","rarity":"orange","atk":8,"hp":75,"armor":59,"tags":["giant"],"traitKey":"stoneSkin","skillName":"坚硬皮肤","trait":"护甲 3"},
-    {"id":"valkyrie","name":"堕落女武神","icon":"🦅","image":"assets/expedition/fallen_valkyrie.png","rarity":"purple","atk":10,"hp":50,"armor":10,"tags":["undead"],"traitKey":"fear","skillName":"恐惧","trait":"攻击英雄时伤害 +1"},
+    {"id":"valkyrie","name":"堕落女武神","icon":"🦅","image":"assets/expedition/fallen_valkyrie.png","rarity":"purple","atk":10,"hp":50,"armor":10,"tags":["undead"],"traitKey":"battleFury","skillName":"恐惧","trait":"每次攻击后攻击力 +1"},
     {"id":"bog_hydra","name":"沼泽九头蛇","icon":"🐍","rarity":"purple","atk":12,"hp":80,"armor":15,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束治疗 2 生命"},
     {"id":"gorgon_queen","name":"蛇发女王","icon":"🐍","rarity":"orange","atk":14,"hp":90,"armor":20,"tags":["serpent","undead"],"traitKey":"fear","skillName":"恐惧","trait":"攻击英雄时伤害 +1"}
 ];
@@ -18090,7 +18042,7 @@ function getExpeditionState() {
             battle: null,
             result: null,
             renown: 0,
-            roster: ['sigurd', 'brynhildr', 'tyr'],
+            roster: EXPEDITION_HEROES.map(h => h.id),
             plunder: 4,
             shopOpen: true,
             panel: 'expedition',
@@ -18106,8 +18058,7 @@ function getExpeditionState() {
     if (!ex.phase) ex.phase = 'setup';
     if (!Array.isArray(ex.selectedHeroIds)) ex.selectedHeroIds = [];
     if (!ex.targetId) ex.targetId = 'monastery';
-    if (!Array.isArray(ex.roster) || !ex.roster.length) ex.roster = ['sigurd', 'brynhildr', 'tyr'];
-    ex.roster = ex.roster.filter(id => EXPEDITION_HEROES.some(h => h.id === id));
+    ex.roster = EXPEDITION_HEROES.map(h => h.id);
     ex.selectedHeroIds = ex.selectedHeroIds.filter(id => ex.roster.includes(id));
     if (typeof ex.plunder !== 'number') ex.plunder = 4;
     if (typeof ex.shopOpen !== 'boolean') ex.shopOpen = true;
@@ -18742,7 +18693,7 @@ function setExpeditionPanel(panel) {
     const ex = getExpeditionState();
     ex.pickerSlot = null;
     if (['shop', 'deck'].includes(panel) && ex.phase === 'battle') {
-        showMsg('战斗中无法打开英雄商店或牌库管理。', 'warning');
+        showMsg('战斗中无法打开奥丁的密室或牌库管理。', 'warning');
         return;
     }
     ex.panel = ['shop', 'deck'].includes(panel) ? panel : 'expedition';
@@ -19024,7 +18975,7 @@ function expeditionMonsterAtkValue(m) {
     let atk = m.atk || 0;
     if (m.weakTurns > 0 || expeditionIsWeak(m)) atk = Math.floor(atk * 0.75);
     if (m.flatAtkDown) atk = Math.max(0, atk - m.flatAtkDown);
-    if (m.traitKey === 'enrage' && m.hp < m.maxHp / 2) atk += 1;
+    if (m.traitKey === 'enrage' && m.hp < m.maxHp / 2) atk += 5;
     if (m.traitKey === 'fear') atk += 1;
     return atk;
 }
@@ -19100,7 +19051,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
         if (m.traitKey === 'deathBurst') {
             const ti = index < b.heroes.length ? index : expeditionFirstAliveHeroIndex(b.heroes);
             if (ti >= 0) {
-                expeditionDamageHero(ti, 2);
+                expeditionDamageHero(ti, 5);
                 expeditionLog(`💥 ${m.name} 的亡语爆发`);
             }
         }
@@ -19685,6 +19636,10 @@ function endExpeditionTurn() {
         } else if (hero && hero.alive) {
             expeditionDamageMonster(i, expeditionHeroAtkValue(hero));
         }
+        if (m.alive && m.traitKey === 'battleFury') {
+            m.atk += 1;
+            expeditionLog(`⚔️ ${m.name} 每次攻击后攻击力 +1`);
+        }
         m.attacked = true;
     });
     if (expeditionCheckBattleEnd()) {
@@ -19761,7 +19716,7 @@ function renderExpedition() {
             </div>
             <div class="exp-tabs">
                 <button class="exp-tab ${!['shop', 'deck'].includes(ex.panel) ? 'active' : ''}" onclick="setExpeditionPanel('expedition')">⚔️ 远征</button>
-                <button class="exp-tab ${ex.panel === 'shop' ? 'active' : ''}" onclick="setExpeditionPanel('shop')" ${ex.phase === 'battle' ? 'disabled' : ''}>🏪 英雄商店</button>
+                <button class="exp-tab ${ex.panel === 'shop' ? 'active' : ''}" onclick="setExpeditionPanel('shop')" ${ex.phase === 'battle' ? 'disabled' : ''}>🏛️ 奥丁的密室</button>
                 <button class="exp-tab ${ex.panel === 'deck' ? 'active' : ''}" onclick="setExpeditionPanel('deck')" ${ex.phase === 'battle' ? 'disabled' : ''}>🃏 牌库管理</button>
             </div>
             <button class="exp-close" onclick="closeExpedition()">×</button>
@@ -19946,21 +19901,6 @@ function expeditionMythicCardPrice(card) {
 
 function renderExpeditionShop() {
     const ex = getExpeditionState();
-    const candidates = EXPEDITION_HEROES.filter(h => !ex.roster.includes(h.id));
-    const shopCards = candidates.length ? candidates.map(h => {
-        const cost = h.cost || 2;
-        return `<div class="exp-card exp-shop-card">
-            <div class="exp-unit-main">
-                <div class="exp-portrait">${expeditionArt(h)}</div>
-                <div class="exp-unit-side">
-                    <div class="exp-unit-name">${h.name}${expeditionClassTagHtml(h)}</div>
-                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️')}
-                </div>
-            </div>
-            <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
-            <button class="exp-btn primary w-full mt-2" onclick="recruitExpeditionHero('${h.id}', ${cost})" ${ex.plunder < cost ? 'disabled' : ''}>招募 · ${cost}🪙</button>
-        </div>`;
-    }).join('') : '<div class="exp-meta">所有英雄都已招募</div>';
     const mythicCards = EXPEDITION_CARDS.filter(card => card.mythic === true && !ex.unlockedCards.includes(card.id));
     const mythicHtml = mythicCards.length ? mythicCards.map(card => {
         const price = expeditionMythicCardPrice(card);
@@ -19974,12 +19914,10 @@ function renderExpeditionShop() {
             <button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${ex.plunder < price ? 'disabled' : ''}>购买 · ${price}🪙</button>
         </div>`;
     }).join('') : '<div class="exp-meta">所有神话卡牌都已解锁</div>';
-    return `<div class="exp-section-title">英雄商店 <span class="text-amber-300">🪙 ${ex.plunder}</span></div>
-        <div class="exp-shop-grid">${shopCards}</div>
-        <div class="exp-section-title mt-3">神话卡牌 <span class="text-fuchsia-300">仅商店购买</span></div>
-        <div class="exp-prompt mb-2">神话卡牌不会出现在牌库管理中，购买后才会解锁。升级暂时免费。</div>
+    return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">🪙 ${ex.plunder}</span></div>
+        <div class="exp-prompt mb-2">这里只出售神话卡牌。</div>
         <div class="exp-shop-grid">${mythicHtml}</div>
-        <div class="exp-prompt mt-2">远征胜利获得远征币，可在这里招募英雄和购买神话卡牌。</div>`;
+        <div class="exp-prompt mt-2">远征胜利获得远征币，可在这里购买神话卡牌。</div>`;
 }
 
 function purchaseExpeditionMythicCard(cardId) {
