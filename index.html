@@ -18679,7 +18679,7 @@ function ensureExpeditionStyle() {
         .exp-upgrade-title { font-size: .62rem; font-weight: 800; color: #67e8f9; margin-bottom: .2rem; }
         .exp-upgrade-current { font-size: .58rem; color: #c4b5fd; margin-bottom: .2rem; }
         .exp-upgrade-options { display: flex; flex-direction: column; gap: .22rem; }
-        .exp-upgrade-btn { display: flex; flex-direction: column; gap: .05rem; text-align: left; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: .3rem; padding: .22rem .35rem; font-size: .58rem; }
+        .exp-upgrade-btn { display: flex; flex-direction: column; gap: .05rem; text-align: left; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: .3rem; padding: .22rem .35rem; font-size: .58rem; height: 3.35rem; box-sizing: border-box; }
         .exp-upgrade-btn:hover { border-color: #22d3ee; background: #164e63; }
         .exp-upgrade-btn b { color: #fbbf24; font-size: .6rem; }
         .exp-upgrade-btn.epic { border-color: #7e22ce; }
@@ -18687,7 +18687,7 @@ function ensureExpeditionStyle() {
         .exp-upgrade-btn.legendary { border-color: #d97706; }
         .exp-upgrade-btn.active { background: #164e63; box-shadow: 0 0 0 2px rgba(34,211,238,.45); border-color: #22d3ee; }
         .exp-upgrade-title.legendary { color: #fbbf24; }
-        .exp-upgrade-btn span { color: #cbd5e1; }
+        .exp-upgrade-btn span { color: #cbd5e1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; line-height: 1.25; min-height: 2.5em; }
         .exp-upgrade-done { font-size: .6rem; color: #86efac; }
         .exp-upgrade-top { text-align: center; font-size: .64rem; font-weight: 800; color: #fbbf24; border-color: #a16207; }
         .exp-glossary { margin: .35rem 0 .5rem; border: 1px solid #164e63; border-radius: .4rem; background: rgba(8,47,73,.5); padding: .35rem .5rem; }
