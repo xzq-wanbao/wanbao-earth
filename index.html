@@ -2490,9 +2490,14 @@ const EXPEDITION_CARDS = [
     {"id":"mjolnir","name":"雷神之锤·米约尔尼尔","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"mjolnir","amount":20},"text":"对一名怪物造成 20 伤害；若击杀目标，将此牌移回手牌且本回合能量消耗为 0","rarity":"mythic","mythic":true,"trueMythic":true,"tags":["攻击"],"replaceId":"axe_strike"},
     {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"使一名英雄与一名怪物交换位置；怪物会互相攻击，友方英雄不会互相攻击；下回合开始时换回","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制"]},
     {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽 1 回合、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘"]},
-    {"id":"valkyrie_verdict","name":"瓦尔基里的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机怪物造成 8 点伤害，重复 5 次；若击杀目标，额外追加 2 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
+    {"id":"valkyrie_verdict","name":"瓦尔基里的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机怪物造成 8 点伤害，重复 5 次；若击杀一名怪物，则再次释放 2 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
     {"id":"fimbulwinter","name":"芬布尔之冬绝望","icon":"❄️","cost":2,"target":"none","effect":{"type":"fimbulwinter","amount":20,"fearTurns":2},"text":"对所有怪物随机分配 20 点伤害，并施加恐惧（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","冻结"]},
-    {"id":"odin_ravens","name":"奥丁的双鸦之眼","icon":"🐦‍⬛","cost":0,"target":"none","effect":{"type":"drawMythicPriority","amount":2,"discount":1},"text":"抽 2 张牌（神话牌优先），抽到的牌能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]}
+    {"id":"odin_ravens","name":"奥丁的双鸦之眼","icon":"🐦‍⬛","cost":0,"target":"none","effect":{"type":"drawMythicPriority","amount":2,"discount":1},"text":"抽 2 张牌（神话牌优先），抽到的牌能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
+    {"id":"heimdall_shield","name":"海姆达尔的圣盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"immunity","charges":1},"text":"使一名英雄免疫 1 次伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
+    {"id":"valhalla_song","name":"瓦尔哈拉战歌","icon":"📣","cost":1,"target":"none","effect":{"type":"warSong","amount":3},"text":"本回合所有英雄攻击 +3，并无视反击","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化"]},
+    {"id":"idun_apple","name":"伊登的永生之果","icon":"🍎","cost":2,"target":"deadHero","effect":{"type":"revive","percent":0.5},"text":"复活一名阵亡英雄，使其恢复 50% 最大生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","复活"]},
+    {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":2,"target":"none","effect":{"type":"jormungandr","amount":10,"extra":1},"text":"对所有怪物造成 10 点伤害；若击杀一名怪物，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["攻击"]},
+    {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁目标所有护甲；若目标原本无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]}
 ];
 
 const EXPEDITION_MONSTERS = [
@@ -19099,6 +19104,11 @@ function expeditionDamageHero(index, amount, options = {}) {
     if (!b) return;
     const h = b.heroes[index];
     if (!h || !h.alive || amount <= 0) return;
+    if (h.immuneCharges > 0) {
+        h.immuneCharges--;
+        expeditionLog(`🛡️ ${h.name} 免疫了这次伤害`);
+        return;
+    }
     let remaining = amount;
     if (h.firstHitReduce && !h.firstHitUsed) {
         h.firstHitUsed = true;
@@ -19251,6 +19261,7 @@ function expeditionHeroClick(index) {
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
+        if (card && card.target === 'deadHero') { const h = b.heroes[index]; if (h && !h.alive) resolveExpeditionCard(index, 'deadHero'); return; }
         if (card && card.target === 'heroMonster') {
             const h = b.heroes[index];
             if (h && h.alive && !h.isMonster) {
@@ -19348,7 +19359,9 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
         expeditionLog(`🦅 ${h.name} 猎魂生效，攻击永久 +3`);
     }
     if (m.alive) {
-        if (h.ranged || (h.classKey === 'runecarver' && h.atk > 0)) {
+        if (h.ignoreCounterTurns > 0) {
+            expeditionLog(`📣 ${h.name} 无视反击`);
+        } else if (h.ranged || (h.classKey === 'runecarver' && h.atk > 0)) {
             expeditionLog(`🏹 ${h.name} 远程攻击，未受反击`);
         } else if (m.ranged) {
             expeditionLog(`🏹 ${m.name} 是远程单位，不会反击`);
@@ -19431,6 +19444,7 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (!card || card.target !== targetType) return;
     if (targetType === 'enemy' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].alive)) return;
     if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive)) return;
+    if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive)) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'enemy' && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'hero' && b.heroes[targetIndex].hp > b.heroes[targetIndex].maxHp / 2) return;
     const effectiveCost = b.pendingFree ? 0 : expeditionHandCardCost(b, handIndex, card);
@@ -19505,7 +19519,50 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const b = getExpeditionState().battle;
     if (!b) return;
     const e = card.effect || {};
-    if (e.type === 'fimbulwinter') {
+    if (e.type === 'immunity') {
+        const h = b.heroes[targetIndex];
+        if (h && h.alive) h.immuneCharges = (h.immuneCharges || 0) + (e.charges || 1);
+    } else if (e.type === 'warSong') {
+        b.heroes.forEach(h => {
+            if (h.alive) {
+                h.atk += e.amount || 3;
+                h.tempAtk = (h.tempAtk || 0) + (e.amount || 3);
+                h.ignoreCounterTurns = Math.max(h.ignoreCounterTurns || 0, 1);
+            }
+        });
+    } else if (e.type === 'revive') {
+        const h = b.heroes[targetIndex];
+        if (h && !h.alive) {
+            h.alive = true;
+            h.hp = Math.max(1, Math.ceil(h.maxHp * (e.percent || 0.5)));
+            h.attacked = false;
+        }
+    } else if (e.type === 'jormungandr') {
+        let casts = 1;
+        let guard = 0;
+        while (casts > 0 && guard < 10) {
+            let kills = 0;
+            b.monsters.forEach((m, i) => {
+                if (m.alive && !m.isHero) {
+                    expeditionDamageMonster(i, e.amount || 10);
+                    if (!m.alive) kills++;
+                }
+            });
+            if (kills > 0) casts += e.extra || 1;
+            casts--;
+            guard++;
+        }
+    } else if (e.type === 'gungnir') {
+        const m = b.monsters[targetIndex];
+        if (m && m.alive) {
+            const hadArmor = (m.armor || 0) > 0;
+            m.armor = 0;
+            if (!hadArmor) {
+                expeditionDamageMonster(targetIndex, e.amount || 20);
+                if (m.alive) expeditionAddBleedStack(m, e.bleedAmount || 5, e.bleedTurns || 3);
+            }
+        }
+    } else if (e.type === 'fimbulwinter') {
         const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
         const allocation = new Map();
         for (let i = 0; i < (e.amount || 20) && alive.length; i++) {
@@ -19851,6 +19908,7 @@ function finishExpeditionTurn(b) {
     b.heroes.forEach(h => {
         if (h.thornsTurns > 0) h.thornsTurns--;
         if (h.tauntTurns > 0) h.tauntTurns--;
+        if (h.ignoreCounterTurns > 0) h.ignoreCounterTurns--;
     });
     b.heroes.forEach(h => { h.attacked = false; });
     if (b.lokiSwap) {
@@ -20259,6 +20317,7 @@ function expeditionHeroStatusChips(h) {
     if (h.regenTurns > 0) chips.push(expeditionStatusChip('regen', '治疗' + h.regenTurns, '治疗：每回合治疗生命'));
     if (h.armorRegenTurns > 0) chips.push(expeditionStatusChip('armor-regen', '铁甲' + h.armorRegenTurns, '铁甲：每回合获得护甲'));
     if (h.thornsTurns > 0) chips.push(expeditionStatusChip('thorns', '荆棘' + (h.thornsAmount || 0), '荆棘：被怪物攻击时反伤' + (h.thornsAmount || 0) + '点，剩余' + h.thornsTurns + '回合'));
+    if (h.immuneCharges > 0) chips.push(expeditionStatusChip('shield', '免疫' + h.immuneCharges, '免疫：抵挡接下来 ' + h.immuneCharges + ' 次伤害'));
     if (h.tauntTurns > 0) chips.push(expeditionStatusChip('taunt', '嘲讽', '嘲讽：怪物优先攻击该英雄，剩余' + h.tauntTurns + '回合'));
     return chips.join('');
 }
