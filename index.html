@@ -18964,6 +18964,7 @@ function buildExpeditionBattle() {
         pendingFree: false,
         swapFirst: null,
         lokiHero: null,
+        lokiMonster: null,
         lokiSwap: null,
         animating: false,
         tempHandDiscount: 0,
@@ -19201,6 +19202,7 @@ function selectExpeditionSwapHero(index) {
     b.pendingFree = false;
     b.swapFirst = null;
     b.lokiHero = null;
+    b.lokiMonster = null;
     b.selectedAttacker = null;
     b.heroes.forEach(h => {
         if (h.alive && h.classKey === 'runecarver') {
@@ -19212,13 +19214,13 @@ function selectExpeditionSwapHero(index) {
     renderExpedition();
 }
 
-function resolveLokiSwap(monsterIndex) {
+function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b || b.pendingCard == null || b.lokiHero == null) return;
     const handIndex = b.pendingCard;
     const card = expeditionCardById(b.hand[handIndex]);
-    const heroIndex = b.lokiHero;
+    const heroIndex = heroIndexArg != null ? heroIndexArg : b.lokiHero;
     const hero = b.heroes[heroIndex];
     const monster = b.monsters[monsterIndex];
     if (!card || card.target !== 'heroMonster') return;
@@ -19232,6 +19234,7 @@ function resolveLokiSwap(monsterIndex) {
     b.discard.push(card.id);
     b.pendingCard = null;
     b.lokiHero = null;
+    b.lokiMonster = null;
     b.heroes[heroIndex] = monster;
     b.monsters[monsterIndex] = hero;
     monster.tauntTurns = 0;
@@ -19250,7 +19253,10 @@ function expeditionHeroClick(index) {
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
         if (card && card.target === 'heroMonster') {
             const h = b.heroes[index];
-            if (h && h.alive && !h.isMonster) { b.lokiHero = index; renderExpedition(); }
+            if (h && h.alive && !h.isMonster) {
+                if (b.lokiMonster != null) resolveLokiSwap(b.lokiMonster, index);
+                else { b.lokiHero = index; renderExpedition(); }
+            }
             return;
         }
         if (card && card.target === 'hero') resolveExpeditionCard(index, 'hero');
@@ -19283,7 +19289,11 @@ function expeditionEnemyClick(index) {
     if (b.monsters[index] && b.monsters[index].isHero) return;
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
-        if (card && card.target === 'heroMonster') { if (b.lokiHero != null) resolveLokiSwap(index); return; }
+        if (card && card.target === 'heroMonster') {
+            if (b.lokiHero != null) resolveLokiSwap(index);
+            else if (b.monsters[index] && b.monsters[index].alive && !b.monsters[index].isHero) { b.lokiMonster = index; renderExpedition(); }
+            return;
+        }
         if (card && card.target === 'enemy') resolveExpeditionCard(index, 'enemy');
         return;
     }
@@ -19370,6 +19380,7 @@ function playExpeditionCard(handIndex) {
         b.pendingFree = false;
         b.swapFirst = null;
         b.lokiHero = null;
+        b.lokiMonster = null;
         renderExpedition();
         return;
     }
@@ -19396,6 +19407,7 @@ function playExpeditionCard(handIndex) {
     b.pendingCard = handIndex;
     b.swapFirst = null;
     b.lokiHero = null;
+    b.lokiMonster = null;
     renderExpedition();
 }
 
@@ -19494,16 +19506,13 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     if (!b) return;
     const e = card.effect || {};
     if (e.type === 'fimbulwinter') {
-        let remaining = e.amount || 20;
-        let guard = 0;
-        while (remaining > 0 && guard < 40) {
-            const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
-            if (!alive.length) break;
+        const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
+        const allocation = new Map();
+        for (let i = 0; i < (e.amount || 20) && alive.length; i++) {
             const pick = alive[Math.floor(Math.random() * alive.length)];
-            expeditionDamageMonster(pick.i, 1);
-            remaining--;
-            guard++;
+            allocation.set(pick.i, (allocation.get(pick.i) || 0) + 1);
         }
+        allocation.forEach((dmg, idx) => expeditionDamageMonster(idx, dmg));
         b.monsters.forEach(m => { if (m.alive && !m.isHero) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns || 2); });
     } else if (e.type === 'drawMythicPriority') {
         let drawn = 0;
@@ -19861,6 +19870,7 @@ function finishExpeditionTurn(b) {
     b.pendingFree = false;
     b.swapFirst = null;
     b.lokiHero = null;
+    b.lokiMonster = null;
     b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
@@ -20355,7 +20365,7 @@ function renderExpeditionBattle() {
     const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
     const targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
     const prompt = b.pendingCard != null
-        ? (pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (b.lokiHero != null ? '选择一名怪物交换位置' : '选择一名英雄交换位置') : '选择卡牌目标（可取消）')
+        ? (pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置') : '选择卡牌目标（可取消）')
         : (b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
     const deckCards = b.deck.map(id => expeditionCardById(id)).filter(Boolean);
     const deckPeek = ex.showBattleDeck ? `<div class="exp-deck-peek" onclick="toggleBattleDeckPeek()">
