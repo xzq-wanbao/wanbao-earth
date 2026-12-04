@@ -19591,7 +19591,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const e = card.effect || {};
     if (e.type === 'hervardEmbers') {
         b.cardBurnBonus = b.cardBurnBonus || {};
-        [...new Set(b.deck)].forEach(id => {
+        const allCardIds = [...new Set([...(b.deck || []), ...(b.hand || []), ...(b.discard || [])])];
+        allCardIds.forEach(id => {
             const c = expeditionCardById(id);
             if (c && expeditionCardDealsDamage(c)) {
                 const prev = b.cardBurnBonus[id] || { amount: 0, turns: 2 };
