@@ -18496,6 +18496,7 @@ function ensureExpeditionStyle() {
         .exp-hero-card .exp-compact-stat b { justify-self: start; }
         .exp-mirrored .exp-unit-name, .exp-mirrored .exp-unit-meta { text-align: right; }
         .exp-unit-name { font-size: .86rem; font-weight: 900; margin-top: .3rem; color: #f8fafc; line-height: 1.15; }
+        .exp-class-desc { margin-bottom: .22rem; color: #93c5fd; font-weight: 700; line-height: 1.25; }
         .exp-info-box { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .3rem .4rem; font-size: .62rem; color: #cbd5e1; line-height: 1.35; min-height: 2.3rem; margin-top: .3rem; }
         .exp-unit-meta { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .25rem .4rem; font-size: .62rem; color: #cbd5e1; margin-top: .3rem; line-height: 1.35; }
         .exp-center { display: flex; flex-direction: column; gap: .45rem; min-width: 0; align-self: stretch; }
@@ -18748,11 +18749,11 @@ function toggleExpeditionHero(id) {
 
 function expeditionClassDesc(h) {
     const map = {
-        runecarver: '刻符师：远程魔法攻击；对主目标造成全额伤害，邻近目标受到 50% 溅射伤害。',
-        ironshield: '铁盾卫：近战物理（受反击）；高护甲、高生命，攻击图标为交叉双剑。',
-        berserker: '狂战士：高攻近战（受反击）；低护甲，攻击图标为短剑。',
-        axethrower: '掷斧手：远程物理（不受反击）；低攻击、低护甲，攻击图标为斧。',
-        blesser: '祝祷者：远程魔法攻击（不受反击）；选择队友时治疗，治疗量等同于自身攻击。'
+        runecarver: '刻符师：远程单位，不可反击；攻击时对相邻怪物造成 50% 溅射伤害。',
+        ironshield: '铁盾卫：近战单位，可反击；反击时伤害 +2。',
+        berserker: '狂战士：近战单位，可反击；无视半血减益。',
+        axethrower: '掷斧手：远程攻击，不可反击；攻击时无视怪物护甲。',
+        blesser: '祝祷者：远程攻击，不可反击；可选择队友恢复等同于攻击力的生命。'
     };
     return (h && h.classKey && map[h.classKey]) || '';
 }
@@ -18989,7 +18990,7 @@ function expeditionHeroAtkValue(h) {
     if (h.traitKey === 'oath' && b && b.heroes.some(x => !x.alive)) atk += 2;
     if (h.traitKey === 'berserk' && h.hp < h.maxHp / 2) atk += 3;
     if (h.traitKey === 'veteran' && !h.veteranUsed) atk += 2;
-    if (expeditionIsWeak(h)) atk = Math.floor(atk * 0.75);
+    if (expeditionIsWeak(h) && h.classKey !== 'berserker') atk = Math.floor(atk * 0.75);
     return atk;
 }
 
@@ -19646,12 +19647,10 @@ function endExpeditionTurn() {
             expeditionDamageMonster(i, hero.thornsAmount, { ignoreArmor: true, statusDamage: true });
             expeditionLog(`🧿 ${hero.name} 的荆棘反伤 ${hero.thornsAmount} 点`);
         }
-        if (hero && hero.alive && hero.traitKey === 'counterstrike' && !hero.counterstrikeUsed) {
-            hero.counterstrikeUsed = true;
-            expeditionDamageMonster(i, 4);
-            expeditionLog(`🛡️ ${hero.name} 盾反造成 4 伤害`);
-        } else if (hero && hero.alive) {
-            expeditionDamageMonster(i, expeditionHeroAtkValue(hero));
+        if (hero && hero.alive && !hero.ranged && (hero.classKey === 'berserker' || hero.classKey === 'ironshield')) {
+            const counter = expeditionHeroAtkValue(hero) + (hero.classKey === 'ironshield' ? 2 : 0);
+            expeditionDamageMonster(i, counter);
+            expeditionLog(`⚔️ ${hero.name} 反击造成 ${counter} 伤害`);
         }
         if (m.alive && m.traitKey === 'battleFury') {
             m.atk += 1;
@@ -19778,7 +19777,7 @@ function renderExpeditionHeroSlot(index) {
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️', h.baseAtk ?? h.atk)}
             </div>
         </div>
-        <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
+        <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${h.trait}</div></div>
         <div class="exp-slot-hint">${expeditionSlotLabel(index)} · 点击更换</div>
     </div>`;
 }
@@ -19980,7 +19979,7 @@ function renderExpeditionHeroPicker() {
                     ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️')}
                 </div>
             </div>
-            <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
+            <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${h.trait}</div></div>
             <div class="exp-slot-hint">${current ? '当前在此位置' : (otherSlot >= 0 ? '点击移动到此处' : '点击放到此位置')}</div>
         </div>`;
     }).join('');
@@ -20059,7 +20058,7 @@ function expeditionMonsterStatusChips(m) {
 
 function expeditionHeroStatusChips(h) {
     const chips = [];
-    if (expeditionIsWeak(h)) chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -25%'));
+    if (expeditionIsWeak(h) && h.classKey !== 'berserker') chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -25%'));
     if (h.regenTurns > 0) chips.push(expeditionStatusChip('regen', '治疗' + h.regenTurns, '治疗：每回合治疗生命'));
     if (h.armorRegenTurns > 0) chips.push(expeditionStatusChip('armor-regen', '铁甲' + h.armorRegenTurns, '铁甲：每回合获得护甲'));
     if (h.thornsTurns > 0) chips.push(expeditionStatusChip('thorns', '荆棘' + (h.thornsAmount || 0), '荆棘：被怪物攻击时反伤' + (h.thornsAmount || 0) + '点，剩余' + h.thornsTurns + '回合'));
@@ -20130,7 +20129,7 @@ function renderExpeditionBattle() {
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionHeroStatusChips(h))}
-        <div class="exp-info-box"><b>${h.title}</b>：${h.trait}</div>
+        <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${h.trait}</div></div>
     </div>`;
     }).join('');
     const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
