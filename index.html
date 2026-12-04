@@ -19881,13 +19881,11 @@ function renderExpeditionDeck() {
         const tier = choices[2] ? 2 : (choices[1] ? 1 : 0);
         const nextTier = tier === 0 ? 1 : 2;
         const routeOptions = nextTier ? expeditionCardUpgradeOptions(base.id, nextTier) : [];
-        const upgradeTitle = nextTier === 1 ? '史诗进化' : '';
         const tierClass = nextTier === 1 ? 'epic' : 'legendary';
         const routesHtml = routeOptions.length
             ? `<div class="exp-upgrade-box" onclick="event.stopPropagation()">
-                ${upgradeTitle ? `<div class="exp-upgrade-title ${tierClass}">${upgradeTitle} · <span class="text-emerald-300">免费</span></div>` : ''}
                 <div class="exp-upgrade-options">
-                    ${routeOptions.map(opt => `<button class="exp-upgrade-btn ${tierClass} ${choices[2] === opt.key ? 'active' : ''}" onclick="event.stopPropagation(); upgradeExpeditionCard('${base.id}', ${nextTier}, '${opt.key}')">${opt.label ? `<b>${opt.label}</b>` : `<b>${opt.key === 'power' ? '传说 1' : '传说 2'}</b>`}<span>${opt.desc}</span></button>`).join('')}
+                    ${routeOptions.map(opt => `<button class="exp-upgrade-btn ${tierClass} ${choices[2] === opt.key ? 'active' : ''}" onclick="event.stopPropagation(); upgradeExpeditionCard('${base.id}', ${nextTier}, '${opt.key}')"><span>${opt.desc}</span></button>`).join('')}
                 </div>
             </div>`
             : `<div class="exp-upgrade-box exp-upgrade-top" onclick="event.stopPropagation()">已升至顶级</div>`;
