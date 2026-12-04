@@ -18564,7 +18564,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield.attacking-berserker .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
         .exp-battlefield.attacking-axethrower .exp-monster-card.targetable { cursor: url("assets/emoji/1fa93.png") 16 16, crosshair; }
         .exp-battlefield.attacking-runecarver .exp-monster-card.targetable { cursor: url("assets/emoji/1f52e.png") 16 16, crosshair; }
-        .exp-battlefield.attacking-blesser .exp-monster-card.targetable { cursor: url("assets/emoji/1f52e.png") 16 16, crosshair; }
+        .exp-battlefield.attacking-blesser .exp-monster-card.targetable { cursor: url("assets/emoji/1f33f.png") 16 16, crosshair; }
         .exp-battlefield.attacking-blesser .exp-hero-card.clickable { cursor: url("assets/emoji/1f33f.png") 16 16, pointer; }
         .exp-monster-card.targetable:hover { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.3), 0 0 26px rgba(251,191,36,.24); transform: translateY(-2px); background: linear-gradient(180deg, rgba(71,85,105,.98), rgba(15,23,42,.98)); }
         .exp-battlefield-old { display: flex; flex-direction: column; gap: .45rem; min-height: 21rem; }
@@ -18752,7 +18752,7 @@ function expeditionClassDesc(h) {
         ironshield: '铁盾卫：近战物理（受反击）；高护甲、高生命，攻击图标为交叉双剑。',
         berserker: '狂战士：高攻近战（受反击）；低护甲，攻击图标为短剑。',
         axethrower: '掷斧手：远程物理（不受反击）；低攻击、低护甲，攻击图标为斧。',
-        blesser: '祝祷者：近战攻击（受反击）；选择队友时治疗，治疗量等同于自身攻击。'
+        blesser: '祝祷者：远程魔法攻击（不受反击）；选择队友时治疗，治疗量等同于自身攻击。'
     };
     return (h && h.classKey && map[h.classKey]) || '';
 }
@@ -18844,7 +18844,7 @@ function createExpeditionHero(heroId) {
         equipmentId: eq ? eq.id : null,
         equipmentName: eq ? eq.name : '',
         pierce: eq ? eq.pierce || 0 : 0,
-        ranged: (base.classKey === 'axethrower') || (base.classKey === 'runecarver' && atk > 0) || !!(eq && eq.ranged),
+        ranged: (base.classKey === 'axethrower') || base.classKey === 'blesser' || (base.classKey === 'runecarver' && atk > 0) || !!(eq && eq.ranged),
         firstHitReduce: eq ? eq.firstHitReduce || 0 : 0,
         firstHitUsed: false,
         shieldwallUsed: false,
