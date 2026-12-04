@@ -2439,11 +2439,11 @@ const EXPEDITION_MAX_DECK = 12;
 const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
-    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🗡️","atk":10,"hp":60,"armor":0,"cost":4,"traitKey":"dragonslayer","trait":"对巨蛇/龙类伤害 +2"},
-    {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"每场战斗首次受伤 -3"},
-    {"id":"freyr","name":"弗雷","title":"丰饶","icon":"🌿","rarity":"orange","classKey":"blesser","className":"祝祷者","attackIcon":"🌿","atk":5,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗 2 生命"},
-    {"id":"hildr","name":"希尔德","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":5,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击永久 +2"},
-    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"开战时为全队提供 3 点护甲"}
+    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🗡️","atk":10,"hp":60,"armor":0,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3"},
+    {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合结束时获得 5 点护甲"},
+    {"id":"freyr","name":"弗雷","title":"丰饶","icon":"🌿","rarity":"orange","classKey":"blesser","className":"祝祷者","attackIcon":"🍃","atk":5,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗所有队友 3 生命"},
+    {"id":"hildr","name":"希尔德","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":5,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击 +3"},
+    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1"}
 ];
 
 const EXPEDITION_EQUIPMENT = [
@@ -18442,7 +18442,7 @@ function ensureExpeditionStyle() {
         .exp-picker-mask { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.78); backdrop-filter: blur(3px); }
         .exp-picker { width: min(700px, 96%); max-height: 88%; overflow: auto; border: 1px solid #0e7490; border-radius: .8rem; background: radial-gradient(circle at 50% 0%, #12324a, #0b1220 70%); box-shadow: 0 24px 70px rgba(0,0,0,.65); }
         .exp-picker-body { padding: .8rem; }
-        .exp-picker-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+        .exp-picker-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
         .exp-picker-card { cursor: pointer; }
         .exp-picker-card:hover { border-color: #67e8f9; transform: translateY(-2px); }
         .exp-picker-card .exp-art { width: 5.5rem; height: 5.5rem; font-size: 4.2rem; border-radius: .85rem; }
@@ -18916,8 +18916,6 @@ function buildExpeditionBattle() {
     const target = expeditionTargetById(ex.targetId);
     const monsterIds = target.encounters.slice(0, 3);
     const heroes = ex.heroSlots.map(createExpeditionHero);
-    const runeward = heroes.some(h => h.traitKey === 'runeward');
-    if (runeward) heroes.forEach(h => { h.armor += 3; });
     const monsters = monsterIds.map((id, i) => createExpeditionMonster(id, i === 1, i === 1 ? target.bossPoints : target.monsterPoints, target.atkCap));
     const b = {
         heroes,
@@ -18938,7 +18936,7 @@ function buildExpeditionBattle() {
         pierceNext: false,
         firstHitMonsters: {},
         hitFx: { hero: null, monster: null, heroes: [], monsters: [] },
-        log: [`⚔️ 单场遭遇：${target.name}`, ...(runeward ? ['📜 符文预兆：全队 +3 护甲'] : [])]
+        log: [`⚔️ 单场遭遇：${target.name}`]
     };
     ex.battle = b;
     ex.phase = 'battle';
@@ -19065,11 +19063,6 @@ function expeditionDamageHero(index, amount, options = {}) {
     const h = b.heroes[index];
     if (!h || !h.alive || amount <= 0) return;
     let remaining = amount;
-    if (h.traitKey === 'shieldwall' && !h.shieldwallUsed) {
-        h.shieldwallUsed = true;
-        remaining = Math.max(0, remaining - 3);
-        expeditionLog(`🛡️ ${h.name} 的盾墙抵挡了伤害`);
-    }
     if (h.firstHitReduce && !h.firstHitUsed) {
         h.firstHitUsed = true;
         remaining = Math.max(0, remaining - h.firstHitReduce);
@@ -19172,6 +19165,12 @@ function selectExpeditionSwapHero(index) {
     b.pendingFree = false;
     b.swapFirst = null;
     b.selectedAttacker = null;
+    b.heroes.forEach(h => {
+        if (h.alive && h.classKey === 'runecarver') {
+            h.atk += 1;
+            h.tempAtk = (h.tempAtk || 0) + 1;
+        }
+    });
     expeditionLog(`🔁 使用 ${card.name}：${a.name} 与 ${c.name} 交换位置`);
     renderExpedition();
 }
@@ -19229,8 +19228,8 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
     h.attacked = true;
     b.selectedAttacker = null;
     let atk = h.atk;
-    if (h.traitKey === 'dragonslayer' && m.tags.some(t => t === 'serpent' || t === 'dragon')) {
-        atk += 2;
+    if (h.traitKey === 'dragonslayer' && m.isBoss) {
+        atk += 3;
         expeditionLog(`🐉 ${h.name} 的屠龙者生效`);
     }
     if (h.traitKey === 'oath' && b.heroes.some(x => !x.alive)) {
@@ -19248,7 +19247,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
         expeditionLog(`⚔️ ${h.name} 的老兵经验生效`);
     }
     const ignoreArmor = b.pierceNext;
-    const pierce = ignoreArmor ? 99 : h.pierce;
+    const pierce = (ignoreArmor || h.classKey === 'axethrower') ? 99 : h.pierce;
     b.pierceNext = false;
     expeditionDamageMonster(monsterIndex, atk, { pierce });
     if (h.classKey === 'runecarver' && atk > 0) {
@@ -19262,8 +19261,8 @@ function expeditionHeroAttack(heroIndex, monsterIndex) {
         });
     }
     if (!m.alive && h.traitKey === 'soulhunter') {
-        h.atk += 2;
-        expeditionLog(`🦅 ${h.name} 猎魂生效，攻击永久 +2`);
+        h.atk += 3;
+        expeditionLog(`🦅 ${h.name} 猎魂生效，攻击永久 +3`);
     }
     if (m.alive) {
         if (h.ranged || (h.classKey === 'runecarver' && h.atk > 0)) {
@@ -19578,6 +19577,13 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (m && m.alive) m.fearTurns = Math.max(m.fearTurns || 0, e.turns || 1);
     }
     expeditionApplyCardSecondary(card, e, targetIndex);
+    b.heroes.forEach(h => {
+        if (h.alive && h.classKey === 'runecarver') {
+            h.atk += 1;
+            h.tempAtk = (h.tempAtk || 0) + 1;
+            expeditionLog(`🔮 ${h.name} 的符文共鸣：本回合攻击 +1`);
+        }
+    });
     expeditionLog(`✨ 使用 ${card.name}`);
 }
 
@@ -19658,9 +19664,10 @@ function endExpeditionTurn() {
         return;
     }
     // 回合结束效果
-    b.heroes.forEach(h => {
-        if (h.alive && h.traitKey === 'regrowth') h.hp = Math.min(h.maxHp, h.hp + 2);
-    });
+    if (b.heroes.some(h => h.alive && h.traitKey === 'regrowth')) {
+        b.heroes.forEach(h => { if (h.alive) h.hp = Math.min(h.maxHp, h.hp + 3); });
+    }
+    b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') h.armor += 5; });
     b.monsters.forEach(m => {
         if (m.alive && m.traitKey === 'regenerate' && !(Array.isArray(m.burnStacks) && m.burnStacks.some(stack => stack.turns > 0))) m.hp = Math.min(m.maxHp, m.hp + 2);
     });
