@@ -19859,7 +19859,7 @@ function expeditionAddTimedStack(monster, field, amount, turns) {
     }
     // 层数相加，回合取两者中间值（向下取整）
     existing.amount += addAmount;
-    existing.turns = Math.max(1, Math.floor((existing.turns + addTurns) / 2));
+    existing.turns = Math.max(existing.turns, addTurns);
 }
 function expeditionAddBleedStack(monster, amount, turns) {
     expeditionAddTimedStack(monster, 'bleedStacks', amount, turns);
