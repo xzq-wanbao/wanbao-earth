@@ -19113,7 +19113,9 @@ function expeditionClassDesc(h) {
         axethrower: '咒斧手：远程单位，不可反击；攻击时无视护甲。',
         blesser: '草药师：远程单位，不可反击；可选择队友恢复等同于攻击力的生命。'
     };
-    return (h && h.classKey && map[h.classKey]) || '';
+    const desc = (h && h.classKey && map[h.classKey]) || '';
+    if (desc && h.className && desc.startsWith(h.className + '：')) return desc.slice(h.className.length + 1);
+    return desc;
 }
 
 function expeditionClassTagHtml(h) {
@@ -21495,7 +21497,7 @@ function renderExpeditionBestiary() {
                     ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp, h.attackIcon, h.baseAtk, false)}
                 </div>
             </div>
-            <div class="exp-info-box"><div class="exp-class-desc">${h.className}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
+            <div class="exp-info-box"><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
             <div class="exp-hero-hall-meta">装备：${h.equipmentName || '无'}</div>
             ${button}
         </div>`;
