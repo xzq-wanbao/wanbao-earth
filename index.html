@@ -2444,13 +2444,23 @@ const EXPEDITION_MAX_DECK = 12;
 const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
-    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":8,"hp":50,"armor":20,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3"},
-    {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲"},
-    {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"⚔️","atk":10,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 5 点生命"},
-    {"id":"freyr","name":"古德伦","title":"丰饶","icon":"🌿","rarity":"orange","classKey":"blesser","className":"祝祷者","attackIcon":"🌿","atk":5,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗所有队友 3 生命"},
-    {"id":"hildr","name":"赫尔薇尔","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":5,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击 +3"},
+    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":50,"armor":20,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3"},
+    {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲"},
+    {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"⚔️","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 5 点生命"},
+    {"id":"freyr","name":"古德伦","title":"丰饶","icon":"🌿","rarity":"orange","classKey":"blesser","className":"祝祷者","attackIcon":"🌿","atk":6,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗所有队友 3 生命"},
+    {"id":"hildr","name":"赫尔薇尔","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":6,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击 +3"},
     {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1"}
 ]
+
+const EXPEDITION_EQUIPMENT = [
+    { id: 'axe', name: '维京战斧', icon: '🪓', desc: '攻击 +2', atk: 2, hp: 0, armor: 0, starter: true },
+    { id: 'round_shield', name: '圆盾', icon: '🛡️', desc: '护甲 +2', atk: 0, hp: 0, armor: 2, starter: true },
+    { id: 'helm', name: '渡鸦头盔', icon: '⛑️', desc: '生命 +3', atk: 0, hp: 3, armor: 0, starter: true },
+    { id: 'rune_charm', name: '符文护符', icon: '🔮', desc: '护甲 +1，首次受伤 -2', atk: 0, hp: 0, armor: 1, firstHitReduce: 2 },
+    { id: 'hunting_bow', name: '猎弓', icon: '🏹', desc: '攻击 +1；远程：主动攻击不受反击', atk: 1, hp: 0, armor: 0, ranged: true, starter: true },
+    { id: 'wolf_cloak', name: '狼皮斗篷', icon: '🐺', desc: '生命 +2，护甲 +1', atk: 0, hp: 2, armor: 1 },
+    { id: 'throwing_spear', name: '投掷矛', icon: '🔱', desc: '攻击 +2；远程：主动攻击不受反击', atk: 2, hp: 0, armor: 0, ranged: true }
+];
 
 const EXPEDITION_CARDS = [
     {"id":"fireball","name":"焦油火把","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","amount":3,"turns":2},"text":"灼烧 3（持续 2 回合）","rarity":"rare","tags":["灼烧"]},
@@ -2501,16 +2511,6 @@ const EXPEDITION_CARDS = [
     {"id":"asgard_wall","name":"阿斯加德的城墙","icon":"🏰","cost":2,"target":"none","effect":{"type":"armorAllTaunt","base":10,"taunt":20},"text":"所有英雄获得 10 点护甲；拥有嘲讽的英雄获得 20 点护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机怪物造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
     {"id":"norn_rewrite","name":"诺恩的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["抽牌","强化"]}
-];
-
-const EXPEDITION_EQUIPMENT = [
-    { id: 'axe', name: '维京战斧', icon: '🪓', desc: '攻击 +2', atk: 2, hp: 0, armor: 0, starter: true },
-    { id: 'round_shield', name: '圆盾', icon: '🛡️', desc: '护甲 +2', atk: 0, hp: 0, armor: 2, starter: true },
-    { id: 'helm', name: '渡鸦头盔', icon: '⛑️', desc: '生命 +3', atk: 0, hp: 3, armor: 0, starter: true },
-    { id: 'rune_charm', name: '符文护符', icon: '🔮', desc: '护甲 +1，首次受伤 -2', atk: 0, hp: 0, armor: 1, firstHitReduce: 2 },
-    { id: 'hunting_bow', name: '猎弓', icon: '🏹', desc: '攻击 +1；远程：主动攻击不受反击', atk: 1, hp: 0, armor: 0, ranged: true, starter: true },
-    { id: 'wolf_cloak', name: '狼皮斗篷', icon: '🐺', desc: '生命 +2，护甲 +1', atk: 0, hp: 2, armor: 1 },
-    { id: 'throwing_spear', name: '投掷矛', icon: '🔱', desc: '攻击 +2；远程：主动攻击不受反击', atk: 2, hp: 0, armor: 0, ranged: true }
 ];
 
 const EXPEDITION_MONSTERS = [
