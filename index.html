@@ -20964,7 +20964,7 @@ function renderExpeditionShop() {
     const visibleBases = filter === 'all' ? baseIds : [filter];
     const groupsHtml = visibleBases.map(baseId => {
         const base = expeditionBaseCardById(baseId);
-        const mythics = EXPEDITION_CARDS.filter(card => card.trueMythic && card.replaceId === baseId);
+        const mythics = EXPEDITION_CARDS.filter(card => card.trueMythic && card.replaceId === baseId).sort((a, b) => (a.cost || 0) - (b.cost || 0) || a.name.localeCompare(b.name, 'zh-CN'));
         return `<div class="exp-shop-group">
             <div class="exp-shop-group-title"><span>${base ? base.icon + ' ' + base.name : baseId}</span><span class="exp-meta">${mythics.length ? mythics.length + ' 张神话' : '暂无神话替换'}</span></div>
             ${mythics.length ? `<div class="exp-shop-grid">${mythics.map(renderShopCard).join('')}</div>` : '<div class="exp-meta">这张牌暂无神话替换。</div>'}
