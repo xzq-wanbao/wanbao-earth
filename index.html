@@ -18653,6 +18653,11 @@ function ensureExpeditionStyle() {
         .exp-battlefield.attacking-runecarver .exp-monster-card.targetable { cursor: url("assets/emoji/1f52e.png") 16 16, crosshair; }
         .exp-battlefield.attacking-blesser .exp-monster-card.targetable { cursor: url("assets/emoji/1f33f.png") 16 16, crosshair; }
         .exp-battlefield.attacking-blesser .exp-hero-card.clickable { cursor: url("assets/emoji/1f33f.png") 16 16, pointer; }
+        .exp-battlefield.card-targeting-cursor .exp-monster-card.targetable:not(.exp-boss),
+        .exp-battlefield.card-targeting-cursor .exp-hero-card.clickable { cursor: var(--exp-card-cursor, crosshair); }
+        .exp-battlefield.hero-targeting-enemies .exp-monster-card.targetable,
+        .exp-battlefield.hero-targeting-all .exp-monster-card.targetable,
+        .exp-battlefield.hero-targeting-all .exp-heroes .exp-hero-card.clickable:not(.attacker):not(.exp-hero-dim) { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
         .exp-monster-card.targetable:hover { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.3), 0 0 26px rgba(251,191,36,.24); transform: translateY(-2px); background: linear-gradient(180deg, rgba(71,85,105,.98), rgba(15,23,42,.98)); }
         .exp-battlefield-old { display: flex; flex-direction: column; gap: .45rem; min-height: 21rem; }
         .exp-vsline { height: 1px; background: linear-gradient(90deg, transparent, #0e7490, transparent); margin: .2rem 0; }
@@ -21587,7 +21592,14 @@ function renderExpeditionBattle() {
         : (b.selectedAttacker != null && b.heroes[b.selectedAttacker])
             ? 'attacking-' + b.heroes[b.selectedAttacker].classKey
             : '';
-    return `<div class="exp-battlefield ${(b.selectedAttacker != null || activeSummoned) ? 'attacking' : ''} ${attackingClass} ${targetedClass}">
+    const selectedHero = b.selectedAttacker != null ? b.heroes[b.selectedAttacker] : null;
+    const heroTargetingClass = b.pendingCard == null && (b.selectedAttacker != null || activeSummoned)
+        ? (selectedHero && selectedHero.classKey === 'blesser' ? 'hero-targeting-all' : 'hero-targeting-enemies')
+        : '';
+    const cardCursorAsset = pendingCard && typeof EMOJI_IMAGES !== 'undefined' ? EMOJI_IMAGES[pendingCard.icon] : '';
+    const cardCursorClass = cardCursorAsset ? 'card-targeting-cursor' : '';
+    const cardCursorStyle = cardCursorAsset ? `style="--exp-card-cursor:url('${cardCursorAsset}') 16 16, crosshair;"` : '';
+    return `<div class="exp-battlefield ${(b.selectedAttacker != null || activeSummoned) ? 'attacking' : ''} ${attackingClass} ${targetedClass} ${heroTargetingClass} ${cardCursorClass}" ${cardCursorStyle}>
         <div class="exp-side">
             <div class="exp-heroes">${heroCards}</div>
         </div>
