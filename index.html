@@ -18793,8 +18793,11 @@ function ensureExpeditionStyle() {
             .exp-battlefield .exp-compact-stat { font-size: .52rem; grid-template-columns: 1rem auto; gap: .1rem; }
             .exp-battlefield .exp-stat-icon { width: 1rem; min-width: 1rem; font-size: .62rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
             .exp-battlefield .exp-compact-stat b { font-size: .55rem; }
-            .exp-battlefield .exp-info-box { position: absolute; left: .28rem; right: .28rem; top: 4.25rem; bottom: .3rem; font-size: .5rem; line-height: 1.14; min-height: 0; padding: .16rem .2rem; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-            .exp-battlefield .exp-status-bar { min-height: 0; font-size: .45rem; line-height: 1; gap: .1rem; max-height: 1.05rem; overflow: hidden; margin: .05rem 0; padding: .05rem 0; }
+            .exp-battlefield .exp-info-box { position: absolute; left: .28rem; right: .28rem; top: 4.85rem; bottom: .3rem; font-size: .5rem; line-height: 1.14; min-height: 0; padding: .16rem .2rem; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+            .exp-battlefield .exp-status-bar { position: absolute; left: .28rem; right: .28rem; top: 4.08rem; height: .62rem; min-height: 0; font-size: .42rem; line-height: 1; gap: .08rem; max-height: .62rem; overflow: hidden; margin: 0; padding: 0; display: flex; align-items: center; }
+            .exp-battlefield .exp-status-bar > .exp-status-chips { display: flex; flex-wrap: nowrap; align-items: center; gap: .08rem; width: 100%; overflow: hidden; }
+            .exp-battlefield .exp-status-bar .exp-status-chip { font-size: .42rem; line-height: 1; padding: .02rem .16rem; height: .55rem; white-space: nowrap; }
+            .exp-battlefield .exp-status-bar .exp-status-more { display: none; }
             .exp-battlefield .exp-status-bar:has(.exp-status-chips:empty) { display: none; }
             .exp-battlefield .exp-hero-card .exp-hp-bar, .exp-battlefield .exp-monster-card .exp-hp-bar { position: absolute; left: .28rem; right: .28rem; top: 3.78rem; bottom: auto; width: auto; height: .25rem; margin: 0; }
             .exp-center { display: flex; flex-direction: column; gap: .15rem; padding: .1rem 0; overflow: hidden; height: 27.44rem; align-self: start; }
