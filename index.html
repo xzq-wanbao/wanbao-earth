@@ -21000,8 +21000,8 @@ function renderExpeditionDeck() {
             : '';
         return `<div class="exp-card exp-deck-card exp-rarity-${card.rarity} ${selected ? 'selected' : ''}">
             <div class="flex items-center gap-2">
-                <span class="text-xl">${card.icon}</span>
-                <span class="font-bold exp-shop-card-name" title="${card.name}">${card.name}</span>
+                <span class="text-2xl">${card.icon}</span>
+                <span class="font-bold">${card.name}</span>
                 <span class="exp-deck-cost">${card.cost}</span>
             </div>
             <div class="exp-card-tags"><span class="exp-rarity-badge ${card.rarity}">${rarityLabels[card.rarity] || '精良'}</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
@@ -21082,8 +21082,8 @@ function renderExpeditionShop() {
                 : `<button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${(state.resources.gold || 0) < price ? 'disabled' : ''}>购买 · ${price}💰</button>`;
         return `<div class="exp-card exp-shop-card exp-deck-card exp-rarity-mythic exp-true-mythic ${stateClass}">
             <div class="flex items-center gap-2">
-                <span class="text-2xl">${card.icon}</span>
-                <span class="font-bold">${card.name}</span>
+                <span class="text-xl">${card.icon}</span>
+                <span class="font-bold exp-shop-card-name" title="${card.name}">${card.name}</span>
                 <span class="exp-deck-cost">${card.cost}</span>
             </div>
             <div class="exp-card-tags"><span class="exp-rarity-badge mythic">神话</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
