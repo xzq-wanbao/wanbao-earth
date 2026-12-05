@@ -2573,7 +2573,7 @@ const EXPEDITION_MONSTERS = [
     {"id":"snow_troll","name":"雪山巨魔","icon":"🪨","atk":15,"hp":180,"armor":40,"combatType":"melee","traitKey":"stoneSkin","skillName":"雪岩皮","trait":"护甲较高","tags":["霜原"],"image":"assets/expedition/snow_troll.png"},
     {"id":"abyss_priest","name":"深渊祭司","icon":"🧙","atk":16,"hp":170,"armor":25,"combatType":"ranged","traitKey":"fear","skillName":"深渊祷言","trait":"攻击力 +1","tags":["深渊"],"image":"assets/expedition/abyss_priest.png"},
     {"id":"kraken_tentacle","name":"海渊触手","icon":"🌊","atk":16,"hp":190,"armor":20,"combatType":"ranged","traitKey":"regenerate","skillName":"海渊再生","trait":"每回合恢复 2 生命","tags":["深渊"],"image":"assets/expedition/kraken_tentacle.png"},
-    {"id":"sunken_guard","name":"沉没守卫","icon":"🛡️","atk":16,"hp":200,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"沉没壁垒","trait":"护甲较高","tags":["深渊"]},
+    {"id":"sunken_guard","name":"沉没守卫","icon":"🛡️","atk":16,"hp":200,"armor":35,"combatType":"melee","traitKey":"highGuard","skillName":"沉没壁垒","trait":"永久高阶嘲讽","tags":["深渊"]},
     {"id":"flame_wraith","name":"火焰亡魂","icon":"🔥","atk":16,"hp":180,"armor":20,"combatType":"melee","traitKey":"battleFury","skillName":"火焰缠身","trait":"每次攻击后攻击力 +1","tags":["火焰"]},
     {"id":"lava_giant","name":"熔岩巨人","icon":"🌋","atk":16,"hp":230,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"熔岩之躯","trait":"护甲较高","tags":["火焰"]},
     {"id":"ember_drake","name":"炽焰飞龙","icon":"🐉","atk":16,"hp":200,"armor":25,"combatType":"ranged","traitKey":"enrage","skillName":"炽焰吐息","trait":"生命低于一半时攻击 +5","tags":["火焰"]},
@@ -18601,8 +18601,10 @@ function ensureExpeditionStyle() {
         .exp-hero-card .exp-compact-stat b { justify-self: start; }
         .exp-mirrored .exp-unit-name, .exp-mirrored .exp-unit-meta { text-align: right; }
         .exp-unit-name { font-size: .86rem; font-weight: 900; margin-top: .3rem; color: #f8fafc; line-height: 1.15; }
-        .exp-battlefield.guard-taunt .exp-monsters .exp-monster-card:not(.guard-target):not(.exp-hero-card) { opacity: .28; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
-        .exp-battlefield.guard-taunt .exp-monsters .exp-monster-card.guard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
+        .exp-battlefield.guard-high-taunt .exp-monsters .exp-monster-card:not(.guard-target):not(.exp-hero-card),
+        .exp-battlefield.guard-taunt.guard-attack-lock .exp-monsters .exp-monster-card:not(.guard-target):not(.exp-hero-card) { opacity: .28; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
+        .exp-battlefield.guard-taunt .exp-monsters .exp-monster-card.guard-target,
+        .exp-battlefield.guard-high-taunt .exp-monsters .exp-monster-card.guard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
         .exp-class-desc { margin-bottom: .22rem; color: #93c5fd; font-weight: 700; line-height: 1.25; }
         .exp-class-desc.melee { color: #fca5a5; }
         .exp-class-desc.ranged { color: #93c5fd; }
@@ -19936,9 +19938,17 @@ function expeditionHeroClick(index) {
     renderExpedition();
 }
 
+function expeditionGuardInfo(b = getExpeditionState().battle) {
+    if (!b || !Array.isArray(b.monsters)) return { index: -1, tier: null };
+    const high = b.monsters.findIndex(m => m && m.alive && !m.isHero && m.traitKey === 'highGuard');
+    if (high >= 0) return { index: high, tier: 'high' };
+    const normal = b.monsters.findIndex(m => m && m.alive && !m.isHero && m.traitKey === 'guard');
+    if (normal >= 0) return { index: normal, tier: 'normal' };
+    return { index: -1, tier: null };
+}
+
 function expeditionGuardMonsterIndex(b = getExpeditionState().battle) {
-    if (!b || !Array.isArray(b.monsters)) return -1;
-    return b.monsters.findIndex(m => m && m.alive && !m.isHero && m.traitKey === 'guard');
+    return expeditionGuardInfo(b).index;
 }
 
 function expeditionEnemyClick(index) {
@@ -19953,13 +19963,15 @@ function expeditionEnemyClick(index) {
             return;
         }
         if (card && card.target === 'heroMonster') {
+            const guard = expeditionGuardInfo(b);
+            if (guard.tier === 'high' && clicked && !clicked.isHero && guard.index !== index) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
             if (b.lokiHero != null) resolveLokiSwap(index);
             else if (clicked && clicked.alive && !clicked.isHero) { b.lokiMonster = index; renderExpedition(); }
             return;
         }
         if (card && card.target === 'enemy') {
-            const guardIndex = expeditionGuardMonsterIndex(b);
-            if (guardIndex >= 0 && guardIndex !== index) { showMsg('守卫正在永久嘲讽，必须优先攻击守卫。', 'warning'); return; }
+            const guard = expeditionGuardInfo(b);
+            if (guard.tier === 'high' && guard.index !== index) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
             resolveExpeditionCard(index, 'enemy');
         }
         return;
@@ -22015,7 +22027,7 @@ function renderExpeditionBattle() {
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
         const hitClassM = hitM ? (hitM.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
         const attackM = b.hitFx && Array.isArray(b.hitFx.attackers) && b.hitFx.attackers.includes(i);
-        return `<div class="exp-card exp-monster-card ${b.lokiMonster === i ? 'loki-selected' : ''} ${m.isBoss ? 'exp-boss' : ''} ${m.traitKey === 'guard' && m.alive ? 'guard-target' : ''} ${m.burnFx ? 'burn-fx' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
+        return `<div class="exp-card exp-monster-card ${b.lokiMonster === i ? 'loki-selected' : ''} ${m.isBoss ? 'exp-boss' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${m.burnFx ? 'burn-fx' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
         ${hitM ? `<span class="exp-damage-pop ${hitM.amount > 0 ? 'hp' : 'armor'}">${hitM.amount > 0 ? '-' + hitM.amount : '护甲 -' + (hitM.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
@@ -22087,7 +22099,10 @@ function renderExpeditionBattle() {
     const heroTargetingClass = b.pendingCard == null && (b.selectedAttacker != null || activeSummoned)
         ? (selectedHero && selectedHero.classKey === 'blesser' ? 'hero-targeting-all' : 'hero-targeting-enemies')
         : '';
-    const guardTaunt = b.monsters.some(m => m.alive && !m.isHero && m.traitKey === 'guard');
+    const guardInfo = expeditionGuardInfo(b);
+    const guardTaunt = guardInfo.index >= 0;
+    const guardHighTaunt = guardInfo.tier === 'high';
+    const guardAttackLock = guardTaunt && (b.selectedAttacker != null || b.selectedSummoned != null);
     const lokiPickClass = pendingCard && pendingCard.target === 'heroMonster'
         ? (b.lokiHero != null ? 'loki-hero-picked' : b.lokiMonster != null ? 'loki-monster-picked' : '')
         : '';
@@ -22097,7 +22112,7 @@ function renderExpeditionBattle() {
     const cardCursorClass = cardCursorAsset ? 'card-targeting-cursor' : '';
     const cardCursorBossClass = pendingCard && cardCursorAsset && !(pendingCard.effect && pendingCard.effect.type === 'trickDecoy') ? 'card-targeting-boss' : '';
     const cardCursorStyle = cardCursorAssetSmall ? `style="--exp-card-cursor:url('${cardCursorAssetSmall}') 25 25, crosshair;"` : '';
-    return `<div class="exp-battlefield ${(b.selectedAttacker != null || activeSummoned) ? 'attacking' : ''} ${attackingClass} ${targetedClass} ${heroTargetingClass} ${cardCursorClass} ${cardCursorBossClass} ${lokiSwapAttacking ? 'loki-swap-attacking' : ''} ${lokiPickClass} ${guardTaunt ? 'guard-taunt' : ''}" ${cardCursorStyle}>
+    return `<div class="exp-battlefield ${(b.selectedAttacker != null || activeSummoned) ? 'attacking' : ''} ${attackingClass} ${targetedClass} ${heroTargetingClass} ${cardCursorClass} ${cardCursorBossClass} ${lokiSwapAttacking ? 'loki-swap-attacking' : ''} ${lokiPickClass} ${guardHighTaunt ? 'guard-high-taunt' : (guardTaunt ? 'guard-taunt' : '')} ${guardAttackLock && !guardHighTaunt ? 'guard-attack-lock' : ''}" ${cardCursorStyle}>
         <div class="exp-side">
             <div class="exp-heroes">${heroCards}</div>
         </div>
