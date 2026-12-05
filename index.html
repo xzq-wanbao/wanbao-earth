@@ -2449,15 +2449,6 @@ const EXPEDITION_HEROES = [
     {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1","image":"assets/expedition/starkad.png"}
 ]
 
-const EXPEDITION_EQUIPMENT = [
-    { id: 'axe', name: '维京战斧', icon: '🪓', desc: '攻击 +2', atk: 2, hp: 0, armor: 0, starter: true },
-    { id: 'round_shield', name: '圆盾', icon: '🛡️', desc: '护甲 +2', atk: 0, hp: 0, armor: 2, starter: true },
-    { id: 'helm', name: '渡鸦头盔', icon: '⛑️', desc: '生命 +3', atk: 0, hp: 3, armor: 0, starter: true },
-    { id: 'rune_charm', name: '符文护符', icon: '🔮', desc: '护甲 +1，首次受伤 -2', atk: 0, hp: 0, armor: 1, firstHitReduce: 2 },
-    { id: 'hunting_bow', name: '猎弓', icon: '🏹', desc: '攻击 +1；远程：主动攻击不受反击', atk: 1, hp: 0, armor: 0, ranged: true, starter: true },
-    { id: 'wolf_cloak', name: '狼皮斗篷', icon: '🐺', desc: '生命 +2，护甲 +1', atk: 0, hp: 2, armor: 1 },
-    { id: 'throwing_spear', name: '投掷矛', icon: '🔱', desc: '攻击 +2；远程：主动攻击不受反击', atk: 2, hp: 0, armor: 0, ranged: true }
-];
 
 const EXPEDITION_CARDS = [
     {"id":"fireball","name":"焦油火把","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","amount":3,"turns":2},"text":"灼烧 3（持续 2 回合）","rarity":"rare","tags":["灼烧"]},
@@ -2603,7 +2594,7 @@ const EXPEDITION_TARGETS = [
     {"id":"gleipnir_abyss","stage":9,"name":"格莱普尼尔之渊","icon":"🐺","risk":"绝境","reward":"诸神黄昏秘宝、断链之证","desc":"诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。","monsterPoints":320,"bossPoints":640,"atkCap":30,"encounters":["gleipnir_wraith","fenrir","hel_wolf"],"backupEncounters":["chain_guard","hel_hound","abyss_wolf"]}
 ]
  
-// 卡画预留字段：后续给卡牌/装备/怪物补 image 路径即可，不需要改 UI。
+// 卡画预留字段：后续给卡牌/怪物补 image 路径即可，不需要改 UI。
 
 
 // ==================== src/03b-validate.js：启动数据自检 ====================
@@ -18141,13 +18132,11 @@ function getExpeditionState() {
         };
     }
     const ex = state.expedition;
-    if (!ex.equipment || typeof ex.equipment !== 'object') ex.equipment = {};
     if (!ex.cardUpgrades || typeof ex.cardUpgrades !== 'object') ex.cardUpgrades = {};
     if (!Array.isArray(ex.unlockedCards)) ex.unlockedCards = [];
     if (!ex.mythicOwned || typeof ex.mythicOwned !== 'object') ex.mythicOwned = {};
     if (!ex.heroMythic || typeof ex.heroMythic !== 'object') ex.heroMythic = {};
     if (ex.mjolnirOwned) ex.mythicOwned.mjolnir = true;
-    if (!Array.isArray(ex.armory)) ex.armory = [];
     if (!ex.phase) ex.phase = 'setup';
     if (!Array.isArray(ex.selectedHeroIds)) ex.selectedHeroIds = [];
     if (!ex.targetId) ex.targetId = 'monastery';
@@ -18458,9 +18447,7 @@ function expeditionCardById(id) {
     return card;
 }
 
-function expeditionEquipmentById(id) {
-    return EXPEDITION_EQUIPMENT.find(e => e.id === id) || null;
-}
+
 
 function expeditionTargetById(id) {
     return EXPEDITION_TARGETS.find(t => t.id === id) || EXPEDITION_TARGETS[0];
@@ -19200,10 +19187,9 @@ function expeditionApplyStarkadMythicBurn(h, m) {
 function createExpeditionHero(heroId) {
     const base = expeditionHeroById(heroId);
     const ex = getExpeditionState();
-    const eq = expeditionEquipmentById(ex.equipment[heroId]);
     const mythic = !!(ex.heroMythic && ex.heroMythic[heroId]);
-    const maxHp = base.hp + (eq ? eq.hp || 0 : 0) + (mythic ? 30 : 0);
-    const atk = base.atk + (eq ? eq.atk || 0 : 0) + (mythic ? 3 : 0);
+    const maxHp = base.hp + (mythic ? 30 : 0);
+    const atk = base.atk + (mythic ? 3 : 0);
     return {
         id: base.id,
         isHero: true,
@@ -19222,13 +19208,10 @@ function createExpeditionHero(heroId) {
         baseAtk: atk,
         hp: maxHp,
         maxHp,
-        armor: base.armor + (eq ? eq.armor || 0 : 0),
-        baseArmor: base.armor + (eq ? eq.armor || 0 : 0),
-        equipmentId: eq ? eq.id : null,
-        equipmentName: eq ? eq.name : '',
-        pierce: eq ? eq.pierce || 0 : 0,
-        ranged: (base.classKey === 'axethrower') || base.classKey === 'blesser' || (base.classKey === 'runecarver' && atk > 0) || !!(eq && eq.ranged),
-        firstHitReduce: eq ? eq.firstHitReduce || 0 : 0,
+        armor: base.armor,
+        baseArmor: base.armor,
+        pierce: 0,
+        ranged: (base.classKey === 'axethrower') || base.classKey === 'blesser' || (base.classKey === 'runecarver' && atk > 0),
         firstHitUsed: false,
         shieldwallUsed: false,
         sigurdArmorUsed: false,
@@ -21497,8 +21480,7 @@ function renderExpeditionBestiary() {
                     ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp, h.attackIcon, h.baseAtk, false)}
                 </div>
             </div>
-            <div class="exp-info-box"><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
-            <div class="exp-hero-hall-meta">装备：${h.equipmentName || '无'}</div>
+            <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
             ${button}
         </div>`;
     }).join('');
