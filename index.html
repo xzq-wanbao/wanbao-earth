@@ -18555,8 +18555,9 @@ function ensureExpeditionStyle() {
         .exp-battlefield { display: grid; grid-template-columns: minmax(0, 1fr) 13.75rem minmax(0, 1fr); gap: 1.1rem; align-items: stretch; justify-content: center; width: 100%; max-width: none; margin: 0 auto; min-height: 21rem; }
         .exp-side { min-width: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
-        .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 10rem; }
+        .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { display: flex; flex-direction: column; min-height: 10rem; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 10.8rem; }
+        .exp-battlefield .exp-info-box { flex: 1 1 auto; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { gap: 1.15rem; }
         .exp-battlefield .exp-art { width: 6rem; height: 6rem; font-size: 4.6rem; }
         .exp-battlefield .exp-portrait { flex: 0 0 6rem; }
@@ -18601,6 +18602,8 @@ function ensureExpeditionStyle() {
         .exp-mirrored .exp-unit-name, .exp-mirrored .exp-unit-meta { text-align: right; }
         .exp-unit-name { font-size: .86rem; font-weight: 900; margin-top: .3rem; color: #f8fafc; line-height: 1.15; }
         .exp-class-desc { margin-bottom: .22rem; color: #93c5fd; font-weight: 700; line-height: 1.25; }
+        .exp-class-desc.melee { color: #fca5a5; }
+        .exp-class-desc.ranged { color: #93c5fd; }
         .exp-info-box { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .3rem .4rem; font-size: .62rem; color: #cbd5e1; line-height: 1.35; min-height: 2.3rem; margin-top: .3rem; }
         .exp-unit-meta { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .25rem .4rem; font-size: .62rem; color: #cbd5e1; margin-top: .3rem; line-height: 1.35; }
         .exp-center { display: flex; flex-direction: column; gap: .45rem; min-width: 0; align-self: stretch; }
@@ -19107,6 +19110,10 @@ function expeditionClassDesc(h) {
     const desc = (h && h.classKey && map[h.classKey]) || '';
     if (desc && h.className && desc.startsWith(h.className + '：')) return desc.slice(h.className.length + 1);
     return desc;
+}
+
+function expeditionClassDescClass(unit) {
+    return unit && unit.ranged ? 'ranged' : 'melee';
 }
 
 function expeditionClassTagHtml(h) {
@@ -21320,6 +21327,25 @@ function closeExpeditionResult() {
     renderExpedition();
 }
 
+function syncExpeditionBattleCardHeights() {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    if (window.matchMedia('(max-width: 980px)').matches) return;
+    if (!expeditionModalEl || typeof expeditionModalEl.querySelectorAll !== 'function') return;
+    const heroes = Array.from(expeditionModalEl.querySelectorAll('.exp-heroes .exp-hero-card'));
+    const monsters = Array.from(expeditionModalEl.querySelectorAll('.exp-monsters .exp-monster-card'));
+    if (heroes.length !== 3 || monsters.length !== 3) return;
+    const cards = heroes.concat(monsters);
+    cards.forEach(card => { card.style.minHeight = ''; });
+    const heights = cards.map(card => card.getBoundingClientRect().height);
+    for (let i = 0; i < 3; i++) {
+        const maxHeight = Math.max(heights[i], heights[i + 3]);
+        if (maxHeight > 0) {
+            heroes[i].style.minHeight = maxHeight + 'px';
+            monsters[i].style.minHeight = maxHeight + 'px';
+        }
+    }
+}
+
 function renderExpedition() {
     ensureExpeditionModal();
     const canQueryExpedition = !!(expeditionModalEl && typeof expeditionModalEl.querySelector === 'function');
@@ -21367,6 +21393,7 @@ function renderExpedition() {
     const nextPicker = canQueryExpedition ? expeditionModalEl.querySelector('.exp-picker') : null;
     if (nextPicker) nextPicker.scrollTop = prevPickerScroll;
     refreshExpeditionStatusBars();
+    syncExpeditionBattleCardHeights();
     const hitFx = ex.battle && ex.battle.hitFx;
     if (hitFx && (hitFx.hero || hitFx.monster || (hitFx.heroes && hitFx.heroes.length))) {
         setTimeout(() => {
@@ -21395,7 +21422,7 @@ function renderExpeditionHeroSlot(index) {
             </div>
         </div>
         <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
-        <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(h)}">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
         <div class="exp-slot-hint">${expeditionSlotLabel(index)} · 点击更换</div>
     </div>`;
 }
@@ -21417,7 +21444,7 @@ function renderExpeditionSetup() {
                     ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
                 </div>
             </div>
-        <div class="exp-info-box"><div class="exp-class-desc">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName}</b>：${expeditionTraitText(m.trait, m.skillName)}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(m)}">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName}</b>：${expeditionTraitText(m.trait, m.skillName)}</div></div>
         </div>`;
     }).join('');
     const slots = [0, 1, 2].map(renderExpeditionHeroSlot).join('');
@@ -21468,7 +21495,7 @@ function setExpeditionDeckFilter(kind, value) {
             </div>
         </div>
         <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
-        <div class="exp-info-box"><div class="exp-class-desc">${kind}</div><div><b>${m.skillName || '技能'}</b>：${expeditionTraitText(m.trait, m.skillName) || ''}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(m)}">${kind}</div><div><b>${m.skillName || '技能'}</b>：${expeditionTraitText(m.trait, m.skillName) || ''}</div></div>
     </div>`;
 }
 
@@ -21512,7 +21539,7 @@ function renderExpeditionBestiary() {
                     ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp, h.attackIcon, h.baseAtk, false)}
                 </div>
             </div>
-            <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
+            <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(h)}">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
             ${button}
         </div>`;
     }).join('');
@@ -21745,7 +21772,7 @@ function renderExpeditionHeroPicker() {
                 </div>
             </div>
             <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
-            <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
+            <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(h)}">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
             <div class="exp-slot-hint">${current ? '当前在此位置' : (otherSlot >= 0 ? '点击移动到此处' : '点击放到此位置')}</div>
         </div>`;
     }).join('');
@@ -21898,7 +21925,7 @@ function renderExpeditionBattle() {
                     </div>
                 </div>
                 ${expeditionStatusBarHtml(expeditionHeroStatusChips(m))}
-                <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(m)}</div><div><b>${m.title || '英雄'}</b>：${m.trait}</div></div>
+                <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(m)}">${expeditionClassDesc(m)}</div><div><b>${m.title || '英雄'}</b>：${m.trait}</div></div>
             </div>`;
         }
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
@@ -21914,7 +21941,7 @@ function renderExpeditionBattle() {
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionMonsterStatusChips(m))}
-        <div class="exp-info-box"><div class="exp-class-desc">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName || '技能'}</b>：${expeditionTraitText(m.trait, m.skillName)}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(m)}">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName || '技能'}</b>：${expeditionTraitText(m.trait, m.skillName)}</div></div>
     </div>`;
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
@@ -21931,7 +21958,7 @@ function renderExpeditionBattle() {
                     </div>
                 </div>
                 ${expeditionStatusBarHtml(expeditionMonsterStatusChips(h))}
-                <div class="exp-info-box"><div class="exp-class-desc">${h.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${h.skillName || '技能'}</b>：${h.trait}</div></div>
+                <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(h)}">${h.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${h.skillName || '技能'}</b>：${h.trait}</div></div>
             </div>`;
         }
         const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
@@ -21947,7 +21974,7 @@ function renderExpeditionBattle() {
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionHeroStatusChips(h))}
-        <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(h)}">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
     </div>`;
     }).join('');
     const preview = b.showDamagePreview ? expeditionPreviewEndTurn() : null;
