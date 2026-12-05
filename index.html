@@ -2444,7 +2444,7 @@ const EXPEDITION_HEROES = [
     {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":50,"armor":20,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3"},
     {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲"},
     {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"⚔️","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 5 点生命"},
-    {"id":"freyr","name":"古德伦","title":"丰饶","icon":"🌿","rarity":"orange","classKey":"blesser","className":"祝祷者","attackIcon":"🌿","atk":6,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗所有队友 3 生命"},
+    {"id":"freyr","name":"格萝亚","title":"回春咒歌","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"回春咒歌：每回合结束时治疗所有队友 3 生命"},
     {"id":"hildr","name":"赫尔薇尔","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":6,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击 +3"},
     {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1"}
 ]
@@ -18846,7 +18846,7 @@ function expeditionClassDesc(h) {
         berserker: '狂战士：近战单位，可反击；无视半血减益。',
         holyswordsman: '圣剑士：近战单位，可反击；所有英雄阵亡时自动出场。',
         axethrower: '掷斧手：远程单位，不可反击；攻击时无视怪物护甲。',
-        blesser: '祝祷者：远程单位，不可反击；可选择队友恢复等同于攻击力的生命。'
+        blesser: '草药师：远程单位，不可反击；可选择队友恢复等同于攻击力的生命。'
     };
     return (h && h.classKey && map[h.classKey]) || '';
 }
