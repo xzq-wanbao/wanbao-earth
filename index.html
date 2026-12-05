@@ -2521,7 +2521,9 @@ const EXPEDITION_CARDS = [
     {"id":"gallows_offering","name":"奥丁的绞刑架献祭","icon":"🪢","cost":1,"target":"hero","effect":{"type":"gallows","turns":1},"text":"使一名友方英雄获得嘲讽 1 回合；该英雄本回合每受到一次攻击，抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","抽牌"]},
     {"id":"valkyrie_sacrifice","name":"女武神的终焉献祭","icon":"⚔️","cost":2,"target":"hero","effect":{"type":"valkyrieSacrifice","amount":30},"text":"牺牲 1 名英雄，对所有目标造成 30 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","献祭"]},
     {"id":"frostfire_doom","name":"诸神黄昏的霜火天罚","icon":"🌨️","cost":3,"target":"none","effect":{"type":"frostfireDoom","amount":20,"burn":3,"burnTurns":3},"text":"对所有目标造成 20 点伤害；对生命值低于 50% 的目标施加冻结（1 回合），并施加灼烧 3（持续 3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","冻结","灼烧"]},
-    {"id":"loki_axes","name":"洛基的连环飞斧","icon":"🪓","cost":0,"target":"none","effect":{"type":"lokiAxes","amount":2,"hits":5,"extraPerEnergy":3},"text":"对随机目标造成 2 点伤害，重复 5 次；消耗当前剩余能量，每消耗 1 点再次释放 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]}
+    {"id":"loki_axes","name":"洛基的连环飞斧","icon":"🪓","cost":0,"target":"none","effect":{"type":"lokiAxes","amount":3,"hits":5,"extraPerEnergy":3},"text":"对随机目标造成 3 点伤害，重复 5 次；消耗当前剩余能量，每消耗 1 点再次释放 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
+    {"id":"loki_decoy","name":"洛基的诡计替身","icon":"🎭","cost":3,"target":"enemy","effect":{"type":"trickDecoy","turns":1,"reduction":0.5},"text":"使一名非首领目标获得嘲讽（1 回合），使其被其他目标攻击，但受到的伤害 -50%","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","控制"]},
+    {"id":"fenrir_mark","name":"芬里尔的撕裂标记","icon":"🐺","cost":1,"target":"enemy","effect":{"type":"fenrirMark","amount":10},"text":"对一名目标造成 10 点伤害（无视护甲）；本回合内，你对该目标造成的伤害皆无视护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]}
 ]
 
 const EXPEDITION_MONSTERS = [
@@ -19188,7 +19190,8 @@ function expeditionDamageMonster(index, amount, options = {}) {
     if (!options.statusDamage && m.vulnerableTurns > 0) incoming = Math.ceil(incoming * 1.5);
     let remaining = incoming;
     let armorAbsorbed = 0;
-    if (!options.ignoreArmor) {
+    const ignoreArmor = options.ignoreArmor || m.fenrirMarkRound === b.round;
+    if (!ignoreArmor) {
         let armor = m.armor;
         if (options.pierce) armor = Math.max(0, armor - options.pierce);
         armorAbsorbed = Math.min(armor, remaining);
@@ -19826,6 +19829,7 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (!card || !validTargetType) return;
     if (targetType === 'summonedHero' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].isHero || !b.monsters[targetIndex].alive)) return;
     if (targetType === 'enemy' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].alive || b.monsters[targetIndex].isHero)) return;
+    if (targetType === 'enemy' && card.effect && card.effect.type === 'trickDecoy' && b.monsters[targetIndex].isBoss) return;
     if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive)) return;
     if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive)) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'enemy' && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
@@ -19954,7 +19958,21 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const previousCardId = b.activeCardId;
     b.activeCardId = card.id;
     const e = card.effect || {};
-    if (e.type === 'valkyrieSacrifice') {
+    if (e.type === 'trickDecoy') {
+        const m = b.monsters[targetIndex];
+        if (m && m.alive && !m.isBoss && !m.isHero) {
+            m.decoyTurns = Math.max(m.decoyTurns || 0, e.turns || 1);
+            m.decoyReduction = e.reduction || 0.5;
+            expeditionLog('🎭 洛基的诡计替身：' + m.name + ' 获得嘲讽，受到的伤害 -50%');
+        }
+    } else if (e.type === 'fenrirMark') {
+        const m = b.monsters[targetIndex];
+        if (m && m.alive) {
+            m.fenrirMarkRound = b.round;
+            expeditionDamageMonster(targetIndex, e.amount || 10, { ignoreArmor: true });
+            expeditionLog('🐺 芬里尔的撕裂标记：本回合对该目标的伤害无视护甲');
+        }
+    } else if (e.type === 'valkyrieSacrifice') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
         if (h && h.alive) {
             h.hp = 0;
@@ -20471,7 +20489,8 @@ function expeditionPreviewEndTurn() {
             target.firstHitUsed = true;
             left = Math.max(0, left - target.firstHitReduce);
         }
-        if (!ignoreArmor) {
+        const targetIgnoreArmor = ignoreArmor || target.fenrirMarkRound === b.round;
+        if (!targetIgnoreArmor) {
             const absorbed = Math.min(target.armor || 0, left);
             target.armor = Math.max(0, (target.armor || 0) - absorbed);
             left -= absorbed;
@@ -20502,6 +20521,11 @@ function expeditionPreviewEndTurn() {
     });
     monsters.forEach((m, i) => {
         if (!m.alive || m.isHero || m.fearTurns > 0 || m.stunTurns > 0) return;
+        const decoy = monsters.find((x, di) => di !== i && x.alive && !x.isHero && (x.decoyTurns || 0) > 0);
+        if (decoy) {
+            hit(decoy, Math.max(1, Math.floor(expeditionMonsterAtkValue(m) * (1 - (decoy.decoyReduction || 0.5)))));
+            return;
+        }
         const tauntIndex = heroes.findIndex(h => h.alive && (h.tauntTurns || 0) > 0);
         const summoned = monsters.find(x => x.isHero && x.alive);
         let target = null;
@@ -20571,6 +20595,17 @@ function endExpeditionTurn() {
             m.stunTurns--;
             m.attacked = true;
             expeditionLog(`❄️ ${m.name} 被冻结，跳过行动`);
+            return;
+        }
+        const decoy = b.monsters.map((x, di) => ({ m: x, i: di })).find(x => x.i !== i && x.m.alive && !x.m.isHero && (x.m.decoyTurns || 0) > 0);
+        if (decoy) {
+            const raw = expeditionMonsterAtkValue(m);
+            const dmg = Math.max(1, Math.floor(raw * (1 - (decoy.m.decoyReduction || 0.5))));
+            expeditionLog('👹 ' + m.name + ' 攻击替身 ' + decoy.m.name);
+            expeditionDamageMonster(decoy.i, dmg);
+            m.attacked = true;
+            if (m.alive && m.traitKey === 'battleFury') m.atk += 1;
+            if (m.alive && m.traitKey === 'flameFury') m.atk += 2;
             return;
         }
         const tauntIndex = b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
@@ -20657,7 +20692,7 @@ function finishExpeditionTurn(b) {
         if (h.alive && h.armorRegenTurns > 0) { expeditionGainArmor(h, h.armorRegenAmount || 0); h.armorRegenTurns--; }
     });
     b.heroes.forEach(h => { if (h.tempAtk) { h.atk = Math.max(0, h.atk - h.tempAtk); h.tempAtk = 0; } });
-    b.monsters.forEach(m => { m.flatAtkDown = 0; });
+    b.monsters.forEach(m => { m.flatAtkDown = 0; if (m.decoyTurns > 0) m.decoyTurns--; });
     b.heroes.forEach(h => {
         if (h.thornsTurns > 0) h.thornsTurns--;
         if (h.tauntTurns > 0) h.tauntTurns--;
@@ -21090,6 +21125,9 @@ function expeditionStatusChip(cls, text, title) {
 
 function expeditionMonsterStatusChips(m) {
     const chips = [];
+    const b = getExpeditionState().battle;
+    if (m.decoyTurns > 0) chips.push(expeditionStatusChip('taunt', '替身', '替身：被其他目标攻击，受到的伤害 -50%'));
+    if (b && m.fenrirMarkRound === b.round) chips.push(expeditionStatusChip('bleed', '裂甲', '裂甲：本回合对其造成的伤害无视护甲'));
     if (expeditionIsWeak(m)) chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -25%'));
     const burnGroups = {};
     (m.burnStacks || []).forEach(stack => { if (stack.turns > 0) burnGroups[stack.turns] = (burnGroups[stack.turns] || 0) + stack.amount; });
