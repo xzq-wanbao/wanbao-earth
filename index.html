@@ -19014,6 +19014,7 @@ function buildExpeditionBattle() {
         lokiMonster: null,
         lokiSwap: null,
         animating: false,
+        finishing: false,
         tempHandDiscount: 0,
         freeCasting: false,
         pierceNext: false,
@@ -19258,28 +19259,40 @@ function expeditionTryAutoDeploySigurd() {
     return true;
 }
 
+function expeditionDelayBattleEnd(outcome) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b) return true;
+    if (b.finishing || ex.phase === 'result' || ex.phase === 'defeat') return true;
+    b.finishing = true;
+    setTimeout(() => {
+        if (ex.battle !== b || ex.phase !== 'battle') return;
+        b.finishing = false;
+        b.animating = false;
+        ex.phase = outcome;
+        if (outcome === 'result') {
+            ex.result = { target: expeditionTargetById(ex.targetId), renown: 1 };
+            ex.renown = (ex.renown || 0) + 1;
+            ex.plunder = (ex.plunder || 0) + 3;
+        } else {
+            ex.result = { target: expeditionTargetById(ex.targetId) };
+        }
+        renderExpedition();
+    }, 750);
+    return true;
+}
+
 function expeditionCheckBattleEnd() {
     const ex = getExpeditionState();
     if (!ex.battle) return true;
     if (ex.phase === 'result' || ex.phase === 'defeat') return true;
+    if (ex.battle.finishing) return true;
     const allMonstersDead = expeditionAllMonstersDead();
     const bossDead = ex.battle.monsters.length >= 2 && !ex.battle.monsters[1].isHero && !ex.battle.monsters[1].alive;
-    // 击杀中间首领即可获胜；全灭也视为胜利
-    if (allMonstersDead || bossDead) {
-        ex.phase = 'result';
-        ex.result = {
-            target: expeditionTargetById(ex.targetId),
-            renown: 1
-        };
-        ex.renown = (ex.renown || 0) + 1;
-        ex.plunder = (ex.plunder || 0) + 3;
-        return true;
-    }
+    if (allMonstersDead || bossDead) return expeditionDelayBattleEnd('result');
     if (expeditionAllHeroesDead()) {
         if (expeditionTryAutoDeploySigurd()) return false;
-        ex.phase = 'defeat';
-        ex.result = { target: expeditionTargetById(ex.targetId) };
-        return true;
+        return expeditionDelayBattleEnd('defeat');
     }
     return false;
 }
@@ -19364,7 +19377,7 @@ function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
 function expeditionHeroClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating) return;
+    if (!b || ex.phase !== 'battle' || b.animating || b.finishing) return;
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
@@ -19403,7 +19416,7 @@ function expeditionHeroClick(index) {
 function expeditionEnemyClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating) return;
+    if (!b || ex.phase !== 'battle' || b.animating || b.finishing) return;
     if (b.monsters[index] && b.monsters[index].isHero) return;
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
@@ -19492,7 +19505,7 @@ function expeditionHandCardCost(b, handIndex, card) {
 function playExpeditionCard(handIndex) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating) return;
+    if (!b || ex.phase !== 'battle' || b.animating || b.finishing) return;
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card) return;
     if (b.pendingCard === handIndex) {
@@ -20053,7 +20066,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
 function endExpeditionTurn() {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating) return;
+    if (!b || ex.phase !== 'battle' || b.animating || b.finishing) return;
     b.selectedAttacker = null;
     b.pendingCard = null;
     // 怪物阶段：左到右，优先对位，对位死亡则打最左存活英雄
