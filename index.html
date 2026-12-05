@@ -20917,6 +20917,10 @@ function closeExpeditionResult() {
 
 function renderExpedition() {
     ensureExpeditionModal();
+    const prevBody = expeditionModalEl ? expeditionModalEl.querySelector('.exp-body') : null;
+    const prevBodyScroll = prevBody ? prevBody.scrollTop : 0;
+    const prevPicker = expeditionModalEl ? expeditionModalEl.querySelector('.exp-picker') : null;
+    const prevPickerScroll = prevPicker ? prevPicker.scrollTop : 0;
     const ex = getExpeditionState();
     const header = ex.phase === 'battle'
         ? `<div class="exp-header exp-battle-header">
@@ -20949,6 +20953,10 @@ function renderExpedition() {
     const battleMode = ex.phase === 'battle';
     const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 失败不会永久损失英雄 · 卡画位置已预留</div>`;
     expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
+    const nextBody = expeditionModalEl.querySelector('.exp-body');
+    if (nextBody) nextBody.scrollTop = prevBodyScroll;
+    const nextPicker = expeditionModalEl.querySelector('.exp-picker');
+    if (nextPicker) nextPicker.scrollTop = prevPickerScroll;
     refreshExpeditionStatusBars();
     const hitFx = ex.battle && ex.battle.hitFx;
     if (hitFx && (hitFx.hero || hitFx.monster || (hitFx.heroes && hitFx.heroes.length))) {
