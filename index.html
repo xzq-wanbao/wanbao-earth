@@ -18795,6 +18795,8 @@ function ensureExpeditionStyle() {
         .exp-bestiary-stage { margin-bottom: .9rem; }
         .exp-bestiary-stage-title { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem .1rem .3rem; border-bottom: 1px solid #1e293b; margin-bottom: .4rem; font-weight: 800; color: #e2e8f0; }
         .exp-bestiary-stage-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem; }
+        .exp-bestiary-detail-title { margin-top: .55rem; margin-bottom: .35rem; font-size: .68rem; font-weight: 800; color: #67e8f9; }
+        .exp-bestiary-detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem; }
         .exp-random-monster { min-height: 11.2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; border-style: dashed; color: #94a3b8; }
         .exp-random-mark { font-size: 3rem; line-height: 1; font-weight: 900; color: #facc15; }
         .exp-random-label { font-size: .8rem; font-weight: 800; color: #cbd5e1; }
@@ -18938,6 +18940,8 @@ function ensureExpeditionStyle() {
             .exp-deck-grid, .exp-shop-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; }
             .exp-bestiary-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
             .exp-bestiary-stage-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
+            .exp-bestiary-detail-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
+            .exp-bestiary-detail-title { font-size: .58rem; }
             .exp-bestiary-boss-card { grid-column: 1 / -1; order: -1; }
             .exp-random-monster { min-height: 9.4rem; }
             .exp-random-mark { font-size: 2.2rem; }
@@ -21406,8 +21410,8 @@ function renderExpeditionBestiary() {
         const backups = (t.backupEncounters || []).filter(Boolean);
         currentSmall.concat(backups).forEach(id => used.add(id));
         const pool = currentSmall.concat(backups).map(id => expeditionMonsterById(id)).filter(Boolean);
-        const chips = currentSmall.map(id => expeditionBestiaryPoolChip(expeditionMonsterById(id), false)).join('')
-            + backups.map(id => expeditionBestiaryPoolChip(expeditionMonsterById(id), true)).join('');
+        const detailMonsters = [boss].concat(pool);
+        const detailCards = detailMonsters.map(m => expeditionBestiaryMonsterCard(m, m.id === bossId)).join('');
         return `<div class="exp-bestiary-stage">
             <div class="exp-bestiary-stage-title"><span>第 ${t.stage} 关 · ${t.name}</span><span class="exp-meta">首领固定 · 2 名小怪随机</span></div>
             <div class="exp-bestiary-stage-grid">
@@ -21415,7 +21419,8 @@ function renderExpeditionBestiary() {
                 ${expeditionBestiaryMonsterCard(boss, true)}
                 ${expeditionBestiaryRandomCard()}
             </div>
-            <div class="exp-bestiary-pool"><b>小怪池</b>${chips}</div>
+            <div class="exp-bestiary-detail-title">本关全部怪物（${detailMonsters.length}）</div>
+            <div class="exp-bestiary-detail-grid">${detailCards}</div>
         </div>`;
     }).join('');
     const unused = EXPEDITION_MONSTERS.filter(m => !used.has(m.id));
