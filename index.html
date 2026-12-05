@@ -19541,13 +19541,37 @@ function expeditionCheckBattleEnd() {
     if (ex.phase === 'result' || ex.phase === 'defeat') return true;
     if (ex.battle.finishing) return true;
     const allMonstersDead = expeditionAllMonstersDead();
-    const bossDead = ex.battle.monsters.length >= 2 && !ex.battle.monsters[1].isHero && !ex.battle.monsters[1].alive;
+    const bossUnit = expeditionBossUnit();
+    const bossDead = !!(bossUnit && !bossUnit.alive);
     if (allMonstersDead || bossDead) return expeditionDelayBattleEnd('result');
     if (expeditionAllHeroesDead()) {
         if (expeditionTryAutoDeploySigurd()) return false;
         return expeditionDelayBattleEnd('defeat');
     }
     return false;
+}
+
+function expeditionLokiSwapInfo() {
+    const b = getExpeditionState().battle;
+    return b && b.lokiSwap ? b.lokiSwap : null;
+}
+
+function expeditionIsSwappedHero(unit) {
+    const swap = expeditionLokiSwapInfo();
+    return !!(swap && unit && swap.hero === unit);
+}
+
+function expeditionIsSwappedMonster(unit) {
+    const swap = expeditionLokiSwapInfo();
+    return !!(swap && unit && swap.monster === unit);
+}
+
+function expeditionBossUnit() {
+    const b = getExpeditionState().battle;
+    if (!b) return null;
+    if (b.lokiSwap && b.lokiSwap.monster && b.lokiSwap.monster.isBoss) return b.lokiSwap.monster;
+    const boss = b.monsters[1];
+    return boss && !boss.isHero ? boss : null;
 }
 
 function selectExpeditionSwapHero(index) {
@@ -19661,7 +19685,7 @@ function expeditionHeroClick(index) {
         return;
     }
     const h = b.heroes[index];
-    if (h && h.isMonster && h.alive && b.selectedAttacker != null && b.lokiSwap && b.lokiSwap.monster === h) {
+    if (expeditionIsSwappedMonster(h) && h && h.alive && b.selectedAttacker != null) {
         expeditionHeroAttack(b.selectedAttacker, index, 'heroes');
         return;
     }
@@ -19758,7 +19782,7 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     const h = b.monsters[heroMonsterIndex];
     const m = b.heroes[targetHeroIndex];
     if (!h || !h.isHero || !h.alive || h.attacked) return;
-    if (b.lokiSwap.hero !== h || b.lokiSwap.monster !== m || !m || !m.alive || !m.isMonster) return;
+    if (!expeditionIsSwappedHero(h) || !expeditionIsSwappedMonster(m) || !m || !m.alive) return;
     h.attacked = true;
     let atk = expeditionHeroAtkValue(h);
     if (h.traitKey === 'dragonslayer' && m.isBoss) atk += 3;
@@ -19820,6 +19844,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     const h = b.heroes[heroIndex];
     const m = targetSide === 'heroes' ? b.heroes[monsterIndex] : b.monsters[monsterIndex];
     if (!h || !h.alive || h.isMonster || !m || !m.alive || h.attacked) return;
+    if (targetSide === 'heroes' && !expeditionIsSwappedMonster(m)) return;
     h.attacked = true;
     b.selectedAttacker = null;
     let atk = h.atk;
@@ -21680,7 +21705,7 @@ function renderExpeditionBattle() {
     const lokiPickClass = pendingCard && pendingCard.target === 'heroMonster'
         ? (b.lokiHero != null ? 'loki-hero-picked' : b.lokiMonster != null ? 'loki-monster-picked' : '')
         : '';
-    const lokiSwapAttacking = b.selectedSummoned != null && b.lokiSwap && b.monsters[b.selectedSummoned] === b.lokiSwap.hero;
+    const lokiSwapAttacking = b.selectedSummoned != null && expeditionIsSwappedHero(b.monsters[b.selectedSummoned]);
     const cardCursorAsset = pendingCard && typeof EMOJI_IMAGES !== 'undefined' ? EMOJI_IMAGES[pendingCard.icon] : '';
     const cardCursorAssetSmall = cardCursorAsset ? cardCursorAsset.replace('assets/emoji/', 'assets/emoji/cursor/') : '';
     const cardCursorClass = cardCursorAsset ? 'card-targeting-cursor' : '';
