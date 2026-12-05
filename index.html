@@ -18620,6 +18620,7 @@ function ensureExpeditionStyle() {
         .exp-monster-card.targetable { cursor: pointer; }
         .exp-battlefield.attacking .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
         .exp-battlefield.attacking-ironshield .exp-monster-card.targetable { cursor: url("assets/emoji/2694.png") 16 16, crosshair; }
+        .exp-battlefield.attacking-holyswordsman .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
         .exp-battlefield.attacking-berserker .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
         .exp-battlefield.attacking-axethrower .exp-monster-card.targetable { cursor: url("assets/emoji/1fa93.png") 16 16, crosshair; }
         .exp-battlefield.attacking-runecarver .exp-monster-card.targetable { cursor: url("assets/emoji/1f52e.png") 16 16, crosshair; }
@@ -19888,7 +19889,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (slot >= 0) {
             const ex = getExpeditionState();
             const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
-            const reserve = ex.roster.filter(id => !deployed.has(id)).map(expeditionHeroById).sort((a, c) => expeditionHeroPower(c) - expeditionHeroPower(a))[0];
+            const reserves = ex.roster.filter(id => !deployed.has(id)).map(expeditionHeroById);
+            const reserve = reserves[Math.floor(Math.random() * reserves.length)];
             if (reserve) {
                 const summoned = createExpeditionHero(reserve.id);
                 summoned.isCommander = false;
@@ -20956,10 +20958,13 @@ function renderExpeditionBattle() {
             <div class="exp-deck-peek-list">${deckCards.length ? deckCards.map(c => `<span class="exp-deck-peek-card">${c.icon} ${c.name}<b>${c.cost}</b></span>`).join('') : '<span class="exp-meta">牌库为空</span>'}</div>
         </div>
     </div>` : '';
-    const attackingClass = (b.selectedAttacker != null && b.heroes[b.selectedAttacker])
-        ? 'attacking-' + b.heroes[b.selectedAttacker].classKey
-        : '';
-    return `<div class="exp-battlefield ${b.selectedAttacker != null ? 'attacking' : ''} ${attackingClass} ${targetedClass}">
+    const activeSummoned = b.selectedSummoned != null ? b.monsters[b.selectedSummoned] : null;
+    const attackingClass = activeSummoned
+        ? 'attacking-' + activeSummoned.classKey
+        : (b.selectedAttacker != null && b.heroes[b.selectedAttacker])
+            ? 'attacking-' + b.heroes[b.selectedAttacker].classKey
+            : '';
+    return `<div class="exp-battlefield ${(b.selectedAttacker != null || activeSummoned) ? 'attacking' : ''} ${attackingClass} ${targetedClass}">
         <div class="exp-side">
             <div class="exp-heroes">${heroCards}</div>
         </div>
