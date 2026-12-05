@@ -18709,8 +18709,14 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.exp-boss { border-color: #475569 !important; box-shadow: none !important; opacity: .58; filter: grayscale(.55); cursor: not-allowed; }
         .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.exp-boss:hover { border-color: #475569 !important; box-shadow: none !important; transform: none; opacity: .58; filter: grayscale(.55); background: linear-gradient(180deg, rgba(30,41,59,.98), rgba(15,23,42,.98)); }
         .exp-battlefield.targeting-hero > .exp-side:last-child .exp-monster-card:not(.exp-hero-card),
-        .exp-battlefield.targeting-enemy > .exp-side:first-child .exp-hero-card,
-        .exp-battlefield.targeting-enemy-nonboss > .exp-side:first-child .exp-hero-card { opacity: .28; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
+        .exp-battlefield.targeting-heroSwap > .exp-side:last-child .exp-monster-card,
+        .exp-battlefield.targeting-deadHero > .exp-side:last-child .exp-monster-card,
+        .exp-battlefield.targeting-enemy > .exp-side:first-child .exp-card,
+        .exp-battlefield.targeting-enemy-nonboss > .exp-side:first-child .exp-card,
+        .exp-battlefield.targeting-enemy > .exp-side:last-child .exp-hero-card,
+        .exp-battlefield.targeting-enemy-nonboss > .exp-side:last-child .exp-hero-card,
+        .exp-battlefield.targeting-handMythic > .exp-side .exp-card,
+        .exp-battlefield.targeting-deckChoice > .exp-side .exp-card { opacity: .28; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
         .exp-battlefield.targeting-hero .exp-hero-card.clickable, .exp-battlefield.targeting-heroSwap .exp-hero-card.clickable, .exp-battlefield.targeting-heroMonster .exp-hero-card.clickable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
         .exp-battlefield .exp-hero-card.swap-first { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.5); }
         .exp-battlefield:not(.targeting-hero):not(.targeting-heroSwap):not(.targeting-heroMonster):not(.targeting-deadHero) .exp-hero-card.clickable:not(.attacker):not(.swap-first):not(.attacked) { border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,.28), 0 0 14px rgba(34,197,94,.12); }
