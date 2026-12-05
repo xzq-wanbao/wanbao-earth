@@ -19014,7 +19014,7 @@ function expeditionClassTagHtml(h) {
 }
 
 function expeditionSlotLabel(index) {
-    return ['左路', '中路', '右路'][index] || '位置';
+    return ['上路', '中路', '下路'][index] || '位置';
 }
 
 function openExpeditionHeroPicker(index) {
@@ -21265,7 +21265,7 @@ function renderExpeditionSetup() {
             <button class="exp-btn" onclick="autoPlaceExpeditionHeroes()">自动布阵</button>
                 <button class="exp-btn" onclick="resetExpeditionSetup()">重置</button>
         </div>
-        <div class="exp-prompt mt-2">点击空框选择英雄，位置对应敌方左/中/右；击杀中间首领即可获胜。</div>`;
+        <div class="exp-prompt mt-2">点击空框选择英雄，位置对应敌方上/中/下；击杀中间首领即可获胜。</div>`;
 }
 
 function setExpeditionDeckFilter(kind, value) {
