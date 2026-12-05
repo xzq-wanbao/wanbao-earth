@@ -18591,6 +18591,7 @@ function ensureExpeditionStyle() {
         .exp-hero-card.dead { opacity: .38; filter: grayscale(1); }
         .exp-hero-card { border-color: #f97316; }
         .exp-battlefield .exp-hero-card { border-color: #f97316; }
+        .exp-battlefield .exp-hero-card.exp-hero-dim { opacity: .28; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
         .exp-battlefield .exp-hero-card.attacked { opacity: 1; filter: none; border-color: #475569; }
         .exp-battlefield .exp-hero-card.dead { border-color: #334155; opacity: .38; filter: grayscale(1); }
         .exp-battlefield .exp-monster-card.exp-boss { border-color: #f59e0b; }
@@ -21549,7 +21550,7 @@ function renderExpeditionBattle() {
         }
         const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
         const hitClassH = hitH ? (hitH.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-        return `<div class="exp-card exp-hero-card ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
+        return `<div class="exp-card exp-hero-card ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${b.selectedAttacker != null && b.selectedAttacker !== i && !(b.heroes[b.selectedAttacker] && b.heroes[b.selectedAttacker].classKey === 'blesser') && !(h.classKey === 'blesser' && h.alive && !h.attacked) ? 'exp-hero-dim' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
         ${h.emojiFx ? `<span class="exp-emoji-fx">${h.emojiFx.emoji}</span>` : ''}
         ${hitH ? `<span class="exp-damage-pop ${hitH.amount > 0 ? 'hp' : 'armor'}">${hitH.amount > 0 ? '-' + hitH.amount : '护甲 -' + (hitH.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
