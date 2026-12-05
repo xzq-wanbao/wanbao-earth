@@ -18121,6 +18121,7 @@ function getExpeditionState() {
             cardUpgrades: {},
             unlockedCards: [],
             mythicOwned: {},
+            heroMythic: {},
             deckFilterCost: -1,
             deckFilterCostMigrated: true,
             deckFilterRarity: 'all',
@@ -18144,6 +18145,7 @@ function getExpeditionState() {
     if (!ex.cardUpgrades || typeof ex.cardUpgrades !== 'object') ex.cardUpgrades = {};
     if (!Array.isArray(ex.unlockedCards)) ex.unlockedCards = [];
     if (!ex.mythicOwned || typeof ex.mythicOwned !== 'object') ex.mythicOwned = {};
+    if (!ex.heroMythic || typeof ex.heroMythic !== 'object') ex.heroMythic = {};
     if (ex.mjolnirOwned) ex.mythicOwned.mjolnir = true;
     if (!Array.isArray(ex.armory)) ex.armory = [];
     if (!ex.phase) ex.phase = 'setup';
@@ -18153,8 +18155,8 @@ function getExpeditionState() {
     ex.selectedHeroIds = ex.selectedHeroIds.filter(id => ex.roster.includes(id));
     if (typeof ex.plunder !== 'number') ex.plunder = 4;
     if (typeof ex.shopOpen !== 'boolean') ex.shopOpen = true;
-    if (!['shop', 'deck', 'bestiary'].includes(ex.panel)) ex.panel = 'expedition';
-    if (ex.phase === 'battle' && ['shop', 'deck', 'bestiary'].includes(ex.panel)) ex.panel = 'expedition';
+    if (!['shop', 'deck', 'bestiary', 'heroes'].includes(ex.panel)) ex.panel = 'expedition';
+    if (ex.phase === 'battle' && ['shop', 'deck', 'bestiary', 'heroes'].includes(ex.panel)) ex.panel = 'expedition';
     ex.unlockedCards = ex.unlockedCards.filter(id => EXPEDITION_CARDS.some(c => c.id === id && c.mythic === true));
     ex.deckIds = expeditionDefaultDeckIds();
     EXPEDITION_CARDS.filter(c => c.trueMythic && ex.mythicOwned[c.id]).forEach(card => {
@@ -18792,6 +18794,11 @@ function ensureExpeditionStyle() {
         .exp-loot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; text-align: left; }
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
         .exp-bestiary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+        .exp-hero-hall-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem; }
+        .exp-hero-hall-card { min-height: 11rem; }
+        .exp-hero-hall-meta { margin-top: .35rem; font-size: .6rem; color: #94a3b8; }
+        .exp-hero-card.exp-hero-mythic, .exp-hero-hall-card.exp-hero-mythic, .exp-picker-card.exp-hero-mythic { border-color: #ef4444 !important; box-shadow: 0 0 0 2px rgba(239,68,68,.32), 0 0 18px rgba(239,68,68,.22) !important; }
+        .exp-mythic-tag { display: inline-block; margin-right: .2rem; padding: 0 .2rem; border-radius: .2rem; background: rgba(239,68,68,.18); color: #f87171; font-size: .5rem; font-weight: 900; vertical-align: middle; }
         .exp-bestiary-stage { margin-bottom: .9rem; }
         .exp-bestiary-backup-tag { display: inline-block; margin-right: .2rem; padding: 0 .18rem; border-radius: .2rem; background: rgba(250,204,21,.16); color: #fbbf24; font-size: .5rem; font-weight: 800; vertical-align: middle; }
         .exp-bestiary-stage-title { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem .1rem .3rem; border-bottom: 1px solid #1e293b; margin-bottom: .4rem; font-weight: 800; color: #e2e8f0; }
@@ -18940,6 +18947,10 @@ function ensureExpeditionStyle() {
             .exp-target-grid, .exp-enemy-preview, .exp-hero-slots, .exp-picker-grid, .exp-loot-grid { grid-template-columns: 1fr; }
             .exp-deck-grid, .exp-shop-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; }
             .exp-bestiary-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
+            .exp-hero-hall-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
+            .exp-hero-hall-card { min-height: 9.6rem; }
+            .exp-hero-hall-card .exp-art { width: 3.6rem; height: 3.6rem; font-size: 2.6rem; }
+            .exp-hero-hall-card .exp-portrait { flex: 0 0 3.6rem; }
             .exp-bestiary-stage-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .25rem; }
             .exp-bestiary-stage-grid .exp-bestiary-card { min-height: 7.8rem; min-width: 0; overflow: hidden; }
             .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-main { min-width: 0; gap: .15rem; }
@@ -19031,11 +19042,11 @@ function closeExpedition() {
 function setExpeditionPanel(panel) {
     const ex = getExpeditionState();
     ex.pickerSlot = null;
-    if (['shop', 'deck', 'bestiary'].includes(panel) && ex.phase === 'battle') {
+    if (['shop', 'deck', 'bestiary', 'heroes'].includes(panel) && ex.phase === 'battle') {
         showMsg('战斗中无法打开奥丁的密室或牌库管理。', 'warning');
         return;
     }
-    ex.panel = ['shop', 'deck', 'bestiary'].includes(panel) ? panel : 'expedition';
+    ex.panel = ['shop', 'deck', 'bestiary', 'heroes'].includes(panel) ? panel : 'expedition';
     renderExpedition();
 }
 
@@ -19160,8 +19171,9 @@ function createExpeditionHero(heroId) {
     const base = expeditionHeroById(heroId);
     const ex = getExpeditionState();
     const eq = expeditionEquipmentById(ex.equipment[heroId]);
-    const maxHp = base.hp + (eq ? eq.hp || 0 : 0);
-    const atk = base.atk + (eq ? eq.atk || 0 : 0);
+    const mythic = !!(ex.heroMythic && ex.heroMythic[heroId]);
+    const maxHp = base.hp + (eq ? eq.hp || 0 : 0) + (mythic ? 20 : 0);
+    const atk = base.atk + (eq ? eq.atk || 0 : 0) + (mythic ? 3 : 0);
     return {
         id: base.id,
         isHero: true,
@@ -19169,7 +19181,8 @@ function createExpeditionHero(heroId) {
         title: base.title,
         icon: base.icon,
         image: base.image || '',
-        rarity: base.rarity || 'purple',
+        rarity: mythic ? 'mythic' : (base.rarity || 'purple'),
+        mythic,
         classKey: base.classKey || 'berserker',
         className: base.className || '狂战士',
         attackIcon: base.attackIcon || '⚔️',
@@ -19179,8 +19192,8 @@ function createExpeditionHero(heroId) {
         baseAtk: atk,
         hp: maxHp,
         maxHp,
-        armor: base.armor + (eq ? eq.armor || 0 : 0),
-        baseArmor: base.armor + (eq ? eq.armor || 0 : 0),
+        armor: base.armor + (eq ? eq.armor || 0 : 0) + (mythic ? 5 : 0),
+        baseArmor: base.armor + (eq ? eq.armor || 0 : 0) + (mythic ? 5 : 0),
         equipmentId: eq ? eq.id : null,
         equipmentName: eq ? eq.name : '',
         pierce: eq ? eq.pierce || 0 : 0,
@@ -21273,7 +21286,8 @@ function renderExpedition() {
                 <div class="exp-title">奥丁的诸界远征</div>
             </div>
             <div class="exp-tabs">
-                <button class="exp-tab ${!['shop', 'deck', 'bestiary'].includes(ex.panel) ? 'active' : ''}" onclick="setExpeditionPanel('expedition')">⚔️ 远征</button>
+                <button class="exp-tab ${!['shop', 'deck', 'bestiary', 'heroes'].includes(ex.panel) ? 'active' : ''}" onclick="setExpeditionPanel('expedition')">⚔️ 诸界征途</button>
+                <button class="exp-tab ${ex.panel === 'heroes' ? 'active' : ''}" onclick="setExpeditionPanel('heroes')" ${ex.phase === 'battle' ? 'disabled' : ''}>🏛️ 英灵殿</button>
                 <button class="exp-tab ${ex.panel === 'shop' ? 'active' : ''}" onclick="setExpeditionPanel('shop')" ${ex.phase === 'battle' ? 'disabled' : ''}>🏛️ 奥丁的密室</button>
                 <button class="exp-tab ${ex.panel === 'deck' ? 'active' : ''}" onclick="setExpeditionPanel('deck')" ${ex.phase === 'battle' ? 'disabled' : ''}>🃏 牌库管理</button>
                 <button class="exp-tab ${ex.panel === 'bestiary' ? 'active' : ''}" onclick="setExpeditionPanel('bestiary')" ${ex.phase === 'battle' ? 'disabled' : ''}>🐺 怪物图鉴</button>
@@ -21284,6 +21298,7 @@ function renderExpedition() {
     if (ex.panel === 'shop' && ex.phase !== 'battle') body = renderExpeditionShop();
     else if (ex.panel === 'deck' && ex.phase !== 'battle') body = renderExpeditionDeck();
     else if (ex.panel === 'bestiary' && ex.phase !== 'battle') body = renderExpeditionBestiary();
+    else if (ex.panel === 'heroes' && ex.phase !== 'battle') body = renderExpeditionHeroHall();
     else if (ex.phase === 'setup') body = renderExpeditionSetup();
     else if (ex.phase === 'battle') body = renderExpeditionBattle();
     else if (ex.phase === 'between') body = renderExpeditionBetween();
@@ -21316,12 +21331,12 @@ function renderExpeditionHeroSlot(index) {
             <div class="exp-slot-hint">点击选择英雄</div>
         </div>`;
     }
-    const h = expeditionHeroById(id);
-    return `<div class="exp-card exp-hero-card exp-hero-slot filled clickable" onclick="openExpeditionHeroPicker(${index})">
+    const h = createExpeditionHero(id);
+    return `<div class="exp-card exp-hero-card exp-hero-slot filled clickable ${h.mythic ? 'exp-hero-mythic' : ''}" onclick="openExpeditionHeroPicker(${index})">
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${index === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
+                <div class="exp-unit-name">${h.mythic ? '<span class="exp-mythic-tag">神话</span>' : ''}${index === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️', h.baseAtk ?? h.atk)}
             </div>
         </div>
@@ -21417,6 +21432,52 @@ function renderExpeditionBestiary() {
         ${blocks}`;
 }
 
+﻿function renderExpeditionHeroHall() {
+    const ex = getExpeditionState();
+    const gold = (state.resources.gold || 0);
+    const price = 500;
+    const cards = EXPEDITION_HEROES.map(base => {
+        const h = createExpeditionHero(base.id);
+        const mythic = !!h.mythic;
+        const button = mythic
+            ? '<button class="exp-btn w-full mt-2" disabled>已升为神话</button>'
+            : `<button class="exp-btn primary w-full mt-2" onclick="upgradeExpeditionHeroMythic('${base.id}')" ${gold < price ? 'disabled' : ''}>升级神话 · ${price}💰</button>`;
+        return `<div class="exp-card exp-hero-hall-card ${mythic ? 'exp-hero-mythic' : ''}">
+            <div class="exp-unit-main">
+                <div class="exp-portrait">${expeditionArt(h)}</div>
+                <div class="exp-unit-side">
+                    <div class="exp-unit-name">${mythic ? '<span class="exp-mythic-tag">神话</span>' : ''}${h.name}</div>
+                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp, h.attackIcon, h.baseAtk)}
+                </div>
+            </div>
+            <div class="exp-info-box"><div class="exp-class-desc">${h.className}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
+            <div class="exp-hero-hall-meta">装备：${h.equipmentName || '无'}</div>
+            ${button}
+        </div>`;
+    }).join('');
+    return `<div class="exp-section-title">英灵殿 · 英雄管理</div>
+        <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 500💰，永久提升攻击 +3、生命 +20、护甲 +5。</div>
+        <div class="exp-hero-hall-grid">${cards}</div>
+        <div class="exp-prompt mt-2">神话英雄会以红色神话边框显示，并同步到布阵、战斗和图鉴。</div>`;
+}
+
+function upgradeExpeditionHeroMythic(heroId) {
+    const ex = getExpeditionState();
+    if (!ex.roster.includes(heroId)) return;
+    if (ex.heroMythic[heroId]) return;
+    const price = 500;
+    if ((state.resources.gold || 0) < price) {
+        showMsg('金币不足，需要 500💰。', 'warning');
+        return;
+    }
+    state.resources.gold -= price;
+    ex.heroMythic[heroId] = true;
+    if (typeof updateUI === 'function') updateUI();
+    if (typeof autoSave === 'function') autoSave();
+    showMsg('英灵殿：' + expeditionHeroById(heroId).name + ' 已升为神话，攻击 +3、生命 +20、护甲 +5。', 'success');
+    renderExpedition();
+}
+
 function renderExpeditionDeck() {
     const ex = getExpeditionState();
     const rarityLabels = { rare: '精良', epic: '史诗', legendary: '传说', mythic: '神话' };
@@ -21506,7 +21567,7 @@ function upgradeExpeditionCard(cardId, tier, choice) {
     if (nextBody) nextBody.scrollTop = scrollTop;
 }
 function expeditionMythicCardPrice(card) {
-    return Math.max(5, (card.cost || 1) * 3);
+    return 500;
 }
 
 function setExpeditionShopBase(baseId) {
@@ -21518,7 +21579,7 @@ function setExpeditionShopBase(baseId) {
 
 function renderExpeditionShop() {
     const ex = getExpeditionState();
-    const price = 1000;
+    const price = 500;
     const baseIds = expeditionDefaultDeckIds();
     const baseFilters = [['全部', 'all'], ...baseIds.map(id => {
         const card = expeditionBaseCardById(id);
@@ -21575,9 +21636,9 @@ function purchaseExpeditionMythicCard(cardId) {
         showMsg('同一张牌只能选择一张神话替换。', 'warning');
         return;
     }
-    const price = 1000;
+    const price = 500;
     if ((state.resources.gold || 0) < price) {
-        showMsg('金币不足，需要 1000💰。', 'warning');
+        showMsg('金币不足，需要 500💰。', 'warning');
         return;
     }
     state.resources.gold -= price;
@@ -21610,14 +21671,14 @@ function renderExpeditionHeroPicker() {
     const slot = ex.pickerSlot;
     if (slot == null) return '';
     const cards = ex.roster.map(heroId => {
-        const h = expeditionHeroById(heroId);
+        const h = createExpeditionHero(heroId);
         const otherSlot = ex.heroSlots.findIndex((id, i) => i !== slot && id === h.id);
         const current = ex.heroSlots[slot] === h.id;
-        return `<div class="exp-card exp-picker-card" onclick="assignExpeditionHeroToSlot(${slot}, '${h.id}')">
+        return `<div class="exp-card exp-picker-card ${h.mythic ? 'exp-hero-mythic' : ''}" onclick="assignExpeditionHeroToSlot(${slot}, '${h.id}')">
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(h)}</div>
                 <div class="exp-unit-side">
-                    <div class="exp-unit-name">${h.name}</div>
+                    <div class="exp-unit-name">${h.mythic ? '<span class="exp-mythic-tag">神话</span>' : ''}${h.name}</div>
                     ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️')}
                 </div>
             </div>
@@ -21812,13 +21873,13 @@ function renderExpeditionBattle() {
         }
         const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
         const hitClassH = hitH ? (hitH.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-        return `<div class="exp-card exp-hero-card ${b.lokiHero === i ? 'loki-selected' : ''} ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${b.selectedAttacker != null && b.selectedAttacker !== i && !(b.heroes[b.selectedAttacker] && b.heroes[b.selectedAttacker].classKey === 'blesser') ? 'exp-hero-dim' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
+        return `<div class="exp-card exp-hero-card ${b.lokiHero === i ? 'loki-selected' : ''} ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${b.selectedAttacker != null && b.selectedAttacker !== i && !(b.heroes[b.selectedAttacker] && b.heroes[b.selectedAttacker].classKey === 'blesser') ? 'exp-hero-dim' : ''} ${h.mythic ? 'exp-hero-mythic' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
         ${h.emojiFx ? `<span class="exp-emoji-fx">${h.emojiFx.emoji}</span>` : ''}
         ${hitH ? `<span class="exp-damage-pop ${hitH.amount > 0 ? 'hp' : 'armor'}">${hitH.amount > 0 ? '-' + hitH.amount : '护甲 -' + (hitH.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${h.isCommander ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
+                <div class="exp-unit-name">${h.mythic ? '<span class="exp-mythic-tag">神话</span>' : ''}${h.isCommander ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
                 ${expeditionStatsHtml(expeditionHeroAtkValue(h), h.armor, h.hp, h.maxHp, h.attackIcon || '⚔️', h.baseAtk)}
             </div>
         </div>
