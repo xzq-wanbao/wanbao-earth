@@ -19009,6 +19009,26 @@ function drawExpeditionCards(count, discount = 0) {
     return drawn;
 }
 
+function drawExpeditionCardsOverflowEnergy(count = 1) {
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    let overflow = 0;
+    for (let i = 0; i < count; i++) {
+        if (!b.deck.length) b.deck = shuffleExpedition(b.discard.splice(0));
+        if (!b.deck.length) break;
+        const id = b.deck.pop();
+        if (b.hand.length < EXPEDITION_MAX_HAND) {
+            b.hand.push(id);
+            b.handDiscounts.push(0);
+        } else {
+            overflow++;
+            b.energy += 1;
+            b.deck.unshift(id);
+        }
+    }
+    if (overflow > 0) expeditionLog('🪢 手牌已满，溢出 ' + overflow + ' 张牌，能量 +' + overflow);
+}
+
 function buildExpeditionBattle() {
     const ex = getExpeditionState();
     const target = expeditionTargetById(ex.targetId);
@@ -19227,7 +19247,7 @@ function expeditionDamageHero(index, amount, options = {}) {
     const h = b.heroes[index];
     if (!h || !h.alive || amount <= 0) return;
     if (h.drawOnAttackedThisTurn) {
-        drawExpeditionCards(1);
+        drawExpeditionCardsOverflowEnergy(1);
         expeditionLog('🪢 ' + h.name + ' 受到攻击，抽 1 张牌');
     }
     if (h.immuneCharges > 0) {
@@ -19492,7 +19512,7 @@ function expeditionDamageSummonedHero(h, amount, index) {
     const b = getExpeditionState().battle;
     if (!b || !h || !h.alive || amount <= 0) return;
     if (h.drawOnAttackedThisTurn) {
-        drawExpeditionCards(1);
+        drawExpeditionCardsOverflowEnergy(1);
         expeditionLog('🪢 ' + h.name + ' 受到攻击，抽 1 张牌');
     }
     const absorbed = Math.min(h.armor || 0, amount);
@@ -19641,6 +19661,9 @@ function expeditionCardPlayable(b, card) {
     }
     if (card.effect && card.effect.type === 'drawDeckChoice' && !b.deck.length) return false;
     if (card.effect && card.effect.type === 'unplayableTorch') return false;
+    if (card.effect && card.effect.type === 'copyMythicHand') {
+        return b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length >= 2;
+    }
     return true;
 }
 
@@ -19652,6 +19675,10 @@ function playExpeditionCard(handIndex) {
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card) return;
     if (card.effect && card.effect.type === 'unplayableTorch') { showMsg('这张牌无法打出。', 'warning'); return; }
+    if (card.effect && card.effect.type === 'copyMythicHand') {
+        const mythicCount = b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length;
+        if (mythicCount < 2) { showMsg('手牌中没有其他神话牌可复制。', 'warning'); return; }
+    }
     if (b.pendingCard === handIndex) {
         b.pendingCard = null;
         b.pendingFree = false;
@@ -20161,7 +20188,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             let idx = b.deck.findIndex(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; });
             if (idx < 0) idx = b.deck.length - 1;
             const id = b.deck.splice(idx, 1)[0];
-            if (b.hand.length >= EXPEDITION_MAX_HAND) break;
+            if (b.hand.length >= EXPEDITION_MAX_HAND) { b.deck.push(id); break; }
             b.hand.push(id);
             b.handDiscounts.push(e.discount || 0);
             drawn++;
