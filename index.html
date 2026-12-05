@@ -2524,7 +2524,7 @@ const EXPEDITION_CARDS = [
     {"id":"loki_axes","name":"洛基的连环飞斧","icon":"🪓","cost":0,"target":"none","effect":{"type":"lokiAxes","amount":3,"hits":5,"extraPerEnergy":3},"text":"对随机目标造成 3 点伤害，重复 5 次；消耗当前剩余能量，每消耗 1 点再次释放 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
     {"id":"loki_decoy","name":"洛基的诡计替身","icon":"🎭","cost":3,"target":"enemy","effect":{"type":"trickDecoy","turns":1,"reduction":0.5},"text":"使一名非首领怪物获得嘲讽（1 回合），其他怪物本回合的攻击以它为目标，但受到的伤害 -50%","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","控制"]},
     {"id":"fenrir_mark","name":"芬里尔的撕裂标记","icon":"🐺","cost":1,"target":"enemy","effect":{"type":"fenrirMark","amount":10},"text":"对一名目标造成 10 点伤害（无视护甲）；本回合内，你对该目标造成的伤害皆无视护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
-    {"id":"skadi_frost","name":"斯卡蒂的瞬息寒封","icon":"❄️","cost":1,"target":"none","effect":{"type":"skadiFrost"},"text":"抽到此牌时自动打出：随机使一名非首领怪物冻结（1 回合）；若场上无非首领怪物，此牌转变为【斯卡蒂的雪峰回响】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
+    {"id":"skadi_frost","name":"斯卡蒂的瞬息寒封","icon":"❄️","cost":0,"target":"none","effect":{"type":"skadiFrost"},"text":"抽到此牌时自动打出：随机使一名非首领怪物冻结（1 回合）；若场上无非首领怪物，此牌转变为【斯卡蒂的雪峰回响】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
     {"id":"skadi_echo","name":"斯卡蒂的雪峰回响","icon":"🏔️","cost":1,"target":"none","effect":{"type":"skadiEcho"},"text":"对首领施加恐惧（1 回合），并抽 1 张牌","rarity":"mythic","mythic":true,"derived":true,"tags":["冻结","抽牌"]}
 ]
 
@@ -19020,8 +19020,8 @@ function expeditionHandleDrawTrigger(cardId) {
     if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(idx, 1);
     const target = nonBoss[Math.floor(Math.random() * nonBoss.length)];
     target.stunTurns = Math.max(target.stunTurns || 0, 1);
-    b.discard.push('skadi_frost');
-    expeditionLog('❄️ 斯卡蒂的瞬息寒封自动打出：' + target.name + ' 被冻结 1 回合');
+    b.deck.unshift('skadi_frost');
+    expeditionLog('❄️ 斯卡蒂的瞬息寒封自动打出：' + target.name + ' 被冻结 1 回合，卡牌回到牌库');
 }
 
 function drawExpeditionCards(count, discount = 0) {
