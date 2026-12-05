@@ -19160,7 +19160,7 @@ function expeditionMarkDrawFx(count = 1) {
     }, 600);
 }
 
-function drawExpeditionCards(count, discount = 0) {
+function drawExpeditionCards(count, discount = 0, animateDraw = true) {
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b) return [];
@@ -19175,7 +19175,7 @@ function drawExpeditionCards(count, discount = 0) {
         if (b.hand.length < EXPEDITION_MAX_HAND) { b.hand.push(id); b.handDiscounts.push(discount); drawn.push(id); expeditionHandleDrawTrigger(id); }
         else { b.deck.push(id); break; }
     }
-    expeditionMarkDrawFx(drawn.length);
+    if (animateDraw) expeditionMarkDrawFx(drawn.length);
     return drawn;
 }
 
@@ -21051,7 +21051,7 @@ function finishExpeditionTurn(b) {
     b.maxEnergy = EXPEDITION_MAX_ENERGY;
     b.energy = b.maxEnergy;
     b.pierceNext = false;
-    drawExpeditionCards(2);
+    drawExpeditionCards(2, 0, false);
     expeditionCheckBattleEnd();
     renderExpedition();
 }
