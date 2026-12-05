@@ -18795,7 +18795,10 @@ function ensureExpeditionStyle() {
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
         .exp-bestiary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
         .exp-hero-hall-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem; }
-        .exp-hero-hall-card { min-height: 11rem; }
+        .exp-hero-slots .exp-hero-card .exp-hp-bar, .exp-picker-card .exp-hp-bar, .exp-hero-hall-card .exp-hp-bar { position: static; left: auto; right: auto; bottom: auto; width: 100%; margin: .3rem 0 0; }
+        .exp-hero-hall-card { display: flex; flex-direction: column; min-height: 11rem; }
+        .exp-hero-hall-card .exp-unit-side { min-height: 3.8rem; justify-content: flex-start; }
+        .exp-hero-hall-card .exp-info-box { flex: 1 1 auto; }
         .exp-hero-hall-meta { margin-top: .35rem; font-size: .6rem; color: #94a3b8; }
         .exp-bestiary-stage { margin-bottom: .9rem; }
         .exp-bestiary-backup-tag { display: inline-block; margin-right: .2rem; padding: 0 .18rem; border-radius: .2rem; background: rgba(250,204,21,.16); color: #fbbf24; font-size: .5rem; font-weight: 800; vertical-align: middle; }
@@ -21335,9 +21338,10 @@ function renderExpeditionHeroSlot(index) {
             <div class="exp-portrait">${expeditionArt(h)}</div>
             <div class="exp-unit-side">
                 <div class="exp-unit-name">${index === 1 ? '<span class="exp-commander-tag">统帅</span>' : ''}${h.name}</div>
-                ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️', h.baseAtk ?? h.atk)}
+                ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️', h.baseAtk ?? h.atk, false)}
             </div>
         </div>
+        <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
         <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
         <div class="exp-slot-hint">${expeditionSlotLabel(index)} · 点击更换</div>
     </div>`;
@@ -21445,9 +21449,10 @@ function renderExpeditionBestiary() {
                 <div class="exp-portrait">${expeditionArt(h)}</div>
                 <div class="exp-unit-side">
                     <div class="exp-unit-name">${h.name}</div>
-                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp, h.attackIcon, h.baseAtk)}
+                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp, h.attackIcon, h.baseAtk, false)}
                 </div>
             </div>
+            <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
             <div class="exp-info-box"><div class="exp-class-desc">${h.className}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
             <div class="exp-hero-hall-meta">装备：${h.equipmentName || '无'}</div>
             ${button}
@@ -21677,9 +21682,10 @@ function renderExpeditionHeroPicker() {
                 <div class="exp-portrait">${expeditionArt(h)}</div>
                 <div class="exp-unit-side">
                     <div class="exp-unit-name">${h.name}</div>
-                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️')}
+                    ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️', null, false)}
                 </div>
             </div>
+            <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
             <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
             <div class="exp-slot-hint">${current ? '当前在此位置' : (otherSlot >= 0 ? '点击移动到此处' : '点击放到此位置')}</div>
         </div>`;
