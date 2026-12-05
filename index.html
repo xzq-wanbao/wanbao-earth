@@ -2441,7 +2441,7 @@ const EXPEDITION_MAX_DECK = 12;
 const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
-    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":50,"armor":20,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3","image":"assets/expedition/sigurd.png"},
+    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":50,"armor":20,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +5","image":"assets/expedition/sigurd.png"},
     {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲","image":"assets/expedition/brynhildr.png"},
     {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 5 点生命","image":"assets/expedition/sinfjotli.png"},
     {"id":"freyr","name":"格萝亚","title":"回春咒歌","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗所有队友 3 生命","image":"assets/expedition/groa.png"},
@@ -19176,6 +19176,25 @@ function selectExpeditionTarget(id) {
     renderExpedition();
 }
 
+const EXPEDITION_MYTHIC_HERO_TRAITS = {
+    sigurd: '对首领伤害 +8',
+    brynhildr: '回合开始时获得 8 点护甲',
+    sinfjotli: '生命低于 50% 时，每回合恢复 8 点生命',
+    freyr: '每回合结束时治疗所有队友 5 生命',
+    hildr: '每击杀一名目标，本场战斗攻击 +5',
+    starkad: '每打出一张牌，本回合自身攻击 +1，攻击目标时施加灼烧 1（2 回合）'
+};
+
+function expeditionHeroTraitValue(h, base, mythic) {
+    return h && h.mythic ? mythic : base;
+}
+
+function expeditionApplyStarkadMythicBurn(h, m) {
+    if (!h || !h.mythic || h.classKey !== 'runecarver' || !m || !m.alive) return;
+    expeditionAddBurnStack(m, 1, 2);
+    expeditionLog('🔥 ' + h.name + ' 的神话符文：对 ' + m.name + ' 施加灼烧 1（2 回合）');
+}
+
 function createExpeditionHero(heroId) {
     const base = expeditionHeroById(heroId);
     const ex = getExpeditionState();
@@ -19196,7 +19215,7 @@ function createExpeditionHero(heroId) {
         className: base.className || '狂战士',
         attackIcon: base.attackIcon || '⚔️',
         traitKey: base.traitKey,
-        trait: base.trait,
+        trait: mythic ? (EXPEDITION_MYTHIC_HERO_TRAITS[base.id] || base.trait) : base.trait,
         atk,
         baseAtk: atk,
         hp: maxHp,
@@ -19383,7 +19402,7 @@ function buildExpeditionBattle() {
     };
     ex.battle = b;
     ex.phase = 'battle';
-    heroes.forEach(h => { if (h.traitKey === 'shieldwall') expeditionGainArmor(h, 5); });
+    heroes.forEach(h => { if (h.traitKey === 'shieldwall') expeditionGainArmor(h, expeditionHeroTraitValue(h, 5, 8)); });
     ex.showBattleDeck = false;
     drawExpeditionCards(3);
 }
@@ -19903,12 +19922,13 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     if (!expeditionIsSwappedHero(h) || !expeditionIsSwappedMonster(m) || !m || !m.alive) return;
     h.attacked = true;
     let atk = expeditionHeroAtkValue(h);
-    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += 3;
+    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += expeditionHeroTraitValue(h, 5, 8);
     expeditionDamageHero(targetHeroIndex, atk, { ignoreArmor: h.classKey === 'axethrower' });
+    expeditionApplyStarkadMythicBurn(h, m);
     expeditionLog('⚔️ ' + h.name + ' 攻击被换过来的 ' + m.name + '，造成 ' + atk + ' 伤害');
     if (!m.alive && h.traitKey === 'soulhunter') {
-        h.atk += 3;
-        expeditionLog('🐺 ' + h.name + ' 猎魂生效，攻击 +3');
+        h.atk += expeditionHeroTraitValue(h, 3, 5);
+        expeditionLog('🐺 ' + h.name + ' 猎魂生效，攻击提升');
     }
     if (m.alive && !h.ranged && !m.ranged && (m.stunTurns || 0) <= 0) {
         expeditionDamageSummonedHero(h, expeditionMonsterAtkValue(m), heroMonsterIndex);
@@ -19928,14 +19948,15 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
     if (!h || !h.isHero || !h.alive || !m || m.isHero || !m.alive || h.attacked) return;
     h.attacked = true;
     let atk = expeditionHeroAtkValue(h);
-    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += 3;
+    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += expeditionHeroTraitValue(h, 5, 8);
     if (h.bloodPactHeal > 0) {
         const heal = h.bloodPactHeal;
         h.bloodPactHeal = 0;
         expeditionHealHero(h, heal);
     }
-    if (h.traitKey === 'soulhunter' && !m.alive) h.atk += 3;
+    if (h.traitKey === 'soulhunter' && !m.alive) h.atk += expeditionHeroTraitValue(h, 3, 5);
     expeditionDamageMonster(targetIndex, atk, { ignoreArmor: h.classKey === 'axethrower' });
+    expeditionApplyStarkadMythicBurn(h, m);
     expeditionLog('🕊️ ' + h.name + ' 攻击 ' + m.name + '，造成 ' + atk + ' 伤害');
     if (h.bloodPactHeal > 0) {
         const heal = h.bloodPactHeal;
@@ -19943,8 +19964,8 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
         expeditionHealHero(h, heal);
     }
     if (!m.alive && h.traitKey === 'soulhunter') {
-        h.atk += 3;
-        expeditionLog('🏹 ' + h.name + ' 猎魂生效，攻击 +3');
+        h.atk += expeditionHeroTraitValue(h, 3, 5);
+        expeditionLog('🏹 ' + h.name + ' 猎魂生效，攻击提升');
     }
     if (m.alive && !h.ranged && !m.ranged && m.stunTurns <= 0) {
         expeditionDamageSummonedHero(h, expeditionMonsterAtkValue(m), heroIndex);
@@ -19967,7 +19988,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     b.selectedAttacker = null;
     let atk = h.atk;
     if (h.traitKey === 'dragonslayer' && m.isBoss) {
-        atk += 3;
+        atk += expeditionHeroTraitValue(h, 5, 8);
         expeditionLog(`🐉 ${h.name} 的屠龙者生效`);
     }
     if (h.traitKey === 'oath' && b.heroes.some(x => !x.alive)) {
@@ -19989,6 +20010,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     b.pierceNext = false;
     if (targetSide === 'heroes') expeditionDamageHero(monsterIndex, atk, { ignoreArmor: ignoreArmor || h.classKey === 'axethrower' });
     else expeditionDamageMonster(monsterIndex, atk, { pierce });
+    expeditionApplyStarkadMythicBurn(h, m);
     if (targetSide === 'monsters' && h.classKey === 'runecarver' && atk > 0) {
         const splash = Math.floor(atk * 0.5);
         [monsterIndex - 1, monsterIndex + 1].forEach(idx => {
@@ -20000,8 +20022,8 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
         });
     }
     if (!m.alive && h.traitKey === 'soulhunter') {
-        h.atk += 3;
-        expeditionLog(`🦅 ${h.name} 猎魂生效，攻击永久 +3`);
+        h.atk += expeditionHeroTraitValue(h, 3, 5);
+        expeditionLog(`🦅 ${h.name} 猎魂生效，攻击永久提升`);
     }
     if (m.alive) {
         if (h.ignoreCounterTurns > 0) {
@@ -21063,11 +21085,11 @@ function expeditionPreviewEndTurn() {
         }
         if (target) hit(target, expeditionMonsterAtkValue(m));
     });
-    const hasRegrowth = heroes.some(h => h.alive && h.traitKey === 'regrowth');
+    const regrowthHero = heroes.find(h => h.alive && h.traitKey === 'regrowth');
     heroes.forEach(h => {
         if (!h.alive) return;
-        if (hasRegrowth) h.hp = Math.min(h.maxHp, h.hp + 3);
-        if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) h.hp = Math.min(h.maxHp, h.hp + 5);
+        if (regrowthHero) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(regrowthHero, 3, 5));
+        if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(h, 5, 8));
         if (h.regenTurns > 0) h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
     });
     return { heroes, summoned: monsters.find(m => m.isHero && m.alive && !expeditionIsSwappedHero(m)) || null };
@@ -21196,11 +21218,12 @@ function endExpeditionTurn() {
 
 function finishExpeditionTurn(b) {
     b.animating = false;
-    if (b.heroes.some(h => h.alive && h.traitKey === 'regrowth')) {
-        b.heroes.forEach(h => { if (h.alive) expeditionHealHero(h, 3); });
+    const regrowthHero = b.heroes.find(h => h.alive && h.traitKey === 'regrowth');
+    if (regrowthHero) {
+        b.heroes.forEach(h => { if (h.alive) expeditionHealHero(h, expeditionHeroTraitValue(regrowthHero, 3, 5)); });
     }
     b.heroes.forEach(h => {
-        if (h.alive && h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) expeditionHealHero(h, 5);
+        if (h.alive && h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) expeditionHealHero(h, expeditionHeroTraitValue(h, 5, 8));
     });
     b.monsters.forEach(m => {
         if (m.alive && m.traitKey === 'regenerate' && !(Array.isArray(m.burnStacks) && m.burnStacks.some(stack => stack.turns > 0))) m.hp = Math.min(m.maxHp, m.hp + 2);
@@ -21252,7 +21275,7 @@ function finishExpeditionTurn(b) {
     b.round++;
     b.prevRoundLog = b.log.slice();
     b.log = [`<span class="exp-log-round">⚔️ 第 ${b.round} 回合开始</span>`];
-    b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') expeditionGainArmor(h, 5); });
+    b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') expeditionGainArmor(h, expeditionHeroTraitValue(h, 5, 8)); });
     b.maxEnergy = EXPEDITION_MAX_ENERGY;
     b.energy = b.maxEnergy;
     b.pierceNext = false;
