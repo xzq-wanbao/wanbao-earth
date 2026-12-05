@@ -2512,7 +2512,7 @@ const EXPEDITION_CARDS = [
     {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机怪物造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
     {"id":"norn_rewrite","name":"诺恩的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["抽牌","强化"]},
     {"id":"tyr_spear","name":"提尔的破阵长矛","icon":"🔱","cost":1,"target":"enemy","effect":{"type":"tyrSpear","amount":18,"lowHpAmount":23,"ignoreArmor":true},"text":"对一名怪物造成 18 点伤害（无视护甲）；若其半血以下则造成 23 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击"]},
-    {"id":"valkyrie_descent","name":"瓦尔基里降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄入场并占据该空位","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["召唤","强化"]},
+    {"id":"valkyrie_descent","name":"瓦尔基里降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄入场并占据该空位（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["召唤","强化"]},
     {"id":"norn_draw","name":"诺恩三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]}
 ]
@@ -19021,6 +19021,8 @@ function buildExpeditionBattle() {
         swapFirst: null,
         lokiHero: null,
         lokiMonster: null,
+        selectedSummoned: null,
+        valkyrieDescentUsed: false,
         lokiSwap: null,
         animating: false,
         finishing: false,
@@ -19248,7 +19250,7 @@ function expeditionAllMonstersDead() {
 
 function expeditionAllHeroesDead() {
     const b = getExpeditionState().battle;
-    return b && b.heroes.every(h => h.isMonster || !h.alive);
+    return b && b.heroes.every(h => h.isMonster || !h.alive) && !b.monsters.some(m => m.isHero && m.alive);
 }
 
 function expeditionTryAutoDeploySigurd() {
@@ -19387,6 +19389,7 @@ function expeditionHeroClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
+    if (b.selectedSummoned != null) { b.selectedSummoned = null; renderExpedition(); return; }
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
@@ -19426,19 +19429,85 @@ function expeditionEnemyClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
-    if (b.monsters[index] && b.monsters[index].isHero) return;
+    const clicked = b.monsters[index];
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
         if (card && card.target === 'heroMonster') {
             if (b.lokiHero != null) resolveLokiSwap(index);
-            else if (b.monsters[index] && b.monsters[index].alive && !b.monsters[index].isHero) { b.lokiMonster = index; renderExpedition(); }
+            else if (clicked && clicked.alive && !clicked.isHero) { b.lokiMonster = index; renderExpedition(); }
             return;
         }
         if (card && card.target === 'enemy') resolveExpeditionCard(index, 'enemy');
         return;
     }
+    if (clicked && clicked.isHero) {
+        if (!clicked.alive) return;
+        b.selectedSummoned = b.selectedSummoned === index ? null : index;
+        b.selectedAttacker = null;
+        renderExpedition();
+        return;
+    }
+    if (b.selectedSummoned != null) {
+        expeditionSummonedHeroAttack(b.selectedSummoned, index);
+        return;
+    }
     if (b.selectedAttacker == null) return;
     expeditionHeroAttack(b.selectedAttacker, index);
+}
+
+function expeditionDamageSummonedHero(h, amount, index) {
+    const b = getExpeditionState().battle;
+    if (!b || !h || !h.alive || amount <= 0) return;
+    const absorbed = Math.min(h.armor || 0, amount);
+    const remaining = amount - absorbed;
+    h.armor = Math.max(0, (h.armor || 0) - absorbed);
+    if (absorbed > 0) expeditionLog('🛡️ ' + h.name + ' 护甲 -' + absorbed + '（剩余 ' + h.armor + '）');
+    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
+    if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
+    if (remaining > 0) {
+        h.hp -= remaining;
+        const fx = { index, amount: remaining, armorAbsorbed: absorbed };
+        b.hitFx.monster = fx;
+        const existing = b.hitFx.monsters.find(x => x.index === index);
+        if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
+        expeditionLog('💥 ' + h.name + ' 受到 ' + remaining + ' 伤害');
+        if (h.hp <= 0) {
+            h.hp = 0;
+            h.alive = false;
+            expeditionLog('☠️ ' + h.name + ' 倒下了');
+        }
+    } else if (absorbed > 0) {
+        const fx = { index, amount: 0, armorAbsorbed: absorbed };
+        b.hitFx.monster = fx;
+        const existing = b.hitFx.monsters.find(x => x.index === index);
+        if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
+    }
+}
+
+function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b) return;
+    const h = b.monsters[heroIndex];
+    const m = b.monsters[targetIndex];
+    if (!h || !h.isHero || !h.alive || !m || m.isHero || !m.alive || h.attacked) return;
+    h.attacked = true;
+    let atk = expeditionHeroAtkValue(h);
+    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += 3;
+    if (h.traitKey === 'soulhunter' && !m.alive) h.atk += 3;
+    expeditionDamageMonster(targetIndex, atk, { ignoreArmor: h.classKey === 'axethrower' });
+    expeditionLog('🕊️ ' + h.name + ' 攻击 ' + m.name + '，造成 ' + atk + ' 伤害');
+    if (!m.alive && h.traitKey === 'soulhunter') {
+        h.atk += 3;
+        expeditionLog('🏹 ' + h.name + ' 猎魂生效，攻击 +3');
+    }
+    if (m.alive && !h.ranged && !m.ranged && (h.classKey === 'berserker' || h.classKey === 'ironshield' || h.classKey === 'holyswordsman')) {
+        expeditionDamageSummonedHero(h, expeditionMonsterAtkValue(m), heroIndex);
+        expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name);
+    }
+    b.selectedSummoned = null;
+    if (expeditionCheckBattleEnd()) { renderExpedition(); return; }
+    renderExpedition();
 }
 
 function expeditionHeroAttack(heroIndex, monsterIndex) {
@@ -19515,6 +19584,7 @@ function playExpeditionCard(handIndex) {
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
+    b.selectedSummoned = null;
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card) return;
     if (b.pendingCard === handIndex) {
@@ -19548,6 +19618,7 @@ function playExpeditionCard(handIndex) {
         return;
     }
     if (card.effect && card.effect.type === 'summonReserve') {
+        if (b.valkyrieDescentUsed) { showMsg('瓦尔基里降临每场限用一次。', 'warning'); return; }
         const emptySlot = b.monsters.some(m => !m.alive && !m.isHero);
         const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
         const reserveId = ex.roster.find(id => !deployed.has(id));
@@ -19824,6 +19895,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                 summoned.summoned = true;
                 summoned.lastSummonedRound = -1;
                 b.monsters[slot] = summoned;
+                b.valkyrieDescentUsed = true;
                 expeditionLog('🕊️ 瓦尔基里降临：' + summoned.name + ' 占据空位');
             }
         }
@@ -20190,18 +20262,6 @@ function endExpeditionTurn() {
     b.pendingCard = null;
     // 怪物阶段：左到右，优先对位，对位死亡则打最左存活英雄
     b.firstHitMonsters = {};
-    b.monsters.forEach((s, si) => {
-        if (s.alive && s.isHero && s.summoned && s.lastSummonedRound !== b.round) {
-            const targets = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
-            if (targets.length) {
-                const pick = targets[Math.floor(Math.random() * targets.length)];
-                const dmg = expeditionHeroAtkValue(s);
-                expeditionDamageMonster(pick.i, dmg);
-                s.lastSummonedRound = b.round;
-                expeditionLog('🕊️ ' + s.name + ' 降临攻击 ' + pick.m.name + '，造成 ' + dmg + ' 伤害');
-            }
-        }
-    });
     b.monsters.forEach((m, i) => {
         if (!m.alive) return;
         if (Array.isArray(m.burnStacks)) {
@@ -20241,6 +20301,17 @@ function endExpeditionTurn() {
             m.stunTurns--;
             m.attacked = true;
             expeditionLog(`❄️ ${m.name} 被冻结，跳过行动`);
+            return;
+        }
+        const summonedTarget = b.monsters.find(x => x.isHero && x.alive);
+        if (summonedTarget) {
+            const sdmg = expeditionMonsterAtkValue(m);
+            const si = b.monsters.indexOf(summonedTarget);
+            expeditionLog('👹 ' + m.name + ' 攻击怪物位置的 ' + summonedTarget.name);
+            expeditionDamageSummonedHero(summonedTarget, sdmg, si);
+            m.attacked = true;
+            if (m.alive && m.traitKey === 'battleFury') { m.atk += 1; }
+            if (m.alive && m.traitKey === 'flameFury') { m.atk += 2; }
             return;
         }
         const ti = expeditionMonsterTargetIndex(b.heroes, i);
@@ -20320,6 +20391,7 @@ function finishExpeditionTurn(b) {
         if (h.ignoreCounterTurns > 0) h.ignoreCounterTurns--;
     });
     b.heroes.forEach(h => { h.attacked = false; });
+    b.monsters.forEach(m => { if (m.isHero) m.attacked = false; });
     if (b.lokiSwap) {
         const swap = b.lokiSwap;
         b.heroes[swap.heroIndex] = swap.hero;
@@ -20810,7 +20882,7 @@ function renderExpeditionBattle() {
         if (m.isHero) {
             const crossHit = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.heroes || []).find(x => x.index === i) || null);
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-            return `<div class="exp-card exp-hero-card ${m.alive ? '' : 'dead'} ${m.attacked ? 'attacked' : ''} ${crossHitClass}">
+            return `<div class="exp-card exp-hero-card ${m.alive ? 'clickable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(m)}</div>
@@ -20876,7 +20948,7 @@ function renderExpeditionBattle() {
     const targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
     const prompt = b.pendingCard != null
         ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置') : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : '选择卡牌目标（可取消）')
-        : (b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
+        : (b.selectedSummoned != null || b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
     const deckCards = b.deck.map(id => expeditionCardById(id)).filter(Boolean);
     const deckPeek = ex.showBattleDeck ? `<div class="exp-deck-peek" onclick="toggleBattleDeckPeek()">
         <div class="exp-deck-peek-panel" onclick="event.stopPropagation()">
