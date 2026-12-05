@@ -18645,15 +18645,16 @@ function ensureExpeditionStyle() {
         .exp-hero-slots .exp-hero-card .exp-hp-bar { position: absolute; left: 0; right: 0; bottom: 2px; margin-top: 0; }
         .exp-monster-card.dead { opacity: .35; filter: grayscale(1); }
         .exp-monster-card.targetable { cursor: pointer; }
-        .exp-battlefield.attacking .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
-        .exp-battlefield.attacking-ironshield .exp-monster-card.targetable { cursor: url("assets/emoji/2694.png") 16 16, crosshair; }
-        .exp-battlefield.attacking-holyswordsman .exp-monster-card.targetable { cursor: url("assets/emoji/1f5e1.png") 16 16, crosshair; }
-        .exp-battlefield.attacking-berserker .exp-monster-card.targetable { cursor: url("assets/emoji/1fa93.png") 16 16, crosshair; }
-        .exp-battlefield.attacking-axethrower .exp-monster-card.targetable { cursor: url("assets/emoji/1fa93.png") 16 16, crosshair; }
-        .exp-battlefield.attacking-runecarver .exp-monster-card.targetable { cursor: url("assets/emoji/1f52e.png") 16 16, crosshair; }
-        .exp-battlefield.attacking-blesser .exp-monster-card.targetable { cursor: url("assets/emoji/1f33f.png") 16 16, crosshair; }
-        .exp-battlefield.attacking-blesser .exp-hero-card.clickable { cursor: url("assets/emoji/1f33f.png") 16 16, pointer; }
+        .exp-battlefield.attacking .exp-monster-card.targetable { cursor: url("assets/emoji/cursor/1f5e1.png") 25 25, crosshair; }
+        .exp-battlefield.attacking-ironshield .exp-monster-card.targetable { cursor: url("assets/emoji/cursor/2694.png") 25 25, crosshair; }
+        .exp-battlefield.attacking-holyswordsman .exp-monster-card.targetable { cursor: url("assets/emoji/cursor/1f5e1.png") 25 25, crosshair; }
+        .exp-battlefield.attacking-berserker .exp-monster-card.targetable { cursor: url("assets/emoji/cursor/1fa93.png") 25 25, crosshair; }
+        .exp-battlefield.attacking-axethrower .exp-monster-card.targetable { cursor: url("assets/emoji/cursor/1fa93.png") 25 25, crosshair; }
+        .exp-battlefield.attacking-runecarver .exp-monster-card.targetable { cursor: url("assets/emoji/cursor/1f52e.png") 25 25, crosshair; }
+        .exp-battlefield.attacking-blesser .exp-monster-card.targetable { cursor: url("assets/emoji/cursor/1f33f.png") 25 25, crosshair; }
+        .exp-battlefield.attacking-blesser .exp-hero-card.clickable { cursor: url("assets/emoji/cursor/1f33f.png") 25 25, pointer; }
         .exp-battlefield.card-targeting-cursor .exp-monster-card.targetable:not(.exp-boss),
+        .exp-battlefield.card-targeting-cursor.card-targeting-boss .exp-monster-card.targetable.exp-boss,
         .exp-battlefield.card-targeting-cursor .exp-hero-card.clickable { cursor: var(--exp-card-cursor, crosshair); }
         .exp-battlefield.hero-targeting-enemies .exp-monster-card.targetable,
         .exp-battlefield.hero-targeting-all .exp-monster-card.targetable,
@@ -21597,9 +21598,11 @@ function renderExpeditionBattle() {
         ? (selectedHero && selectedHero.classKey === 'blesser' ? 'hero-targeting-all' : 'hero-targeting-enemies')
         : '';
     const cardCursorAsset = pendingCard && typeof EMOJI_IMAGES !== 'undefined' ? EMOJI_IMAGES[pendingCard.icon] : '';
+    const cardCursorAssetSmall = cardCursorAsset ? cardCursorAsset.replace('assets/emoji/', 'assets/emoji/cursor/') : '';
     const cardCursorClass = cardCursorAsset ? 'card-targeting-cursor' : '';
-    const cardCursorStyle = cardCursorAsset ? `style="--exp-card-cursor:url('${cardCursorAsset}') 16 16, crosshair;"` : '';
-    return `<div class="exp-battlefield ${(b.selectedAttacker != null || activeSummoned) ? 'attacking' : ''} ${attackingClass} ${targetedClass} ${heroTargetingClass} ${cardCursorClass}" ${cardCursorStyle}>
+    const cardCursorBossClass = pendingCard && cardCursorAsset && !(pendingCard.effect && pendingCard.effect.type === 'trickDecoy') ? 'card-targeting-boss' : '';
+    const cardCursorStyle = cardCursorAssetSmall ? `style="--exp-card-cursor:url('${cardCursorAssetSmall}') 25 25, crosshair;"` : '';
+    return `<div class="exp-battlefield ${(b.selectedAttacker != null || activeSummoned) ? 'attacking' : ''} ${attackingClass} ${targetedClass} ${heroTargetingClass} ${cardCursorClass} ${cardCursorBossClass}" ${cardCursorStyle}>
         <div class="exp-side">
             <div class="exp-heroes">${heroCards}</div>
         </div>
