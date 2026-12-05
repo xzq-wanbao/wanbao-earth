@@ -19862,14 +19862,23 @@ function expeditionCardPlayable(b, card) {
 let expeditionHandPressX = 0;
 let expeditionHandPressY = 0;
 let expeditionSuppressCardClick = false;
+let expeditionHandPressMoved = false;
+let expeditionHandPressLong = false;
+let expeditionSkipNextCardClick = false;
 
 function expeditionHandPressStart(event, handIndex) {
     if (event && event.pointerType === 'mouse' && event.button !== 0) return;
+    expeditionHandPressMoved = false;
+    expeditionHandPressLong = false;
+    if (event && event.currentTarget && event.currentTarget.setPointerCapture) {
+        try { event.currentTarget.setPointerCapture(event.pointerId); } catch (err) {}
+    }
     expeditionHandPressX = event ? event.clientX : 0;
     expeditionHandPressY = event ? event.clientY : 0;
     if (expeditionHandPressTimer) clearTimeout(expeditionHandPressTimer);
     expeditionHandPressTimer = setTimeout(() => {
         expeditionHandPressTimer = null;
+        expeditionHandPressLong = true;
         if (navigator.vibrate) navigator.vibrate(8);
         if (expeditionShowCardDetail(handIndex)) {
             expeditionSuppressCardClick = true;
@@ -19881,14 +19890,22 @@ function expeditionHandPressStart(event, handIndex) {
 function expeditionHandPressMove(event) {
     if (!expeditionHandPressTimer || !event) return;
     if (Math.abs(event.clientX - expeditionHandPressX) > 10 || Math.abs(event.clientY - expeditionHandPressY) > 10) {
+        expeditionHandPressMoved = true;
         clearTimeout(expeditionHandPressTimer);
         expeditionHandPressTimer = null;
     }
 }
 
-function expeditionHandPressEnd() {
+function expeditionHandPressEnd(event, handIndex) {
+    const hadTimer = !!expeditionHandPressTimer;
     if (expeditionHandPressTimer) clearTimeout(expeditionHandPressTimer);
     expeditionHandPressTimer = null;
+    if (!event || handIndex == null || !hadTimer) return;
+    if (expeditionHandPressMoved || expeditionHandPressLong) return;
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    expeditionSkipNextCardClick = true;
+    setTimeout(() => { expeditionSkipNextCardClick = false; }, 600);
+    playExpeditionCard(handIndex);
 }
 
 function expeditionShowCardDetail(handIndex) {
@@ -19933,6 +19950,7 @@ function renderExpeditionCardDetail(card, cost) {
 }
 
 function playExpeditionCard(handIndex) {
+    if (expeditionSkipNextCardClick) { expeditionSkipNextCardClick = false; return; }
     if (expeditionSuppressCardClick) { expeditionSuppressCardClick = false; return; }
     const ex = getExpeditionState();
     const b = ex.battle;
@@ -21498,7 +21516,7 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const disabled = (!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
-        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd()" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
+        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
