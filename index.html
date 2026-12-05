@@ -2523,7 +2523,9 @@ const EXPEDITION_CARDS = [
     {"id":"frostfire_doom","name":"诸神黄昏的霜火天罚","icon":"🌨️","cost":3,"target":"none","effect":{"type":"frostfireDoom","amount":20,"burn":3,"burnTurns":3},"text":"对所有目标造成 20 点伤害；对生命值低于 50% 的目标施加冻结（1 回合），并施加灼烧 3（持续 3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","冻结","灼烧"]},
     {"id":"loki_axes","name":"洛基的连环飞斧","icon":"🪓","cost":0,"target":"none","effect":{"type":"lokiAxes","amount":3,"hits":5,"extraPerEnergy":3},"text":"对随机目标造成 3 点伤害，重复 5 次；消耗当前剩余能量，每消耗 1 点再次释放 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
     {"id":"loki_decoy","name":"洛基的诡计替身","icon":"🎭","cost":3,"target":"enemy","effect":{"type":"trickDecoy","turns":1,"reduction":0.5},"text":"使一名非首领怪物获得嘲讽（1 回合），其他怪物本回合的攻击以它为目标，但受到的伤害 -50%","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","控制"]},
-    {"id":"fenrir_mark","name":"芬里尔的撕裂标记","icon":"🐺","cost":1,"target":"enemy","effect":{"type":"fenrirMark","amount":10},"text":"对一名目标造成 10 点伤害（无视护甲）；本回合内，你对该目标造成的伤害皆无视护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]}
+    {"id":"fenrir_mark","name":"芬里尔的撕裂标记","icon":"🐺","cost":1,"target":"enemy","effect":{"type":"fenrirMark","amount":10},"text":"对一名目标造成 10 点伤害（无视护甲）；本回合内，你对该目标造成的伤害皆无视护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
+    {"id":"skadi_frost","name":"斯卡蒂的瞬息寒封","icon":"❄️","cost":1,"target":"none","effect":{"type":"skadiFrost"},"text":"抽到此牌时自动打出：随机使一名非首领怪物冻结（1 回合）；若场上无非首领怪物，此牌转变为【斯卡蒂的雪峰回响】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
+    {"id":"skadi_echo","name":"斯卡蒂的雪峰回响","icon":"🏔️","cost":1,"target":"none","effect":{"type":"skadiEcho"},"text":"对首领施加恐惧（1 回合），并抽 1 张牌","rarity":"mythic","mythic":true,"derived":true,"tags":["冻结","抽牌"]}
 ]
 
 const EXPEDITION_MONSTERS = [
@@ -19003,6 +19005,25 @@ function shuffleExpedition(array) {
     return a;
 }
 
+function expeditionHandleDrawTrigger(cardId) {
+    const b = getExpeditionState().battle;
+    if (!b || cardId !== 'skadi_frost') return;
+    const idx = b.hand.lastIndexOf('skadi_frost');
+    if (idx < 0) return;
+    const nonBoss = b.monsters.filter(m => m.alive && !m.isHero && !m.isBoss);
+    if (!nonBoss.length) {
+        b.hand[idx] = 'skadi_echo';
+        expeditionLog('❄️ 斯卡蒂的瞬息寒封转变成了雪峰回响');
+        return;
+    }
+    b.hand.splice(idx, 1);
+    if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(idx, 1);
+    const target = nonBoss[Math.floor(Math.random() * nonBoss.length)];
+    target.stunTurns = Math.max(target.stunTurns || 0, 1);
+    b.discard.push('skadi_frost');
+    expeditionLog('❄️ 斯卡蒂的瞬息寒封自动打出：' + target.name + ' 被冻结 1 回合');
+}
+
 function drawExpeditionCards(count, discount = 0) {
     const ex = getExpeditionState();
     const b = ex.battle;
@@ -19015,7 +19036,7 @@ function drawExpeditionCards(count, discount = 0) {
         }
         if (!b.deck.length) break;
         const id = b.deck.pop();
-        if (b.hand.length < EXPEDITION_MAX_HAND) { b.hand.push(id); b.handDiscounts.push(discount); drawn.push(id); }
+        if (b.hand.length < EXPEDITION_MAX_HAND) { b.hand.push(id); b.handDiscounts.push(discount); drawn.push(id); expeditionHandleDrawTrigger(id); }
         else { b.deck.push(id); break; }
     }
     return drawn;
@@ -19032,6 +19053,7 @@ function drawExpeditionCardsOverflowEnergy(count = 1, gainEnergy = true) {
         if (b.hand.length < EXPEDITION_MAX_HAND) {
             b.hand.push(id);
             b.handDiscounts.push(0);
+            expeditionHandleDrawTrigger(id);
         } else {
             overflow++;
             if (gainEnergy) b.energy += 1;
@@ -19980,7 +20002,16 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const previousCardId = b.activeCardId;
     b.activeCardId = card.id;
     const e = card.effect || {};
-    if (e.type === 'trickDecoy') {
+    if (e.type === 'skadiEcho') {
+        const boss = b.monsters.find(m => m.alive && m.isBoss && !m.isHero) || b.monsters.find(m => m.alive && m.isBoss);
+        if (boss) boss.fearTurns = Math.max(boss.fearTurns || 0, 1);
+        drawExpeditionCards(1);
+        expeditionLog('🏔️ 斯卡蒂的雪峰回响：首领陷入恐惧，抽 1 张牌');
+    } else if (e.type === 'skadiFrost') {
+        // 自动打出由抽牌触发处理，此分支仅兜底。
+        const nonBoss = b.monsters.filter(m => m.alive && !m.isHero && !m.isBoss);
+        if (nonBoss.length) nonBoss[Math.floor(Math.random() * nonBoss.length)].stunTurns = Math.max(1, 1);
+    } else if (e.type === 'trickDecoy') {
         const m = b.monsters[targetIndex];
         if (m && m.alive && !m.isBoss && !m.isHero) {
             m.decoyTurns = Math.max(m.decoyTurns || 0, e.turns || 1);
@@ -20110,6 +20141,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             const id = b.deck.splice(idx, 1)[0];
             b.hand.push(id);
             b.handDiscounts.push(0);
+            expeditionHandleDrawTrigger(id);
             picked++;
         }
         if (picked > 0) expeditionLog('🧵 诺恩三女神挑选了 ' + picked + ' 张牌');
@@ -20267,6 +20299,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             b.hand.push(id);
             b.handDiscounts.push(e.discount || 0);
             drawn++;
+            expeditionHandleDrawTrigger(id);
         }
     } else if (e.type === 'tyrOath') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
