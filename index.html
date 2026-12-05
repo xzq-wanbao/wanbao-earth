@@ -18465,6 +18465,7 @@ function ensureExpeditionStyle() {
         .exp-battle-shell .exp-hand { flex: 1; min-height: 10.05rem; }
         .exp-battle-shell .exp-hand-section { margin-top: .55rem; }
         .exp-hand-top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+        .exp-hand-hint { flex: 1 1 auto; min-width: 0; margin-left: .1rem; color: #64748b; font-size: .56rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .exp-hand-buttons { display: flex; align-items: center; gap: .45rem; margin-left: auto; }
         .exp-hand-buttons .exp-btn { padding: .32rem .7rem; font-size: .72rem; }
         .exp-hand-buttons .exp-btn.danger { width: 2.6rem; flex: 0 0 2.6rem; box-sizing: border-box; padding: .32rem .15rem; font-size: .64rem; }
@@ -18817,7 +18818,8 @@ function ensureExpeditionStyle() {
             .exp-battle-actions { flex: 0 0 auto; gap: .18rem; flex-wrap: wrap; }
             .exp-battle-actions .exp-btn { flex: 1; padding: .3rem .1rem; font-size: .55rem; }
             .exp-hand-section { flex: 0 0 auto; margin-top: .2rem; }
-            .exp-hand-top { gap: .2rem; }
+            .exp-hand-top { gap: .25rem; }
+            .exp-hand-hint { font-size: .48rem; }
             .exp-hand-top .exp-section-title { font-size: .75rem; }
             .exp-hand-buttons .exp-btn { padding: .22rem .35rem; font-size: .58rem; }
             .exp-hand-buttons .exp-btn.danger { width: 2.1rem; flex: 0 0 2.1rem; font-size: .54rem; padding: .22rem .05rem; }
@@ -19204,7 +19206,7 @@ function buildExpeditionBattle() {
         lokiHero: null,
         lokiMonster: null,
         selectedSummoned: null,
-        showDamagePreview: false,
+        showDamagePreview: true,
         cardCostMods: {},
         valkyrieDescentUsed: false,
         lokiSwap: null,
@@ -21578,6 +21580,7 @@ function renderExpeditionBattle() {
     <div class="exp-hand-section">
         <div class="exp-hand-top">
             <div class="exp-section-title">手牌</div>
+            <span class="exp-hand-hint">长按卡牌可显示完整卡牌描述</span>
             <div class="exp-hand-buttons">
                 ${b.pendingCard != null ? '<button class="exp-btn" onclick="cancelExpeditionCard()">取消释放</button>' : ''}
                 <button class="exp-btn danger" onclick="resetExpeditionSetup()">撤退</button>
