@@ -20328,16 +20328,19 @@ function endExpeditionTurn() {
             expeditionLog(`❄️ ${m.name} 被冻结，跳过行动`);
             return;
         }
-        const summonedTarget = b.monsters.find(x => x.isHero && x.alive);
-        if (summonedTarget) {
-            const sdmg = expeditionMonsterAtkValue(m);
-            const si = b.monsters.indexOf(summonedTarget);
-            expeditionLog('👹 ' + m.name + ' 攻击怪物位置的 ' + summonedTarget.name);
-            expeditionDamageSummonedHero(summonedTarget, sdmg, si);
-            m.attacked = true;
-            if (m.alive && m.traitKey === 'battleFury') { m.atk += 1; }
-            if (m.alive && m.traitKey === 'flameFury') { m.atk += 2; }
-            return;
+        const tauntIndex = b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
+        if (tauntIndex < 0) {
+            const summonedTarget = b.monsters.find(x => x.isHero && x.alive);
+            if (summonedTarget) {
+                const sdmg = expeditionMonsterAtkValue(m);
+                const si = b.monsters.indexOf(summonedTarget);
+                expeditionLog('👹 ' + m.name + ' 攻击怪物位置的 ' + summonedTarget.name);
+                expeditionDamageSummonedHero(summonedTarget, sdmg, si);
+                m.attacked = true;
+                if (m.alive && m.traitKey === 'battleFury') { m.atk += 1; }
+                if (m.alive && m.traitKey === 'flameFury') { m.atk += 2; }
+                return;
+            }
         }
         const ti = expeditionMonsterTargetIndex(b.heroes, i);
         if (ti < 0) return;
