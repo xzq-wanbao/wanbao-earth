@@ -18128,7 +18128,8 @@ function getExpeditionState() {
             shopOpen: true,
             panel: 'expedition',
             heroSlots: [null, null, null],
-            pickerSlot: null
+            pickerSlot: null,
+            formationPresetIndex: -1
         };
     }
     const ex = state.expedition;
@@ -18168,6 +18169,7 @@ function getExpeditionState() {
     }
     ex.heroSlots = ex.heroSlots.slice(0, 3).map(id => ex.roster.includes(id) ? id : null);
     if (ex.pickerSlot !== 0 && ex.pickerSlot !== 1 && ex.pickerSlot !== 2) ex.pickerSlot = null;
+    if (![-1, 0, 1, 2].includes(ex.formationPresetIndex)) ex.formationPresetIndex = -1;
     ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
     return ex;
 }
@@ -19072,6 +19074,7 @@ function resetExpeditionSetup() {
     ex.pickerSlot = null;
     ex.heroSlots = [null, null, null];
     ex.selectedHeroIds = [];
+    ex.formationPresetIndex = -1;
     ex.encounterIndex = 0;
     ex.battle = null;
     ex.result = null;
@@ -19141,14 +19144,27 @@ function expeditionHeroPower(h) {
     return (h.atk || 0) * 3 + (h.hp || 0) + (h.armor || 0) * 2;
 }
 
-function autoPlaceExpeditionHeroes() {
+const EXPEDITION_FORMATION_PRESETS = [
+    { name: '均衡', heroes: ['sigurd', 'brynhildr', 'freyr'] },
+    { name: '强攻', heroes: ['sinfjotli', 'starkad', 'hildr'] },
+    { name: '守御', heroes: ['brynhildr', 'sigurd', 'freyr'] }
+];
+
+function applyExpeditionPreset(index) {
     const ex = getExpeditionState();
-    const sorted = ex.roster.filter(id => id !== 'sigurd').map(expeditionHeroById).sort((a, b) => expeditionHeroPower(b) - expeditionHeroPower(a) || (b.atk || 0) - (a.atk || 0) || (b.hp || 0) - (a.hp || 0));
-    const top = sorted.slice(0, 3);
-    ex.heroSlots = [top[1] ? top[1].id : null, top[0] ? top[0].id : null, top[2] ? top[2].id : null];
+    const preset = EXPEDITION_FORMATION_PRESETS[index];
+    if (!preset) return;
+    ex.heroSlots = preset.heroes.slice();
     ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
+    ex.formationPresetIndex = index;
     ex.pickerSlot = null;
     renderExpedition();
+}
+
+function autoPlaceExpeditionHeroes() {
+    const ex = getExpeditionState();
+    const next = ((ex.formationPresetIndex != null ? ex.formationPresetIndex : -1) + 1) % EXPEDITION_FORMATION_PRESETS.length;
+    applyExpeditionPreset(next);
 }
 
 function clearExpeditionHeroSlot(slotIndex) {
@@ -21405,8 +21421,11 @@ function renderExpeditionSetup() {
         <div class="exp-hero-slots">${slots}</div>
         <div class="exp-actions mt-3">
             <button class="exp-btn primary" onclick="startExpedition()" ${placed !== 3 ? 'disabled' : ''}>开始战斗</button>
-            <button class="exp-btn" onclick="autoPlaceExpeditionHeroes()">自动布阵</button>
+            <button class="exp-btn" onclick="autoPlaceExpeditionHeroes()">自动布阵 · 轮换</button>
                 <button class="exp-btn" onclick="resetExpeditionSetup()">重置</button>
+                <button class="exp-btn" onclick="applyExpeditionPreset(0)">预设一 · 均衡</button>
+                <button class="exp-btn" onclick="applyExpeditionPreset(1)">预设二 · 强攻</button>
+                <button class="exp-btn" onclick="applyExpeditionPreset(2)">预设三 · 守御</button>
         </div>
         <div class="exp-prompt mt-2">点击空框选择英雄，位置对应敌方上/中/下；击杀中间首领即可获胜。</div>`;
 }
@@ -21701,7 +21720,8 @@ function renderExpeditionHeroPicker() {
     const ex = getExpeditionState();
     const slot = ex.pickerSlot;
     if (slot == null) return '';
-    const cards = ex.roster.map(heroId => {
+    const pickerOrder = ['sigurd', 'brynhildr', 'sinfjotli', 'freyr', 'starkad', 'hildr'];
+    const cards = pickerOrder.map(heroId => {
         const h = createExpeditionHero(heroId);
         const otherSlot = ex.heroSlots.findIndex((id, i) => i !== slot && id === h.id);
         const current = ex.heroSlots[slot] === h.id;
