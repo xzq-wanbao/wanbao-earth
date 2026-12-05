@@ -19791,6 +19791,8 @@ function finishExpeditionDeckChoice() {
         if (b.hand.length < EXPEDITION_MAX_HAND) {
             b.hand.push(id);
             b.handDiscounts.push(0);
+        } else {
+            b.deck.push(id);
         }
     });
     b.deck.unshift(card.id);
