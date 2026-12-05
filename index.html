@@ -18795,9 +18795,14 @@ function ensureExpeditionStyle() {
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
         .exp-bestiary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
         .exp-hero-hall-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem; }
-        .exp-hero-slots .exp-hero-card .exp-hp-bar, .exp-picker-card .exp-hp-bar, .exp-hero-hall-card .exp-hp-bar { position: static; left: auto; right: auto; bottom: auto; width: 100%; margin: .3rem 0 0; }
+        .exp-hero-slots .exp-hero-card .exp-hp-bar, .exp-picker-card .exp-hp-bar { position: static; left: auto; right: auto; bottom: auto; width: 100%; margin: .3rem 0 0; }
         .exp-hero-hall-card { display: flex; flex-direction: column; min-height: 11rem; }
-        .exp-hero-hall-card .exp-unit-side { min-height: 3.8rem; justify-content: flex-start; }
+        .exp-hero-hall-card .exp-unit-main { align-items: stretch; gap: .65rem; }
+        .exp-hero-hall-card .exp-art { width: 6.4rem; height: 6.4rem; font-size: 5rem; }
+        .exp-hero-hall-card .exp-portrait { flex: 0 0 6.4rem; }
+        .exp-hero-hall-card .exp-unit-side { min-height: 6.4rem; height: 6.4rem; justify-content: space-between; padding: 0; gap: 0; }
+        .exp-hero-hall-card .exp-unit-name { font-size: 1rem; line-height: 1.2; }
+        .exp-hero-hall-card .exp-compact-stats { width: auto; margin-top: auto; gap: .25rem; }
         .exp-hero-hall-card .exp-info-box { flex: 1 1 auto; }
         .exp-hero-hall-meta { margin-top: .35rem; font-size: .6rem; color: #94a3b8; }
         .exp-bestiary-stage { margin-bottom: .9rem; }
@@ -18950,8 +18955,11 @@ function ensureExpeditionStyle() {
             .exp-bestiary-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
             .exp-hero-hall-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
             .exp-hero-hall-card { min-height: 9.6rem; }
-            .exp-hero-hall-card .exp-art { width: 3.6rem; height: 3.6rem; font-size: 2.6rem; }
-            .exp-hero-hall-card .exp-portrait { flex: 0 0 3.6rem; }
+            .exp-hero-hall-card .exp-art { width: 4.4rem; height: 4.4rem; font-size: 3.2rem; }
+            .exp-hero-hall-card .exp-portrait { flex: 0 0 4.4rem; }
+            .exp-hero-hall-card .exp-unit-side { min-height: 4.4rem; height: 4.4rem; }
+            .exp-hero-hall-card .exp-unit-name { font-size: .78rem; }
+            .exp-hero-hall-card .exp-compact-stat { font-size: .58rem; }
             .exp-bestiary-stage-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .25rem; }
             .exp-bestiary-stage-grid .exp-bestiary-card { min-height: 7.8rem; min-width: 0; overflow: hidden; }
             .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-main { min-width: 0; gap: .15rem; }
@@ -21452,7 +21460,6 @@ function renderExpeditionBestiary() {
                     ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.maxHp, h.attackIcon, h.baseAtk, false)}
                 </div>
             </div>
-            <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
             <div class="exp-info-box"><div class="exp-class-desc">${h.className}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
             <div class="exp-hero-hall-meta">装备：${h.equipmentName || '无'}</div>
             ${button}
