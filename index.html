@@ -2561,19 +2561,46 @@ const EXPEDITION_MONSTERS = [
     {"id":"monastery_abbot","name":"修道院长","icon":"👑","atk":8,"hp":120,"armor":15,"combatType":"melee","traitKey":"fear","skillName":"圣言","trait":"圣言：攻击力 +1","tags":["凡人","首领"]},
     {"id":"cave_troll","name":"洞穴巨魔","icon":"🪨","atk":10,"hp":110,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"洞穴伏击","trait":"石肤：护甲极高","tags":["巨魔"]},
     {"id":"rock_worm","name":"岩石蠕虫","icon":"🐍","atk":10,"hp":90,"armor":25,"combatType":"melee","traitKey":"enrage","skillName":"岩层钻行","trait":"生命低于一半时，攻击 +5","tags":["洞穴"]},
-    {"id":"sea_witch","name":"海巫","icon":"🧙","atk":12,"hp":110,"armor":15,"combatType":"ranged","traitKey":"fear","skillName":"海妖之歌","trait":"歌声：攻击力 +1","tags":["海妖"]}
+    {"id":"sea_witch","name":"海巫","icon":"🧙","atk":12,"hp":110,"armor":15,"combatType":"ranged","traitKey":"fear","skillName":"海妖之歌","trait":"歌声：攻击力 +1","tags":["海妖"]},
+    {"id":"monastery_pilgrim","name":"朝圣者","icon":"🕊️","atk":6,"hp":45,"armor":0,"combatType":"melee","traitKey":"regenerate","skillName":"祈祷","trait":"每回合结束恢复 2 生命","tags":["凡人"]},
+    {"id":"monastery_deacon","name":"执事","icon":"📖","atk":6,"hp":55,"armor":5,"combatType":"melee","traitKey":"battleFury","skillName":"诵经","trait":"每次攻击后攻击力 +1","tags":["凡人"]},
+    {"id":"monastery_guard","name":"教堂守卫","icon":"🛡️","atk":6,"hp":60,"armor":12,"combatType":"melee","traitKey":"stoneSkin","skillName":"守卫","trait":"护甲较高","tags":["凡人"]},
+    {"id":"drowned_sailor","name":"溺亡水手","icon":"⚓","atk":8,"hp":70,"armor":5,"combatType":"melee","traitKey":"deathBurst","skillName":"拖入深海","trait":"死亡时对正对位英雄造成 5 伤害","tags":["亡灵"]},
+    {"id":"tomb_ghoul","name":"墓穴食尸鬼","icon":"💀","atk":8,"hp":80,"armor":10,"combatType":"melee","traitKey":"enrage","skillName":"啃噬","trait":"生命低于一半时攻击 +5","tags":["亡灵"]},
+    {"id":"bog_witch","name":"沼泽尸巫","icon":"🧙","atk":8,"hp":70,"armor":5,"combatType":"ranged","traitKey":"fear","skillName":"沼咒","trait":"攻击力 +1","tags":["亡灵"]},
+    {"id":"cave_bat","name":"洞穴巨蝠","icon":"🦇","atk":10,"hp":80,"armor":10,"combatType":"melee","traitKey":"enrage","skillName":"群袭","trait":"生命低于一半时攻击 +5","tags":["洞穴"]},
+    {"id":"stalagmite_beast","name":"石笋兽","icon":"🪨","atk":10,"hp":100,"armor":30,"combatType":"melee","traitKey":"stoneSkin","skillName":"石甲","trait":"护甲较高","tags":["洞穴"]},
+    {"id":"cave_spider","name":"地底巨蛛","icon":"🕸️","atk":10,"hp":90,"armor":20,"combatType":"melee","traitKey":"fear","skillName":"毒牙","trait":"攻击力 +1","tags":["洞穴"]},
+    {"id":"pirate_draugr","name":"海盗亡灵","icon":"⚓","atk":12,"hp":110,"armor":15,"combatType":"melee","traitKey":"deathBurst","skillName":"亡者掠夺","trait":"死亡时对正对位英雄造成 5 伤害","tags":["亡灵"]},
+    {"id":"deep_crab","name":"深海巨蟹","icon":"🦀","atk":12,"hp":120,"armor":30,"combatType":"melee","traitKey":"stoneSkin","skillName":"甲壳","trait":"护甲较高","tags":["海怪"]},
+    {"id":"siren","name":"海妖","icon":"🧙","atk":12,"hp":100,"armor":10,"combatType":"ranged","traitKey":"fear","skillName":"魅惑之歌","trait":"攻击力 +1","tags":["海怪"]},
+    {"id":"iron_treant","name":"铁枝树妖","icon":"🌳","atk":14,"hp":130,"armor":25,"combatType":"melee","traitKey":"regenerate","skillName":"铁枝回春","trait":"每回合恢复 2 生命","tags":["森林"]},
+    {"id":"wolf_hunter","name":"狼群猎手","icon":"🐺","atk":14,"hp":120,"armor":15,"combatType":"melee","traitKey":"battleFury","skillName":"围猎","trait":"每次攻击后攻击力 +1","tags":["狼"]},
+    {"id":"forest_warg","name":"森林巨狼","icon":"🐺","atk":14,"hp":130,"armor":20,"combatType":"melee","traitKey":"enrage","skillName":"森林追猎","trait":"生命低于一半时攻击 +5","tags":["狼"]},
+    {"id":"frost_warg","name":"霜原魔狼","icon":"🐺","atk":16,"hp":150,"armor":20,"combatType":"melee","traitKey":"enrage","skillName":"霜原追猎","trait":"生命低于一半时攻击 +5","tags":["霜原"]},
+    {"id":"ice_ghoul","name":"冰霜尸鬼","icon":"💀","atk":16,"hp":160,"armor":25,"combatType":"melee","traitKey":"deathBurst","skillName":"霜魂爆发","trait":"死亡时对正对位英雄造成 5 伤害","tags":["霜原"]},
+    {"id":"snow_troll","name":"雪山巨魔","icon":"🪨","atk":16,"hp":180,"armor":40,"combatType":"melee","traitKey":"stoneSkin","skillName":"雪岩皮","trait":"护甲较高","tags":["霜原"]},
+    {"id":"abyss_priest","name":"深渊祭司","icon":"🧙","atk":18,"hp":170,"armor":25,"combatType":"ranged","traitKey":"fear","skillName":"深渊祷言","trait":"攻击力 +1","tags":["深渊"]},
+    {"id":"kraken_tentacle","name":"海渊触手","icon":"🌊","atk":18,"hp":190,"armor":20,"combatType":"ranged","traitKey":"regenerate","skillName":"海渊再生","trait":"每回合恢复 2 生命","tags":["深渊"]},
+    {"id":"sunken_guard","name":"沉没守卫","icon":"🛡️","atk":18,"hp":200,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"沉没壁垒","trait":"护甲较高","tags":["深渊"]},
+    {"id":"flame_wraith","name":"火焰亡魂","icon":"🔥","atk":20,"hp":180,"armor":20,"combatType":"melee","traitKey":"battleFury","skillName":"火焰缠身","trait":"每次攻击后攻击力 +1","tags":["火焰"]},
+    {"id":"lava_giant","name":"熔岩巨人","icon":"🌋","atk":20,"hp":230,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"熔岩之躯","trait":"护甲较高","tags":["火焰"]},
+    {"id":"ember_drake","name":"炽焰飞龙","icon":"🐉","atk":20,"hp":200,"armor":25,"combatType":"ranged","traitKey":"enrage","skillName":"炽焰吐息","trait":"生命低于一半时攻击 +5","tags":["火焰"]},
+    {"id":"chain_guard","name":"锁链守卫","icon":"⛓️","atk":22,"hp":220,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"锁链壁垒","trait":"护甲较高","tags":["锁链"]},
+    {"id":"hel_hound","name":"冥界猎犬","icon":"🐺","atk":22,"hp":210,"armor":20,"combatType":"melee","traitKey":"battleFury","skillName":"冥界追咬","trait":"每次攻击后攻击力 +1","tags":["冥界"]},
+    {"id":"abyss_wolf","name":"深渊狼灵","icon":"🐺","atk":22,"hp":230,"armor":25,"combatType":"melee","traitKey":"enrage","skillName":"深渊狂怒","trait":"生命低于一半时攻击 +5","tags":["冥界"]}
 ]
  
 const EXPEDITION_TARGETS = [
-    {"id":"monastery","stage":1,"name":"海岸修道院","icon":"⛪","risk":"极低","reward":"金币、文化","desc":"长船靠岸的第一站，劫掠沿海修士与民兵。","monsterPoints":50,"bossPoints":100,"atkCap":8,"encounters":["monastery_monk","monastery_abbot","monastery_militia"]},
-    {"id":"drowned_catacomb","stage":2,"name":"沉船墓穴","icon":"⚓","risk":"低","reward":"远古遗物、幽灵船残骸","desc":"迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡。","monsterPoints":70,"bossPoints":140,"atkCap":11,"encounters":["drowned_ghost","drowned_king","draugr"]},
-    {"id":"troll_cave","stage":3,"name":"巨魔洞窟","icon":"🪨","risk":"中","reward":"寒铁、圣物碎片","desc":"深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地。","monsterPoints":90,"bossPoints":180,"atkCap":14,"encounters":["cave_troll","stone_troll","rock_worm"]},
-    {"id":"serpent_island","stage":4,"name":"蛇岛","icon":"🐍","risk":"中高","reward":"稀有战利品、毒牙遗物","desc":"北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此。","monsterPoints":120,"bossPoints":240,"atkCap":17,"encounters":["venom_serpent","sea_serpent","sea_witch"]},
-    {"id":"iron_forest","stage":5,"name":"铁森林","icon":"🌲","risk":"高","reward":"狼神图腾、兽魂结晶","desc":"女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎。","monsterPoints":150,"bossPoints":300,"atkCap":20,"encounters":["iron_witch","skoll","hati"]},
-    {"id":"frost_throne","stage":6,"name":"霜巨人的王座","icon":"🏔️","risk":"高","reward":"寒冰宝藏、巨人符文","desc":"约顿海姆的极寒要塞，正面迎战冰霜巨人领主。","monsterPoints":180,"bossPoints":360,"atkCap":23,"encounters":["ice_revenant","frost_jarl","rune_troll"]},
-    {"id":"abyss_temple","stage":7,"name":"深渊神殿","icon":"🌊","risk":"极高","reward":"深海秘藏、巨蟒之鳞","desc":"世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭。","monsterPoints":220,"bossPoints":440,"atkCap":26,"encounters":["abyss_leviathan","jormungandr","deep_serpent"]},
-    {"id":"muspelheim_forge","stage":8,"name":"穆斯贝尔海姆熔炉","icon":"🔥","risk":"极高","reward":"炎魔余烬、黑曜神铁","desc":"南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉。","monsterPoints":260,"bossPoints":520,"atkCap":28,"encounters":["fire_giant","surtr","muspel_hound"]},
-    {"id":"gleipnir_abyss","stage":9,"name":"格莱普尼尔之渊","icon":"🐺","risk":"绝境","reward":"诸神黄昏秘宝、断链之证","desc":"诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。","monsterPoints":320,"bossPoints":640,"atkCap":30,"encounters":["gleipnir_wraith","fenrir","hel_wolf"]}
+    {"id":"monastery","stage":1,"name":"海岸修道院","icon":"⛪","risk":"极低","reward":"金币、文化","desc":"长船靠岸的第一站，劫掠沿海修士与民兵。","monsterPoints":50,"bossPoints":100,"atkCap":8,"encounters":["monastery_monk","monastery_abbot","monastery_militia"],"backupEncounters":["monastery_pilgrim","monastery_deacon","monastery_guard"]},
+    {"id":"drowned_catacomb","stage":2,"name":"沉船墓穴","icon":"⚓","risk":"低","reward":"远古遗物、幽灵船残骸","desc":"迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡。","monsterPoints":70,"bossPoints":140,"atkCap":11,"encounters":["drowned_ghost","drowned_king","draugr"],"backupEncounters":["drowned_sailor","tomb_ghoul","bog_witch"]},
+    {"id":"troll_cave","stage":3,"name":"巨魔洞窟","icon":"🪨","risk":"中","reward":"寒铁、圣物碎片","desc":"深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地。","monsterPoints":90,"bossPoints":180,"atkCap":14,"encounters":["cave_troll","stone_troll","rock_worm"],"backupEncounters":["cave_bat","stalagmite_beast","cave_spider"]},
+    {"id":"serpent_island","stage":4,"name":"蛇岛","icon":"🐍","risk":"中高","reward":"稀有战利品、毒牙遗物","desc":"北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此。","monsterPoints":120,"bossPoints":240,"atkCap":17,"encounters":["venom_serpent","sea_serpent","sea_witch"],"backupEncounters":["pirate_draugr","deep_crab","siren"]},
+    {"id":"iron_forest","stage":5,"name":"铁森林","icon":"🌲","risk":"高","reward":"狼神图腾、兽魂结晶","desc":"女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎。","monsterPoints":150,"bossPoints":300,"atkCap":20,"encounters":["iron_witch","skoll","hati"],"backupEncounters":["iron_treant","wolf_hunter","forest_warg"]},
+    {"id":"frost_throne","stage":6,"name":"霜巨人的王座","icon":"🏔️","risk":"高","reward":"寒冰宝藏、巨人符文","desc":"约顿海姆的极寒要塞，正面迎战冰霜巨人领主。","monsterPoints":180,"bossPoints":360,"atkCap":23,"encounters":["ice_revenant","frost_jarl","rune_troll"],"backupEncounters":["frost_warg","ice_ghoul","snow_troll"]},
+    {"id":"abyss_temple","stage":7,"name":"深渊神殿","icon":"🌊","risk":"极高","reward":"深海秘藏、巨蟒之鳞","desc":"世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭。","monsterPoints":220,"bossPoints":440,"atkCap":26,"encounters":["abyss_leviathan","jormungandr","deep_serpent"],"backupEncounters":["abyss_priest","kraken_tentacle","sunken_guard"]},
+    {"id":"muspelheim_forge","stage":8,"name":"穆斯贝尔海姆熔炉","icon":"🔥","risk":"极高","reward":"炎魔余烬、黑曜神铁","desc":"南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉。","monsterPoints":260,"bossPoints":520,"atkCap":28,"encounters":["fire_giant","surtr","muspel_hound"],"backupEncounters":["flame_wraith","lava_giant","ember_drake"]},
+    {"id":"gleipnir_abyss","stage":9,"name":"格莱普尼尔之渊","icon":"🐺","risk":"绝境","reward":"诸神黄昏秘宝、断链之证","desc":"诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。","monsterPoints":320,"bossPoints":640,"atkCap":30,"encounters":["gleipnir_wraith","fenrir","hel_wolf"],"backupEncounters":["chain_guard","hel_hound","abyss_wolf"]}
 ]
  
 // 卡画预留字段：后续给卡牌/装备/怪物补 image 路径即可，不需要改 UI。
@@ -18765,6 +18792,19 @@ function ensureExpeditionStyle() {
         .exp-loot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; text-align: left; }
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
         .exp-bestiary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+        .exp-bestiary-stage { margin-bottom: .9rem; }
+        .exp-bestiary-stage-title { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem .1rem .3rem; border-bottom: 1px solid #1e293b; margin-bottom: .4rem; font-weight: 800; color: #e2e8f0; }
+        .exp-bestiary-stage-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem; }
+        .exp-random-monster { min-height: 11.2rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; border-style: dashed; color: #94a3b8; }
+        .exp-random-mark { font-size: 3rem; line-height: 1; font-weight: 900; color: #facc15; }
+        .exp-random-label { font-size: .8rem; font-weight: 800; color: #cbd5e1; }
+        .exp-bestiary-random-note { font-size: .55rem; color: #64748b; }
+        .exp-bestiary-pool { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin-top: .4rem; font-size: .6rem; color: #94a3b8; }
+        .exp-bestiary-pool > b { color: #cbd5e1; margin-right: .1rem; }
+        .exp-bestiary-pool-chip { display: inline-flex; align-items: center; gap: .15rem; border: 1px solid #334155; background: rgba(15,23,42,.55); border-radius: .3rem; padding: .16rem .3rem; }
+        .exp-bestiary-pool-chip b { color: #fca5a5; font-size: .55rem; }
+        .exp-bestiary-pool-chip em { color: #fbbf24; font-style: normal; font-size: .5rem; }
+        .exp-bestiary-unused { margin-top: .8rem; opacity: .85; }
         .exp-bestiary-entry { min-width: 0; }
         .exp-bestiary-card { position: relative; display: flex; flex-direction: column; text-align: left; min-height: 11.2rem; }
         .exp-bestiary-card .exp-art { width: 5.2rem; height: 5.2rem; font-size: 4rem; border-radius: .7rem; }
@@ -18897,6 +18937,14 @@ function ensureExpeditionStyle() {
             .exp-target-grid, .exp-enemy-preview, .exp-hero-slots, .exp-picker-grid, .exp-loot-grid { grid-template-columns: 1fr; }
             .exp-deck-grid, .exp-shop-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; }
             .exp-bestiary-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
+            .exp-bestiary-stage-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
+            .exp-bestiary-boss-card { grid-column: 1 / -1; order: -1; }
+            .exp-random-monster { min-height: 9.4rem; }
+            .exp-random-mark { font-size: 2.2rem; }
+            .exp-bestiary-stage-title { font-size: .68rem; flex-wrap: wrap; }
+            .exp-bestiary-pool { font-size: .46rem; }
+            .exp-bestiary-pool-chip { padding: .1rem .2rem; }
+            .exp-bestiary-pool-chip b { font-size: .45rem; }
             .exp-bestiary-card { min-height: 9.4rem; }
             .exp-bestiary-card .exp-art { width: 4rem; height: 4rem; font-size: 2.9rem; }
             .exp-bestiary-card .exp-portrait { flex: 0 0 4rem; }
@@ -19250,10 +19298,17 @@ function drawExpeditionCardsOverflowEnergy(count = 1, gainEnergy = true) {
     if (overflow > 0) expeditionLog(gainEnergy ? ('🪢 手牌已满，溢出 ' + overflow + ' 张牌，能量 +' + overflow) : ('🪢 手牌已满，' + overflow + ' 张牌回到牌库'));
 }
 
+function expeditionRandomSmallMonsterIds(target) {
+    const pool = [target.encounters[0], target.encounters[2], ...(target.backupEncounters || [])].filter(Boolean);
+    const shuffled = shuffleExpedition(pool.slice());
+    return [shuffled[0], shuffled[1]];
+}
+
 function buildExpeditionBattle() {
     const ex = getExpeditionState();
     const target = expeditionTargetById(ex.targetId);
-    const monsterIds = target.encounters.slice(0, 3);
+    const pickedSmall = expeditionRandomSmallMonsterIds(target);
+    const monsterIds = [pickedSmall[0], target.encounters[1], pickedSmall[1]];
     const heroes = ex.heroSlots.map(createExpeditionHero);
     const monsters = monsterIds.map((id, i) => createExpeditionMonster(id, i === 1, i === 1 ? target.bossPoints : target.monsterPoints, target.atkCap));
     heroes.forEach((h, i) => { h.isCommander = i === 1; });
@@ -21266,8 +21321,9 @@ function renderExpeditionSetup() {
         <div class="flex items-center gap-2">${expeditionArt(t, 'text-4xl')}<div><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta">风险：${t.risk} · ${t.reward}</div><div class="exp-meta mt-1">${t.desc || ''}</div></div></div>
     </div>`).join('');
     const target = expeditionTargetById(ex.targetId);
-    const preview = target.encounters.map((id, i) => {
-        const m = createExpeditionMonster(id, i === 1, i === 1 ? target.bossPoints : target.monsterPoints, target.atkCap);
+    const preview = [0, 1, 2].map(i => {
+        if (i !== 1) return `<div class="exp-card exp-random-monster"><div class="exp-random-mark">?</div><div class="exp-random-label">随机小怪</div></div>`;
+        const m = createExpeditionMonster(target.encounters[1], true, target.bossPoints, target.atkCap);
         return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''}">
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(m)}</div>
@@ -21311,35 +21367,63 @@ function setExpeditionDeckFilter(kind, value) {
     return (m.atk || 0) * 6 + (m.hp || 0) * 0.3 + (m.armor || 0) * 1.5 + (m.traitKey === 'devour' ? 20 : 0);
 }
 
-﻿function renderExpeditionBestiary() {
-    const rows = EXPEDITION_MONSTERS.slice().sort((a, b) => expeditionMonsterPower(b) - expeditionMonsterPower(a) || (b.atk || 0) - (a.atk || 0) || (b.hp || 0) - (a.hp || 0) || a.name.localeCompare(b.name, 'zh-CN'));
-    const cards = rows.map((m, i) => {
-        const occ = [];
-        EXPEDITION_TARGETS.forEach(t => {
-            const idx = t.encounters.indexOf(m.id);
-            if (idx >= 0) occ.push({ stage: t.stage, name: t.name, boss: idx === 1 });
-        });
-        const isBoss = occ.some(o => o.boss);
-        const stageText = occ.length ? occ.map(o => '第' + o.stage + '关 ' + o.name + (o.boss ? ' · 首领' : '')).join('<br>') : '未上场 · 保留于怪物库';
-        const kind = m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击';
-        return `<div class="exp-bestiary-entry">
-            <div class="exp-card exp-monster-card exp-bestiary-card ${isBoss ? 'exp-boss' : ''}">
-                <div class="exp-unit-main">
-                    <div class="exp-portrait">${expeditionArt(m)}</div>
-                    <div class="exp-unit-side">
-                        <div class="exp-unit-name">${isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
-                        ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.hp, '⚔️')}
-                    </div>
-                </div>
-                <div class="exp-status-bar"></div>
-                <div class="exp-info-box"><div class="exp-class-desc">${kind}</div><div><b>${m.skillName || '技能'}</b>：${m.trait || ''}</div></div>
+﻿﻿function expeditionBestiaryMonsterCard(m, isBoss = false) {
+    const kind = m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击';
+    return `<div class="exp-card exp-monster-card exp-bestiary-card ${isBoss ? 'exp-boss exp-bestiary-boss-card' : ''}">
+        <div class="exp-unit-main">
+            <div class="exp-portrait">${expeditionArt(m)}</div>
+            <div class="exp-unit-side">
+                <div class="exp-unit-name">${isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
+                ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.hp, '⚔️', null, false)}
             </div>
-            <div class="exp-bestiary-meta"><span class="exp-bestiary-power">#${i + 1} · 战力 ${Math.round(expeditionMonsterPower(m))}</span><br>${stageText}</div>
+        </div>
+        <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
+        <div class="exp-info-box"><div class="exp-class-desc">${kind}</div><div><b>${m.skillName || '技能'}</b>：${m.trait || ''}</div></div>
+    </div>`;
+}
+
+function expeditionBestiaryRandomCard() {
+    return `<div class="exp-card exp-random-monster exp-bestiary-random">
+        <div class="exp-random-mark">?</div>
+        <div class="exp-random-label">随机小怪</div>
+        <div class="exp-bestiary-random-note">每次进入随机</div>
+    </div>`;
+}
+
+function expeditionBestiaryPoolChip(m, backup = false) {
+    return `<span class="exp-bestiary-pool-chip">${m.icon} ${m.name}${backup ? ' <em>备用</em>' : ''}<b>${m.atk}⚔ / ${m.hp}❤</b></span>`;
+}
+
+function renderExpeditionBestiary() {
+    const stages = EXPEDITION_TARGETS.slice().sort((a, b) => (a.stage || 0) - (b.stage || 0));
+    const used = new Set();
+    const blocks = stages.map(t => {
+        const bossId = t.encounters[1];
+        const boss = expeditionMonsterById(bossId);
+        if (!boss) return '';
+        used.add(bossId);
+        const currentSmall = [t.encounters[0], t.encounters[2]].filter(Boolean);
+        const backups = (t.backupEncounters || []).filter(Boolean);
+        currentSmall.concat(backups).forEach(id => used.add(id));
+        const pool = currentSmall.concat(backups).map(id => expeditionMonsterById(id)).filter(Boolean);
+        const chips = currentSmall.map(id => expeditionBestiaryPoolChip(expeditionMonsterById(id), false)).join('')
+            + backups.map(id => expeditionBestiaryPoolChip(expeditionMonsterById(id), true)).join('');
+        return `<div class="exp-bestiary-stage">
+            <div class="exp-bestiary-stage-title"><span>第 ${t.stage} 关 · ${t.name}</span><span class="exp-meta">首领固定 · 2 名小怪随机</span></div>
+            <div class="exp-bestiary-stage-grid">
+                ${expeditionBestiaryRandomCard()}
+                ${expeditionBestiaryMonsterCard(boss, true)}
+                ${expeditionBestiaryRandomCard()}
+            </div>
+            <div class="exp-bestiary-pool"><b>小怪池</b>${chips}</div>
         </div>`;
     }).join('');
-    return `<div class="exp-section-title">怪物图鉴 · 从强到弱</div>
-        <div class="exp-prompt mb-2">按攻击、生命、护甲与特殊能力综合排名；未上场怪物保留在怪物库中。</div>
-        <div class="exp-bestiary-grid">${cards}</div>`;
+    const unused = EXPEDITION_MONSTERS.filter(m => !used.has(m.id));
+    const unusedChips = unused.length ? `<div class="exp-bestiary-stage exp-bestiary-unused"><div class="exp-bestiary-stage-title"><span>未上场 · 怪物库</span><span class="exp-meta">${unused.length} 只保留怪物</span></div><div class="exp-bestiary-pool">${unused.map(m => expeditionBestiaryPoolChip(m, false)).join('')}</div></div>` : '';
+    return `<div class="exp-section-title">怪物图鉴 · 按关卡</div>
+        <div class="exp-prompt mb-2">首领固定；两个小怪从本关小怪池随机抽取，进入战斗时确定。问号表示随机名额。</div>
+        ${blocks}
+        ${unusedChips}`;
 }
 
 function renderExpeditionDeck() {
