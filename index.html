@@ -18766,11 +18766,13 @@ function ensureExpeditionStyle() {
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
         .exp-bestiary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
         .exp-bestiary-entry { min-width: 0; }
-        .exp-bestiary-card { position: relative; text-align: left; }
-        .exp-bestiary-card .exp-art { width: 4.2rem; height: 4.2rem; font-size: 3rem; border-radius: .65rem; }
-        .exp-bestiary-card .exp-portrait { flex: 0 0 4.2rem; }
+        .exp-bestiary-card { position: relative; display: flex; flex-direction: column; text-align: left; min-height: 11.2rem; }
+        .exp-bestiary-card .exp-art { width: 5.2rem; height: 5.2rem; font-size: 4rem; border-radius: .7rem; }
+        .exp-bestiary-card .exp-portrait { flex: 0 0 5.2rem; }
+        .exp-bestiary-card .exp-unit-side { min-height: 5.2rem; padding-bottom: .45rem; justify-content: space-between; }
+        .exp-bestiary-card .exp-compact-stats { gap: .2rem; }
         .exp-bestiary-card .exp-hp-bar { position: static; width: 100%; margin: .3rem 0 0; }
-        .exp-bestiary-card .exp-info-box { margin-top: .55rem; min-height: 0; }
+        .exp-bestiary-card .exp-info-box { flex: 1 1 auto; margin-top: .55rem; min-height: 3.4rem; }
         .exp-bestiary-card .exp-status-bar { display: none; }
         .exp-bestiary-meta { margin-top: .35rem; font-size: .6rem; line-height: 1.3; color: #94a3b8; }
         .exp-bestiary-power { color: #fbbf24; font-weight: 800; }
@@ -18895,9 +18897,11 @@ function ensureExpeditionStyle() {
             .exp-target-grid, .exp-enemy-preview, .exp-hero-slots, .exp-picker-grid, .exp-loot-grid { grid-template-columns: 1fr; }
             .exp-deck-grid, .exp-shop-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; }
             .exp-bestiary-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
-            .exp-bestiary-card .exp-art { width: 3.2rem; height: 3.2rem; font-size: 2.2rem; }
-            .exp-bestiary-card .exp-portrait { flex: 0 0 3.2rem; }
-            .exp-bestiary-card .exp-info-box { font-size: .46rem; line-height: 1.15; }
+            .exp-bestiary-card { min-height: 9.4rem; }
+            .exp-bestiary-card .exp-art { width: 4rem; height: 4rem; font-size: 2.9rem; }
+            .exp-bestiary-card .exp-portrait { flex: 0 0 4rem; }
+            .exp-bestiary-card .exp-unit-side { min-height: 4rem; }
+            .exp-bestiary-card .exp-info-box { font-size: .46rem; line-height: 1.15; min-height: 2.7rem; }
             .exp-bestiary-meta { font-size: .46rem; }
             .exp-deck-grid .exp-deck-card, .exp-shop-grid .exp-shop-card { padding: .32rem; border-radius: .45rem; min-width: 0; }
             .exp-deck-grid .exp-deck-card .flex, .exp-shop-grid .exp-shop-card .flex { gap: .2rem; }
