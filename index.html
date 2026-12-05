@@ -2444,7 +2444,7 @@ const EXPEDITION_HEROES = [
     {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":50,"armor":20,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3","image":"assets/expedition/sigurd.png"},
     {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲","image":"assets/expedition/brynhildr.png"},
     {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 5 点生命","image":"assets/expedition/sinfjotli.png"},
-    {"id":"freyr","name":"格萝亚","title":"回春咒歌","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"回春咒歌：每回合结束时治疗所有队友 3 生命","image":"assets/expedition/groa.png"},
+    {"id":"freyr","name":"格萝亚","title":"回春咒歌","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗所有队友 3 生命","image":"assets/expedition/groa.png"},
     {"id":"hildr","name":"赫尔薇尔","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"咒斧手","attackIcon":"🪓","atk":6,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名目标，本场战斗攻击 +3","image":"assets/expedition/hervor.png"},
     {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1","image":"assets/expedition/starkad.png"}
 ]
@@ -2540,8 +2540,8 @@ const EXPEDITION_MONSTERS = [
     {"id":"drowned_king","name":"沉船鬼王","icon":"👑","rarity":"orange","atk":11,"hp":160,"armor":25,"tags":["undead","giant"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"死亡时对正对位英雄造成 5 伤害","combatType":"melee"},
     {"id":"frost_jarl","name":"霜巨人领主","icon":"🧊","rarity":"orange","atk":23,"hp":320,"armor":50,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1","combatType":"melee"},
     {"id":"abyss_leviathan","name":"深渊利维坦","icon":"🐋","rarity":"orange","atk":18,"hp":180,"armor":30,"tags":["serpent","dragon"],"traitKey":"enrage","skillName":"深渊狂怒","trait":"生命低于一半时，攻击 +5","combatType":"ranged"},
-    {"id":"coastal_guard","name":"海岸守军","icon":"🛡️","image":"","rarity":"blue","atk":6,"hp":60,"armor":20,"tags":["human"],"traitKey":"stoneSkin","skillName":"列阵","trait":"列阵：护甲较高","combatType":"melee"},
-    {"id":"drowned_ghost","name":"溺水水鬼","icon":"👻","image":"","rarity":"purple","atk":8,"hp":80,"armor":10,"tags":["undead"],"traitKey":"fear","skillName":"哀嚎","trait":"哀嚎：攻击力 +1","combatType":"ranged"},
+    {"id":"coastal_guard","name":"海岸守军","icon":"🛡️","image":"","rarity":"blue","atk":6,"hp":60,"armor":20,"tags":["human"],"traitKey":"stoneSkin","skillName":"列阵","trait":"护甲较高","combatType":"melee"},
+    {"id":"drowned_ghost","name":"溺水水鬼","icon":"👻","image":"","rarity":"purple","atk":8,"hp":80,"armor":10,"tags":["undead"],"traitKey":"fear","skillName":"哀嚎","trait":"攻击力 +1","combatType":"ranged"},
     {"id":"iron_witch","name":"铁森林女巫","icon":"🧙","image":"","rarity":"purple","atk":14,"hp":140,"armor":10,"tags":["witch"],"traitKey":"regenerate","skillName":"铁枝诅咒","trait":"每回合恢复 2 生命","combatType":"ranged"},
     {"id":"skoll","name":"魔狼斯库尔","icon":"☀️","image":"","rarity":"orange","atk":20,"hp":280,"armor":30,"tags":["wolf","boss"],"traitKey":"enrage","skillName":"逐日","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
     {"id":"hati","name":"魔狼哈提","icon":"🌑","image":"","rarity":"orange","atk":14,"hp":140,"armor":20,"tags":["wolf"],"traitKey":"battleFury","skillName":"逐月","trait":"每次攻击后攻击力 +1","combatType":"melee"},
@@ -2549,19 +2549,19 @@ const EXPEDITION_MONSTERS = [
     {"id":"fire_giant","name":"穆斯贝尔炎魔","icon":"🌋","image":"assets/expedition/fire_giant.png","rarity":"orange","atk":20,"hp":200,"armor":30,"tags":["giant","fire"],"traitKey":"battleFury","skillName":"烈焰重击","trait":"每次攻击后攻击力 +1","combatType":"melee"},
     {"id":"surtr","name":"苏尔特尔","icon":"🔥","image":"assets/expedition/surtr.png","rarity":"red","atk":28,"hp":400,"armor":50,"tags":["giant","fire","boss"],"traitKey":"flameFury","skillName":"炎魔之剑","trait":"每次攻击后攻击力 +2","combatType":"melee"},
     {"id":"muspel_hound","name":"熔岩猎犬","icon":"🐺","image":"assets/expedition/muspel_hound.png","rarity":"purple","atk":20,"hp":200,"armor":15,"tags":["beast","fire"],"traitKey":"enrage","skillName":"熔火撕咬","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
-    {"id":"gleipnir_wraith","name":"锁链怨灵","icon":"⛓️","image":"assets/expedition/gleipnir_wraith.png","rarity":"orange","atk":22,"hp":220,"armor":30,"tags":["undead"],"traitKey":"wail","skillName":"断链哀鸣","trait":"哀鸣：所有英雄攻击力 -3","combatType":"ranged"},
+    {"id":"gleipnir_wraith","name":"锁链怨灵","icon":"⛓️","image":"assets/expedition/gleipnir_wraith.png","rarity":"orange","atk":22,"hp":220,"armor":30,"tags":["undead"],"traitKey":"wail","skillName":"断链哀鸣","trait":"所有英雄攻击力 -3","combatType":"ranged"},
     {"id":"hel_wolf","name":"冥界魔狼","icon":"🐺","image":"assets/expedition/hel_wolf.png","rarity":"orange","atk":22,"hp":220,"armor":25,"tags":["wolf","undead"],"traitKey":"enrage","skillName":"冥界追猎","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
     {"id":"fenrir","name":"巨狼·芬里尔","icon":"🐺","image":"assets/expedition/fenrir.png","rarity":"red","atk":30,"hp":440,"armor":40,"tags":["wolf","boss"],"traitKey":"devour","skillName":"格莱普尼尔之颚","trait":"生命低于 25% 时，吞噬一名相邻怪物并回满生命","combatType":"melee"},
     {"id":"venom_serpent","name":"毒雾海蛇","icon":"🐍","image":"","rarity":"purple","atk":12,"hp":120,"armor":15,"tags":["serpent"],"traitKey":"regenerate","skillName":"毒雾再生","trait":"每回合恢复 2 生命","combatType":"ranged"},
     {"id":"ice_revenant","name":"冰霜亡魂","icon":"🧊","image":"","rarity":"purple","atk":16,"hp":160,"armor":30,"tags":["undead","ice"],"traitKey":"frostArmor","skillName":"霜魂护甲","trait":"每回合首次受伤 -1","combatType":"melee"},
-    {"id":"rune_troll","name":"符文巨魔","icon":"🪨","image":"","rarity":"orange","atk":16,"hp":160,"armor":50,"tags":["giant"],"traitKey":"stoneSkin","skillName":"符文石肤","trait":"石肤：护甲极高","combatType":"melee"},
+    {"id":"rune_troll","name":"符文巨魔","icon":"🪨","image":"","rarity":"orange","atk":16,"hp":160,"armor":50,"tags":["giant"],"traitKey":"stoneSkin","skillName":"符文石肤","trait":"护甲极高","combatType":"melee"},
     {"id":"deep_serpent","name":"深海巨蛇","icon":"🌊","image":"assets/expedition/deep_serpent.png","rarity":"orange","atk":18,"hp":180,"armor":20,"tags":["serpent"],"traitKey":"regenerate","skillName":"深渊再生","trait":"每回合恢复 2 生命","combatType":"ranged"},
     {"id":"monastery_monk","name":"修道士","icon":"📜","atk":6,"hp":50,"armor":0,"combatType":"melee","traitKey":"regenerate","skillName":"晚祷","trait":"每回合结束恢复 2 生命","tags":["凡人","治疗"]},
     {"id":"monastery_militia","name":"民兵","icon":"🛡️","atk":6,"hp":60,"armor":10,"combatType":"melee","traitKey":"battleFury","skillName":"且战且退","trait":"每次攻击后攻击力 +1","tags":["凡人"]},
-    {"id":"monastery_abbot","name":"修道院长","icon":"👑","atk":8,"hp":120,"armor":15,"combatType":"melee","traitKey":"fear","skillName":"圣言","trait":"圣言：攻击力 +1","tags":["凡人","首领"]},
-    {"id":"cave_troll","name":"洞穴巨魔","icon":"🪨","atk":10,"hp":110,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"洞穴伏击","trait":"石肤：护甲极高","tags":["巨魔"]},
+    {"id":"monastery_abbot","name":"修道院长","icon":"👑","atk":8,"hp":120,"armor":15,"combatType":"melee","traitKey":"fear","skillName":"圣言","trait":"攻击力 +1","tags":["凡人","首领"]},
+    {"id":"cave_troll","name":"洞穴巨魔","icon":"🪨","atk":10,"hp":110,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"洞穴伏击","trait":"护甲极高","tags":["巨魔"]},
     {"id":"rock_worm","name":"岩石蠕虫","icon":"🐍","atk":10,"hp":90,"armor":25,"combatType":"melee","traitKey":"enrage","skillName":"岩层钻行","trait":"生命低于一半时，攻击 +5","tags":["洞穴"]},
-    {"id":"sea_witch","name":"海巫","icon":"🧙","atk":12,"hp":110,"armor":15,"combatType":"ranged","traitKey":"fear","skillName":"海妖之歌","trait":"歌声：攻击力 +1","tags":["海妖"]},
+    {"id":"sea_witch","name":"海巫","icon":"🧙","atk":12,"hp":110,"armor":15,"combatType":"ranged","traitKey":"fear","skillName":"海妖之歌","trait":"攻击力 +1","tags":["海妖"]},
     {"id":"monastery_pilgrim","name":"朝圣者","icon":"🕊️","atk":6,"hp":45,"armor":0,"combatType":"melee","traitKey":"regenerate","skillName":"祈祷","trait":"每回合结束恢复 2 生命","tags":["凡人"]},
     {"id":"monastery_deacon","name":"执事","icon":"📖","atk":6,"hp":55,"armor":5,"combatType":"melee","traitKey":"battleFury","skillName":"诵经","trait":"每次攻击后攻击力 +1","tags":["凡人"]},
     {"id":"monastery_guard","name":"教堂守卫","icon":"🛡️","atk":6,"hp":60,"armor":12,"combatType":"melee","traitKey":"stoneSkin","skillName":"守卫","trait":"护甲较高","tags":["凡人"]},
@@ -21325,7 +21325,7 @@ function renderExpeditionHeroSlot(index) {
                 ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️', h.baseAtk ?? h.atk)}
             </div>
         </div>
-        <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${h.trait}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
         <div class="exp-slot-hint">${expeditionSlotLabel(index)} · 点击更换</div>
     </div>`;
 }
@@ -21347,7 +21347,7 @@ function renderExpeditionSetup() {
                     ${expeditionStatsHtml(expeditionMonsterAtkValue(m), m.armor, m.hp, m.maxHp, '⚔️', m.baseAtk)}
                 </div>
             </div>
-        <div class="exp-info-box"><div class="exp-class-desc">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName}</b>：${m.trait}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName}</b>：${expeditionTraitText(m.trait, m.skillName)}</div></div>
         </div>`;
     }).join('');
     const slots = [0, 1, 2].map(renderExpeditionHeroSlot).join('');
@@ -21393,7 +21393,7 @@ function setExpeditionDeckFilter(kind, value) {
             </div>
         </div>
         <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
-        <div class="exp-info-box"><div class="exp-class-desc">${kind}</div><div><b>${m.skillName || '技能'}</b>：${m.trait || ''}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc">${kind}</div><div><b>${m.skillName || '技能'}</b>：${expeditionTraitText(m.trait, m.skillName) || ''}</div></div>
     </div>`;
 }
 
@@ -21621,7 +21621,7 @@ function renderExpeditionHeroPicker() {
                     ${expeditionStatsHtml(h.atk, h.armor, h.hp, h.hp, h.attackIcon || '⚔️')}
                 </div>
             </div>
-            <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${h.trait}</div></div>
+            <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
             <div class="exp-slot-hint">${current ? '当前在此位置' : (otherSlot >= 0 ? '点击移动到此处' : '点击放到此位置')}</div>
         </div>`;
     }).join('');
@@ -21650,6 +21650,19 @@ function expeditionAtkArrowHtml(atk, baseAtk) {
     return atk > baseAtk
         ? '<span class="exp-atk-arrow up" title="高于初始攻击">▲</span>'
         : '<span class="exp-atk-arrow down" title="低于初始攻击">▼</span>';
+}
+
+function expeditionTraitText(trait, label) {
+    let text = String(trait || '').trim();
+    const name = String(label || '').trim();
+    if (!name) return text;
+    for (const sep of ['：', ':', ' ']) {
+        if (text.startsWith(name + sep)) {
+            text = text.slice((name + sep).length).trim();
+            break;
+        }
+    }
+    return text;
 }
 
 function expeditionStatsHtml(atk, armor, hp, maxHp, attackIcon = '⚔️', baseAtk = null, includeHpBar = true) {
@@ -21777,7 +21790,7 @@ function renderExpeditionBattle() {
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionMonsterStatusChips(m))}
-        <div class="exp-info-box"><div class="exp-class-desc">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName || '技能'}</b>：${m.trait}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc">${m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击'}</div><div><b>${m.skillName || '技能'}</b>：${expeditionTraitText(m.trait, m.skillName)}</div></div>
     </div>`;
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
@@ -21810,7 +21823,7 @@ function renderExpeditionBattle() {
             </div>
         </div>
         ${expeditionStatusBarHtml(expeditionHeroStatusChips(h))}
-        <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${h.trait}</div></div>
+        <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${expeditionTraitText(h.trait, h.title)}</div></div>
     </div>`;
     }).join('');
     const preview = b.showDamagePreview ? expeditionPreviewEndTurn() : null;
