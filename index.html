@@ -18068,7 +18068,6 @@ function closeEngineeringPanel() {
 
 
 // ==================== src/22e-expedition.js：长船远征（独立 3v3 小游戏） ====================
-// ==================== src/22e-expedition.js：长船远征（独立 3v3 小游戏） ====================
 // 独立模块：只使用本文件与 03e-expedition-data.js 的数据。
 // 删除本模块、数据模块和入口按钮即可移除，不影响主游戏。
 
@@ -18515,6 +18514,16 @@ function ensureExpeditionStyle() {
         .exp-picker-card .exp-portrait { flex: 0 0 5.5rem; }
         .exp-picker-card .exp-unit-side { position: relative; min-height: 5.5rem; box-sizing: border-box; padding-bottom: .45rem; }
         .exp-picker-card .exp-hp-bar { position: absolute; left: 0; right: 0; bottom: 2px; margin-top: 0; }
+        .exp-card-detail-mask { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.82); backdrop-filter: blur(5px); }
+        .exp-card-detail { position: relative; width: min(90vw, 22rem); max-height: 88%; overflow: auto; border: 1px solid #f87171; border-radius: .85rem; background: radial-gradient(circle at 50% 0%, #12324a, #0b1220 72%); box-shadow: 0 24px 70px rgba(0,0,0,.7); padding: 1rem; color: #e2e8f0; }
+        .exp-card-detail-close { position: absolute; top: .45rem; right: .55rem; width: 2rem; height: 2rem; border-radius: .5rem; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; font-size: 1.2rem; line-height: 1; }
+        .exp-detail-head { display: flex; align-items: center; gap: .75rem; padding-right: 2rem; }
+        .exp-detail-head .exp-art { width: 4.6rem; height: 4.6rem; font-size: 3.4rem; border-radius: .7rem; }
+        .exp-detail-name { font-size: 1.05rem; font-weight: 900; color: #f8fafc; line-height: 1.2; }
+        .exp-detail-cost { margin-top: .25rem; color: #93c5fd; font-size: .75rem; font-weight: 800; }
+        .exp-detail-tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .7rem; }
+        .exp-detail-text { margin-top: .7rem; padding: .65rem .7rem; border: 1px solid #334155; border-radius: .5rem; background: rgba(2,6,23,.5); font-size: .82rem; line-height: 1.55; color: #e2e8f0; white-space: normal; }
+        .exp-detail-extra { margin-top: .55rem; font-size: .68rem; color: #94a3b8; line-height: 1.4; }
         .exp-battlefield { display: grid; grid-template-columns: minmax(0, 1fr) 13.75rem minmax(0, 1fr); gap: 1.1rem; align-items: stretch; justify-content: center; width: 100%; max-width: none; margin: 0 auto; min-height: 21rem; }
         .exp-side { min-width: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
@@ -18814,14 +18823,14 @@ function ensureExpeditionStyle() {
             .exp-hand-buttons .exp-btn.danger { width: 2.1rem; flex: 0 0 2.1rem; font-size: .54rem; padding: .22rem .05rem; }
             .exp-battle-shell .exp-hand { flex: 1 1 auto; min-width: 0; min-height: 0; height: 10.2rem; gap: .1rem; padding: .28rem 0 .15rem; overflow: visible; }
             .exp-hand-area { gap: .2rem; }
-            .exp-hand-card, .exp-battle-shell .exp-hand-card { flex: 0 0 3.6rem; width: 3.6rem; min-width: 3.6rem; max-width: 3.6rem; height: 9.4rem; min-height: 9.4rem; padding: .25rem; border-radius: .4rem; overflow: visible; position: relative; }
+            .exp-hand-card, .exp-battle-shell .exp-hand-card { flex: 0 0 3.48rem; width: 3.48rem; min-width: 3.48rem; max-width: 3.48rem; height: 9.4rem; min-height: 9.4rem; padding: .25rem; border-radius: .4rem; overflow: visible; position: relative; }
             .exp-hand-card .flex { flex-direction: column; align-items: center; gap: .08rem; padding-top: .02rem; }
             .exp-hand-card .exp-name { width: 100%; text-align: center; font-size: .55rem; line-height: 1.05; max-height: 2.2em; overflow: hidden; padding-right: 0; word-break: break-all; }
             .exp-hand-card .exp-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; font-size: .5rem; line-height: 1.14; }
             .exp-hand-card .exp-card-tags { display: none; }
             .exp-hand-card .exp-art { width: 2.7rem; height: 2.7rem; margin: 0 auto; font-size: 2rem; border-radius: .35rem; }
             .exp-hand-card .exp-cost { top: -.02rem; right: -.02rem; width: 1.15rem; height: .95rem; border: none; border-radius: 0 .35rem 0 .45rem; background: #1d4ed8; color: #fff; font-size: .48rem; font-weight: 900; line-height: 1; z-index: 10; box-shadow: none; }
-            .exp-deck-rail { flex: 0 0 1.3rem; margin-left: .1rem; font-size: .58rem; }
+            .exp-deck-rail { flex: 0 0 2.1rem; width: 2.1rem; margin-left: .1rem; font-size: .62rem; }
             .exp-target-grid, .exp-enemy-preview, .exp-hero-slots, .exp-picker-grid, .exp-loot-grid { grid-template-columns: 1fr; }
             .exp-deck-grid, .exp-shop-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; }
             .exp-deck-grid .exp-deck-card, .exp-shop-grid .exp-shop-card { padding: .32rem; border-radius: .45rem; min-width: 0; }
@@ -19826,7 +19835,82 @@ function expeditionCardPlayable(b, card) {
     return true;
 }
 
+﻿let expeditionHandPressTimer = null;
+let expeditionHandPressX = 0;
+let expeditionHandPressY = 0;
+let expeditionSuppressCardClick = false;
+
+function expeditionHandPressStart(event, handIndex) {
+    if (event && event.pointerType === 'mouse' && event.button !== 0) return;
+    expeditionHandPressX = event ? event.clientX : 0;
+    expeditionHandPressY = event ? event.clientY : 0;
+    if (expeditionHandPressTimer) clearTimeout(expeditionHandPressTimer);
+    expeditionHandPressTimer = setTimeout(() => {
+        expeditionHandPressTimer = null;
+        if (navigator.vibrate) navigator.vibrate(8);
+        if (expeditionShowCardDetail(handIndex)) {
+            expeditionSuppressCardClick = true;
+            setTimeout(() => { expeditionSuppressCardClick = false; }, 900);
+        }
+    }, 480);
+}
+
+function expeditionHandPressMove(event) {
+    if (!expeditionHandPressTimer || !event) return;
+    if (Math.abs(event.clientX - expeditionHandPressX) > 10 || Math.abs(event.clientY - expeditionHandPressY) > 10) {
+        clearTimeout(expeditionHandPressTimer);
+        expeditionHandPressTimer = null;
+    }
+}
+
+function expeditionHandPressEnd() {
+    if (expeditionHandPressTimer) clearTimeout(expeditionHandPressTimer);
+    expeditionHandPressTimer = null;
+}
+
+function expeditionShowCardDetail(handIndex) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || !b.hand[handIndex]) return false;
+    const card = expeditionCardById(b.hand[handIndex]);
+    if (!card) return false;
+    const shell = document.querySelector('.exp-shell');
+    if (!shell) return false;
+    document.getElementById('expedition-card-detail')?.remove();
+    const holder = document.createElement('div');
+    holder.innerHTML = renderExpeditionCardDetail(card, expeditionHandCardCost(b, handIndex, card));
+    const mask = holder.firstElementChild;
+    if (!mask) return false;
+    mask.id = 'expedition-card-detail';
+    shell.appendChild(mask);
+    return true;
+}
+
+function closeExpeditionCardDetail() {
+    document.getElementById('expedition-card-detail')?.remove();
+}
+
+function renderExpeditionCardDetail(card, cost) {
+    const base = card.replaceId ? expeditionBaseCardById(card.replaceId) : null;
+    return `<div class="exp-card-detail-mask" onclick="closeExpeditionCardDetail()">
+        <div class="exp-card-detail" onclick="event.stopPropagation()">
+            <button class="exp-card-detail-close" onclick="closeExpeditionCardDetail()">×</button>
+            <div class="exp-detail-head">
+                ${expeditionArt(card)}
+                <div>
+                    <div class="exp-detail-name">${card.name}</div>
+                    <div class="exp-detail-cost">费用 ${cost}</div>
+                </div>
+            </div>
+            <div class="exp-detail-tags"><span class="exp-rarity-badge ${card.rarity}">${card.rarity === 'mythic' ? '神话' : '基础'}</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
+            <div class="exp-detail-text">${card.text}</div>
+            ${base ? `<div class="exp-detail-extra">替换：${base.icon} ${base.name}</div>` : ''}
+        </div>
+    </div>`;
+}
+
 function playExpeditionCard(handIndex) {
+    if (expeditionSuppressCardClick) { expeditionSuppressCardClick = false; return; }
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
@@ -20933,9 +21017,10 @@ function closeExpeditionResult() {
 
 function renderExpedition() {
     ensureExpeditionModal();
-    const prevBody = expeditionModalEl ? expeditionModalEl.querySelector('.exp-body') : null;
+    const canQueryExpedition = !!(expeditionModalEl && typeof expeditionModalEl.querySelector === 'function');
+    const prevBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     const prevBodyScroll = prevBody ? prevBody.scrollTop : 0;
-    const prevPicker = expeditionModalEl ? expeditionModalEl.querySelector('.exp-picker') : null;
+    const prevPicker = canQueryExpedition ? expeditionModalEl.querySelector('.exp-picker') : null;
     const prevPickerScroll = prevPicker ? prevPicker.scrollTop : 0;
     const ex = getExpeditionState();
     const header = ex.phase === 'battle'
@@ -20969,9 +21054,9 @@ function renderExpedition() {
     const battleMode = ex.phase === 'battle';
     const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 失败不会永久损失英雄 · 卡画位置已预留</div>`;
     expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
-    const nextBody = expeditionModalEl.querySelector('.exp-body');
+    const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
-    const nextPicker = expeditionModalEl.querySelector('.exp-picker');
+    const nextPicker = canQueryExpedition ? expeditionModalEl.querySelector('.exp-picker') : null;
     if (nextPicker) nextPicker.scrollTop = prevPickerScroll;
     refreshExpeditionStatusBars();
     const hitFx = ex.battle && ex.battle.hitFx;
@@ -21376,7 +21461,7 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const disabled = (!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
-        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
+        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd()" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
@@ -21551,8 +21636,6 @@ function renderExpeditionDefeat() {
         </div>
     </div>`;
 }
-
-
 
 
 // ==================== src/23-main.js：启动流程与全局监听 ====================
