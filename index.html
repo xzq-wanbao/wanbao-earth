@@ -407,7 +407,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </div>
 
         <div class="absolute bottom-[27.5rem] left-4 pointer-events-auto w-max z-20">
-            <button id="btn-expedition" onclick="openExpedition()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-cyan-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="长船远征">
+            <button id="btn-expedition" onclick="openExpedition()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-cyan-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="奥丁的诸界远征">
                 <span>🛶</span>
             </button>
         </div>
@@ -18793,6 +18793,7 @@ function ensureExpeditionStyle() {
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
         .exp-bestiary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
         .exp-bestiary-stage { margin-bottom: .9rem; }
+        .exp-bestiary-backup-tag { display: inline-block; margin-right: .2rem; padding: 0 .18rem; border-radius: .2rem; background: rgba(250,204,21,.16); color: #fbbf24; font-size: .5rem; font-weight: 800; vertical-align: middle; }
         .exp-bestiary-stage-title { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem .1rem .3rem; border-bottom: 1px solid #1e293b; margin-bottom: .4rem; font-weight: 800; color: #e2e8f0; }
         .exp-bestiary-stage-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .5rem; }
         .exp-bestiary-detail-title { margin-top: .55rem; margin-bottom: .35rem; font-size: .68rem; font-weight: 800; color: #67e8f9; }
@@ -18939,10 +18940,21 @@ function ensureExpeditionStyle() {
             .exp-target-grid, .exp-enemy-preview, .exp-hero-slots, .exp-picker-grid, .exp-loot-grid { grid-template-columns: 1fr; }
             .exp-deck-grid, .exp-shop-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; }
             .exp-bestiary-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
-            .exp-bestiary-stage-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
-            .exp-bestiary-detail-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .3rem; }
-            .exp-bestiary-detail-title { font-size: .58rem; }
-            .exp-bestiary-boss-card { grid-column: 1 / -1; order: -1; }
+            .exp-bestiary-stage-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .25rem; }
+            .exp-bestiary-stage-grid .exp-bestiary-card { min-height: 7.8rem; min-width: 0; overflow: hidden; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-main { min-width: 0; gap: .15rem; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-side { min-width: 0; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-compact-stats { width: 100%; min-width: 0; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-compact-stat { min-width: 0; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-compact-stat b { font-size: .38rem; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-hp-bar { width: 100%; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-info-box { overflow: hidden; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-art { width: 2.6rem; height: 2.6rem; font-size: 1.9rem; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-portrait { flex: 0 0 2.6rem; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-side { min-height: 2.8rem; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-info-box { min-height: 2rem; font-size: .38rem; line-height: 1.1; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-name { font-size: .46rem; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-compact-stats { font-size: .4rem; gap: .05rem; }
             .exp-random-monster { min-height: 9.4rem; }
             .exp-random-mark { font-size: 2.2rem; }
             .exp-bestiary-stage-title { font-size: .68rem; flex-wrap: wrap; }
@@ -21258,8 +21270,7 @@ function renderExpedition() {
         <div class="exp-header">
             <span class="text-2xl">🛶</span>
             <div>
-                <div class="exp-title">长船远征</div>
-                <div class="exp-sub">半神 3v3 · 劫掠 · 战利品</div>
+                <div class="exp-title">奥丁的诸界远征</div>
             </div>
             <div class="exp-tabs">
                 <button class="exp-tab ${!['shop', 'deck', 'bestiary'].includes(ex.panel) ? 'active' : ''}" onclick="setExpeditionPanel('expedition')">⚔️ 远征</button>
@@ -21371,13 +21382,13 @@ function setExpeditionDeckFilter(kind, value) {
     return (m.atk || 0) * 6 + (m.hp || 0) * 0.3 + (m.armor || 0) * 1.5 + (m.traitKey === 'devour' ? 20 : 0);
 }
 
-﻿﻿function expeditionBestiaryMonsterCard(m, isBoss = false) {
+﻿﻿﻿function expeditionBestiaryMonsterCard(m, isBoss = false, isBackup = false) {
     const kind = m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击';
     return `<div class="exp-card exp-monster-card exp-bestiary-card ${isBoss ? 'exp-boss exp-bestiary-boss-card' : ''}">
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
+                <div class="exp-unit-name">${isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${isBackup ? '<span class="exp-bestiary-backup-tag">备用</span>' : ''}${m.name}</div>
                 ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.hp, '⚔️', null, false)}
             </div>
         </div>
@@ -21386,49 +21397,24 @@ function setExpeditionDeckFilter(kind, value) {
     </div>`;
 }
 
-function expeditionBestiaryRandomCard() {
-    return `<div class="exp-card exp-random-monster exp-bestiary-random">
-        <div class="exp-random-mark">?</div>
-        <div class="exp-random-label">随机小怪</div>
-        <div class="exp-bestiary-random-note">每次进入随机</div>
-    </div>`;
-}
-
-function expeditionBestiaryPoolChip(m, backup = false) {
-    return `<span class="exp-bestiary-pool-chip">${m.icon} ${m.name}${backup ? ' <em>备用</em>' : ''}<b>${m.atk}⚔ / ${m.hp}❤</b></span>`;
-}
-
 function renderExpeditionBestiary() {
     const stages = EXPEDITION_TARGETS.slice().sort((a, b) => (a.stage || 0) - (b.stage || 0));
-    const used = new Set();
     const blocks = stages.map(t => {
         const bossId = t.encounters[1];
         const boss = expeditionMonsterById(bossId);
         if (!boss) return '';
-        used.add(bossId);
-        const currentSmall = [t.encounters[0], t.encounters[2]].filter(Boolean);
-        const backups = (t.backupEncounters || []).filter(Boolean);
-        currentSmall.concat(backups).forEach(id => used.add(id));
-        const pool = currentSmall.concat(backups).map(id => expeditionMonsterById(id)).filter(Boolean);
-        const detailMonsters = [boss].concat(pool);
-        const detailCards = detailMonsters.map(m => expeditionBestiaryMonsterCard(m, m.id === bossId)).join('');
+        const currentSmall = [t.encounters[0], t.encounters[2]].map(id => expeditionMonsterById(id)).filter(Boolean);
+        const backups = (t.backupEncounters || []).map(id => expeditionMonsterById(id)).filter(Boolean);
+        const ordered = [currentSmall[0], boss, currentSmall[1], ...backups].filter(Boolean);
+        const cards = ordered.map(m => expeditionBestiaryMonsterCard(m, m.id === bossId, backups.includes(m))).join('');
         return `<div class="exp-bestiary-stage">
             <div class="exp-bestiary-stage-title"><span>第 ${t.stage} 关 · ${t.name}</span><span class="exp-meta">首领固定 · 2 名小怪随机</span></div>
-            <div class="exp-bestiary-stage-grid">
-                ${expeditionBestiaryRandomCard()}
-                ${expeditionBestiaryMonsterCard(boss, true)}
-                ${expeditionBestiaryRandomCard()}
-            </div>
-            <div class="exp-bestiary-detail-title">本关全部怪物（${detailMonsters.length}）</div>
-            <div class="exp-bestiary-detail-grid">${detailCards}</div>
+            <div class="exp-bestiary-stage-grid">${cards}</div>
         </div>`;
     }).join('');
-    const unused = EXPEDITION_MONSTERS.filter(m => !used.has(m.id));
-    const unusedChips = unused.length ? `<div class="exp-bestiary-stage exp-bestiary-unused"><div class="exp-bestiary-stage-title"><span>未上场 · 怪物库</span><span class="exp-meta">${unused.length} 只保留怪物</span></div><div class="exp-bestiary-pool">${unused.map(m => expeditionBestiaryPoolChip(m, false)).join('')}</div></div>` : '';
     return `<div class="exp-section-title">怪物图鉴 · 按关卡</div>
-        <div class="exp-prompt mb-2">首领固定；两个小怪从本关小怪池随机抽取，进入战斗时确定。问号表示随机名额。</div>
-        ${blocks}
-        ${unusedChips}`;
+        <div class="exp-prompt mb-2">每关 6 只怪物：首领固定在 2 号位置，两名小怪每次进入战斗时从小怪池随机抽取。</div>
+        ${blocks}`;
 }
 
 function renderExpeditionDeck() {
