@@ -19005,6 +19005,7 @@ function drawExpeditionCards(count, discount = 0) {
         if (!b.deck.length) break;
         const id = b.deck.pop();
         if (b.hand.length < EXPEDITION_MAX_HAND) { b.hand.push(id); b.handDiscounts.push(discount); drawn.push(id); }
+        else { b.deck.push(id); break; }
     }
     return drawn;
 }
