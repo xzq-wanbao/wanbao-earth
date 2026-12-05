@@ -2444,9 +2444,9 @@ const EXPEDITION_HEROES = [
     {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":50,"armor":20,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3","image":"assets/expedition/sigurd.png"},
     {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲","image":"assets/expedition/brynhildr.png"},
     {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 5 点生命","image":"assets/expedition/sinfjotli.png"},
-    {"id":"freyr","name":"格萝亚","title":"回春咒歌","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"回春咒歌：每回合结束时治疗所有队友 3 生命"},
-    {"id":"hildr","name":"赫尔薇尔","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"咒斧手","attackIcon":"🪓","atk":6,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名目标，本场战斗攻击 +3"},
-    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1"}
+    {"id":"freyr","name":"格萝亚","title":"回春咒歌","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"回春咒歌：每回合结束时治疗所有队友 3 生命","image":"assets/expedition/groa.png"},
+    {"id":"hildr","name":"赫尔薇尔","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"咒斧手","attackIcon":"🪓","atk":6,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名目标，本场战斗攻击 +3","image":"assets/expedition/hervor.png"},
+    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1","image":"assets/expedition/starkad.png"}
 ]
 
 const EXPEDITION_EQUIPMENT = [
@@ -2471,7 +2471,7 @@ const EXPEDITION_CARDS = [
     {"id":"pierce","name":"穿刺矛击","icon":"🎯","cost":1,"target":"enemy","effect":{"type":"damage","amount":4,"ignoreArmor":true},"text":"对一名目标造成 4 伤害（无视护甲）","rarity":"rare","tags":["攻击"]},
     {"id":"rune_blast","name":"符文爆发","icon":"🔮","cost":2,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":true},"text":"对一名目标造成 6 伤害，无视护甲","rarity":"rare","mythic":true,"tags":["攻击"]},
     {"id":"flame_storm","name":"烈焰风暴","icon":"🌋","cost":2,"target":"none","effect":{"type":"burnAll","amount":3,"turns":2},"text":"所有目标灼烧 3（持续 2 回合）","rarity":"rare","mythic":true,"tags":["灼烧"]},
-    {"id":"sunder","name":"盾阵轮换","icon":"🪓","cost":1,"target":"heroSwap","effect":{"type":"swapHeroes"},"text":"使两名英雄交换位置","rarity":"rare","tags":["护盾","换位"]},
+    {"id":"sunder","name":"盾阵轮换","icon":"🔄","cost":1,"target":"heroSwap","effect":{"type":"swapHeroes"},"text":"使两名英雄交换位置","rarity":"rare","tags":["护盾","换位"]},
     {"id":"healing_rain","name":"治疗之雨","icon":"💧","cost":2,"target":"none","effect":{"type":"regenAll","amount":1,"turns":3},"text":"所有英雄每回合治疗 1 生命，持续 3 回合","rarity":"rare","mythic":true,"tags":["治疗"]},
     {"id":"insight","name":"战术洞察","icon":"📜","cost":1,"target":"none","effect":{"type":"drawFree","amount":1},"text":"抽 1 张牌并免费打出","rarity":"rare","mythic":true,"tags":["抽牌"]},
     {"id":"frost_nova","name":"冰霜新星","icon":"❄️","cost":2,"target":"none","effect":{"type":"stunAll","turns":1},"text":"所有目标冻结 1 回合","rarity":"rare","mythic":true,"tags":["冻结"]},
@@ -18658,6 +18658,8 @@ function ensureExpeditionStyle() {
         .exp-stat-box { border: 1px solid #334155; background: rgba(15,23,42,.75); padding: .2rem .5rem; border-radius: .4rem; }
         @keyframes exp-burn-fx { 0% { opacity: 0; transform: scale(.35) translateY(.55rem); } 28% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(.75) translateY(-.8rem); } }
         .exp-monster-card.burn-fx::after { content: '🔥'; position: absolute; top: .2rem; right: .35rem; z-index: 8; font-size: 1.15rem; pointer-events: none; filter: drop-shadow(0 0 8px #f97316); animation: exp-burn-fx .7s ease-out forwards; }
+        @keyframes exp-unit-fx { 0% { opacity: 0; transform: translate(-50%, .7rem) scale(.55); } 30% { opacity: 1; transform: translate(-50%, -.1rem) scale(1.15); } 100% { opacity: 0; transform: translate(-50%, -1rem) scale(.9); } }
+        .exp-emoji-fx { position: absolute; top: 18%; left: 50%; z-index: 12; font-size: 1.8rem; line-height: 1; pointer-events: none; filter: drop-shadow(0 0 8px rgba(250,204,21,.75)); animation: exp-unit-fx .8s ease-out forwards; }
         @keyframes exp-draw-in { 0% { transform: translateY(-1.1rem) scale(.82); opacity: .2; } 60% { transform: translateY(.1rem) scale(1.03); opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
         .exp-hand-card.exp-draw-in { animation: exp-draw-in .55s ease-out; border-color: #38bdf8 !important; }
         @keyframes exp-return-glow { 0% { transform: translateY(-1.5rem) scale(.72); opacity: .15; box-shadow: 0 0 0 rgba(251,191,36,0); } 55% { transform: translateY(.12rem) scale(1.04); opacity: 1; box-shadow: 0 0 22px rgba(251,191,36,.5); } 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(251,191,36,0); } }
@@ -18698,6 +18700,9 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.targetable:not(.exp-boss) { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
         .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.exp-boss { border-color: #475569 !important; box-shadow: none !important; opacity: .58; filter: grayscale(.55); cursor: not-allowed; }
         .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.exp-boss:hover { border-color: #475569 !important; box-shadow: none !important; transform: none; opacity: .58; filter: grayscale(.55); background: linear-gradient(180deg, rgba(30,41,59,.98), rgba(15,23,42,.98)); }
+        .exp-battlefield.targeting-hero > .exp-side:last-child .exp-monster-card:not(.exp-hero-card),
+        .exp-battlefield.targeting-enemy > .exp-side:first-child .exp-hero-card,
+        .exp-battlefield.targeting-enemy-nonboss > .exp-side:first-child .exp-hero-card { opacity: .28; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
         .exp-battlefield.targeting-hero .exp-hero-card.clickable, .exp-battlefield.targeting-heroSwap .exp-hero-card.clickable, .exp-battlefield.targeting-heroMonster .exp-hero-card.clickable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
         .exp-battlefield .exp-hero-card.swap-first { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.5); }
         .exp-battlefield:not(.targeting-hero):not(.targeting-heroSwap):not(.targeting-heroMonster):not(.targeting-deadHero) .exp-hero-card.clickable:not(.attacker):not(.swap-first):not(.attacked) { border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,.28), 0 0 14px rgba(34,197,94,.12); }
@@ -20195,11 +20200,24 @@ function expeditionRunDamageSequence(step, interval = 600) {
     run();
 }
 
+function expeditionShowUnitEmojiFx(unit, emoji) {
+    if (!unit) return;
+    const token = Date.now() + Math.random();
+    unit.emojiFx = { emoji, token };
+    setTimeout(() => {
+        if (unit.emojiFx && unit.emojiFx.token === token) {
+            unit.emojiFx = null;
+            if (getExpeditionState().battle) renderExpedition();
+        }
+    }, 820);
+}
+
 function expeditionHealHero(h, amount) {
     if (!h || !h.alive || amount <= 0) return 0;
     const before = h.hp;
     h.hp = Math.min(h.maxHp, h.hp + amount);
     const actual = h.hp - before;
+    if (actual > 0) expeditionShowUnitEmojiFx(h, '💚');
     if (actual > 0) expeditionLog('❤️ ' + h.name + ' 恢复 ' + actual + ' 生命（' + h.hp + '/' + h.maxHp + '）');
     return actual;
 }
@@ -20207,6 +20225,7 @@ function expeditionHealHero(h, amount) {
 function expeditionGainArmor(h, amount) {
     if (!h || !h.alive || amount <= 0) return 0;
     h.armor += amount;
+    expeditionShowUnitEmojiFx(h, '🛡️');
     expeditionLog('🛡️ ' + h.name + ' 获得 ' + amount + ' 护甲（剩余 ' + h.armor + '）');
     return amount;
 }
@@ -21482,6 +21501,7 @@ function renderExpeditionBattle() {
             const crossHit = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.heroes || []).find(x => x.index === i) || null);
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
             return `<div class="exp-card exp-hero-card ${m.alive && !m.attacked ? 'clickable' : ''} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
+                ${m.emojiFx ? `<span class="exp-emoji-fx">${m.emojiFx.emoji}</span>` : ''}
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(m)}</div>
@@ -21530,6 +21550,7 @@ function renderExpeditionBattle() {
         const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
         const hitClassH = hitH ? (hitH.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
         return `<div class="exp-card exp-hero-card ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
+        ${h.emojiFx ? `<span class="exp-emoji-fx">${h.emojiFx.emoji}</span>` : ''}
         ${hitH ? `<span class="exp-damage-pop ${hitH.amount > 0 ? 'hp' : 'armor'}">${hitH.amount > 0 ? '-' + hitH.amount : '护甲 -' + (hitH.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(h)}</div>
