@@ -2496,13 +2496,13 @@ const EXPEDITION_CARDS = [
     {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"使一名英雄与一名怪物交换位置；怪物会互相攻击，友方英雄不会互相攻击；下回合开始时换回","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制"]},
     {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽 1 回合、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘"]},
     {"id":"valkyrie_verdict","name":"瓦尔基里的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机怪物造成 8 点伤害，重复 5 次；若击杀一名怪物，则再次释放 2 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
-    {"id":"fimbulwinter","name":"芬布尔之冬绝望","icon":"❄️","cost":2,"target":"none","effect":{"type":"fimbulwinter","amount":20,"fearTurns":2},"text":"对所有怪物随机分配 20 点伤害，并施加恐惧（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["攻击","冻结"]},
+    {"id":"fimbulwinter","name":"芬布尔之冬绝望","icon":"❄️","cost":3,"target":"none","effect":{"type":"fimbulwinter","amount":20,"fearTurns":2},"text":"对所有怪物随机分配 20 点伤害，并施加恐惧（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["攻击","冻结"]},
     {"id":"odin_ravens","name":"奥丁的双鸦之眼","icon":"🐦‍⬛","cost":0,"target":"none","effect":{"type":"drawMythicPriority","amount":2,"discount":1},"text":"抽 2 张牌（神话牌优先），抽到的牌能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"heimdall_shield","name":"海姆达尔的圣盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"immunity","charges":1},"text":"使一名英雄免疫 1 次伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"valhalla_song","name":"瓦尔哈拉战歌","icon":"📣","cost":1,"target":"none","effect":{"type":"warSong","amount":3},"text":"本回合所有英雄攻击 +3，并无视反击","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化"]},
     {"id":"idun_apple","name":"伊登的永生之果","icon":"🍎","cost":2,"target":"deadHero","effect":{"type":"revive","percent":0.5},"text":"复活一名阵亡英雄，使其恢复 50% 最大生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","复活"]},
     {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":2,"target":"none","effect":{"type":"jormungandr","amount":10,"extra":1},"text":"对所有怪物造成 10 点伤害；若击杀一名怪物，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击"]},
-    {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁目标所有护甲；若目标原本无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
+    {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁目标所有护甲；若目标无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
     {"id":"muspelheim_flame","name":"穆斯贝尔之焰","icon":"🔥","cost":2,"target":"none","effect":{"type":"muspelheim","amount":5,"turns":3},"text":"对所有怪物施加灼烧 5（持续 3 回合）；怪物死亡时，将剩余灼烧转移给一名随机怪物","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧"]},
     {"id":"hervard_embers","name":"赫瓦尔德的余烬","icon":"🔥","cost":3,"target":"none","effect":{"type":"hervardEmbers"},"text":"使牌组里所有伤害牌附加 1 灼烧（2 回合），可叠加","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"vidar_boots","name":"维达尔的复仇铁靴","icon":"🥾","cost":1,"target":"enemy","effect":{"type":"vidar","amount":15,"boosted":25},"text":"对一名怪物造成 15 点伤害；若本回合其已受到其他卡牌伤害，则造成 25 点伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
@@ -2510,8 +2510,12 @@ const EXPEDITION_CARDS = [
     {"id":"baldr_light","name":"巴德尔的光明庇佑","icon":"✨","cost":1,"target":"hero","effect":{"type":"cleanseHealDraw","heal":15,"draw":1},"text":"清除一名英雄所有负面状态，恢复 15 点生命，并抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","抽牌"]},
     {"id":"asgard_wall","name":"阿斯加德的城墙","icon":"🏰","cost":2,"target":"none","effect":{"type":"armorAllTaunt","base":10,"taunt":20},"text":"所有英雄获得 10 点护甲；拥有嘲讽的英雄获得 20 点护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机怪物造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
-    {"id":"norn_rewrite","name":"诺恩的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["抽牌","强化"]}
-];
+    {"id":"norn_rewrite","name":"诺恩的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["抽牌","强化"]},
+    {"id":"tyr_spear","name":"提尔的破阵长矛","icon":"🔱","cost":1,"target":"enemy","effect":{"type":"tyrSpear","amount":18,"lowHpAmount":23,"ignoreArmor":true},"text":"对一名怪物造成 18 点伤害（无视护甲）；若其半血以下则造成 23 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击"]},
+    {"id":"valkyrie_descent","name":"瓦尔基里降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄入场并占据该空位","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["召唤","强化"]},
+    {"id":"norn_draw","name":"诺恩三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
+    {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]}
+]
 
 const EXPEDITION_MONSTERS = [
     {"id":"frost_giant","name":"冰霜巨人","icon":"🧊","image":"assets/expedition/frost_giant.png","rarity":"orange","atk":20,"hp":100,"armor":40,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1","combatType":"melee"},
@@ -18626,6 +18630,11 @@ function ensureExpeditionStyle() {
         .exp-vsline { height: 1px; background: linear-gradient(90deg, transparent, #0e7490, transparent); margin: .2rem 0; }
         .exp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; justify-content: center; font-size: .72rem; color: #cbd5e1; min-height: 2rem; }
         .exp-stat-box { border: 1px solid #334155; background: rgba(15,23,42,.75); padding: .2rem .5rem; border-radius: .4rem; }
+        .exp-deck-choice { border: 1px solid #38bdf8; border-radius: .5rem; background: rgba(8,47,73,.75); padding: .4rem; margin-bottom: .35rem; }
+        .exp-deck-choice-title { font-weight: 800; color: #bae6fd; font-size: .72rem; margin-bottom: .3rem; }
+        .exp-deck-choice-list { display: flex; flex-wrap: wrap; gap: .25rem; }
+        .exp-deck-choice-card { border: 1px solid #0e7490; border-radius: .3rem; padding: .2rem .35rem; font-size: .64rem; color: #e0f2fe; background: #0f172a; cursor: pointer; text-align: left; }
+        .exp-deck-choice-card:hover { border-color: #facc15; }
         .exp-log-round { display: block; font-size: .85rem; font-weight: 900; color: #fde68a; letter-spacing: .03em; margin: .12rem 0 .2rem; }
         .exp-log { flex: 1; font-size: .7rem; color: #94a3b8; min-height: 14rem; max-height: none; overflow: auto; border: 1px dashed #334155; border-radius: .45rem; padding: .35rem .5rem; background: rgba(2,6,23,.35); }
         .exp-hand { display: flex; gap: .45rem; overflow-x: auto; padding: .2rem .1rem .45rem; min-height: 7.4rem; }
@@ -19377,7 +19386,7 @@ function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
 function expeditionHeroClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating || b.finishing) return;
+    if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
@@ -19416,7 +19425,7 @@ function expeditionHeroClick(index) {
 function expeditionEnemyClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating || b.finishing) return;
+    if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
     if (b.monsters[index] && b.monsters[index].isHero) return;
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
@@ -19505,7 +19514,7 @@ function expeditionHandCardCost(b, handIndex, card) {
 function playExpeditionCard(handIndex) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating || b.finishing) return;
+    if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card) return;
     if (b.pendingCard === handIndex) {
@@ -19544,6 +19553,11 @@ function playExpeditionCard(handIndex) {
         showMsg('能量不足。', 'warning');
         return;
     }
+    if (card.target === 'deckChoice') {
+        b.deckChoice = { handIndex, cardId: card.id, selected: [] };
+        renderExpedition();
+        return;
+    }
     if (card.target === 'none') {
         b.energy -= freePending ? 0 : handCost;
         b.pendingFree = false;
@@ -19562,6 +19576,56 @@ function playExpeditionCard(handIndex) {
     b.swapFirst = null;
     b.lokiHero = null;
     b.lokiMonster = null;
+    renderExpedition();
+}
+
+function chooseExpeditionDeckCard(deckIndex) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || !b.deckChoice) return;
+    if (deckIndex < 0 || deckIndex >= b.deck.length) return;
+    const id = b.deck.splice(deckIndex, 1)[0];
+    b.deckChoice.selected.push(id);
+    if (b.deckChoice.selected.length >= 2 || !b.deck.length) finishExpeditionDeckChoice();
+    else renderExpedition();
+}
+
+function cancelExpeditionDeckChoice() {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || !b.deckChoice) return;
+    b.deck.push(...b.deckChoice.selected);
+    b.deckChoice = null;
+    renderExpedition();
+}
+
+function finishExpeditionDeckChoice() {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || !b.deckChoice) return;
+    const choice = b.deckChoice;
+    const card = expeditionCardById(choice.cardId);
+    if (!card) { b.deckChoice = null; return; }
+    const cost = expeditionHandCardCost(b, choice.handIndex, card);
+    if (b.energy < cost) {
+        b.deck.push(...choice.selected);
+        b.deckChoice = null;
+        showMsg('能量不足。', 'warning');
+        renderExpedition();
+        return;
+    }
+    b.energy -= cost;
+    b.hand.splice(choice.handIndex, 1);
+    if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(choice.handIndex, 1);
+    choice.selected.forEach(id => {
+        if (b.hand.length < EXPEDITION_MAX_HAND) {
+            b.hand.push(id);
+            b.handDiscounts.push(0);
+        }
+    });
+    b.deck.unshift(card.id);
+    b.deckChoice = null;
+    expeditionLog('🧵 诺恩三女神的命定之抽：挑选了 ' + choice.selected.length + ' 张牌');
     renderExpedition();
 }
 
@@ -19708,7 +19772,54 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const previousCardId = b.activeCardId;
     b.activeCardId = card.id;
     const e = card.effect || {};
-    if (e.type === 'hervardEmbers') {
+    if (e.type === 'tyrSpear') {
+        const m = b.monsters[targetIndex];
+        if (m && m.alive) {
+            const amount = (m.hp <= m.maxHp / 2) ? (e.lowHpAmount || 23) : (e.amount || 18);
+            expeditionDamageMonster(targetIndex, amount, { ignoreArmor: true });
+        }
+    } else if (e.type === 'drawOverflowEnergy') {
+        let overflow = 0;
+        for (let i = 0; i < (e.amount || 4); i++) {
+            if (!b.deck.length) b.deck = shuffleExpedition(b.discard.splice(0));
+            if (!b.deck.length) break;
+            const id = b.deck.pop();
+            if (b.hand.length < EXPEDITION_MAX_HAND) {
+                b.hand.push(id);
+                b.handDiscounts.push(0);
+            } else {
+                overflow++;
+                b.energy += 1;
+                b.discard.push(id);
+            }
+        }
+        if (overflow > 0) expeditionLog('🕳️ 密米尔的智慧回响：溢出 ' + overflow + ' 张，能量 +' + overflow);
+    } else if (e.type === 'drawDeckChoice') {
+        let picked = 0;
+        while (picked < (e.amount || 2) && b.hand.length < EXPEDITION_MAX_HAND && b.deck.length) {
+            let idx = b.deck.findIndex(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; });
+            if (idx < 0) idx = b.deck.length - 1;
+            const id = b.deck.splice(idx, 1)[0];
+            b.hand.push(id);
+            b.handDiscounts.push(0);
+            picked++;
+        }
+        if (picked > 0) expeditionLog('🧵 诺恩三女神挑选了 ' + picked + ' 张牌');
+    } else if (e.type === 'summonReserve') {
+        const enemyEmpty = b.monsters.some(m => !m.alive && !m.isHero);
+        const slot = b.heroes.findIndex(h => !h.alive && !h.isMonster);
+        if (enemyEmpty && slot >= 0) {
+            const ex = getExpeditionState();
+            const deployed = new Set(b.heroes.map(h => h.id));
+            const reserveId = ex.roster.filter(id => !deployed.has(id)).map(expeditionHeroById).sort((a, c) => expeditionHeroPower(c) - expeditionHeroPower(a))[0];
+            if (reserveId) {
+                const summoned = createExpeditionHero(reserveId.id);
+                summoned.isCommander = slot === 1;
+                b.heroes[slot] = summoned;
+                expeditionLog('🕊️ 瓦尔基里降临：' + summoned.name + ' 入场');
+            }
+        }
+    } else if (e.type === 'hervardEmbers') {
         b.cardBurnBonus = b.cardBurnBonus || {};
         const allCardIds = [...new Set([...(b.deck || []), ...(b.hand || []), ...(b.discard || [])])];
         allCardIds.forEach(id => {
@@ -20066,7 +20177,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
 function endExpeditionTurn() {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating || b.finishing) return;
+    if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
     b.selectedAttacker = null;
     b.pendingCard = null;
     // 怪物阶段：左到右，优先对位，对位死亡则打最左存活英雄
@@ -20740,10 +20851,11 @@ function renderExpeditionBattle() {
         <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${h.trait}</div></div>
     </div>`;
     }).join('');
+    const deckChoiceHtml = b.deckChoice ? `<div class="exp-deck-choice"><div class="exp-deck-choice-title">从牌库选择 ${2 - b.deckChoice.selected.length} 张牌</div><div class="exp-deck-choice-list">${b.deck.length ? b.deck.map((id, idx) => { const c = expeditionCardById(id); return `<button class="exp-deck-choice-card" onclick="chooseExpeditionDeckCard(${idx})">${c ? c.icon + ' ' + c.name + ' · ' + c.cost : id}</button>`; }).join('') : '<span class="exp-meta">牌库已空</span>'}</div><div class="exp-actions"><button class="exp-btn" onclick="cancelExpeditionDeckChoice()">取消</button><button class="exp-btn primary" onclick="finishExpeditionDeckChoice()">完成选择</button></div></div>` : '';
     const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
     const targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
     const prompt = b.pendingCard != null
-        ? (pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置') : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : '选择卡牌目标（可取消）')
+        ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置') : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : '选择卡牌目标（可取消）')
         : (b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
     const deckCards = b.deck.map(id => expeditionCardById(id)).filter(Boolean);
     const deckPeek = ex.showBattleDeck ? `<div class="exp-deck-peek" onclick="toggleBattleDeckPeek()">
@@ -20764,6 +20876,7 @@ function renderExpeditionBattle() {
                 <span class="exp-stat-box">能量 ${b.energy}/${b.maxEnergy}</span>
             </div>
             <div class="exp-prompt">${prompt}</div>
+            ${deckChoiceHtml}
             <div class="exp-log">${[...(b.prevRoundLog || []), ...(b.log || [])].join('<br>')}</div>
             <div class="exp-actions exp-battle-actions">
                 <button class="exp-btn primary" onclick="endExpeditionTurn()">结束回合</button>
