@@ -19336,7 +19336,16 @@ function expeditionMarkDrawFx(count = 1) {
 function returnExpeditionCardToRandomDeck(cardId) {
     const b = getExpeditionState().battle;
     if (!b || !cardId) return;
-    const position = Math.floor(Math.random() * (b.deck.length + 1));
+    const length = b.deck.length;
+    let position;
+    if (length > 0 && Math.random() >= 0.15) {
+        // 85%：只放回牌库下半段，避免刚打出的牌立刻又被抽到
+        const bottomLimit = Math.max(1, Math.round(length * 0.55));
+        position = Math.floor(Math.random() * bottomLimit);
+    } else {
+        // 15%：完全随机位置，保留小概率提前抽回
+        position = Math.floor(Math.random() * (length + 1));
+    }
     b.deck.splice(position, 0, cardId);
 }
 
