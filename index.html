@@ -21466,7 +21466,9 @@ function renderExpeditionBestiary() {
     const ex = getExpeditionState();
     const gold = (state.resources.gold || 0);
     const price = 500;
-    const cards = EXPEDITION_HEROES.map(base => {
+    const hallOrder = ['sigurd', 'brynhildr', 'sinfjotli', 'freyr', 'starkad', 'hildr'];
+    const cards = hallOrder.map(heroId => {
+        const base = expeditionHeroById(heroId);
         const h = createExpeditionHero(base.id);
         const mythic = !!h.mythic;
         const button = mythic
