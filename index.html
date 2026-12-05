@@ -19552,7 +19552,7 @@ function expeditionEnemyClick(index) {
         return;
     }
     if (clicked && clicked.isHero) {
-        if (!clicked.alive) return;
+        if (!clicked.alive || clicked.attacked) return;
         b.selectedSummoned = b.selectedSummoned === index ? null : index;
         b.selectedAttacker = null;
         renderExpedition();
@@ -19626,7 +19626,7 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
         h.atk += 3;
         expeditionLog('🏹 ' + h.name + ' 猎魂生效，攻击 +3');
     }
-    if (m.alive && !h.ranged && !m.ranged && m.stunTurns <= 0 && (h.classKey === 'berserker' || h.classKey === 'ironshield' || h.classKey === 'holyswordsman')) {
+    if (m.alive && !h.ranged && !m.ranged && m.stunTurns <= 0) {
         expeditionDamageSummonedHero(h, expeditionMonsterAtkValue(m), heroIndex);
         expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name);
     }
@@ -19808,7 +19808,7 @@ function playExpeditionCard(handIndex) {
         b.hand.splice(handIndex, 1);
         if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
         applyExpeditionCardEffect(card);
-        if (!b.hand.includes(card.id)) b.deck.unshift(card.id);
+        if (card.effect && card.effect.type !== 'summonReserve' && !b.hand.includes(card.id)) b.deck.unshift(card.id);
         if (expeditionCheckBattleEnd()) {
             renderExpedition();
             return;
@@ -21293,7 +21293,7 @@ function renderExpeditionBattle() {
         if (m.isHero) {
             const crossHit = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.heroes || []).find(x => x.index === i) || null);
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-            return `<div class="exp-card exp-hero-card ${m.alive ? 'clickable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
+            return `<div class="exp-card exp-hero-card ${m.alive && !m.attacked ? 'clickable' : ''} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(m)}</div>
