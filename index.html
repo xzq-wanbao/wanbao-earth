@@ -18643,6 +18643,10 @@ function ensureExpeditionStyle() {
         .exp-vsline { height: 1px; background: linear-gradient(90deg, transparent, #0e7490, transparent); margin: .2rem 0; }
         .exp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; justify-content: center; font-size: .72rem; color: #cbd5e1; min-height: 2rem; }
         .exp-stat-box { border: 1px solid #334155; background: rgba(15,23,42,.75); padding: .2rem .5rem; border-radius: .4rem; }
+        @keyframes exp-burn-fx { 0% { opacity: 0; transform: scale(.35) translateY(.55rem); } 28% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0; transform: scale(.75) translateY(-.8rem); } }
+        .exp-monster-card.burn-fx::after { content: '🔥'; position: absolute; top: .2rem; right: .35rem; z-index: 8; font-size: 1.15rem; pointer-events: none; filter: drop-shadow(0 0 8px #f97316); animation: exp-burn-fx .7s ease-out forwards; }
+        @keyframes exp-draw-in { 0% { transform: translateY(-1.1rem) scale(.82); opacity: .2; } 60% { transform: translateY(.1rem) scale(1.03); opacity: 1; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+        .exp-hand-card.exp-draw-in { animation: exp-draw-in .55s ease-out; border-color: #38bdf8 !important; }
         @keyframes exp-return-glow { 0% { transform: translateY(-1.5rem) scale(.72); opacity: .15; box-shadow: 0 0 0 rgba(251,191,36,0); } 55% { transform: translateY(.12rem) scale(1.04); opacity: 1; box-shadow: 0 0 22px rgba(251,191,36,.5); } 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(251,191,36,0); } }
         .exp-hand-card.exp-return-glow { animation: exp-return-glow .65s ease-out; border-color: #fbbf24 !important; }
         .exp-damage-preview { border: 1px solid #3b5b7a; border-radius: .45rem; background: rgba(15,23,42,.85); padding: .3rem .45rem; margin-bottom: .35rem; }
@@ -19024,6 +19028,21 @@ function expeditionHandleDrawTrigger(cardId) {
     expeditionLog('❄️ 斯卡蒂的瞬息寒封自动打出：' + target.name + ' 被冻结 1 回合，卡牌回到牌库');
 }
 
+function expeditionMarkDrawFx(count = 1) {
+    if (count <= 0) return;
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    const token = Date.now() + Math.random();
+    b.drawFx = { count, token };
+    setTimeout(() => {
+        const current = getExpeditionState().battle;
+        if (current && current.drawFx && current.drawFx.token === token) {
+            current.drawFx = null;
+            renderExpedition();
+        }
+    }, 600);
+}
+
 function drawExpeditionCards(count, discount = 0) {
     const ex = getExpeditionState();
     const b = ex.battle;
@@ -19039,6 +19058,7 @@ function drawExpeditionCards(count, discount = 0) {
         if (b.hand.length < EXPEDITION_MAX_HAND) { b.hand.push(id); b.handDiscounts.push(discount); drawn.push(id); expeditionHandleDrawTrigger(id); }
         else { b.deck.push(id); break; }
     }
+    expeditionMarkDrawFx(drawn.length);
     return drawn;
 }
 
@@ -19046,6 +19066,7 @@ function drawExpeditionCardsOverflowEnergy(count = 1, gainEnergy = true) {
     const b = getExpeditionState().battle;
     if (!b) return;
     let overflow = 0;
+    let added = 0;
     for (let i = 0; i < count; i++) {
         if (!b.deck.length) b.deck = shuffleExpedition(b.discard.splice(0));
         if (!b.deck.length) break;
@@ -19053,6 +19074,7 @@ function drawExpeditionCardsOverflowEnergy(count = 1, gainEnergy = true) {
         if (b.hand.length < EXPEDITION_MAX_HAND) {
             b.hand.push(id);
             b.handDiscounts.push(0);
+            added++;
             expeditionHandleDrawTrigger(id);
         } else {
             overflow++;
@@ -19060,6 +19082,7 @@ function drawExpeditionCardsOverflowEnergy(count = 1, gainEnergy = true) {
             b.deck.unshift(id);
         }
     }
+    expeditionMarkDrawFx(added);
     if (overflow > 0) expeditionLog(gainEnergy ? ('🪢 手牌已满，溢出 ' + overflow + ' 张牌，能量 +' + overflow) : ('🪢 手牌已满，' + overflow + ' 张牌回到牌库'));
 }
 
@@ -19838,14 +19861,17 @@ function finishExpeditionDeckChoice() {
     b.energy -= cost;
     b.hand.splice(choice.handIndex, 1);
     if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(choice.handIndex, 1);
+    let added = 0;
     choice.selected.forEach(id => {
         if (b.hand.length < EXPEDITION_MAX_HAND) {
             b.hand.push(id);
             b.handDiscounts.push(0);
+            added++;
         } else {
             b.deck.push(id);
         }
     });
+    expeditionMarkDrawFx(added);
     b.deck.unshift(card.id);
     b.deckChoice = null;
     expeditionLog('🧵 诺恩三女神的命定之抽：挑选了 ' + choice.selected.length + ' 张牌');
@@ -19913,7 +19939,21 @@ function expeditionAddBleedStack(monster, amount, turns) {
     expeditionAddTimedStack(monster, 'bleedStacks', amount, turns);
 }
 
+function expeditionTriggerBurnFx(monster) {
+    if (!monster) return;
+    monster.burnFx = true;
+    const token = Date.now() + Math.random();
+    monster.burnFxToken = token;
+    setTimeout(() => {
+        if (monster.burnFxToken === token) {
+            monster.burnFx = false;
+            if (getExpeditionState().battle) renderExpedition();
+        }
+    }, 700);
+}
+
 function expeditionAddBurnStack(monster, amount, turns) {
+    if (monster) expeditionTriggerBurnFx(monster);
     expeditionAddTimedStack(monster, 'burnStacks', amount, turns);
 }
 
@@ -20119,6 +20159,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         }
     } else if (e.type === 'drawOverflowEnergy') {
         let overflow = 0;
+        let added = 0;
         for (let i = 0; i < (e.amount || 4); i++) {
             if (!b.deck.length) b.deck = shuffleExpedition(b.discard.splice(0));
             if (!b.deck.length) break;
@@ -20132,6 +20173,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                 b.deck.unshift(id);
             }
         }
+        expeditionMarkDrawFx(added);
         if (overflow > 0) expeditionLog('🕳️ 密米尔的智慧回响：溢出 ' + overflow + ' 张，能量 +' + overflow);
     } else if (e.type === 'drawDeckChoice') {
         let picked = 0;
@@ -20144,6 +20186,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             expeditionHandleDrawTrigger(id);
             picked++;
         }
+        expeditionMarkDrawFx(picked);
         if (picked > 0) expeditionLog('🧵 诺恩三女神挑选了 ' + picked + ' 张牌');
     } else if (e.type === 'summonReserve') {
         const slot = b.monsters.findIndex(m => !m.alive && !m.isHero);
@@ -20301,6 +20344,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             drawn++;
             expeditionHandleDrawTrigger(id);
         }
+        expeditionMarkDrawFx(drawn);
     } else if (e.type === 'tyrOath') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
         if (h && h.alive) {
@@ -21239,7 +21283,7 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const disabled = (!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
-        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
+        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
@@ -21265,7 +21309,7 @@ function renderExpeditionBattle() {
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
         const hitClassM = hitM ? (hitM.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
         const attackM = b.hitFx && Array.isArray(b.hitFx.attackers) && b.hitFx.attackers.includes(i);
-        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
+        return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.burnFx ? 'burn-fx' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
         ${hitM ? `<span class="exp-damage-pop ${hitM.amount > 0 ? 'hp' : 'armor'}">${hitM.amount > 0 ? '-' + hitM.amount : '护甲 -' + (hitM.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
