@@ -20934,7 +20934,7 @@ function expeditionPreviewEndTurn() {
             return;
         }
         const tauntIndex = heroes.findIndex(h => h.alive && (h.tauntTurns || 0) > 0);
-        const summoned = monsters.find(x => x.isHero && x.alive);
+        const summoned = monsters.find(x => x.isHero && x.alive && !expeditionIsSwappedHero(x));
         let target = null;
         if (tauntIndex >= 0) target = heroes[tauntIndex];
         else if (summoned) target = summoned;
@@ -20952,7 +20952,7 @@ function expeditionPreviewEndTurn() {
         if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) h.hp = Math.min(h.maxHp, h.hp + 5);
         if (h.regenTurns > 0) h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
     });
-    return { heroes, summoned: monsters.find(m => m.isHero && m.alive) || null };
+    return { heroes, summoned: monsters.find(m => m.isHero && m.alive && !expeditionIsSwappedHero(m)) || null };
 }
 
 function endExpeditionTurn() {
@@ -21017,7 +21017,7 @@ function endExpeditionTurn() {
         }
         const tauntIndex = b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
         if (tauntIndex < 0) {
-            const summonedTarget = b.monsters.find(x => x.isHero && x.alive);
+            const summonedTarget = b.monsters.find(x => x.isHero && x.alive && !expeditionIsSwappedHero(x));
             if (summonedTarget) {
                 const sdmg = expeditionMonsterAtkValue(m);
                 const si = b.monsters.indexOf(summonedTarget);
