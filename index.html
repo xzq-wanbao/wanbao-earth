@@ -18784,7 +18784,6 @@ function ensureExpeditionStyle() {
         .exp-shop-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
         .exp-bestiary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
         .exp-preset-actions { margin-top: .45rem; justify-content: center; }
-        .exp-preset-label { font-size: .64rem; color: #94a3b8; font-weight: 800; }
         .exp-hero-hall-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem; }
         .exp-hero-slots .exp-hero-card .exp-hp-bar, .exp-picker-card .exp-hp-bar { position: static; left: auto; right: auto; bottom: auto; width: 100%; margin: .3rem 0 0; }
         .exp-hero-hall-card { display: flex; flex-direction: column; min-height: 11rem; }
@@ -19156,11 +19155,19 @@ function applyExpeditionPreset(index) {
     const ex = getExpeditionState();
     const preset = EXPEDITION_FORMATION_PRESETS[index];
     if (!preset) return;
+    const body = expeditionModalEl ? expeditionModalEl.querySelector('.exp-body') : null;
+    const fromBottom = body ? body.scrollHeight - body.scrollTop : null;
     ex.heroSlots = preset.heroes.slice();
     ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
     ex.formationPresetIndex = index;
     ex.pickerSlot = null;
     renderExpedition();
+    if (fromBottom != null) {
+        requestAnimationFrame(() => {
+            const nextBody = expeditionModalEl ? expeditionModalEl.querySelector('.exp-body') : null;
+            if (nextBody) nextBody.scrollTop = nextBody.scrollHeight - fromBottom;
+        });
+    }
 }
 
 function autoPlaceExpeditionHeroes() {
@@ -21427,7 +21434,6 @@ function renderExpeditionSetup() {
             <button class="exp-btn" onclick="resetExpeditionSetup()">重置</button>
         </div>
         <div class="exp-actions exp-preset-actions">
-            <span class="exp-preset-label">预设阵容</span>
             <button class="exp-btn" onclick="applyExpeditionPreset(0)">预设1</button>
             <button class="exp-btn" onclick="applyExpeditionPreset(1)">预设2</button>
             <button class="exp-btn" onclick="applyExpeditionPreset(2)">预设3</button>
