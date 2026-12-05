@@ -18737,6 +18737,7 @@ function ensureExpeditionStyle() {
         .exp-filter-btn:hover { border-color: #67e8f9; }
         .exp-filter-btn.active { background: #0e7490; border-color: #67e8f9; color: white; }
         .exp-deck-cost { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; margin-left: auto; border-radius: 999px; background: #1d4ed8; border: 1px solid #60a5fa; color: white; font-size: .7rem; font-weight: 900; }
+        .exp-shop-card-name { font-size: .68rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1 1 auto; }
         .exp-shop-group { margin-bottom: .7rem; }
         .exp-shop-group-title { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .2rem .1rem .3rem; border-bottom: 1px solid #1e293b; margin-bottom: .4rem; font-weight: 800; color: #e2e8f0; }
         .exp-shop-base-filter { display: flex; flex-wrap: wrap; gap: .3rem; margin-bottom: .5rem; }
@@ -20922,8 +20923,8 @@ function renderExpeditionDeck() {
             : '';
         return `<div class="exp-card exp-deck-card exp-rarity-${card.rarity} ${selected ? 'selected' : ''}">
             <div class="flex items-center gap-2">
-                <span class="text-2xl">${card.icon}</span>
-                <span class="font-bold">${card.name}</span>
+                <span class="text-xl">${card.icon}</span>
+                <span class="font-bold exp-shop-card-name" title="${card.name}">${card.name}</span>
                 <span class="exp-deck-cost">${card.cost}</span>
             </div>
             <div class="exp-card-tags"><span class="exp-rarity-badge ${card.rarity}">${rarityLabels[card.rarity] || '精良'}</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
