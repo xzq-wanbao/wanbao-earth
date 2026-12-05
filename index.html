@@ -19314,7 +19314,7 @@ function expeditionHandleDrawTrigger(cardId) {
     if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(idx, 1);
     const target = nonBoss[Math.floor(Math.random() * nonBoss.length)];
     target.stunTurns = Math.max(target.stunTurns || 0, 1);
-    b.deck.unshift('skadi_frost');
+    returnExpeditionCardToRandomDeck('skadi_frost');
     expeditionLog('❄️ 斯卡蒂的瞬息寒封自动打出：' + target.name + ' 被冻结 1 回合，卡牌回到牌库');
 }
 
@@ -19331,6 +19331,13 @@ function expeditionMarkDrawFx(count = 1) {
             renderExpedition();
         }
     }, 600);
+}
+
+function returnExpeditionCardToRandomDeck(cardId) {
+    const b = getExpeditionState().battle;
+    if (!b || !cardId) return;
+    const position = Math.floor(Math.random() * (b.deck.length + 1));
+    b.deck.splice(position, 0, cardId);
 }
 
 function drawExpeditionCards(count, discount = 0, animateDraw = true) {
@@ -19777,7 +19784,7 @@ function selectExpeditionSwapHero(index) {
         if (b.hand.length < 3) drawExpeditionCards(e.draw || 3);
         else b.energy += e.energy || 3;
     }
-    b.deck.unshift(card.id);
+    returnExpeditionCardToRandomDeck(card.id);
     b.pendingCard = null;
     b.pendingFree = false;
     b.swapFirst = null;
@@ -19819,7 +19826,7 @@ function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
     monster.tauntTurns = 0;
     b.lokiSwap = { heroIndex, monsterIndex, hero, monster };
     applyExpeditionCardEffect(card);
-    if (!b.hand.includes(card.id)) b.deck.unshift(card.id);
+    if (!b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
     expeditionLog(`🎭 洛基的命运戏法：${hero.name} 与 ${monster.name} 交换位置，下回合换回`);
     renderExpedition();
 }
@@ -20244,7 +20251,7 @@ function playExpeditionCard(handIndex) {
         b.energy -= cost;
         b.hand.splice(nornIndex, 1);
         if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(nornIndex, 1);
-        b.deck.unshift(pendingCard.id);
+        returnExpeditionCardToRandomDeck(pendingCard.id);
         b.pendingCard = null;
         b.hand.push(card.id);
         b.handDiscounts.push(0);
@@ -20277,7 +20284,7 @@ function playExpeditionCard(handIndex) {
         b.hand.splice(handIndex, 1);
         if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
         applyExpeditionCardEffect(card);
-        if (card.effect && card.effect.type !== 'summonReserve' && !b.hand.includes(card.id)) b.deck.unshift(card.id);
+        if (card.effect && card.effect.type !== 'summonReserve' && !b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
         if (expeditionCheckBattleEnd()) {
             renderExpedition();
             return;
@@ -20341,7 +20348,7 @@ function finishExpeditionDeckChoice() {
         }
     });
     expeditionMarkDrawFx(added);
-    b.deck.unshift(card.id);
+    returnExpeditionCardToRandomDeck(card.id);
     b.deckChoice = null;
     expeditionLog('🧵 诺恩三女神的命定之抽：挑选了 ' + choice.selected.length + ' 张牌');
     renderExpedition();
@@ -20382,7 +20389,7 @@ function resolveExpeditionCard(targetIndex, targetType) {
     b.pendingCard = null;
     b.selectedAttacker = null;
     applyExpeditionCardEffect(card, targetIndex, targetType);
-    if (!b.hand.includes(card.id)) b.deck.unshift(card.id);
+    if (!b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
     if (expeditionCheckBattleEnd()) {
         renderExpedition();
         return;
@@ -20944,7 +20951,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                 const wasCasting = b.freeCasting;
                 b.freeCasting = true;
                 applyExpeditionCardEffect(freeCard);
-                if (!b.hand.includes(freeCard.id)) b.deck.unshift(freeCard.id);
+                if (!b.hand.includes(freeCard.id)) returnExpeditionCardToRandomDeck(freeCard.id);
                 b.freeCasting = wasCasting;
             } else {
                 b.pendingCard = idx;
