@@ -2444,12 +2444,13 @@ const EXPEDITION_MAX_DECK = 12;
 const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
-    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🗡️","atk":10,"hp":60,"armor":0,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3"},
+    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":10,"hp":60,"armor":0,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +3"},
     {"id":"brynhildr","name":"布伦希尔德","title":"盾墙","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":60,"armor":30,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲"},
     {"id":"freyr","name":"弗雷","title":"丰饶","icon":"🌿","rarity":"orange","classKey":"blesser","className":"祝祷者","attackIcon":"🌿","atk":5,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗所有队友 3 生命"},
     {"id":"hildr","name":"希尔德","title":"女武神","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"掷斧手","attackIcon":"🪓","atk":5,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每击杀一名怪物，本场战斗攻击 +3"},
-    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1"}
-];
+    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1"},
+    {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"⚔️","atk":9,"hp":65,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 5 点生命"}
+]
 
 const EXPEDITION_EQUIPMENT = [
     { id: 'axe', name: '维京战斧', icon: '🪓', desc: '攻击 +2', atk: 2, hp: 0, armor: 0, starter: true },
@@ -18530,6 +18531,7 @@ function ensureExpeditionStyle() {
         .exp-class-tag { display: inline-block; font-size: .55rem; font-weight: 800; padding: 0 .22rem; border-radius: .22rem; margin-left: .25rem; border: 1px solid #475569; background: #1e293b; color: #cbd5e1; vertical-align: middle; cursor: help; }
         .exp-class-ironshield { border-color: #60a5fa; color: #bfdbfe; }
         .exp-class-berserker { border-color: #f87171; color: #fecaca; }
+        .exp-class-holyswordsman { border-color: #fbbf24; color: #fde68a; }
         .exp-class-axethrower { border-color: #fbbf24; color: #fde68a; }
         .exp-class-runecarver { border-color: #c084fc; color: #e9d5ff; }
         .exp-class-blesser { border-color: #86efac; color: #bbf7d0; }
@@ -18816,6 +18818,7 @@ function expeditionClassDesc(h) {
         runecarver: '刻符师：远程单位，不可反击；攻击时对相邻怪物造成 50% 溅射伤害。',
         ironshield: '铁盾卫：近战单位，可反击；反击时伤害 +2。',
         berserker: '狂战士：近战单位，可反击；无视半血减益。',
+        holyswordsman: '圣剑士：近战单位，可反击；3 名英雄阵亡时自动出场。',
         axethrower: '掷斧手：远程单位，不可反击；攻击时无视怪物护甲。',
         blesser: '祝祷者：远程单位，不可反击；可选择队友恢复等同于攻击力的生命。'
     };
@@ -18860,7 +18863,7 @@ function expeditionHeroPower(h) {
 
 function autoPlaceExpeditionHeroes() {
     const ex = getExpeditionState();
-    const sorted = ex.roster.map(expeditionHeroById).sort((a, b) => expeditionHeroPower(b) - expeditionHeroPower(a) || (b.atk || 0) - (a.atk || 0) || (b.hp || 0) - (a.hp || 0));
+    const sorted = ex.roster.filter(id => id !== 'sigurd').map(expeditionHeroById).sort((a, b) => expeditionHeroPower(b) - expeditionHeroPower(a) || (b.atk || 0) - (a.atk || 0) || (b.hp || 0) - (a.hp || 0));
     const top = sorted.slice(0, 3);
     ex.heroSlots = [top[1] ? top[1].id : null, top[0] ? top[0].id : null, top[2] ? top[2].id : null];
     ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
@@ -19232,6 +19235,23 @@ function expeditionAllHeroesDead() {
     return b && b.heroes.every(h => h.isMonster || !h.alive);
 }
 
+function expeditionTryAutoDeploySigurd() {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || b.autoSigurdUsed) return false;
+    if (!ex.roster.includes('sigurd')) return false;
+    if (b.heroes.some(h => h.id === 'sigurd')) return false;
+    if (!expeditionAllHeroesDead()) return false;
+    const slot = b.heroes.findIndex(h => !h.alive && !h.isMonster);
+    if (slot < 0) return false;
+    const sigurd = createExpeditionHero('sigurd');
+    sigurd.isCommander = false;
+    b.heroes[slot] = sigurd;
+    b.autoSigurdUsed = true;
+    expeditionLog('⚔️ 三名英雄阵亡，圣剑士希格德自动登场');
+    return true;
+}
+
 function expeditionCheckBattleEnd() {
     const ex = getExpeditionState();
     if (!ex.battle) return true;
@@ -19250,6 +19270,7 @@ function expeditionCheckBattleEnd() {
         return true;
     }
     if (expeditionAllHeroesDead()) {
+        if (expeditionTryAutoDeploySigurd()) return false;
         ex.phase = 'defeat';
         ex.result = { target: expeditionTargetById(ex.targetId) };
         return true;
@@ -20088,7 +20109,7 @@ function endExpeditionTurn() {
             expeditionDamageMonster(i, hero.thornsAmount, { ignoreArmor: true, statusDamage: true });
             expeditionLog(`🧿 ${hero.name} 的荆棘反伤 ${hero.thornsAmount} 点`);
         }
-        if (hero && hero.alive && !hero.ranged && !m.ranged && (hero.classKey === 'berserker' || hero.classKey === 'ironshield')) {
+        if (hero && hero.alive && !hero.ranged && !m.ranged && (hero.classKey === 'berserker' || hero.classKey === 'ironshield' || hero.classKey === 'holyswordsman')) {
             const counter = expeditionHeroAtkValue(hero) + (hero.classKey === 'ironshield' ? 2 : 0);
             expeditionDamageMonster(i, counter);
             expeditionLog(`⚔️ ${hero.name} 反击造成 ${counter} 伤害`);
@@ -20124,6 +20145,9 @@ function finishExpeditionTurn(b) {
     if (b.heroes.some(h => h.alive && h.traitKey === 'regrowth')) {
         b.heroes.forEach(h => { if (h.alive) expeditionHealHero(h, 3); });
     }
+    b.heroes.forEach(h => {
+        if (h.alive && h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) expeditionHealHero(h, 5);
+    });
     b.monsters.forEach(m => {
         if (m.alive && m.traitKey === 'regenerate' && !(Array.isArray(m.burnStacks) && m.burnStacks.some(stack => stack.turns > 0))) m.hp = Math.min(m.maxHp, m.hp + 2);
     });
