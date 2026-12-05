@@ -18641,6 +18641,8 @@ function ensureExpeditionStyle() {
         .exp-vsline { height: 1px; background: linear-gradient(90deg, transparent, #0e7490, transparent); margin: .2rem 0; }
         .exp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; justify-content: center; font-size: .72rem; color: #cbd5e1; min-height: 2rem; }
         .exp-stat-box { border: 1px solid #334155; background: rgba(15,23,42,.75); padding: .2rem .5rem; border-radius: .4rem; }
+        @keyframes exp-return-glow { 0% { transform: translateY(-1.5rem) scale(.72); opacity: .15; box-shadow: 0 0 0 rgba(251,191,36,0); } 55% { transform: translateY(.12rem) scale(1.04); opacity: 1; box-shadow: 0 0 22px rgba(251,191,36,.5); } 100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(251,191,36,0); } }
+        .exp-hand-card.exp-return-glow { animation: exp-return-glow .65s ease-out; border-color: #fbbf24 !important; }
         .exp-damage-preview { border: 1px solid #3b5b7a; border-radius: .45rem; background: rgba(15,23,42,.85); padding: .3rem .45rem; margin-bottom: .35rem; }
         .exp-damage-preview-title { font-size: .64rem; color: #93c5fd; font-weight: 800; margin-bottom: .2rem; }
         .exp-damage-preview-row { display: flex; justify-content: space-between; gap: .5rem; font-size: .68rem; color: #cbd5e1; padding: .08rem 0; }
@@ -18671,7 +18673,10 @@ function ensureExpeditionStyle() {
         .exp-hand-card.selected { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.35), 0 0 18px rgba(251,191,36,.25); transform: translateY(-2px); }
         .exp-hand-card.disabled { opacity: .45; cursor: not-allowed; }
         .exp-hand-card.disabled:hover { transform: none; border-color: #334155; }
-        .exp-battlefield.targeting-enemy .exp-monster-card.targetable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
+        .exp-battlefield.targeting-enemy .exp-monster-card.targetable,
+        .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.targetable:not(.exp-boss) { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
+        .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.exp-boss { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,.22); cursor: not-allowed; }
+        .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.exp-boss:hover { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,.22); transform: none; background: linear-gradient(180deg, rgba(30,41,59,.98), rgba(15,23,42,.98)); }
         .exp-battlefield.targeting-hero .exp-hero-card.clickable, .exp-battlefield.targeting-heroSwap .exp-hero-card.clickable, .exp-battlefield.targeting-heroMonster .exp-hero-card.clickable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
         .exp-battlefield .exp-hero-card.swap-first { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.5); }
         .exp-battlefield:not(.targeting-hero):not(.targeting-heroSwap):not(.targeting-heroMonster):not(.targeting-deadHero) .exp-hero-card.clickable:not(.attacker):not(.swap-first):not(.attacked) { border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,.28), 0 0 14px rgba(34,197,94,.12); }
@@ -19657,6 +19662,22 @@ function expeditionHandCardCost(b, handIndex, card) {
     return Math.max(0, (card.cost || 0) - permanent - discount);
 }
 
+function expeditionReturnCardToHand(cardId) {
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    b.hand.push(cardId);
+    b.handDiscounts.push(0);
+    const token = Date.now() + Math.random();
+    b.returnFx = { id: cardId, token };
+    setTimeout(() => {
+        const current = getExpeditionState().battle;
+        if (current && current.returnFx && current.returnFx.token === token) {
+            current.returnFx = null;
+            renderExpedition();
+        }
+    }, 700);
+}
+
 function expeditionCardPlayable(b, card) {
     if (!b || !card) return false;
     if (card.effect && card.effect.type === 'summonReserve') {
@@ -20024,8 +20045,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
             expeditionDamageMonster(targetIndex, e.amount || 18);
-            b.hand.push(card.id);
-            b.handDiscounts.push(0);
+            expeditionReturnCardToHand(card.id);
             expeditionLog('🪓 女武神的回旋飞斧返回手牌');
         }
     } else if (e.type === 'thorStrike') {
@@ -20035,8 +20055,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             if (!m.alive) {
                 b.cardCostMods = b.cardCostMods || {};
                 b.cardCostMods[card.id] = (b.cardCostMods[card.id] || 0) + 1;
-                b.hand.push(card.id);
-                b.handDiscounts.push(0);
+                expeditionReturnCardToHand(card.id);
                 expeditionLog('⚡ 索尔的碎岳雷霆击杀目标，返回手牌并降低 1 点能量');
             }
         }
@@ -20280,8 +20299,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             if (!target.alive) {
                 const di = b.discard.lastIndexOf(card.id);
                 if (di >= 0) b.discard.splice(di, 1);
-                b.hand.push(card.id);
-                b.handDiscounts.push(0);
+                expeditionReturnCardToHand(card.id);
                 b.mjolnirFreeRound = b.round;
                 expeditionLog(`🔨 米约尔尼尔击杀目标，返回手牌；本回合能量消耗为 0`);
             }
@@ -21187,7 +21205,7 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const disabled = (!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
-        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
+        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
@@ -21262,7 +21280,8 @@ function renderExpeditionBattle() {
     const previewHtml = preview ? `<div class="exp-damage-preview"><div class="exp-damage-preview-title">预计结束回合后</div>${preview.heroes.map(h => `<div class="exp-damage-preview-row ${h.alive ? '' : 'dead'}"><span>${h.name}</span><b>${h.alive ? h.hp : 0}/${h.maxHp}</b></div>`).join('')}${preview.summoned ? `<div class="exp-damage-preview-row"><span>降临 · ${preview.summoned.name}</span><b>${preview.summoned.hp}/${preview.summoned.maxHp}</b></div>` : ''}</div>` : '';
     const deckChoiceHtml = b.deckChoice ? `<div class="exp-deck-choice"><div class="exp-deck-choice-title">从牌库选择 ${2 - b.deckChoice.selected.length} 张牌</div><div class="exp-deck-choice-list">${b.deck.length ? b.deck.map((id, idx) => { const c = expeditionCardById(id); return `<button class="exp-deck-choice-card" onclick="chooseExpeditionDeckCard(${idx})">${c ? c.icon + ' ' + c.name + ' · ' + c.cost : id}</button>`; }).join('') : '<span class="exp-meta">牌库已空</span>'}</div><div class="exp-actions"><button class="exp-btn" onclick="cancelExpeditionDeckChoice()">取消</button><button class="exp-btn primary" onclick="finishExpeditionDeckChoice()">完成选择</button></div></div>` : '';
     const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
-    const targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
+    let targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
+    if (pendingCard && pendingCard.target === 'enemy' && pendingCard.effect && pendingCard.effect.type === 'trickDecoy') targetedClass = 'targeting-enemy-nonboss';
     const prompt = b.pendingCard != null
         ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置') : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : '选择卡牌目标（可取消）')
         : (b.selectedSummoned != null || b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
