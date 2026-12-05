@@ -18659,6 +18659,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield.hero-targeting-enemies .exp-monster-card.targetable,
         .exp-battlefield.hero-targeting-all .exp-monster-card.targetable,
         .exp-battlefield.hero-targeting-all .exp-heroes .exp-hero-card.clickable:not(.attacker):not(.exp-hero-dim) { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
+        .exp-battlefield.loki-swap-attacking .exp-heroes .exp-monster-card.loki-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; cursor: url("assets/emoji/cursor/1f5e1.png") 25 25, crosshair; }
         .exp-monster-card.targetable:hover { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.3), 0 0 26px rgba(251,191,36,.24); transform: translateY(-2px); background: linear-gradient(180deg, rgba(71,85,105,.98), rgba(15,23,42,.98)); }
         .exp-battlefield-old { display: flex; flex-direction: column; gap: .45rem; min-height: 21rem; }
         .exp-vsline { height: 1px; background: linear-gradient(90deg, transparent, #0e7490, transparent); margin: .2rem 0; }
@@ -19441,7 +19442,7 @@ function expeditionDamageHero(index, amount, options = {}) {
         h.firstHitUsed = true;
         remaining = Math.max(0, remaining - h.firstHitReduce);
     }
-    const absorbed = Math.min(h.armor, remaining);
+    const absorbed = options.ignoreArmor ? 0 : Math.min(h.armor, remaining);
     h.armor -= absorbed;
     remaining -= absorbed;
     if (absorbed > 0) expeditionLog(`🛡️ ${h.name} 护甲 -${absorbed}（剩余 ${h.armor}）`);
@@ -19619,7 +19620,16 @@ function expeditionHeroClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice) return;
-    if (b.selectedSummoned != null) { b.selectedSummoned = null; renderExpedition(); return; }
+    if (b.selectedSummoned != null) {
+        const swappedHero = b.monsters[b.selectedSummoned];
+        if (b.lokiSwap && swappedHero === b.lokiSwap.hero && b.heroes[index] === b.lokiSwap.monster) {
+            expeditionLokiSwappedAttack(b.selectedSummoned, index);
+            return;
+        }
+        b.selectedSummoned = null;
+        renderExpedition();
+        return;
+    }
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
@@ -19720,6 +19730,32 @@ function expeditionDamageSummonedHero(h, amount, index) {
         const existing = b.hitFx.monsters.find(x => x.index === index);
         if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
     }
+}
+
+function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || !b.lokiSwap) return;
+    const h = b.monsters[heroMonsterIndex];
+    const m = b.heroes[targetHeroIndex];
+    if (!h || !h.isHero || !h.alive || h.attacked) return;
+    if (b.lokiSwap.hero !== h || b.lokiSwap.monster !== m || !m || !m.alive || !m.isMonster) return;
+    h.attacked = true;
+    let atk = expeditionHeroAtkValue(h);
+    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += 3;
+    expeditionDamageHero(targetHeroIndex, atk, { ignoreArmor: h.classKey === 'axethrower' });
+    expeditionLog('⚔️ ' + h.name + ' 攻击被换过来的 ' + m.name + '，造成 ' + atk + ' 伤害');
+    if (!m.alive && h.traitKey === 'soulhunter') {
+        h.atk += 3;
+        expeditionLog('🐺 ' + h.name + ' 猎魂生效，攻击 +3');
+    }
+    if (m.alive && !h.ranged && !m.ranged && (m.stunTurns || 0) <= 0) {
+        expeditionDamageSummonedHero(h, expeditionMonsterAtkValue(m), heroMonsterIndex);
+        expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name);
+    }
+    b.selectedSummoned = null;
+    if (expeditionCheckBattleEnd()) { renderExpedition(); return; }
+    renderExpedition();
 }
 
 function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
@@ -21566,7 +21602,7 @@ function renderExpeditionBattle() {
         if (h.isMonster) {
             const crossHit = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.monsters || []).find(x => x.index === i) || null);
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-            return `<div class="exp-card exp-monster-card ${h.isBoss ? 'exp-boss' : ''} ${h.alive ? '' : 'dead'} ${h.attacked ? 'attacked' : ''} ${crossHitClass}">
+            return `<div class="exp-card exp-monster-card ${h.isBoss ? 'exp-boss' : ''} ${h.alive ? '' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedSummoned != null && b.lokiSwap && b.monsters[b.selectedSummoned] === b.lokiSwap.hero && b.lokiSwap.monster === h ? 'loki-target' : ''} ${crossHitClass}" onclick="expeditionHeroClick(${i})">
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(h)}</div>
@@ -21621,12 +21657,13 @@ function renderExpeditionBattle() {
     const heroTargetingClass = b.pendingCard == null && (b.selectedAttacker != null || activeSummoned)
         ? (selectedHero && selectedHero.classKey === 'blesser' ? 'hero-targeting-all' : 'hero-targeting-enemies')
         : '';
+    const lokiSwapAttacking = b.selectedSummoned != null && b.lokiSwap && b.monsters[b.selectedSummoned] === b.lokiSwap.hero;
     const cardCursorAsset = pendingCard && typeof EMOJI_IMAGES !== 'undefined' ? EMOJI_IMAGES[pendingCard.icon] : '';
     const cardCursorAssetSmall = cardCursorAsset ? cardCursorAsset.replace('assets/emoji/', 'assets/emoji/cursor/') : '';
     const cardCursorClass = cardCursorAsset ? 'card-targeting-cursor' : '';
     const cardCursorBossClass = pendingCard && cardCursorAsset && !(pendingCard.effect && pendingCard.effect.type === 'trickDecoy') ? 'card-targeting-boss' : '';
     const cardCursorStyle = cardCursorAssetSmall ? `style="--exp-card-cursor:url('${cardCursorAssetSmall}') 25 25, crosshair;"` : '';
-    return `<div class="exp-battlefield ${(b.selectedAttacker != null || activeSummoned) ? 'attacking' : ''} ${attackingClass} ${targetedClass} ${heroTargetingClass} ${cardCursorClass} ${cardCursorBossClass}" ${cardCursorStyle}>
+    return `<div class="exp-battlefield ${(b.selectedAttacker != null || activeSummoned) ? 'attacking' : ''} ${attackingClass} ${targetedClass} ${heroTargetingClass} ${cardCursorClass} ${cardCursorBossClass} ${lokiSwapAttacking ? 'loki-swap-attacking' : ''}" ${cardCursorStyle}>
         <div class="exp-side">
             <div class="exp-heroes">${heroCards}</div>
         </div>
