@@ -19547,6 +19547,13 @@ function playExpeditionCard(handIndex) {
         renderExpedition();
         return;
     }
+    if (card.effect && card.effect.type === 'summonReserve') {
+        const emptySlot = b.monsters.some(m => !m.alive && !m.isHero);
+        const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
+        const reserveId = ex.roster.find(id => !deployed.has(id));
+        if (!emptySlot) { showMsg('敌方场上没有空位，无法释放瓦尔基里降临。', 'warning'); return; }
+        if (!reserveId) { showMsg('没有可出场的友方英雄。', 'warning'); return; }
+    }
     const freePending = b.pendingFree && b.pendingCard === handIndex;
     const handCost = expeditionHandCardCost(b, handIndex, card);
     if (!freePending && b.energy < handCost) {
@@ -19790,7 +19797,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             } else {
                 overflow++;
                 b.energy += 1;
-                b.discard.push(id);
+                b.deck.unshift(id);
             }
         }
         if (overflow > 0) expeditionLog('🕳️ 密米尔的智慧回响：溢出 ' + overflow + ' 张，能量 +' + overflow);
@@ -19806,17 +19813,18 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         }
         if (picked > 0) expeditionLog('🧵 诺恩三女神挑选了 ' + picked + ' 张牌');
     } else if (e.type === 'summonReserve') {
-        const enemyEmpty = b.monsters.some(m => !m.alive && !m.isHero);
-        const slot = b.heroes.findIndex(h => !h.alive && !h.isMonster);
-        if (enemyEmpty && slot >= 0) {
+        const slot = b.monsters.findIndex(m => !m.alive && !m.isHero);
+        if (slot >= 0) {
             const ex = getExpeditionState();
-            const deployed = new Set(b.heroes.map(h => h.id));
-            const reserveId = ex.roster.filter(id => !deployed.has(id)).map(expeditionHeroById).sort((a, c) => expeditionHeroPower(c) - expeditionHeroPower(a))[0];
-            if (reserveId) {
-                const summoned = createExpeditionHero(reserveId.id);
-                summoned.isCommander = slot === 1;
-                b.heroes[slot] = summoned;
-                expeditionLog('🕊️ 瓦尔基里降临：' + summoned.name + ' 入场');
+            const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
+            const reserve = ex.roster.filter(id => !deployed.has(id)).map(expeditionHeroById).sort((a, c) => expeditionHeroPower(c) - expeditionHeroPower(a))[0];
+            if (reserve) {
+                const summoned = createExpeditionHero(reserve.id);
+                summoned.isCommander = false;
+                summoned.summoned = true;
+                summoned.lastSummonedRound = -1;
+                b.monsters[slot] = summoned;
+                expeditionLog('🕊️ 瓦尔基里降临：' + summoned.name + ' 占据空位');
             }
         }
     } else if (e.type === 'hervardEmbers') {
@@ -20182,6 +20190,18 @@ function endExpeditionTurn() {
     b.pendingCard = null;
     // 怪物阶段：左到右，优先对位，对位死亡则打最左存活英雄
     b.firstHitMonsters = {};
+    b.monsters.forEach((s, si) => {
+        if (s.alive && s.isHero && s.summoned && s.lastSummonedRound !== b.round) {
+            const targets = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
+            if (targets.length) {
+                const pick = targets[Math.floor(Math.random() * targets.length)];
+                const dmg = expeditionHeroAtkValue(s);
+                expeditionDamageMonster(pick.i, dmg);
+                s.lastSummonedRound = b.round;
+                expeditionLog('🕊️ ' + s.name + ' 降临攻击 ' + pick.m.name + '，造成 ' + dmg + ' 伤害');
+            }
+        }
+    });
     b.monsters.forEach((m, i) => {
         if (!m.alive) return;
         if (Array.isArray(m.burnStacks)) {
