@@ -19606,7 +19606,7 @@ function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
 function expeditionHeroClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
+    if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice) return;
     if (b.selectedSummoned != null) { b.selectedSummoned = null; renderExpedition(); return; }
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
@@ -19646,7 +19646,7 @@ function expeditionHeroClick(index) {
 function expeditionEnemyClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
+    if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice) return;
     const clicked = b.monsters[index];
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
@@ -19930,7 +19930,7 @@ function playExpeditionCard(handIndex) {
     if (expeditionSuppressCardClick) { expeditionSuppressCardClick = false; return; }
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
+    if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice) return;
     b.selectedSummoned = null;
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card) return;
