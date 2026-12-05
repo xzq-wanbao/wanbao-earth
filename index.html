@@ -19109,7 +19109,7 @@ function expeditionClassDesc(h) {
         runecarver: '刻符师：远程单位，不可反击；攻击时对相邻怪物造成 50% 溅射伤害。',
         ironshield: '铁盾卫：近战单位，可反击；反击时伤害 +2。',
         berserker: '狂战士：近战单位，可反击；无视半血减益。',
-        holyswordsman: '圣剑士：近战单位，可反击；所有英雄阵亡时自动出场。',
+        holyswordsman: '圣剑士：近战单位，可反击；全队阵亡时自动出场。若首批登场，首次生命低于 50% 时获得 +50 点护甲。',
         axethrower: '咒斧手：远程单位，不可反击；攻击时无视护甲。',
         blesser: '草药师：远程单位，不可反击；可选择队友恢复等同于攻击力的生命。'
     };
@@ -19229,6 +19229,7 @@ function createExpeditionHero(heroId) {
         firstHitReduce: eq ? eq.firstHitReduce || 0 : 0,
         firstHitUsed: false,
         shieldwallUsed: false,
+        sigurdArmorUsed: false,
         veteranUsed: false,
         counterstrikeUsed: false,
         thornsTurns: 0,
@@ -19368,7 +19369,7 @@ function buildExpeditionBattle() {
     const monsterIds = [pickedSmall[0], target.encounters[1], pickedSmall[1]];
     const heroes = ex.heroSlots.map(createExpeditionHero);
     const monsters = monsterIds.map((id, i) => createExpeditionMonster(id, i === 1, i === 1 ? target.bossPoints : target.monsterPoints, target.atkCap));
-    heroes.forEach((h, i) => { h.isCommander = i === 1; });
+    heroes.forEach((h, i) => { h.isCommander = i === 1; h.firstWave = true; });
     const b = {
         heroes,
         monsters,
@@ -19575,6 +19576,14 @@ function expeditionDamageMonster(index, amount, options = {}) {
     expeditionApplyActiveCardHit(m, options);
 }
 
+function expeditionCheckSigurdFirstWave(h) {
+    if (!h || !h.alive || h.classKey !== 'holyswordsman' || !h.firstWave || h.sigurdArmorUsed) return;
+    if (h.hp >= h.maxHp / 2) return;
+    h.sigurdArmorUsed = true;
+    expeditionGainArmor(h, 50);
+    expeditionLog('🛡️ ' + h.name + ' 首批登场被动：生命首次低于 50%，获得 50 点护甲');
+}
+
 function expeditionDamageHero(index, amount, options = {}) {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -19619,6 +19628,8 @@ function expeditionDamageHero(index, amount, options = {}) {
         h.hp = 0;
         h.alive = false;
         expeditionLog(`☠️ ${h.name} 倒下了`);
+    } else {
+        expeditionCheckSigurdFirstWave(h);
     }
 }
 
@@ -19643,6 +19654,7 @@ function expeditionTryAutoDeploySigurd() {
     if (slot < 0) return false;
     const sigurd = createExpeditionHero('sigurd');
     sigurd.isCommander = true;
+    sigurd.firstWave = false;
     b.heroes[slot] = sigurd;
     b.autoSigurdUsed = true;
     expeditionLog('⚔️ 所有英雄阵亡，圣剑士希格德自动登场');
