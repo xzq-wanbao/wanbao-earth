@@ -18631,6 +18631,11 @@ function ensureExpeditionStyle() {
         .exp-vsline { height: 1px; background: linear-gradient(90deg, transparent, #0e7490, transparent); margin: .2rem 0; }
         .exp-status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; justify-content: center; font-size: .72rem; color: #cbd5e1; min-height: 2rem; }
         .exp-stat-box { border: 1px solid #334155; background: rgba(15,23,42,.75); padding: .2rem .5rem; border-radius: .4rem; }
+        .exp-damage-preview { border: 1px solid #3b5b7a; border-radius: .45rem; background: rgba(15,23,42,.85); padding: .3rem .45rem; margin-bottom: .35rem; }
+        .exp-damage-preview-title { font-size: .64rem; color: #93c5fd; font-weight: 800; margin-bottom: .2rem; }
+        .exp-damage-preview-row { display: flex; justify-content: space-between; gap: .5rem; font-size: .68rem; color: #cbd5e1; padding: .08rem 0; }
+        .exp-damage-preview-row b { color: #fca5a5; }
+        .exp-damage-preview-row.dead b, .exp-damage-preview-row.dead span { color: #ef4444; }
         .exp-deck-choice { border: 1px solid #38bdf8; border-radius: .5rem; background: rgba(8,47,73,.75); padding: .4rem; margin-bottom: .35rem; }
         .exp-deck-choice-title { font-weight: 800; color: #bae6fd; font-size: .72rem; margin-bottom: .3rem; }
         .exp-deck-choice-list { display: flex; flex-wrap: wrap; gap: .25rem; }
@@ -19023,6 +19028,7 @@ function buildExpeditionBattle() {
         lokiHero: null,
         lokiMonster: null,
         selectedSummoned: null,
+        showDamagePreview: false,
         valkyrieDescentUsed: false,
         lokiSwap: null,
         animating: false,
@@ -20279,6 +20285,83 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     expeditionLog(`✨ 使用 ${card.name}`);
 }
 
+function toggleExpeditionDamagePreview() {
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    b.showDamagePreview = !b.showDamagePreview;
+    renderExpedition();
+}
+
+function expeditionPreviewEndTurn() {
+    const b = getExpeditionState().battle;
+    if (!b) return null;
+    const heroes = b.heroes.map(h => ({ ...h }));
+    const monsters = b.monsters.map(m => ({
+        ...m,
+        burnStacks: Array.isArray(m.burnStacks) ? m.burnStacks.map(x => ({ ...x })) : [],
+        bleedStacks: Array.isArray(m.bleedStacks) ? m.bleedStacks.map(x => ({ ...x })) : []
+    }));
+    const hit = (target, amount, ignoreArmor = false) => {
+        if (!target || !target.alive || amount <= 0) return;
+        if (target.immuneCharges > 0) { target.immuneCharges--; return; }
+        let left = amount;
+        if (target.firstHitReduce && !target.firstHitUsed) {
+            target.firstHitUsed = true;
+            left = Math.max(0, left - target.firstHitReduce);
+        }
+        if (!ignoreArmor) {
+            const absorbed = Math.min(target.armor || 0, left);
+            target.armor = Math.max(0, (target.armor || 0) - absorbed);
+            left -= absorbed;
+        }
+        if (left > 0) {
+            target.hp -= left;
+            if (target.hp <= 0) { target.hp = 0; target.alive = false; }
+        }
+    };
+    const deathBurst = (m, index) => {
+        if (m.traitKey !== 'deathBurst') return;
+        const ti = index < heroes.length ? index : heroes.findIndex(h => h.alive);
+        if (ti >= 0) hit(heroes[ti], 5);
+    };
+    monsters.forEach((m, i) => {
+        if (!m.alive || m.isHero) return;
+        m.burnStacks.forEach(stack => {
+            if (!m.alive || stack.turns <= 0) return;
+            hit(m, stack.amount || 1);
+            stack.turns--;
+        });
+        m.bleedStacks.forEach(stack => {
+            if (!m.alive || stack.turns <= 0) return;
+            hit(m, stack.amount || 1, true);
+            stack.turns--;
+        });
+        if (!m.alive) deathBurst(m, i);
+    });
+    monsters.forEach((m, i) => {
+        if (!m.alive || m.isHero || m.fearTurns > 0 || m.stunTurns > 0) return;
+        const tauntIndex = heroes.findIndex(h => h.alive && (h.tauntTurns || 0) > 0);
+        const summoned = monsters.find(x => x.isHero && x.alive);
+        let target = null;
+        if (tauntIndex >= 0) target = heroes[tauntIndex];
+        else if (summoned) target = summoned;
+        else {
+            let ti = i;
+            if (!heroes[ti] || !heroes[ti].alive) ti = heroes[1] && heroes[1].alive ? 1 : heroes.findIndex(h => h.alive);
+            if (ti >= 0) target = heroes[ti];
+        }
+        if (target) hit(target, expeditionMonsterAtkValue(m));
+    });
+    const hasRegrowth = heroes.some(h => h.alive && h.traitKey === 'regrowth');
+    heroes.forEach(h => {
+        if (!h.alive) return;
+        if (hasRegrowth) h.hp = Math.min(h.maxHp, h.hp + 3);
+        if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) h.hp = Math.min(h.maxHp, h.hp + 5);
+        if (h.regenTurns > 0) h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
+    });
+    return { heroes, summoned: monsters.find(m => m.isHero && m.alive) || null };
+}
+
 function endExpeditionTurn() {
     const ex = getExpeditionState();
     const b = ex.battle;
@@ -20971,6 +21054,8 @@ function renderExpeditionBattle() {
         <div class="exp-info-box"><div class="exp-class-desc">${expeditionClassDesc(h)}</div><div><b>${h.title}</b>：${h.trait}</div></div>
     </div>`;
     }).join('');
+    const preview = b.showDamagePreview ? expeditionPreviewEndTurn() : null;
+    const previewHtml = preview ? `<div class="exp-damage-preview"><div class="exp-damage-preview-title">预计结束回合后</div>${preview.heroes.map(h => `<div class="exp-damage-preview-row ${h.alive ? '' : 'dead'}"><span>${h.name}</span><b>${h.alive ? h.hp : 0}/${h.maxHp}</b></div>`).join('')}${preview.summoned ? `<div class="exp-damage-preview-row"><span>降临 · ${preview.summoned.name}</span><b>${preview.summoned.hp}/${preview.summoned.maxHp}</b></div>` : ''}</div>` : '';
     const deckChoiceHtml = b.deckChoice ? `<div class="exp-deck-choice"><div class="exp-deck-choice-title">从牌库选择 ${2 - b.deckChoice.selected.length} 张牌</div><div class="exp-deck-choice-list">${b.deck.length ? b.deck.map((id, idx) => { const c = expeditionCardById(id); return `<button class="exp-deck-choice-card" onclick="chooseExpeditionDeckCard(${idx})">${c ? c.icon + ' ' + c.name + ' · ' + c.cost : id}</button>`; }).join('') : '<span class="exp-meta">牌库已空</span>'}</div><div class="exp-actions"><button class="exp-btn" onclick="cancelExpeditionDeckChoice()">取消</button><button class="exp-btn primary" onclick="finishExpeditionDeckChoice()">完成选择</button></div></div>` : '';
     const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
     const targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
@@ -21000,9 +21085,11 @@ function renderExpeditionBattle() {
             </div>
             <div class="exp-prompt">${prompt}</div>
             ${deckChoiceHtml}
+            ${previewHtml}
             <div class="exp-log">${[...(b.prevRoundLog || []), ...(b.log || [])].join('<br>')}</div>
             <div class="exp-actions exp-battle-actions">
                 <button class="exp-btn primary" onclick="endExpeditionTurn()">结束回合</button>
+                <button class="exp-btn" onclick="toggleExpeditionDamagePreview()">${b.showDamagePreview ? '隐藏预览' : '预览伤害'}</button>
             </div>
         </div>
         <div class="exp-side">
