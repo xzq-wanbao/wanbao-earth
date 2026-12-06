@@ -18568,7 +18568,7 @@ function ensureExpeditionStyle() {
         .exp-detail-extra { margin-top: .55rem; font-size: .68rem; color: #94a3b8; line-height: 1.4; }
         .exp-battlefield { display: flex; gap: 1.1rem; align-items: stretch; justify-content: center; width: 100%; max-width: none; margin: 0 auto; min-height: 21rem; }
         .exp-side { flex: 1 1 0; width: 0; min-width: 0; }
-        .exp-battlefield > .exp-side { width: 100%; min-width: 0; }
+        .exp-battlefield > .exp-side { flex: 1 1 0 !important; width: 0 !important; min-width: 0 !important; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { width: 100%; justify-items: stretch; align-items: stretch; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { width: var(--exp-battle-card-width, 100%) !important; max-width: none !important; box-sizing: border-box; }
         .exp-battlefield .exp-info-box { width: 100%; max-width: none; box-sizing: border-box; }
