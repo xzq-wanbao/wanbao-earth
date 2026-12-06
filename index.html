@@ -18570,7 +18570,7 @@ function ensureExpeditionStyle() {
         .exp-side { min-width: 0; width: 100%; }
         .exp-battlefield > .exp-side { width: 100%; min-width: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { width: 100%; justify-items: stretch; align-items: stretch; }
-        .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { width: 100%; max-width: none; box-sizing: border-box; }
+        .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { width: var(--exp-battle-card-width, 100%) !important; max-width: none !important; box-sizing: border-box; }
         .exp-battlefield .exp-info-box { width: 100%; max-width: none; box-sizing: border-box; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { display: flex; flex-direction: column; min-height: 10rem; }
@@ -21886,20 +21886,26 @@ function syncExpeditionBattleCardWidths() {
     if (!expeditionModalEl || typeof expeditionModalEl.querySelectorAll !== 'function') return;
     const heroGrid = expeditionModalEl.querySelector('.exp-heroes');
     const monsterGrid = expeditionModalEl.querySelector('.exp-monsters');
+    const battlefield = expeditionModalEl.querySelector('.exp-battlefield');
     if (!heroGrid || !monsterGrid) return;
+    const cards = Array.from(expeditionModalEl.querySelectorAll('.exp-heroes .exp-card, .exp-monsters .exp-card'));
     if (window.matchMedia('(max-width: 980px)').matches) {
         heroGrid.style.gridTemplateColumns = '';
         monsterGrid.style.gridTemplateColumns = '';
+        if (battlefield) battlefield.style.removeProperty('--exp-battle-card-width');
+        cards.forEach(card => { card.style.width = ''; card.style.maxWidth = ''; });
         return;
     }
     heroGrid.style.gridTemplateColumns = '';
     monsterGrid.style.gridTemplateColumns = '';
-    const cards = Array.from(expeditionModalEl.querySelectorAll('.exp-heroes .exp-card, .exp-monsters .exp-card'));
+    cards.forEach(card => { card.style.width = ''; card.style.maxWidth = ''; });
     if (!cards.length) return;
     const maxWidth = Math.max(...cards.map(card => card.getBoundingClientRect().width));
     if (maxWidth > 0) {
         heroGrid.style.gridTemplateColumns = maxWidth + 'px';
         monsterGrid.style.gridTemplateColumns = maxWidth + 'px';
+        if (battlefield) battlefield.style.setProperty('--exp-battle-card-width', maxWidth + 'px');
+        cards.forEach(card => { card.style.width = maxWidth + 'px'; card.style.maxWidth = 'none'; });
     }
 }
 
