@@ -19065,6 +19065,77 @@ function closeEngineeringPanel() {
 }
 
 
+// ==================== src/22e00-expedition-bridge.js：长船远征：主游戏接口隔离 ====================
+// ==================== 长船远征：主游戏接口适配层 ====================
+// 远征只通过这里读写主游戏的金币与存档状态，避免规则代码直接依赖主游戏内部结构。
+const EXPEDITION_MAIN_BRIDGE = Object.freeze({
+    getState() {
+        return state;
+    },
+    getGold() {
+        return (state.resources && state.resources.gold) || 0;
+    },
+    addGold(amount) {
+        const value = Math.max(0, Number(amount) || 0);
+        if (!state.resources) state.resources = {};
+        state.resources.gold = (state.resources.gold || 0) + value;
+        return state.resources.gold;
+    },
+    spendGold(amount) {
+        const value = Math.max(0, Number(amount) || 0);
+        const gold = (state.resources && state.resources.gold) || 0;
+        if (gold < value) return false;
+        state.resources.gold = gold - value;
+        return true;
+    },
+    refreshMainUI() {
+        if (typeof updateUI === 'function') updateUI();
+    },
+    saveMainGame() {
+        if (typeof autoSave === 'function') autoSave();
+    },
+    getExpeditionSave() {
+        return state.expedition || null;
+    },
+    setExpeditionSave(value) {
+        state.expedition = value;
+        return state.expedition;
+    }
+});
+
+function expeditionMainState() {
+    return EXPEDITION_MAIN_BRIDGE.getState();
+}
+
+function expeditionGetMainGold() {
+    return EXPEDITION_MAIN_BRIDGE.getGold();
+}
+
+function expeditionAddMainGold(amount) {
+    return EXPEDITION_MAIN_BRIDGE.addGold(amount);
+}
+
+function expeditionSpendMainGold(amount) {
+    return EXPEDITION_MAIN_BRIDGE.spendGold(amount);
+}
+
+function expeditionRefreshMainUI() {
+    return EXPEDITION_MAIN_BRIDGE.refreshMainUI();
+}
+
+function expeditionSaveMainGame() {
+    return EXPEDITION_MAIN_BRIDGE.saveMainGame();
+}
+
+function expeditionGetSavedExpedition() {
+    return EXPEDITION_MAIN_BRIDGE.getExpeditionSave();
+}
+
+function expeditionSetSavedExpedition(value) {
+    return EXPEDITION_MAIN_BRIDGE.setExpeditionSave(value);
+}
+
+
 // ==================== src/22e0-expedition-core.js：长船远征：状态、数据与卡牌升级 ====================
 // ==================== 长船远征：状态、数据与卡牌升级 ====================
 // 独立模块：只使用本文件与 03e-expedition-data.js 的数据。
@@ -19087,8 +19158,9 @@ function expeditionApplyMythicDeck(ex) {
 }
 
 function getExpeditionState() {
-    if (!state.expedition) {
-        state.expedition = {
+    const savedExpedition = expeditionGetSavedExpedition();
+    if (!savedExpedition) {
+        expeditionSetSavedExpedition({
             phase: 'setup',
             selectedHeroIds: [],
             targetId: 'monastery',
@@ -19114,9 +19186,9 @@ function getExpeditionState() {
             heroSlots: [null, null, null],
             pickerSlot: null,
             formationPresetIndex: -1
-        };
+        });
     }
-    const ex = state.expedition;
+    const ex = expeditionGetSavedExpedition();
     if (!ex.cardUpgrades || typeof ex.cardUpgrades !== 'object') ex.cardUpgrades = {};
     if (!Array.isArray(ex.unlockedCards)) ex.unlockedCards = [];
     if (!ex.mythicOwned || typeof ex.mythicOwned !== 'object') ex.mythicOwned = {};
@@ -19451,6 +19523,106 @@ function expeditionArt(item, cls = '') {
     }
     return `<span class="exp-art exp-emoji ${rarity} ${cls}">${(item && item.icon) || '🃏'}</span>`;
 }
+
+
+// ==================== src/22e0b-expedition-registry.js：长船远征：状态与触发注册表 ====================
+// ==================== 长船远征：状态与怪物触发注册表 ====================
+// 新状态优先在这里登记；新怪物被动优先注册触发点，而不是继续堆 traitKey 分支。
+const EXPEDITION_STATUS_REGISTRY = Object.freeze({
+    healblock: { label: '禁疗', chipClass: 'healblock', field: 'healBlockTurns', description: '无法回血；单体恢复牌无法指定，群体恢复无效' },
+    burn: { label: '灼烧', chipClass: 'burn', description: '每回合受到伤害，期间无法回血' },
+    bleed: { label: '流血', chipClass: 'bleed', description: '每回合损失生命，无视护甲' },
+    poison: { label: '中毒', chipClass: 'poison', description: '每回合损失最大生命的一定比例' },
+    weak: { label: '虚弱', chipClass: 'weak', description: '攻击力降低' },
+    vulnerable: { label: '易伤', chipClass: 'vulnerable', description: '受到的伤害增加' },
+    stun: { label: '冻结', chipClass: 'stun', description: '无法主动攻击或反击' },
+    fear: { label: '恐惧', chipClass: 'fear', description: '无法主动攻击' },
+    taunt: { label: '嘲讽', chipClass: 'taunt', description: '怪物优先攻击该单位' },
+    regen: { label: '回复', chipClass: 'regen', description: '每回合恢复生命' }
+});
+
+const EXPEDITION_TRIGGER_REGISTRY = Object.create(null);
+
+function expeditionRegisterTrait(traitKey, definition) {
+    if (!traitKey || !definition) return;
+    EXPEDITION_TRIGGER_REGISTRY[traitKey] = Object.freeze(Object.assign({}, definition));
+}
+
+function expeditionGetTraitDefinition(traitKey) {
+    return EXPEDITION_TRIGGER_REGISTRY[traitKey] || null;
+}
+
+function expeditionGetStatusDefinition(statusKey) {
+    return EXPEDITION_STATUS_REGISTRY[statusKey] || null;
+}
+
+function expeditionRunTraitTrigger(traitKey, hook, context = {}) {
+    const definition = expeditionGetTraitDefinition(traitKey);
+    const handler = definition && definition[hook];
+    if (typeof handler === 'function') return handler(context);
+    return undefined;
+}
+
+function expeditionTraitTargetMode(monster) {
+    const definition = monster && expeditionGetTraitDefinition(monster.traitKey);
+    return definition && definition.targetMode ? definition.targetMode : null;
+}
+
+expeditionRegisterTrait('battleFury', {
+    onAttack({ monster }) {
+        if (!monster || !monster.alive) return;
+        monster.atk += 1;
+        expeditionLogMonster('⚔️ ' + monster.name + ' 每次攻击后攻击力 +1');
+    }
+});
+
+expeditionRegisterTrait('flameFury', {
+    onAttack({ monster }) {
+        if (!monster || !monster.alive) return;
+        monster.atk += 2;
+        expeditionLogMonster('🔥 ' + monster.name + ' 每次攻击后攻击力 +2');
+    }
+});
+
+expeditionRegisterTrait('ironCurse', {
+    onAttack({ monster, target }) {
+        if (!monster || !monster.alive || !target || !target.alive) return;
+        expeditionApplyHealBlock(target, 2, monster);
+    }
+});
+
+expeditionRegisterTrait('ironRegrowth', {
+    onAttack({ monster }) {
+        if (monster && monster.alive) expeditionHealMonster(monster, 10);
+    },
+    onCounter({ monster }) {
+        if (monster && monster.alive) expeditionHealMonster(monster, 10);
+    }
+});
+
+expeditionRegisterTrait('sunChase', {
+    onCounter({ monster }) {
+        if (!monster || !monster.alive) return;
+        monster.atk += 1;
+        expeditionLogMonster('☀️ ' + monster.name + ' 的逐日生效：攻击力 +1（当前 ' + monster.atk + '）');
+    }
+});
+
+expeditionRegisterTrait('moonChase', {
+    onAttack({ monster }) {
+        if (!monster || !monster.alive) return;
+        monster.atk += 1;
+        expeditionLogMonster('🌑 ' + monster.name + ' 的逐月生效：攻击力 +1（当前 ' + monster.atk + '）');
+    }
+});
+
+expeditionRegisterTrait('wolfHunt', {
+    targetMode: 'boss'
+});
+
+expeditionRegisterTrait('forestHunt', {
+    targetMode: 'lowestHero'
+});
 
 
 // ==================== src/22e1-expedition-style.js：长船远征：界面样式 ====================
@@ -21211,10 +21383,10 @@ function expeditionDelayBattleEnd(outcome) {
             }
             const target = expeditionTargetById(ex.targetId);
             const goldReward = target.goldReward || ((target.stage || 1) * 100);
-            state.resources.gold = (state.resources.gold || 0) + goldReward;
+            expeditionAddMainGold(goldReward);
             ex.result = { target, goldReward, mythicReward };
-            if (typeof updateUI === 'function') updateUI();
-            if (typeof autoSave === 'function') autoSave();
+            expeditionRefreshMainUI();
+            expeditionSaveMainGame();
         } else {
             ex.result = { target: expeditionTargetById(ex.targetId) };
         }
@@ -22189,22 +22361,14 @@ function expeditionHealMonster(monster, amount) {
     return actual;
 }
 
-function expeditionMonsterAfterAttack(m) {
+function expeditionMonsterAfterAttack(m, context = {}) {
     if (!m || !m.alive) return;
-    if (m.traitKey === 'ironRegrowth') expeditionHealMonster(m, 10);
-    if (m.traitKey === 'moonChase') {
-        m.atk += 1;
-        expeditionLogMonster('🌑 ' + m.name + ' 的逐月生效：攻击力 +1（当前 ' + m.atk + '）');
-    }
+    expeditionRunTraitTrigger(m.traitKey, 'onAttack', { monster: m, target: context.target || null });
 }
 
 function expeditionMonsterAfterCounter(m) {
     if (!m || !m.alive) return;
-    if (m.traitKey === 'ironCurse') expeditionHealMonster(m, 10);
-    if (m.traitKey === 'sunChase') {
-        m.atk += 1;
-        expeditionLogMonster('☀️ ' + m.name + ' 的逐日生效：攻击力 +1（当前 ' + m.atk + '）');
-    }
+    expeditionRunTraitTrigger(m.traitKey, 'onCounter', { monster: m });
 }
 
 function expeditionApplyIronCurse(m, target) {
@@ -22928,7 +23092,7 @@ function endExpeditionTurn() {
             expeditionLog(`❄️ ${m.name} 被冻结，跳过行动`);
             return;
         }
-        if (m.traitKey === 'wolfHunt') {
+        if (expeditionTraitTargetMode(m) === 'boss') {
             const boss = expeditionBossUnit();
             if (boss && boss.alive && boss !== m) {
                 const huntAtk = expeditionMonsterAtkValue(m);
@@ -22941,7 +23105,7 @@ function endExpeditionTurn() {
                     expeditionMonsterAfterCounter(boss);
                 }
                 m.attacked = true;
-                expeditionMonsterAfterAttack(m);
+                expeditionMonsterAfterAttack(m, { target: boss });
                 return;
             }
         }
@@ -22954,6 +23118,7 @@ function endExpeditionTurn() {
                 expeditionDamageHero(b.heroes.indexOf(target), swarmDamage);
                 if (!target.alive) targets.splice(targets.indexOf(target), 1);
             }
+            expeditionMonsterAfterAttack(m);
             m.attacked = true;
             return;
         }
@@ -22963,12 +23128,11 @@ function endExpeditionTurn() {
             const dmg = Math.max(1, Math.floor(raw * (1 - (decoy.decoyReduction || 0.5))));
             expeditionLog('👹 ' + m.name + ' 攻击替身 ' + decoy.name);
             expeditionDamageAnyMonster(decoy, dmg);
+            expeditionMonsterAfterAttack(m, { target: decoy });
             m.attacked = true;
-            if (m.alive && m.traitKey === 'battleFury') m.atk += 1;
-            if (m.alive && m.traitKey === 'flameFury') m.atk += 2;
             return;
         }
-        const forestTarget = m.traitKey === 'forestHunt' ? b.heroes.map((h, idx) => ({ h, idx })).filter(x => x.h && x.h.alive && !x.h.isMonster).sort((a, c) => a.h.hp - c.h.hp || a.idx - c.idx)[0] : null;
+        const forestTarget = expeditionTraitTargetMode(m) === 'lowestHero' ? b.heroes.map((h, idx) => ({ h, idx })).filter(x => x.h && x.h.alive && !x.h.isMonster).sort((a, c) => a.h.hp - c.h.hp || a.idx - c.idx)[0] : null;
         const forestTi = forestTarget ? forestTarget.idx : -1;
         const tauntIndex = forestTi >= 0 ? -1 : b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
         if (tauntIndex < 0 && forestTi < 0) {
@@ -22978,9 +23142,8 @@ function endExpeditionTurn() {
                 const si = b.monsters.indexOf(summonedTarget);
                 expeditionLog('👹 ' + m.name + ' 攻击怪物位置的 ' + summonedTarget.name);
                 expeditionDamageSummonedHero(summonedTarget, sdmg, si);
+                expeditionMonsterAfterAttack(m, { target: summonedTarget });
                 m.attacked = true;
-                if (m.alive && m.traitKey === 'battleFury') { m.atk += 1; }
-                if (m.alive && m.traitKey === 'flameFury') { m.atk += 2; }
                 return;
             }
         }
@@ -23006,7 +23169,6 @@ function endExpeditionTurn() {
             expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
         }
         expeditionDamageHero(ti, dmg);
-        if (m.alive && m.traitKey === 'ironCurse') expeditionApplyIronCurse(m, targetUnit);
         if (targetUnit && targetUnit.isMonster && targetUnit.alive && m.alive && targetUnit.combatType !== 'ranged' && m.combatType !== 'ranged' && (targetUnit.stunTurns || 0) <= 0) {
             const counter = expeditionMonsterAtkValue(targetUnit);
             expeditionLog(`⚔️ 怪物互相攻击：${targetUnit.name} 反击 ${m.name} 造成 ${counter} 伤害`);
@@ -23043,15 +23205,7 @@ function endExpeditionTurn() {
             expeditionDamageMonster(i, counter);
             expeditionLog(`⚔️ ${hero.name} 反击造成 ${counter} 伤害`);
         }
-        if (m.alive && m.traitKey === 'battleFury') {
-            m.atk += 1;
-            expeditionLog(`⚔️ ${m.name} 每次攻击后攻击力 +1`);
-        }
-        if (m.alive && m.traitKey === 'flameFury') {
-            m.atk += 2;
-            expeditionLog(`🔥 ${m.name} 每次攻击后攻击力 +2`);
-        }
-        expeditionMonsterAfterAttack(m);
+        expeditionMonsterAfterAttack(m, { target: hero || null });
         m.attacked = true;
     });
     if (expeditionCheckBattleEnd()) {
@@ -23546,7 +23700,7 @@ function renderExpeditionBestiary() {
 
 ﻿function renderExpeditionHeroHall() {
     const ex = getExpeditionState();
-    const gold = (state.resources.gold || 0);
+    const gold = expeditionGetMainGold();
     const price = 500;
     const hallOrder = ['sigurd', 'brynhildr', 'sinfjotli', 'freyr', 'starkad', 'hildr'];
     const cards = hallOrder.map(heroId => {
@@ -23579,14 +23733,14 @@ function upgradeExpeditionHeroMythic(heroId) {
     if (!ex.roster.includes(heroId)) return;
     if (ex.heroMythic[heroId]) return;
     const price = 500;
-    if ((state.resources.gold || 0) < price) {
+    if (expeditionGetMainGold() < price) {
         expeditionNotify('金币不足，需要 500💰。', 'warning');
         return;
     }
-    state.resources.gold -= price;
+    expeditionSpendMainGold(price);
     ex.heroMythic[heroId] = true;
-    if (typeof updateUI === 'function') updateUI();
-    if (typeof autoSave === 'function') autoSave();
+    expeditionRefreshMainUI();
+    expeditionSaveMainGame();
     expeditionNotify('英灵殿：' + expeditionHeroById(heroId).name + ' 已升为神话，攻击 +3、生命 +30。', 'success');
     renderExpedition();
 }
@@ -23719,7 +23873,7 @@ function renderExpeditionShop() {
         } else if (owned) {
             button = `<button class="exp-btn primary w-full mt-2" onclick="selectExpeditionMythicCard('${card.id}')">替换</button>`;
         } else {
-            button = `<button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${(state.resources.gold || 0) < price ? 'disabled' : ''}>购买 · ${price}💰</button>`;
+            button = `<button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${expeditionGetMainGold() < price ? 'disabled' : ''}>购买 · ${price}💰</button>`;
         }
         return `<div class="exp-card exp-shop-card exp-deck-card exp-rarity-mythic exp-true-mythic ${stateClass}">
             <div class="flex items-center gap-2">
@@ -23743,7 +23897,7 @@ function renderExpeditionShop() {
         </div>`;
     }).join('');
     const filtersHtml = baseFilters.map(([label, value]) => `<button class="exp-filter-btn ${filter === value ? 'active' : ''}" onclick="setExpeditionShopBase('${value}')">${label}</button>`).join('');
-    return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${state.resources.gold || 0}</span></div>
+    return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${expeditionGetMainGold()}</span></div>
         <div class="exp-prompt mb-2">这里只出售真正的神话卡。每张 500💰；同类型神话可全部拥有并随时免费替换，不再互斥。</div>
         <div class="exp-shop-base-filter">${filtersHtml}</div>
         ${groupsHtml}
@@ -23756,8 +23910,8 @@ function selectExpeditionMythicCard(cardId) {
     if (!card || !card.trueMythic || !ex.mythicOwned[cardId]) return;
     ex.mythicSelected[card.replaceId] = cardId;
     expeditionApplyMythicDeck(ex);
-    if (typeof updateUI === 'function') updateUI();
-    if (typeof autoSave === 'function') autoSave();
+    expeditionRefreshMainUI();
+    expeditionSaveMainGame();
     expeditionNotify('已替换为：' + card.name, 'success');
     renderExpedition();
 }
@@ -23771,16 +23925,16 @@ function purchaseExpeditionMythicCard(cardId) {
         return;
     }
     const price = 500;
-    if ((state.resources.gold || 0) < price) {
+    if (expeditionGetMainGold() < price) {
         expeditionNotify('金币不足，需要 500💰。', 'warning');
         return;
     }
-    state.resources.gold -= price;
+    expeditionSpendMainGold(price);
     ex.mythicOwned[cardId] = true;
     ex.mythicSelected[card.replaceId] = cardId;
     expeditionApplyMythicDeck(ex);
-    if (typeof updateUI === 'function') updateUI();
-    if (typeof autoSave === 'function') autoSave();
+    expeditionRefreshMainUI();
+    expeditionSaveMainGame();
     expeditionNotify('获得神话卡：' + card.name + '；已替换牌库中的 ' + (expeditionBaseCardById(card.replaceId) || {}).name + '。', 'success');
     renderExpedition();
 }
@@ -23795,7 +23949,7 @@ function expeditionGrantBossMythicReward() {
         ex.mythicSelected[card.replaceId] = card.id;
     }
     expeditionApplyMythicDeck(ex);
-    if (typeof autoSave === 'function') autoSave();
+    expeditionSaveMainGame();
     return card;
 }
 
