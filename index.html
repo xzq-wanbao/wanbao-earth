@@ -18566,8 +18566,8 @@ function ensureExpeditionStyle() {
         .exp-detail-tags { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .7rem; }
         .exp-detail-text { margin-top: .7rem; padding: .65rem .7rem; border: 1px solid #334155; border-radius: .5rem; background: rgba(2,6,23,.5); font-size: .82rem; line-height: 1.55; color: #e2e8f0; white-space: normal; }
         .exp-detail-extra { margin-top: .55rem; font-size: .68rem; color: #94a3b8; line-height: 1.4; }
-        .exp-battlefield { display: grid; grid-template-columns: minmax(0, 1fr) 13.75rem minmax(0, 1fr); gap: 1.1rem; align-items: stretch; justify-content: center; width: 100%; max-width: none; margin: 0 auto; min-height: 21rem; }
-        .exp-side { min-width: 0; width: 100%; }
+        .exp-battlefield { display: flex; gap: 1.1rem; align-items: stretch; justify-content: center; width: 100%; max-width: none; margin: 0 auto; min-height: 21rem; }
+        .exp-side { flex: 1 1 0; width: 0; min-width: 0; }
         .exp-battlefield > .exp-side { width: 100%; min-width: 0; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { width: 100%; justify-items: stretch; align-items: stretch; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { width: var(--exp-battle-card-width, 100%) !important; max-width: none !important; box-sizing: border-box; }
@@ -18633,7 +18633,7 @@ function ensureExpeditionStyle() {
         .exp-class-desc.ranged { color: #93c5fd; }
         .exp-info-box { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .3rem .4rem; font-size: .62rem; color: #cbd5e1; line-height: 1.35; min-height: 2.3rem; margin-top: .3rem; }
         .exp-unit-meta { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .25rem .4rem; font-size: .62rem; color: #cbd5e1; margin-top: .3rem; line-height: 1.35; }
-        .exp-center { display: flex; flex-direction: column; gap: .45rem; min-width: 0; align-self: stretch; }
+        .exp-center { display: flex; flex-direction: column; flex: 0 0 13.75rem; width: 13.75rem; gap: .45rem; min-width: 0; align-self: stretch; }
         .exp-center .exp-status { flex-direction: column; align-items: stretch; text-align: center; gap: .25rem; }
         .exp-center .exp-prompt { line-height: 1.35; }
         .exp-center .exp-log { width: 100%; }
@@ -18942,7 +18942,9 @@ function ensureExpeditionStyle() {
             .exp-battle-shell .exp-body { flex: 0 0 auto; min-height: 0; display: block; overflow: visible; padding: .25rem .25rem .2rem; }
             .exp-battle-header { height: 3.2rem; padding: .3rem .55rem; flex-wrap: nowrap; }
             .exp-battle-shell .exp-battlefield { flex: 0 0 auto; }
-            .exp-battlefield { flex: 0 0 auto; display: grid; grid-template-columns: minmax(0,1fr) 6.6rem minmax(0,1fr); grid-template-areas: "heroes center monsters"; gap: .22rem; min-height: 0; overflow: hidden; padding: 0; }
+            .exp-battlefield { flex: 0 0 auto; display: flex !important; gap: .22rem; min-height: 0; overflow: hidden; padding: 0; }
+            .exp-battlefield > .exp-side { flex: 1 1 0 !important; width: 0 !important; min-width: 0; }
+            .exp-battlefield > .exp-center { flex: 0 0 6.6rem !important; width: 6.6rem !important; min-width: 0; }
             .exp-battlefield > .exp-side:first-child { grid-area: heroes; min-width: 0; min-height: 0; }
             .exp-battlefield > .exp-center { grid-area: center; min-width: 0; min-height: 0; }
             .exp-battlefield > .exp-side:last-child { grid-area: monsters; min-width: 0; min-height: 0; }
