@@ -19433,12 +19433,11 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
         return (CONFIG.victory && CONFIG.victory.turnLimit) || 50;
     },
     advanceTurns(count) {
+        // 远征消耗主回合，但主地图冻结：只推进回合数，不结算产出、事件、灾难或商店计时。
         const turns = Math.max(0, Number(count) || 0);
-        if (typeof nextTurn !== 'function') {
-            state.turn = (state.turn || 1) + turns;
-            return state.turn;
-        }
-        for (let i = 0; i < turns && !state.gameOver; i++) nextTurn();
+        state.turn = (state.turn || 1) + turns;
+        if (typeof updateUI === 'function') updateUI();
+        if (typeof autoSave === 'function') autoSave();
         return state.turn;
     },
     showFinalVictory() {
