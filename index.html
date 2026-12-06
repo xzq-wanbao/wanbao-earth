@@ -20830,7 +20830,8 @@ function expeditionClassDesc(h) {
 }
 
 function expeditionClassDescClass(unit) {
-    return unit && unit.ranged ? 'ranged' : 'melee';
+    const ranged = !!(unit && (unit.ranged || unit.combatType === 'ranged' || unit.classKey === 'axethrower' || unit.classKey === 'blesser' || unit.classKey === 'runecarver'));
+    return ranged ? 'ranged' : 'melee';
 }
 
 function expeditionSlotLabel(index) {
