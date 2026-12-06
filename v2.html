@@ -23457,6 +23457,18 @@ function endExpeditionTurn() {
             m.attacked = true;
             return;
         }
+        const swappedTaunt = b.monsters.find(x => x && x.alive && x.isHero && expeditionIsSwappedHero(x) && (x.tauntTurns || 0) > 0);
+        if (swappedTaunt) {
+            const sti = b.monsters.indexOf(swappedTaunt);
+            let sdmg = expeditionMonsterAtkValue(m);
+            if (m.traitKey === 'deepConstrict' && (swappedTaunt.armor || 0) <= 0) sdmg += 5;
+            if (m.traitKey === 'fireHeavy' && expeditionIsBurning(swappedTaunt)) sdmg += 5;
+            expeditionLog('🎯 ' + m.name + ' 被 ' + swappedTaunt.name + ' 的嘲讽吸引，攻击换位后的嘲讽英雄');
+            expeditionDamageSummonedHero(swappedTaunt, sdmg, sti);
+            expeditionMonsterAfterAttack(m, { target: swappedTaunt });
+            m.attacked = true;
+            return;
+        }
         const forestTarget = targetMode === 'lowestHero' ? b.heroes.map((h, idx) => ({ h, idx })).filter(x => x.h && x.h.alive && !x.h.isMonster).sort((a, c) => a.h.hp - c.h.hp || a.idx - c.idx)[0] : null;
         const forestTi = forestTarget ? forestTarget.idx : -1;
         const tauntIndex = forestTi >= 0 ? -1 : b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
@@ -23647,6 +23659,9 @@ function finishExpeditionTurn(b) {
         }
     });
     expeditionAllMonsters(b).forEach(m => { m.damagedThisRound = false; m.flatAtkDown = 0; if (m.decoyTurns > 0) m.decoyTurns--; if (m.healBlockTurns > 0) { if (m.healBlockFresh) m.healBlockFresh = false; else m.healBlockTurns--; } });
+    b.monsters.forEach(h => {
+        if (h.isHero && h.tauntTurns > 0) h.tauntTurns--;
+    });
     friendlyHeroes.forEach(h => {
         if (h.atkDownTurns > 0) { h.atkDownTurns--; if (h.atkDownTurns <= 0) h.atkDownAmount = 0; }
         if (h.thornsTurns > 0) h.thornsTurns--;
