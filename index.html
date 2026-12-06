@@ -22465,14 +22465,14 @@ function expeditionMonsterStatusChips(m) {
     (m.burnStacks || []).forEach(stack => { if (stack.turns > 0) burnGroups[stack.turns] = (burnGroups[stack.turns] || 0) + stack.amount; });
     Object.keys(burnGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
         const total = burnGroups[turns];
-        chips.push(expeditionStatusChip('burn', '灼烧' + total + '（' + turns + '）', '灼烧：每回合受到' + total + '伤害（受护甲减免），期间无法治疗，剩余' + turns + '回合'));
+        chips.push(expeditionStatusChip('burn', '灼烧' + total + '(' + turns + ')', '灼烧：每回合受到' + total + '伤害（受护甲减免），期间无法治疗，剩余' + turns + '回合'));
     });
     if (m.weakTurns > 0) chips.push(expeditionStatusChip('weak', '虚弱' + m.weakTurns, '虚弱：攻击力 -25%'));
     const bleedGroups = {};
     (m.bleedStacks || []).forEach(stack => { if (stack.turns > 0) bleedGroups[stack.turns] = (bleedGroups[stack.turns] || 0) + stack.amount; });
     Object.keys(bleedGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
         const total = bleedGroups[turns];
-        chips.push(expeditionStatusChip('bleed', '流血' + total + '（' + turns + '）', '流血：每回合损失' + total + '生命（无视护甲），剩余' + turns + '回合'));
+        chips.push(expeditionStatusChip('bleed', '流血' + total + '(' + turns + ')', '流血：每回合损失' + total + '生命（无视护甲），剩余' + turns + '回合'));
     });
     if (m.vulnerableTurns > 0) chips.push(expeditionStatusChip('vulnerable', '易伤' + m.vulnerableTurns, '易伤：受到伤害 +50%'));
     if (m.stunTurns > 0) chips.push(expeditionStatusChip('stun', '冻结' + m.stunTurns, '冻结：本回合无法主动攻击，也无法进行反击'));
@@ -22491,7 +22491,7 @@ function expeditionHeroStatusChips(h) {
     if (Array.isArray(h.bleedStacks) && h.bleedStacks.length) {
         const total = h.bleedStacks.reduce((sum, s) => sum + (s.amount || 0), 0);
         const turns = Math.max(...h.bleedStacks.map(s => s.turns));
-        chips.push(expeditionStatusChip('bleed', '流血' + total + '（' + turns + '）', '流血：每回合损失' + total + '生命（无视护甲），可清除'));
+        chips.push(expeditionStatusChip('bleed', '流血' + total + '(' + turns + ')', '流血：每回合损失' + total + '生命（无视护甲），可清除'));
     }
     if (h.atkDownTurns > 0) chips.push(expeditionStatusChip('atkdown', '攻击-' + h.atkDownAmount, '圣言：下回合攻击力 -' + h.atkDownAmount));
     if (h.tauntTurns > 0) chips.push(expeditionStatusChip('taunt', '嘲讽', '嘲讽：怪物优先攻击该英雄，剩余' + h.tauntTurns + '回合'));
