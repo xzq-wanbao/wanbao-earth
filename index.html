@@ -3752,7 +3752,7 @@ const EXPEDITION_TARGETS = [
         "name": "格莱普尼尔之渊",
         "icon": "🐺",
         "risk": "绝境",
-        "reward": "无奖励 · 50 回合内击败芬里尔胜利",
+        "reward": "50 回合内击败芬里尔胜利",
         "desc": "诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。",
         "monsterPoints": 320,
         "bossPoints": 640,
@@ -23891,7 +23891,7 @@ function renderExpeditionHeroSlot(index) {
 function renderExpeditionSetup() {
     const ex = getExpeditionState();
     const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
-        <div class="flex items-center gap-2">${expeditionArt(t, 'text-4xl')}<div><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta">风险：${t.risk} · ${t.reward}</div><div class="exp-meta mt-1">${t.desc || ''}</div></div></div>
+        <div class="flex items-center gap-2">${expeditionArt(t, 'text-4xl')}<div><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta">${t.finalTarget ? t.reward : `风险：${t.risk} · ${t.reward}`}</div><div class="exp-meta mt-1">${t.desc || ''}</div></div></div>
     </div>`).join('');
     const target = expeditionTargetById(ex.targetId);
     const preview = [0, 1, 2].map(i => {
