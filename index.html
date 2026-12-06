@@ -2894,16 +2894,16 @@ const EXPEDITION_MONSTERS = [
         "icon": "🐺",
         "image": "assets/expedition/hel_wolf.png",
         "rarity": "orange",
-        "atk": 17,
-        "hp": 360,
-        "armor": 25,
+        "atk": 14,
+        "hp": 280,
+        "armor": 0,
         "tags": [
             "wolf",
             "undead"
         ],
-        "traitKey": "enrage",
+        "traitKey": "helHunt",
         "skillName": "冥界追猎",
-        "trait": "生命低于一半时，攻击 +5",
+        "trait": "优先攻击生命最少的英雄，该怪物阵亡时，由本关未出场的怪物替补登场（出场的怪物血量为50%）",
         "combatType": "melee"
     },
     {
@@ -3516,15 +3516,15 @@ const EXPEDITION_MONSTERS = [
         "hp": 400,
         "armor": 35,
         "combatType": "melee",
-        "traitKey": "highGuard",
+        "traitKey": "guard",
         "skillName": "锁链壁垒",
-        "trait": "高阶嘲讽；受到的伤害 -1（卡牌和英雄伤害）",
+        "trait": "嘲讽；受到的伤害 -2（卡牌和英雄伤害）",
         "tags": [
             "锁链"
         ],
         "image": "assets/expedition/chain_guard.png",
         "rarity": "orange",
-        "damageReduction": 1
+        "damageReduction": 2
     },
     {
         "id": "hel_hound",
@@ -3534,9 +3534,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 380,
         "armor": 20,
         "combatType": "melee",
-        "traitKey": "battleFury",
+        "traitKey": "hellBite",
         "skillName": "冥界追咬",
-        "trait": "每次攻击后攻击力 +1",
+        "trait": "每次攻击或反击后攻击力 +1",
         "tags": [
             "冥界"
         ],
@@ -19960,6 +19960,23 @@ function expeditionTraitTargetMode(monster) {
     return definition && definition.targetMode ? definition.targetMode : null;
 }
 
+expeditionRegisterTrait('hellBite', {
+    onAttack({ monster }) {
+        if (!monster || !monster.alive) return;
+        monster.atk += 1;
+        expeditionLogMonster('🐺 ' + monster.name + ' 每次攻击后攻击力 +1');
+    },
+    onCounter({ monster }) {
+        if (!monster || !monster.alive) return;
+        monster.atk += 1;
+        expeditionLogMonster('🐺 ' + monster.name + ' 每次反击后攻击力 +1');
+    }
+});
+
+expeditionRegisterTrait('helHunt', {
+    targetMode: 'lowestHero'
+});
+
 expeditionRegisterTrait('battleFury', {
     onAttack({ monster }) {
         if (!monster || !monster.alive) return;
@@ -21393,6 +21410,30 @@ function expeditionRewardMonsterKill(monster) {
     expeditionLog('💰 击败 ' + monster.name + '，获得 ' + gold + ' 金币');
 }
 
+function expeditionSpawnReserveMonster(index, ratio, label) {
+    const b = getExpeditionState().battle;
+    if (!b || !Array.isArray(b.reserveMonsterIds) || !b.reserveMonsterIds.length) return null;
+    const ex = getExpeditionState();
+    const target = expeditionTargetById(ex.targetId);
+    const reserveId = b.reserveMonsterIds.shift();
+    const replacement = createExpeditionMonster(reserveId, false, target.monsterPoints, target.atkCap);
+    replacement.damagedThisRound = false;
+    if (ratio != null) replacement.hp = Math.max(1, Math.floor(replacement.maxHp * ratio));
+    b.monsters[index] = replacement;
+    expeditionLog('🐺 ' + label + '：' + replacement.name + ' 替补登场' + (ratio != null ? '（' + Math.round(ratio * 100) + '% 生命）' : ''));
+    return replacement;
+}
+
+function expeditionTryHelHuntReplacement(deadMonster, index) {
+    if (!deadMonster || deadMonster.traitKey !== 'helHunt' || index == null || index < 0) return false;
+    const b = getExpeditionState().battle;
+    if (!b) return false;
+    if (!Array.isArray(b.reserveMonsterIds) || !b.reserveMonsterIds.length) return false;
+    const occupant = b.monsters[index];
+    if (occupant && occupant.isHero) return false;
+    return !!expeditionSpawnReserveMonster(index, 0.5, deadMonster.name + ' 阵亡');
+}
+
 function expeditionOnMonsterDeath(deadMonster, index = -1) {
     const b = getExpeditionState().battle;
     if (!b || !deadMonster) return;
@@ -21402,6 +21443,7 @@ function expeditionOnMonsterDeath(deadMonster, index = -1) {
         h.atk += gain;
         expeditionLog('🦅 ' + h.name + ' 收割者：' + deadMonster.name + ' 阵亡，本场攻击 +' + gain);
     });
+    if (expeditionTryHelHuntReplacement(deadMonster, index)) return;
     expeditionTryWreckCommand(deadMonster, index);
 }
 
