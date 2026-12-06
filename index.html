@@ -20235,8 +20235,9 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     expeditionApplyStarkadMythicBurn(h, m);
     expeditionLog('⚔️ ' + h.name + ' 攻击被换过来的 ' + m.name + '，造成 ' + atk + ' 伤害');
     if (m.alive && !h.ranged && !m.ranged && (m.stunTurns || 0) <= 0) {
-        expeditionDamageSummonedHero(h, expeditionMonsterAtkValue(m), heroMonsterIndex);
-        expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name);
+        const lokiCounter = expeditionMonsterAtkValue(m);
+        expeditionDamageSummonedHero(h, lokiCounter, heroMonsterIndex);
+        expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + lokiCounter + ' 伤害');
     }
     b.selectedSummoned = null;
     if (expeditionCheckBattleEnd()) { renderExpedition(); return; }
@@ -20270,8 +20271,9 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
         expeditionHealHero(h, heal);
     }
     if (m.alive && !h.ranged && !m.ranged && m.stunTurns <= 0) {
-        expeditionDamageSummonedHero(h, expeditionMonsterAtkValue(m), heroIndex);
-        expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name);
+        const summonedCounter = expeditionMonsterAtkValue(m);
+        expeditionDamageSummonedHero(h, summonedCounter, heroIndex);
+        expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + summonedCounter + ' 伤害');
     }
     b.selectedSummoned = null;
     if (expeditionCheckBattleEnd()) { renderExpedition(); return; }
@@ -20336,7 +20338,9 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
         } else if (m.ranged) {
             expeditionLog(`🏹 ${m.name} 是远程单位，不会反击`);
         } else {
-            expeditionDamageHero(heroIndex, expeditionMonsterAtkValue(m));
+            const counter = expeditionMonsterAtkValue(m);
+            expeditionDamageHero(heroIndex, counter);
+            expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + counter + ' 伤害');
         }
     }
     if (expeditionCheckBattleEnd()) {
@@ -20850,7 +20854,9 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
             if (!alive.length) return false;
             const pick = alive[Math.floor(Math.random() * alive.length)];
-            expeditionDamageMonster(pick.i, e.amount || 2);
+            const hitDamage = e.amount || 2;
+            expeditionLog(`🪓 ${card.name}：对 ${pick.m.name} 造成 ${hitDamage} 伤害`);
+            expeditionDamageMonster(pick.i, hitDamage);
             hits--;
             return hits > 0;
         }, 300);
@@ -21157,20 +21163,21 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const m = b.monsters[targetIndex];
         expeditionAddBurnStack(m, e.amount, e.turns);
     } else if (e.type === 'burnAll') {
-        b.monsters.forEach(m => expeditionAddBurnStack(m, e.amount, e.turns));
+        b.monsters.forEach(m => { if (!m.isHero) expeditionAddBurnStack(m, e.amount, e.turns); });
     } else if (e.type === 'bleed') {
         const m = b.monsters[targetIndex];
         expeditionAddBleedStack(m, e.amount, e.turns);
     } else if (e.type === 'bleedAll') {
-        b.monsters.forEach(m => expeditionAddBleedStack(m, e.amount, e.turns));
+        b.monsters.forEach(m => { if (!m.isHero) expeditionAddBleedStack(m, e.amount, e.turns); });
     } else if (e.type === 'damageMulti') {
-        const targets = b.monsters.filter(m => m.alive).sort(() => Math.random() - 0.5).slice(0, e.count || 1);
+        const targets = b.monsters.filter(m => m.alive && !m.isHero).sort(() => Math.random() - 0.5).slice(0, e.count || 1);
         let cursor = 0;
         expeditionRunDamageSequence(() => {
             if (cursor >= targets.length) return false;
             const m = targets[cursor++];
             if (m.alive) {
                 const idx = b.monsters.indexOf(m);
+                expeditionLog(`🪓 ${card.name}：对 ${m.name} 造成 ${e.amount} 伤害`);
                 expeditionDamageMonster(idx, e.amount, { ignoreArmor: !!e.ignoreArmor });
                 if (e.atkDownAmount) m.flatAtkDown = (m.flatAtkDown || 0) + e.atkDownAmount;
             }
@@ -21256,9 +21263,18 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'draw') {
         drawExpeditionCards(e.amount, e.drawDiscount || 0);
     } else if (e.type === 'damageAll') {
-        b.monsters.forEach((m, i) => { if (m.alive) expeditionDamageMonster(i, e.amount); });
+        b.monsters.forEach((m, i) => {
+            if (!m.alive || m.isHero) return;
+            expeditionLog(`💥 ${card.name}：对 ${m.name} 造成 ${e.amount} 伤害`);
+            expeditionDamageMonster(i, e.amount);
+        });
     } else if (e.type === 'damageAllBoss') {
-        b.monsters.forEach((m, i) => { if (m.alive) expeditionDamageMonster(i, i === 1 ? (e.bossAmount || e.amount) : e.amount); });
+        b.monsters.forEach((m, i) => {
+            if (!m.alive || m.isHero) return;
+            const hitDamage = i === 1 ? (e.bossAmount || e.amount) : e.amount;
+            expeditionLog(`💥 ${card.name}：对 ${m.name} 造成 ${hitDamage} 伤害`);
+            expeditionDamageMonster(i, hitDamage);
+        });
     } else if (e.type === 'teamHeal') {
         let remaining = e.amount || 0;
         while (remaining > 0) {
