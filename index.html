@@ -20134,7 +20134,7 @@ function selectExpeditionSwapHero(index) {
     const handIndex = b.pendingCard;
     const card = expeditionCardById(b.hand[handIndex]);
     const h = b.heroes[index];
-    if (!card || card.target !== 'heroSwap' || !h || !h.alive) return;
+    if (!card || card.target !== 'heroSwap' || !h || !h.alive || h.isMonster) return;
     if (b.swapFirst == null) {
         b.swapFirst = index;
         renderExpedition();
@@ -20258,7 +20258,10 @@ function expeditionHeroClick(index) {
             }
             return;
         }
-        if (card && card.target === 'hero') resolveExpeditionCard(index, 'hero');
+        if (card && card.target === 'hero') {
+            const h = b.heroes[index];
+            if (h && h.alive && !h.isMonster) resolveExpeditionCard(index, 'hero');
+        }
         return;
     }
     if (expeditionTryBlesserHealTarget(b.heroes[index])) return;
@@ -20863,8 +20866,8 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (targetType === 'summonedDeadHero' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].isHero || b.monsters[targetIndex].alive)) return;
     if (targetType === 'enemy' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].alive || b.monsters[targetIndex].isHero)) return;
     if (targetType === 'enemy' && card.effect && card.effect.type === 'trickDecoy' && b.monsters[targetIndex].isBoss) return;
-    if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive)) return;
-    if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive)) return;
+    if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
+    if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'enemy' && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'hero' && b.heroes[targetIndex].hp > b.heroes[targetIndex].maxHp / 2) return;
     const effectiveCost = b.pendingFree ? 0 : expeditionHandCardCost(b, handIndex, card);
@@ -21028,13 +21031,13 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     expeditionLog(`<span class="exp-log-card">✨ 使用 ${card.name}</span>`);
     const e = card.effect || {};
     if (e.type === 'skadiEcho') {
-        const boss = b.monsters.find(m => m.alive && m.isBoss && !m.isHero) || b.monsters.find(m => m.alive && m.isBoss);
+        const boss = expeditionBossUnit() || expeditionAllMonsters(b).find(m => m.alive && m.isBoss);
         if (boss) boss.fearTurns = Math.max(boss.fearTurns || 0, 1);
         drawExpeditionCards(1);
         expeditionLog('🏔️ 斯卡蒂的雪峰回响：首领陷入恐惧，抽 1 张牌');
     } else if (e.type === 'skadiFrost') {
         // 自动打出由抽牌触发处理，此分支仅兜底。
-        const nonBoss = b.monsters.filter(m => m.alive && !m.isHero && !m.isBoss);
+        const nonBoss = expeditionAllMonsters(b).filter(m => m.alive && !m.isBoss);
         if (nonBoss.length) nonBoss[Math.floor(Math.random() * nonBoss.length)].stunTurns = Math.max(1, 1);
     } else if (e.type === 'trickDecoy') {
         const m = b.monsters[targetIndex];
@@ -21061,9 +21064,9 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             });
         }
     } else if (e.type === 'frostfireDoom') {
-        b.monsters.forEach((m, i) => {
-            if (!m.alive || m.isHero) return;
-            expeditionDamageMonster(i, e.amount || 20);
+        expeditionAllMonsters(b).forEach(m => {
+            if (!m.alive) return;
+            expeditionDamageAnyMonster(m, e.amount || 20);
             if (m.alive && m.hp <= m.maxHp / 2) m.stunTurns = Math.max(m.stunTurns || 0, 1);
             if (m.alive) expeditionAddBurnStack(m, e.burn || 3, e.burnTurns || 3);
         });
@@ -21121,17 +21124,17 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             }
         }
     } else if (e.type === 'ragnarokExecute') {
-        const nonBoss = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero && !x.m.isBoss);
+        const nonBoss = expeditionAllMonsters(b).filter(m => m.alive && !m.isBoss).map(m => ({ m }));
         const executeTargets = nonBoss.filter(x => x.m.hp <= x.m.maxHp / 2);
         if (executeTargets.length) {
             const pick = executeTargets.sort((a, c) => a.m.hp - c.m.hp)[0];
-            expeditionDamageMonster(pick.i, 9999, { ignoreArmor: true });
+            expeditionDamageAnyMonster(pick.m, 9999, { ignoreArmor: true });
             expeditionLog('🌋 诸神黄昏的终焉一击斩杀了 ' + pick.m.name);
         } else {
-            const pool = nonBoss.length ? nonBoss : b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
+            const pool = nonBoss.length ? nonBoss : expeditionAllMonsters(b).filter(m => m.alive).map(m => ({ m }));
             if (pool.length) {
                 const pick = pool[Math.floor(Math.random() * pool.length)];
-                expeditionDamageMonster(pick.i, 40, { ignoreArmor: true });
+                expeditionDamageAnyMonster(pick.m, 40, { ignoreArmor: true });
             }
         }
     } else if (e.type === 'freezePact') {
@@ -21279,9 +21282,9 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'jormungandr') {
         expeditionRunDamageSequence(() => {
             let kills = 0;
-            b.monsters.forEach((m, i) => {
-                if (m.alive && !m.isHero) {
-                    expeditionDamageMonster(i, e.amount || 10);
+            expeditionAllMonsters(b).forEach(m => {
+                if (m.alive) {
+                    expeditionDamageAnyMonster(m, e.amount || 10);
                     if (!m.alive) kills++;
                 }
             });
@@ -21307,21 +21310,21 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             }
         }
     } else if (e.type === 'muspelheim') {
-        b.monsters.forEach(m => {
-            if (m.alive && !m.isHero) {
+        expeditionAllMonsters(b).forEach(m => {
+            if (m.alive) {
                 expeditionAddBurnStack(m, e.amount || 5, e.turns || 3);
                 m.burnTransfer = true;
             }
         });
     } else if (e.type === 'fimbulwinter') {
-        const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
+        const alive = expeditionAllMonsters(b).filter(m => m.alive);
         const allocation = new Map();
         for (let i = 0; i < (e.amount || 20) && alive.length; i++) {
             const pick = alive[Math.floor(Math.random() * alive.length)];
-            allocation.set(pick.i, (allocation.get(pick.i) || 0) + 1);
+            allocation.set(pick, (allocation.get(pick) || 0) + 1);
         }
-        allocation.forEach((dmg, idx) => expeditionDamageMonster(idx, dmg));
-        b.monsters.forEach(m => { if (m.alive && !m.isHero) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns || 2); });
+        allocation.forEach((dmg, monster) => expeditionDamageAnyMonster(monster, dmg));
+        expeditionAllMonsters(b).forEach(m => { if (m.alive) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns || 2); });
     } else if (e.type === 'drawMythicPriority') {
         let drawn = 0;
         while (drawn < (e.amount || 2)) {
@@ -21350,10 +21353,10 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         let total = 0;
         expeditionRunDamageSequence(() => {
             if (remaining <= 0 || total >= 30) return false;
-            const alive = b.monsters.map((m, i) => ({ m, i })).filter(x => x.m.alive && !x.m.isHero);
+            const alive = expeditionAllMonsters(b).filter(m => m.alive);
             if (!alive.length) { remaining = 0; return false; }
             const pick = alive[Math.floor(Math.random() * alive.length)];
-            expeditionDamageMonster(pick.i, e.amount || 8);
+            expeditionDamageAnyMonster(pick, e.amount || 8);
             if (!pick.m.alive) {
                 remaining += e.extraHits || 2;
                 expeditionLog('⚔️ 瓦尔基里的裁决击杀目标，追加 2 次攻击');
@@ -21464,7 +21467,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             }
         }
     } else if (e.type === 'stunAll') {
-        b.monsters.forEach(m => { if (m.alive) m.stunTurns = Math.max(m.stunTurns || 0, e.turns); });
+        expeditionAllMonsters(b).forEach(m => { if (m.alive) m.stunTurns = Math.max(m.stunTurns || 0, e.turns); });
     } else if (e.type === 'armor') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
         if (h && h.alive) expeditionGainArmor(h, e.amount);
