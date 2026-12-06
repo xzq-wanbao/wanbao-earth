@@ -19150,7 +19150,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-card.exp-no-action,
         .exp-battlefield .exp-card.guard-target.attacked,
         .exp-battlefield .exp-card.guard-target.dead { border-color: #64748b !important; box-shadow: none !important; }
-        .exp-battlefield .exp-card:not(.attacked):not(.dead):not(.exp-no-action) { border-color: #22c55e !important; box-shadow: 0 0 0 1px rgba(34,197,94,.32), 0 0 12px rgba(34,197,94,.10) !important; }
+        .exp-battlefield .exp-hero-card:not(.attacked):not(.dead):not(.exp-no-action) { border-color: #22c55e !important; box-shadow: 0 0 0 1px rgba(34,197,94,.32), 0 0 12px rgba(34,197,94,.10) !important; }
         .exp-battlefield.targeting-hero .exp-hero-card.exp-hero-card:not(.dead),
         .exp-battlefield.targeting-heroSwap .exp-heroes .exp-hero-card.exp-hero-card:not(.dead),
         .exp-battlefield.targeting-heroMonster .exp-heroes .exp-hero-card.exp-hero-card:not(.dead),
@@ -19161,8 +19161,18 @@ function ensureExpeditionStyle() {
         .exp-battlefield.attacking .exp-monster-card.exp-monster-card:not(.dead),
         .exp-battlefield.attacking-blesser .exp-heroes .exp-hero-card.exp-hero-card:not(.dead),
         .exp-battlefield:not(.targeting-hero):not(.targeting-heroSwap):not(.targeting-heroMonster):not(.targeting-enemy):not(.targeting-enemy-nonboss):not(.targeting-deadHero):not(.attacking) .exp-hero-card:not(.attacked):not(.dead):not(.exp-no-action),
-        .exp-battlefield:not(.targeting-hero):not(.targeting-heroSwap):not(.targeting-heroMonster):not(.targeting-enemy):not(.targeting-enemy-nonboss):not(.targeting-deadHero):not(.attacking) .exp-monster-card:not(.attacked):not(.dead):not(.exp-no-action) { border-color: #22c55e !important; box-shadow: 0 0 0 1px rgba(34,197,94,.32), 0 0 12px rgba(34,197,94,.10) !important; }
+        .exp-battlefield:not(.targeting-hero):not(.targeting-heroSwap):not(.targeting-heroMonster):not(.targeting-enemy):not(.targeting-enemy-nonboss):not(.targeting-deadHero):not(.attacking) .exp-hero-card:not(.attacked):not(.dead):not(.exp-no-action) { border-color: #22c55e !important; box-shadow: 0 0 0 1px rgba(34,197,94,.32), 0 0 12px rgba(34,197,94,.10) !important; }
 
+        .exp-battlefield.targeting-enemy.guard-high-taunt .exp-card.guard-target,
+        .exp-battlefield.targeting-heroMonster.guard-high-taunt .exp-card.guard-target,
+        .exp-battlefield.attacking.guard-high-taunt .exp-card.guard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
+
+        /* 怪物默认灰框，只有可交互时才是黄框 */
+        .exp-battlefield .exp-monster-card { border-color: #64748b !important; box-shadow: none !important; }
+        .exp-battlefield.targeting-enemy .exp-monster-card:not(.dead),
+        .exp-battlefield.targeting-enemy-nonboss .exp-monster-card:not(.dead):not(.exp-boss),
+        .exp-battlefield.targeting-heroMonster .exp-monsters .exp-monster-card:not(.dead),
+        .exp-battlefield.attacking .exp-monster-card:not(.dead),
         .exp-battlefield.targeting-enemy.guard-high-taunt .exp-card.guard-target,
         .exp-battlefield.targeting-heroMonster.guard-high-taunt .exp-card.guard-target,
         .exp-battlefield.attacking.guard-high-taunt .exp-card.guard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
