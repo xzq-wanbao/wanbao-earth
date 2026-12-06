@@ -18782,8 +18782,8 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-hero > .exp-side:last-child .exp-monster-card:not(.exp-hero-card),
         .exp-battlefield.targeting-heroSwap > .exp-side:last-child .exp-monster-card,
         .exp-battlefield.targeting-deadHero > .exp-side:last-child .exp-monster-card,
-        .exp-battlefield.targeting-enemy > .exp-side:first-child .exp-card,
-        .exp-battlefield.targeting-enemy-nonboss > .exp-side:first-child .exp-card,
+        .exp-battlefield.targeting-enemy > .exp-side:first-child .exp-card:not(.exp-monster-card),
+        .exp-battlefield.targeting-enemy-nonboss > .exp-side:first-child .exp-card:not(.exp-monster-card),
         .exp-battlefield.targeting-enemy > .exp-side:last-child .exp-hero-card,
         .exp-battlefield.targeting-enemy-nonboss > .exp-side:last-child .exp-hero-card,
         .exp-battlefield.targeting-handMythic > .exp-side .exp-card,
@@ -18799,6 +18799,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-heroMonster.loki-monster-picked .exp-monsters .exp-monster-card:not(.loki-selected) { opacity: .28 !important; filter: grayscale(1) !important; pointer-events: none; cursor: not-allowed; }
         .exp-cross-unit { border-style: dashed !important; }
         .exp-monster-combat-line { margin-top: .25rem; margin-bottom: .1rem; }
+        .exp-battlefield.targeting-enemy .exp-heroes .exp-monster-card { opacity: 1 !important; filter: none !important; pointer-events: auto; cursor: var(--exp-card-cursor, crosshair); border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
         .exp-battlefield.targeting-enemy .exp-monster-card.targetable:hover,
         .exp-battlefield.targeting-hero .exp-hero-card.clickable:hover { border-color: #fde68a; box-shadow: 0 0 0 2px rgba(253,230,138,.6), 0 0 30px rgba(250,204,21,.35); }
         .exp-result-loot { width: 100%; max-width: 19.5rem; margin-left: auto; margin-right: auto; }
@@ -20031,6 +20032,11 @@ function expeditionHeroClick(index) {
     }
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
+        if (card && card.target === 'enemy') {
+            const switched = b.heroes[index];
+            if (expeditionIsSwappedMonster(switched) && switched.alive) resolveEnemyCardOnSwappedMonster(index);
+            return;
+        }
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
         if (card && card.target === 'deadHero') { const h = b.heroes[index]; if (h && !h.alive) resolveExpeditionCard(index, 'deadHero'); return; }
         if (card && card.target === 'heroMonster') {
@@ -20066,6 +20072,26 @@ function expeditionHeroClick(index) {
     if (h.atk <= 0 && h.classKey !== 'blesser') return;
     b.selectedAttacker = b.selectedAttacker === index ? null : index;
     renderExpedition();
+}
+
+function resolveEnemyCardOnSwappedMonster(heroIndex) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    const swap = b && b.lokiSwap;
+    if (!b || !swap || b.heroes[heroIndex] !== swap.monster || !swap.monster.alive) return false;
+    b.heroes[swap.heroIndex] = swap.hero;
+    b.monsters[swap.monsterIndex] = swap.monster;
+    resolveExpeditionCard(swap.monsterIndex, 'enemy');
+    if (b.lokiSwap === swap) {
+        if (b.monsters[swap.monsterIndex] === swap.monster && swap.monster.alive) {
+            b.heroes[swap.heroIndex] = swap.monster;
+            b.monsters[swap.monsterIndex] = swap.hero;
+        } else {
+            b.lokiSwap = null;
+        }
+        renderExpedition();
+    }
+    return true;
 }
 
 function expeditionGuardInfo(b = getExpeditionState().battle) {
