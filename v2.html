@@ -18631,7 +18631,7 @@ function ensureExpeditionStyle() {
         .exp-class-desc { margin-bottom: .22rem; color: #93c5fd; font-weight: 700; line-height: 1.25; }
         .exp-class-desc.melee { color: #fca5a5; }
         .exp-class-desc.ranged { color: #93c5fd; }
-        .exp-info-box { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .22rem .35rem; font-size: .6rem; color: #cbd5e1; line-height: 1.28; min-height: 1.9rem; margin-top: .22rem; }
+        .exp-info-box { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .12rem .3rem; font-size: .58rem; color: #cbd5e1; line-height: 1.18; min-height: 1.45rem; margin-top: .14rem; }
         .exp-unit-meta { display: block; width: 100%; box-sizing: border-box; border: 1px solid #334155; background: rgba(2,6,23,.38); border-radius: .35rem; padding: .25rem .4rem; font-size: .62rem; color: #cbd5e1; margin-top: .3rem; line-height: 1.35; }
         .exp-center { display: flex; flex-direction: column; flex: 0 0 13.75rem; width: 13.75rem; gap: .45rem; min-width: 0; align-self: stretch; }
         .exp-center .exp-status { flex-direction: column; align-items: stretch; text-align: center; gap: .25rem; }
@@ -18655,14 +18655,14 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
         .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
         .exp-card.exp-hit, .exp-hero-card.exp-hit, .exp-monster-card.exp-hit { animation: exp-hit-shake .42s ease; }
-        .exp-status-bar { min-height: 1.1rem; height: auto; position: relative; display: flex; align-items: center; justify-content: flex-start; padding: .05rem 0; margin: .05rem 0; }
-        .exp-status-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .16rem; min-height: 1rem; overflow: visible; padding-right: 0; }
+        .exp-status-bar { min-height: .9rem; height: auto; position: relative; display: flex; align-items: center; justify-content: flex-start; padding: .02rem 0; margin: .02rem 0; }
+        .exp-status-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .12rem; min-height: .8rem; overflow: visible; padding-right: 0; }
         .exp-status-more { display: none; position: absolute; right: 0; top: .08rem; padding: .12rem .3rem; border-radius: .25rem; background: #164e63; color: #cffafe; border: 1px solid #22d3ee; font-size: .62rem; font-weight: 900; }
         .exp-status-bar.has-overflow .exp-status-more { display: block; }
         .exp-status-tooltip { display: none; position: absolute; left: 0; top: calc(100% + .2rem); z-index: 30; min-width: 100%; max-width: 16rem; padding: .35rem; border: 1px solid #22d3ee; border-radius: .4rem; background: #0b1220; box-shadow: 0 10px 30px rgba(0,0,0,.7); }
         .exp-status-tooltip .exp-status-chips { display: flex; flex-wrap: wrap; height: auto; overflow: visible; padding: 0; }
         .exp-status-bar.has-overflow:hover .exp-status-tooltip { display: block; }
-        .exp-status-chip { font-size: .55rem; line-height: 1; font-weight: 800; padding: .12rem .24rem; border-radius: .25rem; border: 1px solid currentColor; background: rgba(15,23,42,.8); white-space: nowrap; cursor: help; }
+        .exp-status-chip { font-size: .52rem; line-height: 1; font-weight: 800; padding: .07rem .2rem; border-radius: .25rem; border: 1px solid currentColor; background: rgba(15,23,42,.8); white-space: nowrap; cursor: help; }
         .exp-status-chip.burn { color: #fb923c; }
         .exp-status-chip.bleed { color: #f87171; }
         .exp-status-chip.poison { color: #a3e635; }
@@ -18961,10 +18961,10 @@ function ensureExpeditionStyle() {
             .exp-battlefield .exp-compact-stat { font-size: .52rem; grid-template-columns: 1rem auto; gap: .1rem; }
             .exp-battlefield .exp-stat-icon { width: 1rem; min-width: 1rem; font-size: .62rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
             .exp-battlefield .exp-compact-stat b { font-size: .55rem; }
-            .exp-battlefield .exp-info-box { position: absolute; left: .28rem; right: .28rem; top: 4.85rem; bottom: .3rem; font-size: .5rem; line-height: 1.14; min-height: 0; padding: .16rem .2rem; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-            .exp-battlefield .exp-status-bar { position: absolute; left: .28rem; right: .28rem; top: 4.08rem; height: .52rem; justify-content: flex-start; min-height: 0; font-size: .42rem; line-height: 1; gap: .08rem; max-height: .62rem; overflow: hidden; margin: 0; padding: 0; display: flex; align-items: center; }
+            .exp-battlefield .exp-info-box { position: absolute; left: .28rem; right: .28rem; top: 4.65rem; bottom: .2rem; font-size: .48rem; line-height: 1.08; min-height: 0; padding: .08rem .18rem; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+            .exp-battlefield .exp-status-bar { position: absolute; left: .28rem; right: .28rem; top: 4.04rem; height: .44rem; justify-content: flex-start; min-height: 0; font-size: .42rem; line-height: 1; gap: .08rem; max-height: .62rem; overflow: hidden; margin: 0; padding: 0; display: flex; align-items: center; }
             .exp-battlefield .exp-status-bar > .exp-status-chips { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: .08rem; width: 100%; overflow: hidden; }
-            .exp-battlefield .exp-status-bar .exp-status-chip { font-size: .42rem; line-height: 1; padding: .02rem .16rem; height: .55rem; white-space: nowrap; }
+            .exp-battlefield .exp-status-bar .exp-status-chip { font-size: .4rem; line-height: 1; padding: .01rem .14rem; height: .46rem; white-space: nowrap; }
             .exp-battlefield .exp-status-bar .exp-status-more { display: none; }
             .exp-battlefield .exp-status-bar:has(.exp-status-chips:empty) { display: none; }
             .exp-battlefield .exp-hero-card .exp-hp-bar, .exp-battlefield .exp-monster-card .exp-hp-bar { position: absolute; left: .28rem; right: .28rem; top: 3.78rem; bottom: auto; width: auto; height: .25rem; margin: 0; }
