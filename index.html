@@ -3776,7 +3776,7 @@ const EXPEDITION_TARGETS = [
         "goldReward": 0,
         "finalTarget": true,
         "roundLimit": 50,
-        "finalName": "诸神黄昏 ★★★三星"
+        "finalName": "诸神黄昏"
     }
  ];
  
@@ -14092,12 +14092,12 @@ function renderVictoryScreen() {
     }
     if (state.gameResult === 'expedition') {
         if (icon) icon.textContent = '🌅';
-        if (title) { title.textContent = '诸神黄昏 ★★★三星'; title.className = 'text-5xl font-bold text-amber-300 mb-4'; }
+        if (title) { title.textContent = '诸神黄昏'; title.className = 'text-5xl font-bold text-amber-300 mb-4'; }
         if (starEl) {
             starEl.innerHTML = [0, 1, 2].map(() => '<span class="text-yellow-400">★</span>').join('');
             starEl.setAttribute('aria-label', '3 星通关');
         }
-        if (desc) desc.innerHTML = `你在第 <b>${state.turn}</b> 回合于第九关击败芬里尔，<br>50 回合内击败芬里尔，通关诸界远征。<br><b>诸神黄昏 ★★★三星</b><br><span class="text-base text-gray-300">第三种正式通关方式</span>`;
+        if (desc) desc.innerHTML = `你在第 <b>${state.turn}</b> 回合击败芬里尔，<br>3 星通关`;
         vScreen.classList.remove('hidden');
         vScreen.classList.add('flex', 'pop-in');
         return;
@@ -24612,7 +24612,7 @@ function renderExpeditionBetween() {
             return `<div class="exp-result exp-final-result">
                 <div class="text-5xl">🌅</div>
                 <h3 class="text-2xl font-bold text-amber-300 mt-2">${finalName}</h3>
-                <p class="text-sm text-gray-300 mt-2">50 回合内击败芬里尔，通关诸界远征。</p>
+                <p class="text-sm text-gray-300 mt-2">你在第 ${ex.result.finalRound || 50} 回合击败芬里尔，3 星通关。</p>
                 <div class="exp-final-stars">★★★</div>
                 <div class="exp-meta mt-1">第九关无金币与神话卡奖励</div>
                 <div class="exp-actions mt-4">
