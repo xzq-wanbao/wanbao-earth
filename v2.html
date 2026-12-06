@@ -2444,7 +2444,7 @@ const EXPEDITION_HEROES = [
     {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":60,"armor":10,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +5","image":"assets/expedition/sigurd.png"},
     {"id":"brynhildr","name":"布伦希尔德","title":"女武神庇佑","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":80,"armor":20,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲","image":"assets/expedition/brynhildr.png"},
     {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 5 点生命","image":"assets/expedition/sinfjotli.png"},
-    {"id":"freyr","name":"格萝亚","title":"女巫吟咏","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":50,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时治疗所有队友 3 生命","image":"assets/expedition/groa.png"},
+    {"id":"freyr","name":"格萝亚","title":"女巫吟咏","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":50,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时恢复所有队友 3 生命","image":"assets/expedition/groa.png"},
     {"id":"hildr","name":"赫尔薇尔","title":"收割者","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"咒斧手","attackIcon":"🪓","atk":6,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每有一名怪物阵亡，本场战斗攻击 +3","image":"assets/expedition/hervor.png"},
     {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1","image":"assets/expedition/starkad.png"}
 ]
@@ -2453,7 +2453,7 @@ const EXPEDITION_HEROES = [
 const EXPEDITION_CARDS = [
     {"id":"fireball","name":"焦油火把","icon":"🔥","cost":1,"target":"enemy","effect":{"type":"burn","amount":3,"turns":2},"text":"灼烧 3（持续 2 回合）","rarity":"rare","tags":["灼烧"]},
     {"id":"axe_strike","name":"飞斧掷击","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"damage","amount":5,"ignoreArmor":false},"text":"对一名目标造成 5 伤害","rarity":"rare","tags":["攻击"]},
-    {"id":"heal","name":"草药缝合","icon":"💚","cost":1,"target":"hero","effect":{"type":"heal","amount":6},"text":"治疗一名英雄 6 生命","rarity":"rare","tags":["治疗"]},
+    {"id":"heal","name":"草药缝合","icon":"💚","cost":1,"target":"hero","effect":{"type":"heal","amount":6},"text":"恢复一名英雄 6 生命","rarity":"rare","tags":["治疗"]},
     {"id":"shield","name":"木盾列阵","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armor","amount":5},"text":"一名英雄护甲 +5","rarity":"rare","tags":["护盾"]},
     {"id":"war_cry","name":"船首战号","icon":"📣","cost":1,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一名英雄攻击 +4","rarity":"rare","tags":["强化"]},
     {"id":"weaken","name":"严寒冻伤","icon":"🌀","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":2},"text":"本回合一名目标攻击 -2","rarity":"rare","tags":["削弱"]},
@@ -2463,7 +2463,7 @@ const EXPEDITION_CARDS = [
     {"id":"rune_blast","name":"符文爆发","icon":"🔮","cost":2,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":true},"text":"对一名目标造成 6 伤害，无视护甲","rarity":"rare","mythic":true,"tags":["攻击"]},
     {"id":"flame_storm","name":"烈焰风暴","icon":"🌋","cost":2,"target":"none","effect":{"type":"burnAll","amount":3,"turns":2},"text":"所有目标灼烧 3（持续 2 回合）","rarity":"rare","mythic":true,"tags":["灼烧"]},
     {"id":"sunder","name":"盾阵轮换","icon":"🔄","cost":1,"target":"heroSwap","effect":{"type":"swapHeroes"},"text":"使两名英雄交换位置","rarity":"rare","tags":["护盾","换位"]},
-    {"id":"healing_rain","name":"治疗之雨","icon":"💧","cost":2,"target":"none","effect":{"type":"regenAll","amount":1,"turns":3},"text":"所有英雄每回合治疗 1 生命，持续 3 回合","rarity":"rare","mythic":true,"tags":["治疗"]},
+    {"id":"healing_rain","name":"治疗之雨","icon":"💧","cost":2,"target":"none","effect":{"type":"regenAll","amount":1,"turns":3},"text":"所有英雄每回合恢复 1 生命，持续 3 回合","rarity":"rare","mythic":true,"tags":["治疗"]},
     {"id":"insight","name":"战术洞察","icon":"📜","cost":1,"target":"none","effect":{"type":"drawFree","amount":1},"text":"抽 1 张牌并免费打出","rarity":"rare","mythic":true,"tags":["抽牌"]},
     {"id":"frost_nova","name":"冰霜新星","icon":"❄️","cost":2,"target":"none","effect":{"type":"stunAll","turns":1},"text":"所有目标冻结 1 回合","rarity":"rare","mythic":true,"tags":["冻结"]},
     {"id":"execute","name":"处决","icon":"⚔️","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false,"requireLowHp":true},"text":"对一名半血以下目标造成 15 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
@@ -2474,11 +2474,11 @@ const EXPEDITION_CARDS = [
     {"id":"bless_strength","name":"力量祝福","icon":"📣","cost":2,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一名英雄攻击 +4","rarity":"rare","mythic":true,"tags":["强化"]},
     {"id":"gale_slash","name":"疾风斩","icon":"🌀","cost":1,"target":"none","effect":{"type":"bleedAll","amount":2,"turns":2},"text":"所有目标流血 2（持续 2 回合）","rarity":"rare","mythic":true,"tags":["流血"]},
     {"id":"taunt","name":"前锋死守","icon":"📢","cost":1,"target":"hero","effect":{"type":"taunt","turns":1},"text":"给一名友方英雄附加嘲讽 1 回合","rarity":"rare","tags":["嘲讽"]},
-    {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":8,"heal":7},"text":"对一名目标造成 8 伤害，并为一名英雄治疗 7 生命","rarity":"rare","mythic":true,"tags":["攻击","治疗"]},
+    {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":8,"heal":7},"text":"对一名目标造成 8 伤害，并为一名英雄恢复 7 生命","rarity":"rare","mythic":true,"tags":["攻击","治疗"]},
     {"id":"thunder","name":"雷霆一击","icon":"⚡","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false},"text":"对一名目标造成 15 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
     {"id":"meteor","name":"陨石","icon":"🌋","cost":3,"target":"none","effect":{"type":"damageAll","amount":5},"text":"对所有目标造成 5 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
     {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":3},"text":"本回合所有英雄攻击 +3","rarity":"rare","mythic":true,"tags":["强化"]},
-    {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄治疗 8 生命","rarity":"rare","mythic":true,"tags":["治疗"]},
+    {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄恢复 8 生命","rarity":"rare","mythic":true,"tags":["治疗"]},
     {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名目标造成 3 伤害","rarity":"rare","tags":["攻击"]},
     {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"使一名英雄与一名怪物交换位置；怪物会互相攻击；下回合开始时换回","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制"]},
     {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽 1 回合、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘"]},
@@ -2636,7 +2636,7 @@ const EXPEDITION_MONSTERS = [
         ],
         "traitKey": "regenerate",
         "skillName": "再生",
-        "trait": "每回合结束治疗 2 生命",
+        "trait": "每回合结束恢复 2 生命",
         "combatType": "ranged"
     },
     {
@@ -19241,8 +19241,8 @@ function expeditionCardUpgradeOverride(cardId, tier, choice) {
         },
         heal: {
             2: {
-                power: { effect: { type: 'heal', amount: 14, lowHpAmount: 16 }, text: '治疗一名英雄 14 生命，若其半血以下则治疗 16 生命', clearExtras: true },
-                secondary: { effect: { type: 'teamHeal', amount: 20 }, target: 'none', text: '为队伍随机治疗 20 生命（溢出转移）', clearExtras: true }
+                power: { effect: { type: 'heal', amount: 14, lowHpAmount: 16 }, text: '恢复一名英雄 14 生命，若其半血以下则恢复 16 生命', clearExtras: true },
+                secondary: { effect: { type: 'teamHeal', amount: 20 }, target: 'none', text: '为队伍随机恢复 20 生命（溢出转移）', clearExtras: true }
             }
         },
         fireball: {
@@ -20350,7 +20350,7 @@ const EXPEDITION_MYTHIC_HERO_TRAITS = {
     sigurd: '对首领伤害 +8',
     brynhildr: '回合开始时获得 8 点护甲',
     sinfjotli: '生命低于 50% 时，每回合恢复 8 点生命',
-    freyr: '每回合结束时治疗所有队友 5 生命',
+    freyr: '每回合结束时恢复所有队友 5 生命',
     hildr: '每有一名怪物阵亡，本场战斗攻击 +5',
     starkad: '每打出一张牌，本回合自身攻击 +1，攻击目标时施加灼烧 1（2 回合）'
 };
@@ -21336,7 +21336,7 @@ function expeditionTryBlesserHealTarget(target) {
     healer.attacked = true;
     const heal = Math.max(0, healer.atk);
     expeditionHealHero(target, heal);
-    expeditionLog(`💚 ${healer.name} 为 ${target.name} 治疗 ${heal} 生命（治疗不受嘲讽限制）`);
+    expeditionLog(`💚 ${healer.name} 为 ${target.name} 恢复 ${heal} 生命（恢复不受嘲讽限制）`);
     b.selectedAttacker = null;
     renderExpedition();
     return true;
@@ -21396,7 +21396,7 @@ function expeditionHeroClick(index) {
             healer.attacked = true;
             const heal = Math.max(0, healer.atk);
             expeditionHealHero(h, heal);
-            expeditionLog(`🕊️ ${healer.name} 为 ${h.name} 治疗 ${heal} 生命`);
+            expeditionLog(`🕊️ ${healer.name} 为 ${h.name} 恢复 ${heal} 生命`);
             b.selectedAttacker = null;
             renderExpedition();
             return;
@@ -21500,7 +21500,7 @@ function expeditionEnemyClick(index) {
                 healer.attacked = true;
                 const heal = Math.max(0, healer.atk);
                 expeditionHealHero(clicked, heal);
-                expeditionLog(`💚 ${healer.name} 为 ${clicked.name} 治疗 ${heal} 生命`);
+                expeditionLog(`💚 ${healer.name} 为 ${clicked.name} 恢复 ${heal} 生命`);
                 b.selectedAttacker = null;
                 renderExpedition();
                 return;
@@ -21992,7 +21992,7 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (targetType === 'enemy' && card.effect && card.effect.type === 'trickDecoy' && b.monsters[targetIndex].isBoss) return;
     if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     const healTarget = targetType === 'summonedHero' ? b.monsters[targetIndex] : (targetType === 'hero' ? b.heroes[targetIndex] : null);
-    if (healTarget && healTarget.healBlockTurns > 0 && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { showMsg('目标处于禁疗状态，无法被治疗。', 'warning'); return; }
+    if (healTarget && healTarget.healBlockTurns > 0 && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { showMsg('目标处于禁疗状态，无法被恢复。', 'warning'); return; }
     if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'enemy' && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'hero' && b.heroes[targetIndex].hp > b.heroes[targetIndex].maxHp / 2) return;
@@ -23596,7 +23596,7 @@ function renderExpeditionDeck() {
     return `<div class="exp-section-title">牌库管理</div>
         <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张；打出的牌会随机回到牌库。升级暂时免费。</div>
         <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
-            <div><b>灼烧</b>：每回合损失等同层数的生命，受护甲减免，期间无法治疗。</div>
+            <div><b>灼烧</b>：每回合损失等同层数的生命，受护甲减免，期间无法回血。</div>
             <div><b>流血</b>：每回合损失等同层数的生命，无视护甲，按剩余回合结算。</div>
             <div><b>中毒</b>：每层每回合损失最大生命的 1%，可叠加、永久，可被清除；5 层即每回合 5%。</div>
             <div><b>虚弱</b>：攻击力 -25%。</div>
@@ -23611,7 +23611,8 @@ function renderExpeditionDeck() {
             <div><b>高阶嘲讽</b>：英雄普通攻击和单体手牌都只能指定该怪物。</div>
             <div><b>荆棘</b>：被怪物攻击时反伤等同层数的伤害。</div>
             <div><b>铁甲</b>：每回合获得护甲。</div>
-            <div><b>治疗</b>：每回合恢复生命。</div>
+            <div><b>回复</b>：每回合恢复生命。</div>
+            <div><b>禁疗</b>：无法回血；单体恢复牌无法指定，群体恢复无效，可由巴德尔的光明庇佑清除。</div>
         </div></details>
         <div class="exp-filter-row"><span class="exp-filter-label">稀有度</span>${rarityFilters.map(([label, value]) => filterBtn('rarity', value, label, ex.deckFilterRarity === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">费用</span>${costFilters.map(([label, value]) => filterBtn('cost', value, label, ex.deckFilterCost === value)).join('')}</div>
@@ -23848,7 +23849,7 @@ function expeditionMonsterStatusChips(m) {
     (m.burnStacks || []).forEach(stack => { if (stack.turns > 0) burnGroups[stack.turns] = (burnGroups[stack.turns] || 0) + stack.amount; });
     Object.keys(burnGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
         const total = burnGroups[turns];
-        chips.push(expeditionStatusChip('burn', '灼烧' + total + '(' + turns + ')', '灼烧：每回合受到' + total + '伤害（受护甲减免），期间无法治疗，剩余' + turns + '回合'));
+        chips.push(expeditionStatusChip('burn', '灼烧' + total + '(' + turns + ')', '灼烧：每回合受到' + total + '伤害（受护甲减免），期间无法回血，剩余' + turns + '回合'));
     });
     if (m.weakTurns > 0) chips.push(expeditionStatusChip('weak', '虚弱' + m.weakTurns, '虚弱：攻击力 -25%'));
     const bleedGroups = {};
@@ -23866,7 +23867,7 @@ function expeditionMonsterStatusChips(m) {
 function expeditionHeroStatusChips(h) {
     const chips = [];
     if (expeditionIsWeak(h) && h.classKey !== 'berserker') chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -25%'));
-    if (h.regenTurns > 0) chips.push(expeditionStatusChip('regen', '治疗' + h.regenTurns, '治疗：每回合治疗生命'));
+    if (h.regenTurns > 0) chips.push(expeditionStatusChip('regen', '回复' + h.regenTurns, '回复：每回合恢复生命'));
     if (h.armorRegenTurns > 0) chips.push(expeditionStatusChip('armor-regen', '铁甲' + h.armorRegenTurns, '铁甲：每回合获得护甲'));
     if (h.thornsTurns > 0) chips.push(expeditionStatusChip('thorns', '荆棘' + (h.thornsAmount || 0), '荆棘：被怪物攻击时反伤' + (h.thornsAmount || 0) + '点，剩余' + h.thornsTurns + '回合'));
     if (h.immuneCharges > 0) chips.push(expeditionStatusChip('shield', '免疫' + h.immuneCharges, '免疫：抵挡接下来 ' + h.immuneCharges + ' 次伤害'));
