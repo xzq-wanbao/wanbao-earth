@@ -22123,7 +22123,7 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
         h.bloodPactHeal = 0;
         expeditionHealHero(h, heal);
     }
-    if (m.alive && !h.ranged && !m.ranged && m.stunTurns <= 0) {
+    if (m.alive && !h.ranged && !m.ranged && (m.stunTurns || 0) <= 0) {
         const summonedCounter = expeditionMonsterAtkValue(m);
         expeditionDamageSummonedHero(h, summonedCounter, heroIndex);
         expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + summonedCounter + ' 伤害');
