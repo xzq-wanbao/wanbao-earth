@@ -2685,9 +2685,9 @@ const EXPEDITION_MONSTERS = [
         "tags": [
             "giant"
         ],
-        "traitKey": "frostArmor",
+        "traitKey": "iceArmor",
         "skillName": "寒冰护甲",
-        "trait": "每回合首次受伤 -1",
+        "trait": "免疫冻结；每回合免疫一次伤害",
         "combatType": "melee",
         "image": "assets/expedition/frost_jarl.png"
     },
@@ -2703,9 +2703,9 @@ const EXPEDITION_MONSTERS = [
             "serpent",
             "dragon"
         ],
-        "traitKey": "enrage",
+        "traitKey": "abyssFury",
         "skillName": "深渊狂怒",
-        "trait": "生命低于一半时，攻击 +5",
+        "trait": "无视半血减益；生命低于一半时，攻击 +5",
         "combatType": "ranged",
         "image": "assets/expedition/abyss_leviathan.png"
     },
@@ -2807,9 +2807,9 @@ const EXPEDITION_MONSTERS = [
             "serpent",
             "boss"
         ],
-        "traitKey": "regenerate",
+        "traitKey": "midgardPoison",
         "skillName": "中庭之毒",
-        "trait": "每回合恢复 2 生命",
+        "trait": "免疫中毒；攻击施加中毒 3",
         "combatType": "ranged"
     },
     {
@@ -2951,9 +2951,9 @@ const EXPEDITION_MONSTERS = [
             "undead",
             "ice"
         ],
-        "traitKey": "frostArmor",
+        "traitKey": "frostArmor30",
         "skillName": "霜魂护甲",
-        "trait": "每回合首次受伤 -1",
+        "trait": "免疫冻结；每回合护甲重置为30",
         "combatType": "melee"
     },
     {
@@ -2968,9 +2968,9 @@ const EXPEDITION_MONSTERS = [
         "tags": [
             "giant"
         ],
-        "traitKey": "stoneSkin",
+        "traitKey": "runeSkin",
         "skillName": "符文石肤",
-        "trait": "护甲极高",
+        "trait": "受到手牌的伤害 -2",
         "combatType": "melee"
     },
     {
@@ -2985,9 +2985,9 @@ const EXPEDITION_MONSTERS = [
         "tags": [
             "serpent"
         ],
-        "traitKey": "regenerate",
-        "skillName": "深渊再生",
-        "trait": "每回合恢复 2 生命",
+        "traitKey": "deepConstrict",
+        "skillName": "巨躯绞杀",
+        "trait": "若目标没有护甲，本次伤害额外 +5",
         "combatType": "ranged"
     },
     {
@@ -3358,9 +3358,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 150,
         "armor": 20,
         "combatType": "melee",
-        "traitKey": "enrage",
+        "traitKey": "frostHunt",
         "skillName": "霜原追猎",
-        "trait": "生命低于一半时攻击 +5",
+        "trait": "免疫冻结；优先攻击生命最少的英雄",
         "tags": [
             "霜原"
         ],
@@ -3375,9 +3375,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 160,
         "armor": 25,
         "combatType": "melee",
-        "traitKey": "deathBurst",
+        "traitKey": "frostBurst",
         "skillName": "霜魂爆发",
-        "trait": "死亡时对正对位目标造成 5 伤害",
+        "trait": "免疫冻结；死亡时冻结正对位目标 3 回合",
         "tags": [
             "霜原"
         ],
@@ -3392,9 +3392,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 180,
         "armor": 40,
         "combatType": "melee",
-        "traitKey": "stoneSkin",
+        "traitKey": "snowSkin",
         "skillName": "雪岩皮",
-        "trait": "护甲较高",
+        "trait": "免疫冻结；每回合开始与结束时获得 10 护甲",
         "tags": [
             "霜原"
         ],
@@ -3409,9 +3409,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 170,
         "armor": 25,
         "combatType": "ranged",
-        "traitKey": "fear",
+        "traitKey": "abyssPrayer",
         "skillName": "深渊祷言",
-        "trait": "攻击力 +1",
+        "trait": "回合结束时，清除所有怪物的负面状态，并恢复 10 点生命",
         "tags": [
             "深渊"
         ],
@@ -3428,12 +3428,13 @@ const EXPEDITION_MONSTERS = [
         "combatType": "ranged",
         "traitKey": "regenerate",
         "skillName": "海渊再生",
-        "trait": "每回合恢复 2 生命",
+        "trait": "每回合恢复 20 生命",
         "tags": [
             "深渊"
         ],
         "image": "assets/expedition/kraken_tentacle.png",
-        "rarity": "orange"
+        "rarity": "orange",
+        "regenAmount": 20
     },
     {
         "id": "sunken_guard",
@@ -3545,16 +3546,16 @@ const EXPEDITION_MONSTERS = [
         "hp": 230,
         "armor": 25,
         "combatType": "melee",
-        "traitKey": "enrage",
+        "traitKey": "abyssFury",
         "skillName": "深渊狂怒",
-        "trait": "生命低于一半时攻击 +5",
+        "trait": "无视半血减益；生命低于一半时，攻击 +5",
         "tags": [
             "冥界"
         ],
         "image": "assets/expedition/abyss_wolf.png",
         "rarity": "orange"
     }
-];;;;;
+];;;;;;
  
 const EXPEDITION_TARGETS = [
     {"id":"monastery","stage":1,"name":"海岸修道院","icon":"⛪","risk":"极低","reward":"金币 100 + 神话卡","desc":"长船靠岸的第一站，劫掠沿海修士与民兵。","monsterPoints":50,"bossPoints":100,"atkCap":15,"encounters":["monastery_monk","monastery_abbot","monastery_militia"],"backupEncounters":["monastery_pilgrim","monastery_deacon","monastery_guard"],"goldReward":100},
@@ -19609,6 +19610,23 @@ expeditionRegisterTrait('moonChase', {
     }
 });
 
+
+function expeditionIsStatusImmune(unit, status) {
+    const definition = unit && expeditionGetTraitDefinition(unit.traitKey);
+    return !!(definition && Array.isArray(definition.immunities) && definition.immunities.includes(status));
+}
+
+expeditionRegisterTrait('frostArmor30', { immunities: ['freeze'] });
+expeditionRegisterTrait('iceArmor', { immunities: ['freeze'] });
+expeditionRegisterTrait('frostHunt', { immunities: ['freeze'], targetMode: 'lowestHero' });
+expeditionRegisterTrait('frostBurst', { immunities: ['freeze'] });
+expeditionRegisterTrait('snowSkin', { immunities: ['freeze'] });
+expeditionRegisterTrait('midgardPoison', { immunities: ['poison'] });
+expeditionRegisterTrait('runeSkin', {});
+expeditionRegisterTrait('abyssFury', {});
+expeditionRegisterTrait('deepConstrict', {});
+expeditionRegisterTrait('abyssPrayer', {});
+
 expeditionRegisterTrait('swarm', {
     targetMode: 'randomHeroes',
     hits: 3
@@ -20556,7 +20574,7 @@ function expeditionHandleDrawTrigger(cardId) {
     b.hand.splice(idx, 1);
     if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(idx, 1);
     const target = nonBoss[Math.floor(Math.random() * nonBoss.length)];
-    target.stunTurns = Math.max(target.stunTurns || 0, 1);
+    expeditionApplyFreeze(target, 1);
     returnExpeditionCardToRandomDeck('skadi_frost');
     expeditionLog('❄️ 斯卡蒂的瞬息寒封自动打出：' + target.name + ' 被冻结 1 回合，卡牌回到牌库');
 }
@@ -20652,6 +20670,10 @@ function expeditionApplyOpeningEffects() {
                 expeditionDamageHero(i, 20);
                 expeditionLog('🕳️ ' + m.name + ' 的洞穴伏击对 ' + target.name + ' 造成 20 伤害');
             }
+        }
+        if (m.traitKey === 'snowSkin') {
+            m.armor += 10;
+            expeditionLogMonster('❄️ ' + m.name + ' 的雪岩皮获得 10 点护甲');
         }
         if (m.traitKey === 'stoneArmor') {
             m.armor += 10;
@@ -20751,9 +20773,9 @@ function expeditionFirstAliveHeroIndex(heroes) {
 
 function expeditionMonsterAtkValue(m) {
     let atk = m.atk || 0;
-    if (m.weakTurns > 0 || expeditionIsWeak(m)) atk = Math.floor(atk * 0.75);
+    if (m.traitKey !== 'abyssFury' && (m.weakTurns > 0 || expeditionIsWeak(m))) atk = Math.floor(atk * 0.75);
     if (m.flatAtkDown) atk = Math.max(0, atk - m.flatAtkDown);
-    if (m.traitKey === 'enrage' && m.hp < m.maxHp / 2) atk += 5;
+    if ((m.traitKey === 'enrage' || m.traitKey === 'abyssFury') && m.hp < m.maxHp / 2) atk += 5;
     if (m.traitKey === 'fear') atk += 1;
     const b = getExpeditionState().battle;
     if (b && expeditionAllMonsters(b).some(x => x.alive && x.traitKey === 'seaSong')) atk += 2;
@@ -20881,6 +20903,7 @@ function expeditionResolveWreckQueue(b) {
 
 function expeditionAddPoison(h, amount = 1, source = null) {
     if (!h || !h.alive) return;
+    if (expeditionIsStatusImmune(h, 'poison')) { expeditionLog('☠️ ' + h.name + ' 免疫中毒'); return; }
     h.poisonStacks = (h.poisonStacks || 0) + amount;
     if (source) h.poisonSource = source;
     expeditionLog('☠️ ' + h.name + ' 中毒 +' + amount + '（当前 ' + h.poisonStacks + '）');
@@ -20942,9 +20965,20 @@ function expeditionLogMonster(text) {
 }
 
 function expeditionApplyDeathBurst(deadMonster) {
-    if (!deadMonster || deadMonster.traitKey !== 'deathBurst') return;
+    if (!deadMonster) return;
     const b = getExpeditionState().battle;
     if (!b) return;
+    if (deadMonster.traitKey === 'frostBurst') {
+        const monsterIndex = b.monsters.indexOf(deadMonster);
+        const heroIndex = b.heroes.indexOf(deadMonster);
+        const target = monsterIndex >= 0 ? b.heroes[monsterIndex] : (heroIndex >= 0 ? b.monsters[heroIndex] : null);
+        if (target && target.alive) {
+            expeditionApplyFreeze(target, 3);
+            expeditionLogMonster('❄️ ' + deadMonster.name + ' 的霜魂爆发冻结了 ' + target.name + '（3回合）');
+        }
+        return;
+    }
+    if (deadMonster.traitKey !== 'deathBurst') return;
     const amount = deadMonster.deathBurstAmount || 5;
     const monsterIndex = b.monsters.indexOf(deadMonster);
     if (monsterIndex >= 0) {
@@ -20963,6 +20997,22 @@ function expeditionApplyDeathBurst(deadMonster) {
     expeditionLogMonster('💥 ' + deadMonster.name + ' 的死亡爆发：对 ' + target.name + ' 造成 ' + amount + ' 伤害');
 }
 
+function expeditionMitigateMonsterDamage(monster, incoming, options = {}) {
+    if (!monster || !monster.alive || incoming <= 0) return incoming;
+    const b = getExpeditionState().battle;
+    if (monster.traitKey === 'iceArmor' && !monster.iceArmorUsed) {
+        monster.iceArmorUsed = true;
+        expeditionLog('🧊 ' + monster.name + ' 的寒冰护甲免疫了本次伤害');
+        return 0;
+    }
+    if (monster.traitKey === 'runeSkin' && b && b.activeCardId && !options.statusDamage) {
+        const reduced = Math.min(2, incoming);
+        expeditionLog('🪨 ' + monster.name + ' 的符文石肤减少 ' + reduced + ' 点手牌伤害');
+        return incoming - reduced;
+    }
+    return incoming;
+}
+
 function expeditionDamageMonster(index, amount, options = {}) {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -20972,6 +21022,8 @@ function expeditionDamageMonster(index, amount, options = {}) {
     let incoming = amount;
     if (!options.statusDamage && m.vulnerableTurns > 0) incoming = Math.ceil(incoming * 1.5);
     if (m.traitKey === 'hardSkin1') incoming = Math.max(0, incoming - 1);
+    incoming = expeditionMitigateMonsterDamage(m, incoming, options);
+    if (incoming <= 0) return;
     let remaining = incoming;
     let armorAbsorbed = 0;
     const ignoreArmor = options.ignoreArmor || m.fenrirMarkRound === b.round;
@@ -21046,6 +21098,8 @@ function expeditionDamageSwappedMonster(m, amount, options = {}) {
     let incoming = amount;
     if (!options.statusDamage && m.vulnerableTurns > 0) incoming = Math.ceil(incoming * 1.5);
     if (m.traitKey === 'hardSkin1') incoming = Math.max(0, incoming - 1);
+    incoming = expeditionMitigateMonsterDamage(m, incoming, options);
+    if (incoming <= 0) return;
     let remaining = incoming;
     let armorAbsorbed = 0;
     const ignoreArmor = options.ignoreArmor || m.fenrirMarkRound === b.round;
@@ -21142,6 +21196,10 @@ function expeditionDamageHero(index, amount, options = {}) {
     if (h.firstHitReduce && !h.firstHitUsed) {
         h.firstHitUsed = true;
         remaining = Math.max(0, remaining - h.firstHitReduce);
+    }
+    if (h.isMonster) {
+        remaining = expeditionMitigateMonsterDamage(h, remaining, options);
+        if (remaining <= 0) return;
     }
     const absorbed = options.ignoreArmor ? 0 : Math.min(h.armor, remaining);
     h.armor -= absorbed;
@@ -22196,6 +22254,16 @@ function expeditionShowUnitEmojiFx(unit, emoji) {
     }, 820);
 }
 
+function expeditionApplyFreeze(target, turns = 1) {
+    if (!target || !target.alive) return false;
+    if (expeditionIsStatusImmune(target, 'freeze')) {
+        expeditionLog('🧊 ' + target.name + ' 免疫冻结');
+        return false;
+    }
+    target.stunTurns = Math.max(target.stunTurns || 0, turns);
+    return true;
+}
+
 function expeditionIsHealBlocked(unit) {
     return !!(unit && (unit.healBlockTurns || 0) > 0);
 }
@@ -22296,7 +22364,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'skadiFrost') {
         // 自动打出由抽牌触发处理，此分支仅兜底。
         const nonBoss = expeditionAllMonsters(b).filter(m => m.alive && !m.isBoss);
-        if (nonBoss.length) nonBoss[Math.floor(Math.random() * nonBoss.length)].stunTurns = Math.max(1, 1);
+        if (nonBoss.length) expeditionApplyFreeze(nonBoss[Math.floor(Math.random() * nonBoss.length)], 1);
     } else if (e.type === 'trickDecoy') {
         const m = b.monsters[targetIndex];
         if (m && m.alive && !m.isBoss && !m.isHero) {
@@ -22325,7 +22393,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         expeditionAllMonsters(b).forEach(m => {
             if (!m.alive) return;
             expeditionDamageAnyMonster(m, e.amount || 20);
-            if (m.alive && m.hp <= m.maxHp / 2) m.stunTurns = Math.max(m.stunTurns || 0, 1);
+            if (m.alive && m.hp <= m.maxHp / 2) expeditionApplyFreeze(m, 1);
             if (m.alive) expeditionAddBurnStack(m, e.burn || 3, e.burnTurns || 3);
         });
     } else if (e.type === 'lokiAxes') {
@@ -22399,7 +22467,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
             if (m.isBoss) m.fearTurns = Math.max(m.fearTurns || 0, 1);
-            else m.stunTurns = Math.max(m.stunTurns || 0, 1);
+            else expeditionApplyFreeze(m, 1);
         }
     } else if (e.type === 'tyrSpear') {
         const m = b.monsters[targetIndex];
@@ -22684,7 +22752,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (m && m.alive) m.vulnerableTurns = Math.max(m.vulnerableTurns || 0, e.turns);
     } else if (e.type === 'stun') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive) m.stunTurns = Math.max(m.stunTurns || 0, e.turns);
+        if (m && m.alive) expeditionApplyFreeze(m, e.turns);
     } else if (e.type === 'focus') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
         if (h && h.alive) { expeditionGainArmor(h, e.armor || 0); h.atk += e.atk || 0; h.tempAtk = (h.tempAtk || 0) + (e.atk || 0); }
@@ -22726,7 +22794,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             }
         }
     } else if (e.type === 'stunAll') {
-        expeditionAllMonsters(b).forEach(m => { if (m.alive) m.stunTurns = Math.max(m.stunTurns || 0, e.turns); });
+        expeditionAllMonsters(b).forEach(m => { if (m.alive) expeditionApplyFreeze(m, e.turns); });
     } else if (e.type === 'armor') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
         if (h && h.alive) expeditionGainArmor(h, e.amount);
@@ -23021,6 +23089,10 @@ function endExpeditionTurn() {
         if (ti < 0) return;
         let dmg = expeditionMonsterAtkValue(m);
         const targetUnit = b.heroes[ti];
+        if (m.traitKey === 'deepConstrict' && targetUnit && (targetUnit.armor || 0) <= 0) {
+            dmg += 5;
+            expeditionLogMonster('🐍 ' + m.name + ' 的巨躯绞杀：目标无护甲，伤害 +5');
+        }
         if (targetUnit && targetUnit.isMonster) {
             b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
             if (!Array.isArray(b.hitFx.attackers)) b.hitFx.attackers = [];
@@ -23059,6 +23131,9 @@ function endExpeditionTurn() {
             }
             if ((m.traitKey === 'poisonAttack' || m.traitKey === 'poisonLeech') && hero.alive) {
                 expeditionAddPoison(hero, m.poisonAmount || 1, m);
+            }
+            if (m.traitKey === 'midgardPoison' && hero.alive) {
+                expeditionAddPoison(hero, 3, m);
             }
             if (m.traitKey === 'dragDeep' && hero.alive && hero.hp < hero.maxHp * 0.25) {
                 m.alive = false;
@@ -23136,6 +23211,20 @@ function finishExpeditionTurn(b) {
     friendlyHeroes.forEach(h => {
         if (h.alive && h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) expeditionHealHero(h, expeditionHeroTraitValue(h, 5, 8));
     });
+    if (expeditionAllMonsters(b).some(m => m.alive && m.traitKey === 'abyssPrayer')) {
+        expeditionAllMonsters(b).forEach(m => {
+            if (!m || !m.alive) return;
+            m.burnStacks = [];
+            m.bleedStacks = [];
+            m.weakTurns = 0;
+            m.vulnerableTurns = 0;
+            m.stunTurns = 0;
+            m.fearTurns = 0;
+            m.healBlockTurns = 0;
+            expeditionHealMonster(m, 10);
+        });
+        expeditionLogMonster('🙏 深渊祷言：清除所有怪物负面状态，并恢复 10 点生命');
+    }
     expeditionAllMonsters(b).forEach(m => {
         if (m.alive && m.traitKey === 'regenerate' && !(Array.isArray(m.burnStacks) && m.burnStacks.some(stack => stack.turns > 0))) m.hp = Math.min(m.maxHp, m.hp + (m.regenAmount || 2));
     });
@@ -23196,6 +23285,12 @@ function finishExpeditionTurn(b) {
         b.lokiSwap = null;
     }
     expeditionResolveWreckQueue(b);
+    expeditionAllMonsters(b).forEach(m => {
+        if (m.alive && m.traitKey === 'snowSkin') {
+            m.armor += 10;
+            expeditionLogMonster('❄️ ' + m.name + ' 的雪岩皮在回合结束获得 10 点护甲');
+        }
+    });
     b.pendingFree = false;
     b.swapFirst = null;
     b.lokiHero = null;
@@ -23203,6 +23298,14 @@ function finishExpeditionTurn(b) {
     b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
+    expeditionAllMonsters(b).forEach(m => {
+        m.iceArmorUsed = false;
+        if (m.alive && m.traitKey === 'frostArmor30') m.armor = 30;
+        if (m.alive && m.traitKey === 'snowSkin') {
+            m.armor += 10;
+            expeditionLogMonster('❄️ ' + m.name + ' 的雪岩皮在回合开始获得 10 点护甲');
+        }
+    });
     b.logHistory = (b.logHistory || []).concat(b.log);
     b.prevRoundLog = b.log.slice();
     b.log = [`<span class="exp-log-round">⚔️ 第 ${b.round} 回合开始</span>`];
