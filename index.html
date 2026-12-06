@@ -21846,6 +21846,34 @@ function startExpeditionLogDrag(event) {
     window.addEventListener('pointercancel', up);
 }
 
+function syncExpeditionBattlePairBorders() {
+    if (!expeditionModalEl || typeof expeditionModalEl.querySelectorAll !== 'function') return;
+    const heroes = Array.from(expeditionModalEl.querySelectorAll('.exp-heroes .exp-hero-card, .exp-heroes .exp-monster-card'));
+    const monsters = Array.from(expeditionModalEl.querySelectorAll('.exp-monsters .exp-monster-card, .exp-monsters .exp-hero-card'));
+    const count = Math.max(heroes.length, monsters.length);
+    for (let i = 0; i < count; i++) {
+        const heroCard = heroes[i];
+        const monsterCard = monsters[i];
+        [heroCard, monsterCard].forEach(card => {
+            if (!card) return;
+            card.style.removeProperty('border-color');
+            const info = card.querySelector('.exp-info-box');
+            if (info) info.style.removeProperty('border-color');
+        });
+        const heroSwapped = heroCard && heroCard.classList.contains('exp-monster-card');
+        const monsterSwapped = monsterCard && monsterCard.classList.contains('exp-hero-card');
+        if (!heroSwapped && !monsterSwapped) continue;
+        const source = heroSwapped ? heroCard : monsterCard;
+        const color = getComputedStyle(source).borderTopColor;
+        [heroCard, monsterCard].forEach(card => {
+            if (!card) return;
+            card.style.setProperty('border-color', color, 'important');
+            const info = card.querySelector('.exp-info-box');
+            if (info) info.style.setProperty('border-color', color, 'important');
+        });
+    }
+}
+
 function syncExpeditionBattleCardHeights() {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
     if (window.matchMedia('(max-width: 980px)').matches) return;
@@ -21920,6 +21948,7 @@ function renderExpedition() {
     if (nextPicker) nextPicker.scrollTop = prevPickerScroll;
     refreshExpeditionStatusBars();
     syncExpeditionBattleCardHeights();
+    syncExpeditionBattlePairBorders();
     const hitFx = ex.battle && ex.battle.hitFx;
     if (hitFx && (hitFx.hero || hitFx.monster || (hitFx.heroes && hitFx.heroes.length))) {
         setTimeout(() => {
