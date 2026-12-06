@@ -20539,15 +20539,18 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     if (targetSide === 'heroes') expeditionDamageHero(monsterIndex, atk, { ignoreArmor: ignoreArmor || h.classKey === 'axethrower' });
     else expeditionDamageMonster(monsterIndex, atk, { pierce });
     expeditionApplyStarkadMythicBurn(h, m);
-    if (targetSide === 'monsters' && h.classKey === 'runecarver' && atk > 0) {
-        const splash = Math.floor(atk * 0.5);
-        [monsterIndex - 1, monsterIndex + 1].forEach(idx => {
-            const near = b.monsters[idx];
-            if (near && near.alive && !near.isHero && splash > 0) {
-                expeditionDamageMonster(idx, splash);
-                expeditionLog(`🔮 ${h.name} 的符文溅射对 ${near.name} 造成 ${splash} 伤害`);
-            }
-        });
+    if (h.classKey === 'runecarver' && atk > 0) {
+        const splashOrigin = targetSide === 'heroes' && b.lokiSwap && b.lokiSwap.monster === m ? b.lokiSwap.monsterIndex : (targetSide === 'monsters' ? monsterIndex : -1);
+        if (splashOrigin >= 0) {
+            const splash = Math.floor(atk * 0.5);
+            [splashOrigin - 1, splashOrigin + 1].forEach(idx => {
+                const near = b.monsters[idx];
+                if (near && near.alive && !near.isHero && splash > 0) {
+                    expeditionDamageMonster(idx, splash);
+                    expeditionLog(`🔮 ${h.name} 的符文溅射对 ${near.name} 造成 ${splash} 伤害`);
+                }
+            });
+        }
     }
     if (m.alive) {
         if (h.ignoreCounterTurns > 0) {
