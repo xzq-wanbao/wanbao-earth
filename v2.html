@@ -22541,8 +22541,11 @@ function playExpeditionCard(handIndex) {
     b.selectedSummoned = null;
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card) return;
-    if (!expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出。', 'warning'); return; }
-    if (card.effect && card.effect.type === 'unplayableTorch') { expeditionNotify('这张牌无法打出。', 'warning'); return; }
+    const pendingId = b.pendingCard != null ? b.hand[b.pendingCard] : null;
+    const pendingDef = pendingId ? expeditionCardById(pendingId) : null;
+    const isCopyTarget = !!(pendingDef && pendingDef.target === 'handMythic' && b.pendingCard !== handIndex && card.rarity === 'mythic');
+    if (!isCopyTarget && !expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出。', 'warning'); return; }
+    if (!isCopyTarget && card.effect && card.effect.type === 'unplayableTorch') { expeditionNotify('这张牌无法打出。', 'warning'); return; }
     if (card.effect && card.effect.type === 'copyMythicHand') {
         if (b.nornRewriteUsed) { expeditionNotify('命定复写每场战斗只能使用一次。', 'warning'); return; }
         const mythicCount = b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length;
@@ -22570,7 +22573,6 @@ function playExpeditionCard(handIndex) {
         b.energy -= cost;
         b.hand.splice(nornIndex, 1);
         if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(nornIndex, 1);
-        returnExpeditionCardToRandomDeck(pendingCard.id);
         b.pendingCard = null;
         b.nornRewriteUsed = true;
         b.hand.push(card.id);
