@@ -21348,8 +21348,9 @@ function endExpeditionTurn() {
             const targets = b.heroes.filter(h => h && h.alive && !h.isMonster);
             for (let hitIndex = 0; hitIndex < 3 && targets.length; hitIndex++) {
                 const target = targets[Math.floor(Math.random() * targets.length)];
-                expeditionLog('🦇 ' + m.name + ' 群袭：攻击 ' + target.name);
-                expeditionDamageHero(b.heroes.indexOf(target), expeditionMonsterAtkValue(m));
+                const swarmDamage = expeditionMonsterAtkValue(m);
+                expeditionLog('🦇 ' + m.name + ' 群袭：对 ' + target.name + ' 造成 ' + swarmDamage + ' 伤害');
+                expeditionDamageHero(b.heroes.indexOf(target), swarmDamage);
                 if (!target.alive) targets.splice(targets.indexOf(target), 1);
             }
             m.attacked = true;
