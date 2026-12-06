@@ -835,7 +835,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <section>
                         <h3 class="text-yellow-400 font-bold text-lg mb-2">🏆 核心机制</h3>
                         <ul class="list-disc pl-5 space-y-1 text-gray-300">
-                            <li><b>胜利条件：</b> 在 <span class="text-yellow-300">50 回合内</span>于沙漠建造 <span class="text-yellow-300">永恒金字塔</span>（默认 10000💰；普塔 9000💰；维拉科查 3000🔨/🔬/🎭/💰）；<span class="text-yellow-300">40 回合内 3 星 / 45 回合内 2 星 / 50 回合内 1 星</span>。或在 <span class="text-yellow-300">50 回合内</span>把 <span class="text-amber-300">契约声望</span>提升到 <span class="text-yellow-300">100 点</span>，达成「声望加冕」<span class="text-yellow-300">（50 回合内 3 星）</span>；或在第九关 <span class="text-yellow-300">50 回合内</span>击败芬里尔，达成「<span class="text-amber-300">诸神黄昏 ★★★三星</span>」（诸界远征终局，第三种正式通关方式）。</li>
+                            <li><b>胜利条件：</b> 在 <span class="text-yellow-300">50 回合内</span>于沙漠建造 <span class="text-yellow-300">永恒金字塔</span>（默认 10000💰；普塔 9000💰；维拉科查 3000🔨/🔬/🎭/💰）；<span class="text-yellow-300">40 回合内 3 星 / 45 回合内 2 星 / 50 回合内 1 星</span>。或在 <span class="text-yellow-300">50 回合内</span>把 <span class="text-amber-300">契约声望</span>提升到 <span class="text-yellow-300">100 点</span>，达成「声望加冕」<span class="text-yellow-300">（50 回合内 3 星）</span>；或在50 回合内击败芬里尔，达成「<span class="text-amber-300">诸神黄昏</span>」（50 回合内 3 星）。</li>
                             <li><b>可重复游玩性：</b> 通过不断尝试各种神明搭配，以不同的方式获得胜利。</li>
                             <li><b>改造地形：</b> 可花费资源永久改造部分地形，重塑地球生态圈。</li>
                             <li><b>区域连接：</b> 所有新区域必须与 <span class="text-purple-400">主广场</span> 连接。可以通过隧道、桥梁、运河或已建成的区域进行延伸。区域只可跨一格非交通类人造工程进行建造，不可拆除连接点内的区域（拆除会导致其他区域与主广场断开）。</li>
@@ -961,7 +961,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     </section>
                     <section>
                         <h3 class="text-cyan-300 font-bold text-lg mb-2">🐺 诸界远征 · 终局</h3>
-                        <p class="text-gray-300">第九关「格莱普尼尔之渊」不提供金币与神话卡奖励；每次进入战斗消耗 3 个主回合，回合数与主游戏同步。在 <b class="text-yellow-300">50 回合内</b> 击败芬里尔即可通关，通关名为 <b class="text-amber-300">诸神黄昏 ★★★三星</b>。超过 50 回合仍未击败芬里尔，或第 50 回合后才击败，则视为未通关。</p>
+                        <p class="text-gray-300">第九关「格莱普尼尔之渊」不提供金币与神话卡奖励；每次进入战斗消耗 3 个主回合，回合数与主游戏同步。在 <b class="text-yellow-300">50 回合内</b> 击败芬里尔即可通关，通关名为 <b class="text-amber-300">诸神黄昏</b>（50 回合内 3 星）。超过 50 回合仍未击败芬里尔，或第 50 回合后才击败，则视为未通关。</p>
                     </section>
                 </div>
             </div>
@@ -19400,7 +19400,7 @@ function expeditionSetSavedExpedition(value) {
 // 删除本模块、数据模块和入口按钮即可移除，不影响主游戏。
 
 const EXPEDITION_FINAL_ROUND_LIMIT = 50;
-const EXPEDITION_FINAL_NAME = '诸神黄昏 ★★★三星';
+const EXPEDITION_FINAL_NAME = '诸神黄昏';
 
 function expeditionIsFinalTarget(target) {
     return !!(target && (target.finalTarget || target.id === 'gleipnir_abyss'));
@@ -24039,7 +24039,7 @@ function renderExpeditionBestiary() {
     }).join('');
     return `<div class="exp-section-title">怪物图鉴 · 按关卡</div>
         <div class="exp-prompt mb-2">每关 6 只怪物：首领固定在 2 号位置，两名小怪每次进入战斗时从小怪池随机抽取。</div>
-        <div class="exp-bestiary-final">终局：第 9 关 50 回合内击败芬里尔，通关为「诸神黄昏 ★★★三星」；每次战斗消耗 3 个主回合，第九关无金币与神话卡奖励。</div>
+        <div class="exp-bestiary-final">终局：第 9 关 50 回合内击败芬里尔，通关为「诸神黄昏」；每次战斗消耗 3 个主回合，第九关无金币与神话卡奖励。</div>
         ${blocks}`;
 }
 
@@ -24623,7 +24623,7 @@ function renderExpeditionBetween() {
     const ex = getExpeditionState();
     const finalResult = ex.result && ex.result.finalTarget;
     if (finalResult) {
-        const finalName = ex.result.finalName || '诸神黄昏 ★★★三星';
+        const finalName = ex.result.finalName || '诸神黄昏';
         if (ex.result.finalVictory) {
             return `<div class="exp-result exp-final-result">
                 <div class="text-5xl">🌅</div>
