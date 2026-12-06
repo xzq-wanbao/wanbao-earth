@@ -20553,6 +20553,9 @@ function ensureExpeditionStyle() {
         .exp-deck-card.exp-rarity-rare { border-color: #22d3ee !important; }
         .exp-deck-card.exp-rarity-epic { border-color: #a855f7 !important; box-shadow: 0 0 0 1px rgba(168,85,247,.18); }
         .exp-deck-card.exp-rarity-legendary { border-color: #f59e0b !important; box-shadow: 0 0 0 1px rgba(245,158,11,.25); }
+        .exp-hand-card.exp-rarity-rare { border-color: #3b82f6 !important; }
+        .exp-hand-card.exp-rarity-epic { border-color: #a855f7 !important; }
+        .exp-hand-card.exp-rarity-legendary { border-color: #f59e0b !important; }
         .exp-hand-card.disabled { opacity: .42; filter: grayscale(1); border-color: #475569 !important; box-shadow: none !important; }
         .exp-hand-card.disabled .exp-art { filter: grayscale(1); opacity: .55; }
         .exp-deck-card.exp-rarity-mythic, .exp-hand-card.mythic, .exp-mythic-shop-card { border-color: #ef4444 !important; box-shadow: 0 0 0 2px rgba(239,68,68,.35), 0 0 18px rgba(239,68,68,.22) !important; }
@@ -24686,7 +24689,7 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const disabled = !copyTarget && ((!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c)) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
-        return `<div class="exp-card exp-hand-card ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
+        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
