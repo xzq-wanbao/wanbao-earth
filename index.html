@@ -21790,17 +21790,25 @@ function renderExpeditionDeck() {
         </div>`;
     }).join('');
     return `<div class="exp-section-title">牌库管理</div>
-        <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张；打出的牌会回到牌库底部。升级暂时免费。</div>
+        <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张；打出的牌会随机回到牌库。升级暂时免费。</div>
         <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
-            <div><b>灼烧</b>：每回合损失等同灼烧层数的生命，受护甲减免，期间无法治疗。</div>
-            <div><b>流血</b>：每回合损失等同流血层数的生命，无视护甲。</div>
+            <div><b>灼烧</b>：每回合损失等同层数的生命，受护甲减免，期间无法治疗。</div>
+            <div><b>流血</b>：每回合损失等同层数的生命，无视护甲，按剩余回合结算。</div>
+            <div><b>中毒</b>：每层每回合损失最大生命的 1%，可叠加、永久，可被清除；5 层即每回合 5%。</div>
             <div><b>虚弱</b>：攻击力 -25%。</div>
+            <div><b>易伤</b>：受到伤害 +50%。</div>
             <div><b>冻结</b>：本回合无法主动攻击，也无法进行反击。</div>
-            <div><b>嘲讽</b>：怪物优先攻击该英雄。</div>
+            <div><b>恐惧</b>：本回合无法主动攻击。</div>
+            <div><b>裂甲</b>：本回合对其造成的伤害无视护甲。</div>
+            <div><b>替身</b>：被其他目标攻击时，受到的伤害 -50%。</div>
+            <div><b>免疫</b>：抵挡接下来的若干次伤害。</div>
+            <div><b>攻击下降</b>：下回合攻击力降低指定数值；圣言为攻击 -2。</div>
+            <div><b>嘲讽（英雄）</b>：怪物优先攻击该英雄。</div>
+            <div><b>嘲讽（怪物）</b>：英雄普通攻击必须优先攻击该怪物；手牌不受限制。</div>
+            <div><b>高阶嘲讽</b>：英雄普通攻击和单体手牌都只能指定该怪物。</div>
             <div><b>荆棘</b>：被怪物攻击时反伤等同层数的伤害。</div>
             <div><b>铁甲</b>：每回合获得护甲。</div>
-            <div><b>治疗</b>：每回合治疗生命。</div>
-            <div><b>恐惧</b>：本回合无法主动攻击。</div>
+            <div><b>治疗</b>：每回合恢复生命。</div>
         </div></details>
         <div class="exp-filter-row"><span class="exp-filter-label">稀有度</span>${rarityFilters.map(([label, value]) => filterBtn('rarity', value, label, ex.deckFilterRarity === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">费用</span>${costFilters.map(([label, value]) => filterBtn('cost', value, label, ex.deckFilterCost === value)).join('')}</div>
