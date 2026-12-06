@@ -2445,9 +2445,9 @@ const EXPEDITION_MAX_DECK = 12;
 const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
-    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":60,"armor":10,"cost":4,"traitKey":"dragonslayer","trait":"对首领伤害 +5","image":"assets/expedition/sigurd.png"},
+    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":60,"armor":10,"cost":4,"traitKey":"dragonslayer","trait":"攻击首领时伤害 +5，且不会触发其反击","image":"assets/expedition/sigurd.png"},
     {"id":"brynhildr","name":"布伦希尔德","title":"女武神庇佑","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":80,"armor":20,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲","image":"assets/expedition/brynhildr.png"},
-    {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 5 点生命","image":"assets/expedition/sinfjotli.png"},
+    {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 8 点生命","image":"assets/expedition/sinfjotli.png"},
     {"id":"freyr","name":"格萝亚","title":"女巫吟咏","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":50,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时恢复所有队友 3 生命","image":"assets/expedition/groa.png"},
     {"id":"hildr","name":"赫尔薇尔","title":"收割者","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"咒斧手","attackIcon":"🪓","atk":6,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每有一名怪物阵亡，本场战斗攻击 +3","image":"assets/expedition/hervor.png"},
     {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1","image":"assets/expedition/starkad.png"}
@@ -20899,9 +20899,9 @@ function selectExpeditionTarget(id) {
 }
 
 const EXPEDITION_MYTHIC_HERO_TRAITS = {
-    sigurd: '对首领伤害 +8',
+    sigurd: '攻击首领时伤害 +8，且不会触发其反击',
     brynhildr: '回合开始时获得 8 点护甲',
-    sinfjotli: '生命低于 50% 时，每回合恢复 8 点生命',
+    sinfjotli: '生命低于 50% 时，每回合恢复 12 点生命',
     freyr: '每回合结束时恢复所有队友 5 生命',
     hildr: '每有一名怪物阵亡，本场战斗攻击 +5',
     starkad: '每打出一张牌，本回合自身攻击 +1，攻击目标时施加灼烧 1（2 回合）'
@@ -22212,7 +22212,7 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     expeditionDamageHero(targetHeroIndex, atk, { ignoreArmor: h.classKey === 'axethrower' });
     expeditionApplyStarkadMythicBurn(h, m);
     expeditionLog('⚔️ ' + h.name + ' 攻击被换过来的 ' + m.name + '，造成 ' + atk + ' 伤害');
-    if (m.alive && !h.ranged && !m.ranged && (m.stunTurns || 0) <= 0) {
+    if (m.alive && !h.ranged && !m.ranged && (m.stunTurns || 0) <= 0 && !(h.traitKey === 'dragonslayer' && m.isBoss)) {
         const lokiCounter = expeditionMonsterAtkValue(m);
         expeditionDamageSummonedHero(h, lokiCounter, heroMonsterIndex);
         expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + lokiCounter + ' 伤害');
@@ -22248,7 +22248,7 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
         h.bloodPactHeal = 0;
         expeditionHealHero(h, heal);
     }
-    if (m.alive && !h.ranged && !m.ranged && (m.stunTurns || 0) <= 0) {
+    if (m.alive && !h.ranged && !m.ranged && (m.stunTurns || 0) <= 0 && !(h.traitKey === 'dragonslayer' && m.isBoss)) {
         const summonedCounter = expeditionMonsterAtkValue(m);
         expeditionDamageSummonedHero(h, summonedCounter, heroIndex);
         expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + summonedCounter + ' 伤害');
@@ -22313,6 +22313,8 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     if (m.alive) {
         if (h.ignoreCounterTurns > 0) {
             expeditionLog(`📣 ${h.name} 无视反击`);
+        } else if (h.traitKey === 'dragonslayer' && m.isBoss) {
+            expeditionLog('🐉 ' + h.name + ' 的屠龙者：攻击首领不触发反击');
         } else if (h.ranged || (h.classKey === 'runecarver' && h.atk > 0)) {
             expeditionLog(`🏹 ${h.name} 远程攻击，未受反击`);
         } else if (m.stunTurns > 0) {
@@ -23480,7 +23482,7 @@ function expeditionPreviewEndTurn() {
     heroes.forEach(h => {
         if (!h.alive) return;
         if (regrowthHero && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(regrowthHero, 3, 5));
-        if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(h, 5, 8));
+        if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(h, 8, 12));
         if (h.regenTurns > 0 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
     });
     return { heroes, summoned: monsters.find(m => m.isHero && m.alive && !expeditionIsSwappedHero(m)) || null };
@@ -23748,7 +23750,7 @@ function finishExpeditionTurn(b) {
         friendlyHeroes.forEach(h => { if (h.alive) expeditionHealHero(h, expeditionHeroTraitValue(regrowthHero, 3, 5)); });
     }
     friendlyHeroes.forEach(h => {
-        if (h.alive && h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) expeditionHealHero(h, expeditionHeroTraitValue(h, 5, 8));
+        if (h.alive && h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) expeditionHealHero(h, expeditionHeroTraitValue(h, 8, 12));
     });
     if (expeditionAllMonsters(b).some(m => m.alive && m.traitKey === 'abyssPrayer')) {
         expeditionAllMonsters(b).forEach(m => {
@@ -23876,7 +23878,7 @@ function finishExpeditionTurn(b) {
             }
         }
     });
-    expeditionFriendlyHeroes(b).forEach(h => { if (h.alive && h.traitKey === 'shieldwall') expeditionGainArmor(h, expeditionHeroTraitValue(h, 5, 8)); });
+    expeditionFriendlyHeroes(b).forEach(h => { if (h.alive && h.traitKey === 'shieldwall') expeditionGainArmor(h, expeditionHeroTraitValue(h, 8, 12)); });
     b.maxEnergy = EXPEDITION_MAX_ENERGY;
     b.energy = b.maxEnergy;
     b.pierceNext = false;
