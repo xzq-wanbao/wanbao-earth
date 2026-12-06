@@ -959,6 +959,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
                             <li><b>神恩：</b> 消耗 1 信仰点解锁 1 阶段、再消耗 1 点升至 2 阶段，提供永久加成；建议在守护神之后投入。</li>
                         </ul>
                     </section>
+                    <section>
+                        <h3 class="text-cyan-300 font-bold text-lg mb-2">🐺 诸界远征 · 终局</h3>
+                        <p class="text-gray-300">第九关「格莱普尼尔之渊」不提供金币与神话卡奖励。在 <b class="text-yellow-300">50 回合内</b> 击败芬里尔即可通关，通关名为 <b class="text-amber-300">诸神黄昏 ★★★三星</b>。超过 50 回合仍未击败芬里尔，或第 50 回合后才击败，则视为未通关。</p>
+                    </section>
                 </div>
             </div>
             
@@ -3748,7 +3752,7 @@ const EXPEDITION_TARGETS = [
         "name": "格莱普尼尔之渊",
         "icon": "🐺",
         "risk": "绝境",
-        "reward": "金币 900 + 神话卡",
+        "reward": "无奖励 · 50 回合内击败芬里尔通关",
         "desc": "诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。",
         "monsterPoints": 320,
         "bossPoints": 640,
@@ -3763,9 +3767,12 @@ const EXPEDITION_TARGETS = [
             "hel_hound",
             "abyss_wolf"
         ],
-        "goldReward": 900
+        "goldReward": 0,
+        "finalTarget": true,
+        "roundLimit": 50,
+        "finalName": "诸神黄昏 ★★★三星"
     }
-];
+ ];
  
 // 卡画预留字段：后续给卡牌/怪物补 image 路径即可，不需要改 UI。
 
@@ -19333,6 +19340,21 @@ function expeditionSetSavedExpedition(value) {
 // 独立模块：只使用本文件与 03e-expedition-data.js 的数据。
 // 删除本模块、数据模块和入口按钮即可移除，不影响主游戏。
 
+const EXPEDITION_FINAL_ROUND_LIMIT = 50;
+const EXPEDITION_FINAL_NAME = '诸神黄昏 ★★★三星';
+
+function expeditionIsFinalTarget(target) {
+    return !!(target && (target.finalTarget || target.id === 'gleipnir_abyss'));
+}
+
+function expeditionFinalRoundLimit(target) {
+    return (target && target.roundLimit) || EXPEDITION_FINAL_ROUND_LIMIT;
+}
+
+function expeditionFinalName(target) {
+    return (target && target.finalName) || EXPEDITION_FINAL_NAME;
+}
+
 let expeditionModalEl = null;
 
 function expeditionDefaultDeckIds() {
@@ -20217,6 +20239,8 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-enemy .exp-monster-card.targetable:hover,
         .exp-battlefield.targeting-hero .exp-hero-card.clickable:hover { border-color: #fde68a; box-shadow: 0 0 0 2px rgba(253,230,138,.6), 0 0 30px rgba(250,204,21,.35); }
         .exp-result-loot { width: 100%; max-width: 19.5rem; margin-left: auto; margin-right: auto; }
+        .exp-final-stars { margin-top: .55rem; color: #fbbf24; font-size: 1.7rem; letter-spacing: .25rem; text-shadow: 0 0 18px rgba(251,191,36,.45); }
+        .exp-bestiary-final { margin: .35rem 0 .6rem; padding: .5rem .6rem; border: 1px solid rgba(251,191,36,.45); border-radius: .45rem; background: rgba(251,191,36,.08); color: #fde68a; font-size: .68rem; font-weight: 700; }
         .exp-result-mythic-card { width: 100%; max-width: none; margin: .5rem 0 0; text-align: left; }
         .exp-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding-top: .25rem; }
         .exp-btn { border: 1px solid #0e7490; background: #164e63; color: #cffafe; font-weight: 800; border-radius: .5rem; padding: .45rem .8rem; font-size: .78rem; transition: .12s; }
@@ -21533,15 +21557,33 @@ function expeditionDelayBattleEnd(outcome) {
         b.animating = false;
         ex.phase = outcome;
         if (outcome === 'result') {
-            let mythicReward = null;
-            if (!b.bossRewardGranted) {
-                b.bossRewardGranted = true;
-                mythicReward = expeditionGrantBossMythicReward();
-            }
             const target = expeditionTargetById(ex.targetId);
-            const goldReward = target.goldReward || ((target.stage || 1) * 100);
-            expeditionAddMainGold(goldReward);
-            ex.result = { target, goldReward, mythicReward };
+            if (expeditionIsFinalTarget(target)) {
+                b.bossRewardGranted = true;
+                const limit = expeditionFinalRoundLimit(target);
+                const finalRound = b.round || 1;
+                const finalVictory = finalRound <= limit;
+                ex.phase = 'result';
+                ex.result = {
+                    target,
+                    goldReward: 0,
+                    mythicReward: null,
+                    finalTarget: true,
+                    finalVictory,
+                    finalRound,
+                    roundLimit: limit,
+                    finalName: expeditionFinalName(target)
+                };
+            } else {
+                let mythicReward = null;
+                if (!b.bossRewardGranted) {
+                    b.bossRewardGranted = true;
+                    mythicReward = expeditionGrantBossMythicReward();
+                }
+                const goldReward = target.goldReward || ((target.stage || 1) * 100);
+                expeditionAddMainGold(goldReward);
+                ex.result = { target, goldReward, mythicReward };
+            }
             expeditionRefreshMainUI();
             expeditionSaveMainGame();
         } else {
@@ -23541,6 +23583,30 @@ function finishExpeditionTurn(b) {
     b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
+    const finalEx = getExpeditionState();
+    const finalTarget = expeditionTargetById(finalEx.targetId);
+    if (expeditionIsFinalTarget(finalTarget)) {
+        const limit = expeditionFinalRoundLimit(finalTarget);
+        const bossAlive = b.monsters.some(m => m && m.isBoss && m.alive);
+        if (b.round > limit && bossAlive) {
+            b.finishing = false;
+            finalEx.phase = 'result';
+            finalEx.result = {
+                target: finalTarget,
+                goldReward: 0,
+                mythicReward: null,
+                finalTarget: true,
+                finalVictory: false,
+                finalRound: limit,
+                roundLimit: limit,
+                finalName: expeditionFinalName(finalTarget),
+                finalTimeout: true
+            };
+            expeditionSaveMainGame();
+            renderExpedition();
+            return;
+        }
+    }
     expeditionAllMonsters(b).forEach(m => {
         m.iceArmorUsed = false;
         if (m.alive && m.traitKey === 'frostArmor30') m.armor = 30;
@@ -23871,6 +23937,7 @@ function renderExpeditionBestiary() {
     }).join('');
     return `<div class="exp-section-title">怪物图鉴 · 按关卡</div>
         <div class="exp-prompt mb-2">每关 6 只怪物：首领固定在 2 号位置，两名小怪每次进入战斗时从小怪池随机抽取。</div>
+        <div class="exp-bestiary-final">终局：第 9 关 50 回合内击败芬里尔，通关为「诸神黄昏 ★★★三星」；第九关无金币与神话卡奖励。</div>
         ${blocks}`;
 }
 
@@ -24453,6 +24520,37 @@ function renderExpeditionBetween() {
 
 ﻿function renderExpeditionResult() {
     const ex = getExpeditionState();
+    const finalResult = ex.result && ex.result.finalTarget;
+    if (finalResult) {
+        const finalName = ex.result.finalName || '诸神黄昏 ★★★三星';
+        if (ex.result.finalVictory) {
+            return `<div class="exp-result exp-final-result">
+                <div class="text-5xl">🌅</div>
+                <h3 class="text-2xl font-bold text-amber-300 mt-2">${finalName}</h3>
+                <p class="text-sm text-gray-300 mt-2">50 回合内击败芬里尔，通关诸界远征。</p>
+                <div class="exp-final-stars">★★★</div>
+                <div class="exp-meta mt-1">第九关无金币与神话卡奖励</div>
+                <div class="exp-actions mt-4">
+                    <button class="exp-btn primary" onclick="resetExpeditionSetup()">再次远征</button>
+                    <button class="exp-btn" onclick="closeExpedition()">关闭</button>
+                </div>
+            </div>`;
+        }
+        const detail = ex.result.finalTimeout
+            ? '50 回合结束仍未击败芬里尔，未能通关。'
+            : '第 ' + (ex.result.finalRound || 0) + ' 回合才击败芬里尔，超过 50 回合限制。';
+        return `<div class="exp-result exp-final-result">
+            <div class="text-5xl">🌑</div>
+            <h3 class="text-2xl font-bold text-rose-300 mt-2">诸神黄昏未至</h3>
+            <p class="text-sm text-gray-300 mt-2">${detail}</p>
+            <div class="exp-meta mt-1">第九关无金币与神话卡奖励</div>
+            <div class="exp-actions mt-4">
+                <button class="exp-btn primary" onclick="resetExpeditionSetup()">重新编队</button>
+                <button class="exp-btn" onclick="closeExpedition()">关闭</button>
+            </div>
+        </div>`;
+    }
+
     const target = ex.result ? ex.result.target : expeditionTargetById(ex.targetId);
     const rewardCard = ex.result && ex.result.mythicReward;
     const baseName = rewardCard ? ((expeditionBaseCardById(rewardCard.replaceId) || {}).name || '牌库卡牌') : '';
