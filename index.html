@@ -20025,6 +20025,21 @@ function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
     renderExpedition();
 }
 
+function expeditionTryBlesserHealTarget(target) {
+    const b = getExpeditionState().battle;
+    if (!b || !b.selectedAttacker && b.selectedAttacker !== 0) return false;
+    const healer = b.heroes[b.selectedAttacker];
+    if (!healer || !healer.alive || healer.classKey !== 'blesser') return false;
+    if (!target || !target.alive || !target.isHero || target.isMonster || target === healer) return false;
+    healer.attacked = true;
+    const heal = Math.max(0, healer.atk);
+    expeditionHealHero(target, heal);
+    expeditionLog(`💚 ${healer.name} 为 ${target.name} 治疗 ${heal} 生命（治疗不受嘲讽限制）`);
+    b.selectedAttacker = null;
+    renderExpedition();
+    return true;
+}
+
 function expeditionHeroClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
@@ -20063,6 +20078,7 @@ function expeditionHeroClick(index) {
         if (card && card.target === 'hero') resolveExpeditionCard(index, 'hero');
         return;
     }
+    if (expeditionTryBlesserHealTarget(b.heroes[index])) return;
     const h = b.heroes[index];
     if (expeditionIsSwappedMonster(h) && h && h.alive && b.selectedAttacker != null) {
         expeditionHeroAttack(b.selectedAttacker, index, 'heroes');
@@ -20157,6 +20173,7 @@ function expeditionEnemyClick(index) {
         }
         return;
     }
+    if (expeditionTryBlesserHealTarget(clicked)) return;
     if (clicked && clicked.isHero) {
         if (!clicked.alive) return;
         if (b.selectedAttacker != null) {
