@@ -3558,16 +3558,214 @@ const EXPEDITION_MONSTERS = [
 ];;;;;;;
  
 const EXPEDITION_TARGETS = [
-    {"id":"monastery","stage":1,"name":"海岸修道院","icon":"⛪","risk":"极低","reward":"金币 100 + 神话卡","desc":"长船靠岸的第一站，劫掠沿海修士与民兵。","monsterPoints":50,"bossPoints":100,"atkCap":15,"encounters":["monastery_monk","monastery_abbot","monastery_militia"],"backupEncounters":["monastery_pilgrim","monastery_deacon","monastery_guard"],"goldReward":100},
-    {"id":"drowned_catacomb","stage":2,"name":"沉船墓穴","icon":"⚓","risk":"低","reward":"金币 200 + 神话卡","desc":"迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡。","monsterPoints":70,"bossPoints":140,"atkCap":17,"encounters":["drowned_ghost","drowned_king","draugr"],"backupEncounters":["drowned_sailor","tomb_ghoul","bog_witch"],"goldReward":200},
-    {"id":"troll_cave","stage":3,"name":"巨魔洞窟","icon":"🪨","risk":"中","reward":"金币 300 + 神话卡","desc":"深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地。","monsterPoints":90,"bossPoints":180,"atkCap":18,"encounters":["cave_troll","stone_troll","rock_worm"],"backupEncounters":["cave_bat","stalagmite_beast","cave_spider"],"goldReward":300},
-    {"id":"serpent_island","stage":4,"name":"蛇岛","icon":"🐍","risk":"中高","reward":"金币 400 + 神话卡","desc":"北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此。","monsterPoints":120,"bossPoints":240,"atkCap":20,"encounters":["venom_serpent","sea_serpent","sea_witch"],"backupEncounters":["pirate_draugr","deep_crab","siren"],"goldReward":400},
-    {"id":"iron_forest","stage":5,"name":"铁森林","icon":"🌲","risk":"高","reward":"金币 500 + 神话卡","desc":"女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎。","monsterPoints":150,"bossPoints":300,"atkCap":21,"encounters":["iron_witch","skoll","hati"],"backupEncounters":["iron_treant","wolf_hunter","forest_warg"],"goldReward":500},
-    {"id":"frost_throne","stage":6,"name":"霜巨人的王座","icon":"🏔️","risk":"高","reward":"金币 600 + 神话卡","desc":"约顿海姆的极寒要塞，正面迎战冰霜巨人领主。","monsterPoints":180,"bossPoints":360,"atkCap":23,"encounters":["ice_revenant","frost_jarl","rune_troll"],"backupEncounters":["frost_warg","ice_ghoul","snow_troll"],"goldReward":600},
-    {"id":"abyss_temple","stage":7,"name":"深渊神殿","icon":"🌊","risk":"极高","reward":"金币 700 + 神话卡","desc":"世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭。","monsterPoints":220,"bossPoints":440,"atkCap":24,"encounters":["abyss_leviathan","jormungandr","deep_serpent"],"backupEncounters":["abyss_priest","kraken_tentacle","sunken_guard"],"goldReward":700},
-    {"id":"muspelheim_forge","stage":8,"name":"穆斯贝尔海姆熔炉","icon":"🔥","risk":"极高","reward":"金币 800 + 神话卡","desc":"南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉。","monsterPoints":260,"bossPoints":520,"atkCap":24,"encounters":["fire_giant","surtr","muspel_hound"],"backupEncounters":["flame_wraith","lava_giant","ember_drake"],"goldReward":800},
-    {"id":"gleipnir_abyss","stage":9,"name":"格莱普尼尔之渊","icon":"🐺","risk":"绝境","reward":"金币 900 + 神话卡","desc":"诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。","monsterPoints":320,"bossPoints":640,"atkCap":25,"encounters":["gleipnir_wraith","fenrir","hel_wolf"],"backupEncounters":["chain_guard","hel_hound","abyss_wolf"],"goldReward":900}
-]
+    {
+        "id": "monastery",
+        "stage": 1,
+        "name": "海岸修道院",
+        "icon": "⛪",
+        "risk": "极低",
+        "reward": "金币 100 + 神话卡",
+        "desc": "长船靠岸的第一站，劫掠沿海修士与民兵。",
+        "monsterPoints": 50,
+        "bossPoints": 100,
+        "atkCap": 15,
+        "encounters": [
+            "monastery_monk",
+            "monastery_abbot",
+            "monastery_militia"
+        ],
+        "backupEncounters": [
+            "monastery_pilgrim",
+            "monastery_deacon",
+            "monastery_guard"
+        ],
+        "goldReward": 100
+    },
+    {
+        "id": "drowned_catacomb",
+        "stage": 2,
+        "name": "沉船墓穴",
+        "icon": "⚓",
+        "risk": "低",
+        "reward": "金币 200 + 神话卡",
+        "desc": "迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡。",
+        "monsterPoints": 70,
+        "bossPoints": 140,
+        "atkCap": 17,
+        "encounters": [
+            "drowned_ghost",
+            "drowned_king",
+            "draugr"
+        ],
+        "backupEncounters": [
+            "drowned_sailor",
+            "tomb_ghoul",
+            "bog_witch"
+        ],
+        "goldReward": 200
+    },
+    {
+        "id": "troll_cave",
+        "stage": 3,
+        "name": "巨魔洞窟",
+        "icon": "🪨",
+        "risk": "中",
+        "reward": "金币 300 + 神话卡",
+        "desc": "深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地。",
+        "monsterPoints": 90,
+        "bossPoints": 180,
+        "atkCap": 18,
+        "encounters": [
+            "cave_troll",
+            "stone_troll",
+            "rock_worm"
+        ],
+        "backupEncounters": [
+            "cave_bat",
+            "stalagmite_beast",
+            "cave_spider"
+        ],
+        "goldReward": 300
+    },
+    {
+        "id": "serpent_island",
+        "stage": 4,
+        "name": "蛇岛",
+        "icon": "🐍",
+        "risk": "中高",
+        "reward": "金币 400 + 神话卡",
+        "desc": "北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此。",
+        "monsterPoints": 120,
+        "bossPoints": 240,
+        "atkCap": 20,
+        "encounters": [
+            "venom_serpent",
+            "sea_serpent",
+            "sea_witch"
+        ],
+        "backupEncounters": [
+            "pirate_draugr",
+            "deep_crab",
+            "siren"
+        ],
+        "goldReward": 400
+    },
+    {
+        "id": "frost_throne",
+        "stage": 5,
+        "name": "霜巨人的王座",
+        "icon": "🏔️",
+        "risk": "高",
+        "reward": "金币 500 + 神话卡",
+        "desc": "约顿海姆的极寒要塞，正面迎战冰霜巨人领主。",
+        "monsterPoints": 150,
+        "bossPoints": 300,
+        "atkCap": 21,
+        "encounters": [
+            "ice_revenant",
+            "frost_jarl",
+            "rune_troll"
+        ],
+        "backupEncounters": [
+            "frost_warg",
+            "ice_ghoul",
+            "snow_troll"
+        ],
+        "goldReward": 500
+    },
+    {
+        "id": "iron_forest",
+        "stage": 6,
+        "name": "铁森林",
+        "icon": "🌲",
+        "risk": "高",
+        "reward": "金币 600 + 神话卡",
+        "desc": "女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎。",
+        "monsterPoints": 180,
+        "bossPoints": 360,
+        "atkCap": 23,
+        "encounters": [
+            "iron_witch",
+            "skoll",
+            "hati"
+        ],
+        "backupEncounters": [
+            "iron_treant",
+            "wolf_hunter",
+            "forest_warg"
+        ],
+        "goldReward": 600
+    },
+    {
+        "id": "muspelheim_forge",
+        "stage": 7,
+        "name": "穆斯贝尔海姆熔炉",
+        "icon": "🔥",
+        "risk": "极高",
+        "reward": "金币 700 + 神话卡",
+        "desc": "南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉。",
+        "monsterPoints": 220,
+        "bossPoints": 440,
+        "atkCap": 24,
+        "encounters": [
+            "fire_giant",
+            "surtr",
+            "muspel_hound"
+        ],
+        "backupEncounters": [
+            "flame_wraith",
+            "lava_giant",
+            "ember_drake"
+        ],
+        "goldReward": 700
+    },
+    {
+        "id": "abyss_temple",
+        "stage": 8,
+        "name": "深渊神殿",
+        "icon": "🌊",
+        "risk": "极高",
+        "reward": "金币 800 + 神话卡",
+        "desc": "世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭。",
+        "monsterPoints": 260,
+        "bossPoints": 520,
+        "atkCap": 24,
+        "encounters": [
+            "abyss_leviathan",
+            "jormungandr",
+            "deep_serpent"
+        ],
+        "backupEncounters": [
+            "abyss_priest",
+            "kraken_tentacle",
+            "sunken_guard"
+        ],
+        "goldReward": 800
+    },
+    {
+        "id": "gleipnir_abyss",
+        "stage": 9,
+        "name": "格莱普尼尔之渊",
+        "icon": "🐺",
+        "risk": "绝境",
+        "reward": "金币 900 + 神话卡",
+        "desc": "诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。",
+        "monsterPoints": 320,
+        "bossPoints": 640,
+        "atkCap": 25,
+        "encounters": [
+            "gleipnir_wraith",
+            "fenrir",
+            "hel_wolf"
+        ],
+        "backupEncounters": [
+            "chain_guard",
+            "hel_hound",
+            "abyss_wolf"
+        ],
+        "goldReward": 900
+    }
+];
  
 // 卡画预留字段：后续给卡牌/怪物补 image 路径即可，不需要改 UI。
 
