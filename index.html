@@ -2921,7 +2921,7 @@ const EXPEDITION_MONSTERS = [
         ],
         "traitKey": "devour",
         "skillName": "格莱普尼尔之颚",
-        "trait": "生命低于 25% 时，吞噬一名相邻怪物并回满生命",
+        "trait": "无视所有负面状态；生命低于 50% 时，吞噬一名相邻怪物并回满生命",
         "combatType": "melee"
     },
     {
@@ -20014,6 +20014,8 @@ function expeditionIsStatusImmune(unit, status) {
     return !!(definition && Array.isArray(definition.immunities) && definition.immunities.includes(status));
 }
 
+expeditionRegisterTrait('devour', { immunities: ['freeze', 'poison', 'burn', 'bleed', 'weak', 'vulnerable', 'stun', 'fear', 'healblock', 'atkdown', 'mark'] });
+
 expeditionRegisterTrait('frostArmor30', { immunities: ['freeze'] });
 expeditionRegisterTrait('iceArmor', { immunities: ['freeze'] });
 expeditionRegisterTrait('frostHunt', { immunities: ['freeze'], targetMode: 'lowestHero' });
@@ -21296,7 +21298,7 @@ function expeditionApplyActiveCardHit(m, options = {}) {
 }
 
 function expeditionFenrirDevour(fenrir, index) {
-    if (!fenrir || !fenrir.alive || fenrir.traitKey !== 'devour' || fenrir.hp >= fenrir.maxHp * 0.25) return;
+    if (!fenrir || !fenrir.alive || fenrir.traitKey !== 'devour' || fenrir.hp >= fenrir.maxHp * 0.5) return;
     const b = getExpeditionState().battle;
     if (!b) return;
     const adjacent = [index - 1, index + 1]
@@ -22678,6 +22680,10 @@ function resolveExpeditionCard(targetIndex, targetType) {
 
 function expeditionAddTimedStack(monster, field, amount, turns) {
     if (!monster || !monster.alive) return;
+    if (expeditionIsStatusImmune(monster, field === 'burnStacks' ? 'burn' : 'bleed')) {
+        expeditionLog('🛡️ ' + monster.name + ' 无视负面状态');
+        return;
+    }
     if (!Array.isArray(monster[field])) monster[field] = [];
     const addAmount = Math.max(1, amount || 1);
     const addTurns = Math.max(1, turns || 1);
@@ -22822,6 +22828,7 @@ function expeditionIsHealTargetBlocked(unit) {
 
 function expeditionApplyHealBlock(target, turns = 2, source = null) {
     if (!target || !target.alive) return;
+    if (expeditionIsStatusImmune(target, 'healblock')) { expeditionLog('🛡️ ' + target.name + ' 无视禁疗'); return; }
     target.healBlockTurns = Math.max(target.healBlockTurns || 0, turns);
     target.healBlockFresh = true;
     expeditionLog('🚫 ' + target.name + ' 被施加禁疗（' + target.healBlockTurns + ' 回合）');
@@ -22893,7 +22900,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const e = card.effect || {};
     if (e.type === 'skadiEcho') {
         const boss = expeditionBossUnit() || expeditionAllMonsters(b).find(m => m.alive && m.isBoss);
-        if (boss) boss.fearTurns = Math.max(boss.fearTurns || 0, 1);
+        if (boss && !expeditionIsStatusImmune(boss, 'fear')) boss.fearTurns = Math.max(boss.fearTurns || 0, 1);
         drawExpeditionCards(1);
         expeditionLog('🏔️ 斯卡蒂的雪峰回响：首领陷入恐惧，抽 1 张牌');
     } else if (e.type === 'skadiFrost') {
@@ -22910,7 +22917,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'fenrirMark') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
-            m.fenrirMarkRound = b.round;
+            if (!expeditionIsStatusImmune(m, 'mark')) m.fenrirMarkRound = b.round;
             expeditionDamageMonster(targetIndex, e.amount || 10, { ignoreArmor: true });
             expeditionLog('🐺 芬里尔的撕裂标记：本回合对该目标的伤害无视护甲');
         }
@@ -23001,7 +23008,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'freezePact') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
-            if (m.isBoss) m.fearTurns = Math.max(m.fearTurns || 0, 1);
+            if (m.isBoss && !expeditionIsStatusImmune(m, 'fear')) m.fearTurns = Math.max(m.fearTurns || 0, 1);
             else expeditionApplyFreeze(m, 1);
         }
     } else if (e.type === 'tyrSpear') {
@@ -23186,7 +23193,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             allocation.set(pick, (allocation.get(pick) || 0) + 1);
         }
         allocation.forEach((dmg, monster) => expeditionDamageAnyMonster(monster, dmg));
-        expeditionAllMonsters(b).forEach(m => { if (m.alive) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns || 2); });
+        expeditionAllMonsters(b).forEach(m => { if (m.alive && !expeditionIsStatusImmune(m, 'fear')) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns || 2); });
     } else if (e.type === 'drawMythicPriority') {
         let drawn = 0;
         while (drawn < (e.amount || 2)) {
@@ -23281,10 +23288,10 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (hero) expeditionHealHero(hero, e.heal || 0);
     } else if (e.type === 'weak') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive) m.weakTurns = Math.max(m.weakTurns || 0, e.turns);
+        if (m && m.alive && !expeditionIsStatusImmune(m, 'weak')) m.weakTurns = Math.max(m.weakTurns || 0, e.turns);
     } else if (e.type === 'vulnerable') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive) m.vulnerableTurns = Math.max(m.vulnerableTurns || 0, e.turns);
+        if (m && m.alive && !expeditionIsStatusImmune(m, 'vulnerable')) m.vulnerableTurns = Math.max(m.vulnerableTurns || 0, e.turns);
     } else if (e.type === 'stun') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) expeditionApplyFreeze(m, e.turns);
@@ -23349,8 +23356,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'atkDown') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
-            m.flatAtkDown = (m.flatAtkDown || 0) + e.amount;
-            if (e.fearTurns) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns);
+            if (!expeditionIsStatusImmune(m, 'atkdown')) m.flatAtkDown = (m.flatAtkDown || 0) + e.amount;
+            if (e.fearTurns && !expeditionIsStatusImmune(m, 'fear')) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns);
         }
     } else if (e.type === 'draw') {
         drawExpeditionCards(e.amount, e.drawDiscount || 0);
@@ -23416,7 +23423,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         }
     } else if (e.type === 'fear') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive) m.fearTurns = Math.max(m.fearTurns || 0, e.turns || 1);
+        if (m && m.alive && !expeditionIsStatusImmune(m, 'fear')) m.fearTurns = Math.max(m.fearTurns || 0, e.turns || 1);
     }
     expeditionApplyCardSecondary(card, e, targetIndex);
     expeditionFriendlyHeroes(b).forEach(h => {
@@ -23550,6 +23557,18 @@ function endExpeditionTurn() {
     }
     b.monsters.forEach((m, i) => {
         if (!m.alive || m.isHero) return;
+        if (m.traitKey === 'devour') {
+            m.burnStacks = [];
+            m.bleedStacks = [];
+            m.poisonStacks = 0;
+            m.weakTurns = 0;
+            m.vulnerableTurns = 0;
+            m.stunTurns = 0;
+            m.fearTurns = 0;
+            m.healBlockTurns = 0;
+            m.flatAtkDown = 0;
+            m.fenrirMarkRound = 0;
+        }
         if (m.lokiDueled) { m.lokiDueled = false; return; }
         if (m.fearTurns > 0) {
             m.fearTurns--;
