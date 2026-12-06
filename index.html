@@ -18717,6 +18717,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield.hero-targeting-enemies .exp-monster-card.targetable,
         .exp-battlefield.hero-targeting-all .exp-monster-card.targetable,
         .exp-battlefield.hero-targeting-all .exp-heroes .exp-hero-card.clickable:not(.attacker):not(.exp-hero-dim) { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
+        .exp-battlefield.hero-targeting-all .exp-monsters .exp-hero-card:not(.dead) { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; cursor: url("assets/emoji/cursor/1f33f.png") 25 25, pointer; }
         .exp-battlefield.loki-swap-attacking .exp-heroes .exp-monster-card.loki-target,
         .exp-battlefield.attacking .exp-heroes .exp-monster-card.swap-targetable { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; cursor: url("assets/emoji/cursor/1f5e1.png") 25 25, crosshair; }
         .exp-battlefield.attacking-holyswordsman .exp-heroes .exp-monster-card.loki-target,
@@ -19552,6 +19553,7 @@ function expeditionLog(text) {
     const b = getExpeditionState().battle;
     if (!b) return;
     b.log.push(text);
+    b.logAutoScroll = true;
     if (b.log.length > 100) b.log.shift();
 }
 
