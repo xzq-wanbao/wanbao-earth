@@ -18645,6 +18645,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-hero-card.exp-hero-dim.attacked { opacity: .28 !important; filter: grayscale(1) !important; pointer-events: none; cursor: not-allowed; }
         .exp-battlefield .exp-hero-card.attacked { opacity: 1; filter: none; border-color: #475569; }
         .exp-battlefield .exp-hero-card.dead { border-color: #334155; opacity: .38; filter: grayscale(1); }
+        .exp-battlefield.attacking:not(.attacking-blesser) .exp-monsters .exp-hero-card:not(.attacker):not(.dead) { opacity: .28; filter: grayscale(1); }
         .exp-battlefield .exp-monster-card.exp-boss { border-color: #f59e0b; }
         .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
         .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
