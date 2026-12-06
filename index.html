@@ -18567,7 +18567,11 @@ function ensureExpeditionStyle() {
         .exp-detail-text { margin-top: .7rem; padding: .65rem .7rem; border: 1px solid #334155; border-radius: .5rem; background: rgba(2,6,23,.5); font-size: .82rem; line-height: 1.55; color: #e2e8f0; white-space: normal; }
         .exp-detail-extra { margin-top: .55rem; font-size: .68rem; color: #94a3b8; line-height: 1.4; }
         .exp-battlefield { display: grid; grid-template-columns: minmax(0, 1fr) 13.75rem minmax(0, 1fr); gap: 1.1rem; align-items: stretch; justify-content: center; width: 100%; max-width: none; margin: 0 auto; min-height: 21rem; }
-        .exp-side { min-width: 0; }
+        .exp-side { min-width: 0; width: 100%; }
+        .exp-battlefield > .exp-side { width: 100%; min-width: 0; }
+        .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { width: 100%; justify-items: stretch; align-items: stretch; }
+        .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { width: 100%; max-width: none; box-sizing: border-box; }
+        .exp-battlefield .exp-info-box { width: 100%; max-width: none; box-sizing: border-box; }
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { display: flex; flex-direction: column; min-height: 10rem; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 10.8rem; }
