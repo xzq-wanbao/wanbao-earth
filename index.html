@@ -18615,15 +18615,15 @@ function ensureExpeditionStyle() {
         .exp-hero-card .exp-compact-stat b { justify-self: start; }
         .exp-mirrored .exp-unit-name, .exp-mirrored .exp-unit-meta { text-align: right; }
         .exp-unit-name { font-size: .86rem; font-weight: 900; margin-top: .3rem; color: #f8fafc; line-height: 1.15; }
-        .exp-battlefield.guard-high-taunt .exp-monsters .exp-monster-card:not(.guard-target):not(.exp-hero-card),
-        .exp-battlefield.guard-taunt.guard-attack-lock .exp-monsters .exp-monster-card:not(.guard-target):not(.exp-hero-card) { opacity: .28; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
+        .exp-battlefield.guard-high-taunt .exp-monster-card:not(.guard-target):not(.exp-hero-card),
+        .exp-battlefield.guard-taunt.guard-attack-lock .exp-monster-card:not(.guard-target):not(.exp-hero-card) { opacity: .28; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
         .exp-battlefield.attacking .exp-monsters .exp-monster-card.charm-target { opacity: .28; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
         .exp-battlefield .exp-monster-card.exp-burrowed { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; border-style: dashed; color: #a8a29e; }
         .exp-burrow-mark { font-size: 2.2rem; line-height: 1; }
         .exp-burrow-name { font-size: .8rem; font-weight: 800; color: #d6d3d1; }
         .exp-burrow-note { font-size: .55rem; color: #78716c; text-align: center; }
-        .exp-battlefield.guard-taunt .exp-monsters .exp-monster-card.guard-target,
-        .exp-battlefield.guard-high-taunt .exp-monsters .exp-monster-card.guard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
+        .exp-battlefield.guard-taunt .exp-monster-card.guard-target,
+        .exp-battlefield.guard-high-taunt .exp-monster-card.guard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
         .exp-class-desc { margin-bottom: .22rem; color: #93c5fd; font-weight: 700; line-height: 1.25; }
         .exp-class-desc.melee { color: #fca5a5; }
         .exp-class-desc.ranged { color: #93c5fd; }
@@ -19765,7 +19765,11 @@ if (m.hp <= 0) {
             }
         }
         if (m.traitKey === 'deathAll') {
-            b.heroes.forEach((hero, hi) => { if (hero && hero.alive) expeditionDamageHero(hi, 10); });
+            expeditionFriendlyHeroes(b).forEach(hero => {
+                if (!hero || !hero.alive) return;
+                if (b.heroes.includes(hero)) expeditionDamageHero(b.heroes.indexOf(hero), 10);
+                else expeditionDamageSummonedHero(hero, 10, b.monsters.indexOf(hero));
+            });
             expeditionLog('🏴‍☠️ ' + m.name + ' 的亡者掠夺：全体英雄受到 10 伤害');
         }
     }
@@ -20034,7 +20038,11 @@ function expeditionHeroClick(index) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
         if (card && card.target === 'enemy') {
             const switched = b.heroes[index];
-            if (expeditionIsSwappedMonster(switched) && switched.alive) resolveEnemyCardOnSwappedMonster(index);
+            if (expeditionIsSwappedMonster(switched) && switched.alive) {
+                const guard = expeditionGuardInfo(b);
+                if (!expeditionGuardCardAllows(guard, 'heroes', index)) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
+                resolveEnemyCardOnSwappedMonster(index);
+            }
             return;
         }
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
@@ -20095,12 +20103,24 @@ function resolveEnemyCardOnSwappedMonster(heroIndex) {
 }
 
 function expeditionGuardInfo(b = getExpeditionState().battle) {
-    if (!b || !Array.isArray(b.monsters)) return { index: -1, tier: null };
-    const high = b.monsters.findIndex(m => m && m.alive && !m.isHero && m.traitKey === 'highGuard');
-    if (high >= 0) return { index: high, tier: 'high' };
-    const normal = b.monsters.findIndex(m => m && m.alive && !m.isHero && m.traitKey === 'guard');
-    if (normal >= 0) return { index: normal, tier: 'normal' };
-    return { index: -1, tier: null };
+    if (!b || !Array.isArray(b.monsters)) return { index: -1, tier: null, side: null };
+    const highMonster = b.monsters.findIndex(m => m && m.alive && !m.isHero && m.traitKey === 'highGuard');
+    if (highMonster >= 0) return { index: highMonster, tier: 'high', side: 'monsters' };
+    const highHero = b.heroes.findIndex(h => h && h.alive && h.isMonster && h.traitKey === 'highGuard');
+    if (highHero >= 0) return { index: highHero, tier: 'high', side: 'heroes' };
+    const normalMonster = b.monsters.findIndex(m => m && m.alive && !m.isHero && m.traitKey === 'guard');
+    if (normalMonster >= 0) return { index: normalMonster, tier: 'normal', side: 'monsters' };
+    const normalHero = b.heroes.findIndex(h => h && h.alive && h.isMonster && h.traitKey === 'guard');
+    if (normalHero >= 0) return { index: normalHero, tier: 'normal', side: 'heroes' };
+    return { index: -1, tier: null, side: null };
+}
+
+function expeditionGuardAttackAllows(guard, side, index) {
+    return !guard || guard.index < 0 || (guard.side === side && guard.index === index);
+}
+
+function expeditionGuardCardAllows(guard, side, index) {
+    return !guard || guard.tier !== 'high' || (guard.side === side && guard.index === index);
 }
 
 function expeditionGuardMonsterIndex(b = getExpeditionState().battle) {
@@ -20120,20 +20140,33 @@ function expeditionEnemyClick(index) {
         }
         if (card && card.target === 'heroMonster') {
             const guard = expeditionGuardInfo(b);
-            if (guard.tier === 'high' && clicked && !clicked.isHero && guard.index !== index) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
+            if (guard.tier === 'high' && clicked && !clicked.isHero && !expeditionGuardCardAllows(guard, 'monsters', index)) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
             if (b.lokiHero != null) resolveLokiSwap(index);
             else if (clicked && clicked.alive && !clicked.isHero) { b.lokiMonster = index; renderExpedition(); }
             return;
         }
         if (card && card.target === 'enemy') {
             const guard = expeditionGuardInfo(b);
-            if (guard.tier === 'high' && guard.index !== index) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
+            if (!expeditionGuardCardAllows(guard, 'monsters', index)) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
             resolveExpeditionCard(index, 'enemy');
         }
         return;
     }
     if (clicked && clicked.isHero) {
-        if (!clicked.alive || clicked.attacked) return;
+        if (!clicked.alive) return;
+        if (b.selectedAttacker != null) {
+            const healer = b.heroes[b.selectedAttacker];
+            if (healer && healer.alive && healer.classKey === 'blesser') {
+                healer.attacked = true;
+                const heal = Math.max(0, healer.atk);
+                expeditionHealHero(clicked, heal);
+                expeditionLog(`💚 ${healer.name} 为 ${clicked.name} 治疗 ${heal} 生命`);
+                b.selectedAttacker = null;
+                renderExpedition();
+                return;
+            }
+        }
+        if (clicked.attacked) return;
         b.selectedSummoned = b.selectedSummoned === index ? null : index;
         b.selectedAttacker = null;
         renderExpedition();
@@ -20141,25 +20174,25 @@ function expeditionEnemyClick(index) {
     }
     if (clicked && clicked.alive && !clicked.isHero && clicked.traitKey === 'charm') { showMsg('魅惑之歌：英雄无法攻击此单位。', 'warning'); return; }
     if (b.selectedSummoned != null) {
-        const guardIndex = expeditionGuardMonsterIndex(b);
-        if (guardIndex >= 0 && guardIndex !== index) { showMsg('守卫正在永久嘲讽，必须优先攻击守卫。', 'warning'); return; }
+        const guard = expeditionGuardInfo(b);
+        if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { showMsg('守卫正在永久嘲讽，必须优先攻击守卫。', 'warning'); return; }
         expeditionSummonedHeroAttack(b.selectedSummoned, index);
         return;
     }
     if (b.selectedAttacker == null) return;
-    const guardIndex = expeditionGuardMonsterIndex(b);
-    if (guardIndex >= 0 && guardIndex !== index) { showMsg('守卫正在永久嘲讽，必须优先攻击守卫。', 'warning'); return; }
+    const guard = expeditionGuardInfo(b);
+    if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { showMsg('守卫正在永久嘲讽，必须优先攻击守卫。', 'warning'); return; }
     expeditionHeroAttack(b.selectedAttacker, index);
 }
 
-function expeditionDamageSummonedHero(h, amount, index) {
+function expeditionDamageSummonedHero(h, amount, index, options = {}) {
     const b = getExpeditionState().battle;
     if (!b || !h || !h.alive || amount <= 0) return;
     if (h.drawOnAttackedThisTurn) {
         drawExpeditionCardsOverflowEnergy(1, false);
         expeditionLog('🪢 ' + h.name + ' 受到攻击，抽 1 张牌');
     }
-    const absorbed = Math.min(h.armor || 0, amount);
+    const absorbed = options.ignoreArmor ? 0 : Math.min(h.armor || 0, amount);
     const remaining = amount - absorbed;
     h.armor = Math.max(0, (h.armor || 0) - absorbed);
     if (absorbed > 0) expeditionLog('🛡️ ' + h.name + ' 护甲 -' + absorbed + '（剩余 ' + h.armor + '）');
@@ -20193,6 +20226,8 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     const m = b.heroes[targetHeroIndex];
     if (!h || !h.isHero || !h.alive || h.attacked) return;
     if (!expeditionIsSwappedHero(h) || !expeditionIsSwappedMonster(m) || !m || !m.alive) return;
+    const guard = expeditionGuardInfo(b);
+    if (!expeditionGuardAttackAllows(guard, 'heroes', targetHeroIndex)) return;
     h.attacked = true;
     let atk = expeditionHeroAtkValue(h);
     if (h.traitKey === 'dragonslayer' && m.isBoss) atk += expeditionHeroTraitValue(h, 5, 8);
@@ -20215,7 +20250,8 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
     const h = b.monsters[heroIndex];
     const m = b.monsters[targetIndex];
     if (!h || !h.isHero || !h.alive || !m || m.isHero || !m.alive || h.attacked) return;
-    if (expeditionGuardMonsterIndex(b) >= 0 && expeditionGuardMonsterIndex(b) !== targetIndex) return;
+    const guard = expeditionGuardInfo(b);
+    if (!expeditionGuardAttackAllows(guard, 'monsters', targetIndex)) return;
     if (m.traitKey === 'charm') return;
     h.attacked = true;
     let atk = expeditionHeroAtkValue(h);
@@ -20249,8 +20285,9 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     const h = b.heroes[heroIndex];
     const m = targetSide === 'heroes' ? b.heroes[monsterIndex] : b.monsters[monsterIndex];
     if (!h || !h.alive || h.isMonster || !m || !m.alive || h.attacked) return;
-    if (targetSide === 'monsters' && expeditionGuardMonsterIndex(b) >= 0 && expeditionGuardMonsterIndex(b) !== monsterIndex) return;
-    if (targetSide === 'monsters' && m.traitKey === 'charm') return;
+    const guard = expeditionGuardInfo(b);
+    if (!expeditionGuardAttackAllows(guard, targetSide, monsterIndex)) return;
+    if (m.traitKey === 'charm') return;
     if (targetSide === 'heroes' && !expeditionIsSwappedMonster(m)) return;
     h.attacked = true;
     b.selectedAttacker = null;
@@ -20283,7 +20320,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
         const splash = Math.floor(atk * 0.5);
         [monsterIndex - 1, monsterIndex + 1].forEach(idx => {
             const near = b.monsters[idx];
-            if (near && near.alive && splash > 0) {
+            if (near && near.alive && !near.isHero && splash > 0) {
                 expeditionDamageMonster(idx, splash);
                 expeditionLog(`🔮 ${h.name} 的符文溅射对 ${near.name} 造成 ${splash} 伤害`);
             }
@@ -20749,6 +20786,11 @@ function expeditionGainArmor(h, amount) {
     return amount;
 }
 
+function expeditionFriendlyHeroes(b = getExpeditionState().battle) {
+    if (!b || !Array.isArray(b.heroes)) return [];
+    return b.heroes.filter(h => h && !h.isMonster).concat(b.monsters.filter(m => m && m.isHero));
+}
+
 function expeditionEffectHero(b, targetIndex, targetType) {
     return targetType === 'summonedHero' ? b.monsters[targetIndex] : b.heroes[targetIndex];
 }
@@ -20939,7 +20981,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             expeditionDamageMonster(targetIndex, already ? (e.boosted || 25) : (e.amount || 15));
         }
     } else if (e.type === 'healAllOverflow') {
-        b.heroes.forEach(h => {
+        expeditionFriendlyHeroes(b).forEach(h => {
             if (h.alive) {
                 const missing = Math.max(0, h.maxHp - h.hp);
                 const healed = Math.min(missing, e.amount || 12);
@@ -20962,7 +21004,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             drawExpeditionCards(e.draw || 1);
         }
     } else if (e.type === 'armorAllTaunt') {
-        b.heroes.forEach(h => {
+        expeditionFriendlyHeroes(b).forEach(h => {
             if (h.alive) expeditionGainArmor(h, h.tauntTurns > 0 ? (e.taunt || 20) : (e.base || 10));
         });
     } else if (e.type === 'armorDamageRandom') {
@@ -20988,7 +21030,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
         if (h && h.alive) h.immuneCharges = (h.immuneCharges || 0) + (e.charges || 1);
     } else if (e.type === 'warSong') {
-        b.heroes.forEach(h => {
+        expeditionFriendlyHeroes(b).forEach(h => {
             if (h.alive) {
                 h.atk += e.amount || 3;
                 h.tempAtk = (h.tempAtk || 0) + (e.amount || 3);
@@ -21163,11 +21205,11 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             if (e.armorBreakBleed && armorBefore > 0 && m.armor === 0) expeditionAddBleedStack(m, e.armorBreakBleed.amount, e.armorBreakBleed.turns);
         }
     } else if (e.type === 'armorBySlot') {
-        b.heroes.forEach((h, i) => { if (h.alive) expeditionGainArmor(h, i === 1 ? e.middle : e.side); });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) expeditionGainArmor(h, h === b.heroes[1] ? e.middle : e.side); });
     } else if (e.type === 'atkAll') {
-        b.heroes.forEach(h => { if (h.alive) { h.atk += e.amount; h.tempAtk = (h.tempAtk || 0) + e.amount; } });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) { h.atk += e.amount; h.tempAtk = (h.tempAtk || 0) + e.amount; } });
     } else if (e.type === 'regenAll') {
-        b.heroes.forEach(h => { if (h.alive) { h.regenTurns = e.turns; h.regenAmount = e.amount; } });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) { h.regenTurns = e.turns; h.regenAmount = e.amount; } });
     } else if (e.type === 'drawFree') {
         const drawn = drawExpeditionCards(1);
         const id = drawn[0];
@@ -21220,7 +21262,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'teamHeal') {
         let remaining = e.amount || 0;
         while (remaining > 0) {
-            const candidates = b.heroes.filter(h => h.alive && h.hp < h.maxHp);
+            const candidates = expeditionFriendlyHeroes(b).filter(h => h.alive && h.hp < h.maxHp);
             if (!candidates.length) break;
             const h = candidates[Math.floor(Math.random() * candidates.length)];
             h.hp++;
@@ -21235,19 +21277,19 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             h.armorRegenAmount = e.regenAmount ?? e.amount;
         }
     } else if (e.type === 'healAllCommander') {
-        b.heroes.forEach((h, i) => { if (h.alive) expeditionHealHero(h, i === 1 ? (e.commanderAmount || e.amount) : e.amount); });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) expeditionHealHero(h, h === b.heroes[1] ? (e.commanderAmount || e.amount) : e.amount); });
     } else if (e.type === 'healLowHpAll') {
-        b.heroes.forEach(h => { if (h.alive && h.hp <= h.maxHp / 2) expeditionHealHero(h, e.amount); });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive && h.hp <= h.maxHp / 2) expeditionHealHero(h, e.amount); });
     } else if (e.type === 'armorAllCommander') {
-        b.heroes.forEach((h, i) => { if (h.alive) expeditionGainArmor(h, i === 1 ? (e.commanderAmount || e.amount) : e.amount); });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) expeditionGainArmor(h, h === b.heroes[1] ? (e.commanderAmount || e.amount) : e.amount); });
     } else if (e.type === 'atkAllCommander') {
-        b.heroes.forEach((h, i) => { if (h.alive) { const add = i === 1 ? (e.commanderAmount || e.amount) : e.amount; h.atk += add; h.tempAtk = (h.tempAtk || 0) + add; } });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) { const add = h === b.heroes[1] ? (e.commanderAmount || e.amount) : e.amount; h.atk += add; h.tempAtk = (h.tempAtk || 0) + add; } });
     } else if (e.type === 'healAll') {
-        b.heroes.forEach(h => { if (h.alive) expeditionHealHero(h, e.amount); });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) expeditionHealHero(h, e.amount); });
     } else if (e.type === 'pierceNext') {
         b.pierceNext = true;
     } else if (e.type === 'armorAll') {
-        b.heroes.forEach(h => { if (h.alive) expeditionGainArmor(h, e.amount); });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) expeditionGainArmor(h, e.amount); });
     } else if (e.type === 'thornsBuff') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
         if (h && h.alive) {
@@ -21471,6 +21513,11 @@ function endExpeditionTurn() {
             expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
         }
         expeditionDamageHero(ti, dmg);
+        if (targetUnit && targetUnit.isMonster && targetUnit.alive && m.alive && targetUnit.combatType !== 'ranged' && m.combatType !== 'ranged' && (targetUnit.stunTurns || 0) <= 0) {
+            const counter = expeditionMonsterAtkValue(targetUnit);
+            expeditionLog(`⚔️ 怪物互相攻击：${targetUnit.name} 反击 ${m.name} 造成 ${counter} 伤害`);
+            expeditionDamageMonster(i, counter);
+        }
         const hero = b.heroes[ti];
         if (m.alive && m.traitKey === 'decree' && hero && !hero.isMonster && hero.alive) {
             hero.atkDownTurns = 2;
@@ -21529,14 +21576,18 @@ function endExpeditionTurn() {
 
 function expeditionApplyHeroDots(b) {
     if (!b || !Array.isArray(b.heroes)) return;
-    b.heroes.forEach((h, i) => {
-        if (!h || !h.alive || h.isMonster) return;
+    const friendly = expeditionFriendlyHeroes(b);
+    friendly.forEach(h => {
+        if (!h || !h.alive) return;
+        const swapped = !b.heroes.includes(h);
+        const idx = swapped ? b.monsters.indexOf(h) : b.heroes.indexOf(h);
+        const damage = (amount, options) => swapped ? expeditionDamageSummonedHero(h, amount, idx, options) : expeditionDamageHero(idx, amount, options);
         if ((h.poisonStacks || 0) > 0) {
             const stacks = h.poisonStacks;
             const dmg = Math.max(1, Math.ceil(h.maxHp * stacks / 100));
             expeditionLog('☠️ ' + h.name + ' 中毒' + stacks + '，每回合损失 ' + dmg + ' 生命');
             const poisonSource = h.poisonSource;
-            expeditionDamageHero(i, dmg, { ignoreArmor: true, statusDamage: true });
+            damage(dmg, { ignoreArmor: true, statusDamage: true });
             if (poisonSource && poisonSource.alive && poisonSource.traitKey === 'poisonLeech' && poisonSource.hp < poisonSource.maxHp) {
                 const heal = Math.min(dmg, poisonSource.maxHp - poisonSource.hp);
                 poisonSource.hp += heal;
@@ -21546,7 +21597,7 @@ function expeditionApplyHeroDots(b) {
         if (Array.isArray(h.bleedStacks)) {
             for (const stack of h.bleedStacks) {
                 if (!h.alive || stack.turns <= 0) continue;
-                expeditionDamageHero(i, stack.amount || 1, { ignoreArmor: true, statusDamage: true });
+                damage(stack.amount || 1, { ignoreArmor: true, statusDamage: true });
                 stack.turns--;
             }
             h.bleedStacks = h.bleedStacks.filter(stack => stack.turns > 0);
@@ -21557,28 +21608,29 @@ function expeditionApplyHeroDots(b) {
 function finishExpeditionTurn(b) {
     b.animating = false;
     expeditionApplyHeroDots(b);
-    const regrowthHero = b.heroes.find(h => h.alive && h.traitKey === 'regrowth');
+    const friendlyHeroes = expeditionFriendlyHeroes(b);
+    const regrowthHero = friendlyHeroes.find(h => h.alive && h.traitKey === 'regrowth');
     if (regrowthHero) {
-        b.heroes.forEach(h => { if (h.alive) expeditionHealHero(h, expeditionHeroTraitValue(regrowthHero, 3, 5)); });
+        friendlyHeroes.forEach(h => { if (h.alive) expeditionHealHero(h, expeditionHeroTraitValue(regrowthHero, 3, 5)); });
     }
-    b.heroes.forEach(h => {
+    friendlyHeroes.forEach(h => {
         if (h.alive && h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) expeditionHealHero(h, expeditionHeroTraitValue(h, 5, 8));
     });
     b.monsters.forEach(m => {
         if (m.alive && m.traitKey === 'regenerate' && !(Array.isArray(m.burnStacks) && m.burnStacks.some(stack => stack.turns > 0))) m.hp = Math.min(m.maxHp, m.hp + (m.regenAmount || 2));
     });
     b.monsters.forEach(m => { if (m.weakTurns > 0) m.weakTurns--; if (m.vulnerableTurns > 0) m.vulnerableTurns--; });
-    b.heroes.forEach(h => {
+    friendlyHeroes.forEach(h => {
         if (h.alive && h.regenTurns > 0) {
             expeditionHealHero(h, h.regenAmount || 0);
             h.regenTurns--;
         }
     });
-    b.heroes.forEach(h => {
+    friendlyHeroes.forEach(h => {
         if (h.armorRegenSkipEnd) { h.armorRegenSkipEnd = false; return; }
         if (h.alive && h.armorRegenTurns > 0) { expeditionGainArmor(h, h.armorRegenAmount || 0); h.armorRegenTurns--; }
     });
-    b.heroes.forEach(h => { if (h.tempAtk) { h.atk = Math.max(0, h.atk - h.tempAtk); h.tempAtk = 0; } });
+    friendlyHeroes.forEach(h => { if (h.tempAtk) { h.atk = Math.max(0, h.atk - h.tempAtk); h.tempAtk = 0; } });
     b.monsters.forEach(m => {
         if (!m.alive || m.isHero) return;
         if (m.traitKey === 'prayer') {
@@ -21595,16 +21647,17 @@ function finishExpeditionTurn(b) {
         }
     });
     b.monsters.forEach(m => { m.damagedThisRound = false; m.flatAtkDown = 0; if (m.decoyTurns > 0) m.decoyTurns--; });
-    b.heroes.forEach(h => {
+    friendlyHeroes.forEach(h => {
         if (h.atkDownTurns > 0) { h.atkDownTurns--; if (h.atkDownTurns <= 0) h.atkDownAmount = 0; }
         if (h.thornsTurns > 0) h.thornsTurns--;
         if (h.tauntTurns > 0) h.tauntTurns--;
         if (h.ignoreCounterTurns > 0) h.ignoreCounterTurns--;
     });
-    b.heroes.forEach(h => {
+    friendlyHeroes.forEach(h => {
         h.attacked = false;
         h.bloodPactHeal = 0;
         h.drawOnAttackedThisTurn = false;
+        h.emojiFx = null;
     });
     b.monsters.forEach(m => { if (m.isHero) { m.attacked = false; m.bloodPactHeal = 0; m.drawOnAttackedThisTurn = false; } });
     if (b.lokiSwap) {
@@ -21656,7 +21709,7 @@ function finishExpeditionTurn(b) {
             }
         }
     });
-    b.heroes.forEach(h => { if (h.alive && h.traitKey === 'shieldwall') expeditionGainArmor(h, expeditionHeroTraitValue(h, 5, 8)); });
+    expeditionFriendlyHeroes(b).forEach(h => { if (h.alive && h.traitKey === 'shieldwall') expeditionGainArmor(h, expeditionHeroTraitValue(h, 5, 8)); });
     b.maxEnergy = EXPEDITION_MAX_ENERGY;
     b.energy = b.maxEnergy;
     b.pierceNext = false;
@@ -22349,7 +22402,7 @@ function renderExpeditionBattle() {
         if (m.isHero) {
             const crossHit = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.heroes || []).find(x => x.index === i) || null);
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-            return `<div class="exp-card exp-hero-card ${m.alive && !m.attacked ? 'clickable' : ''} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
+            return `<div class="exp-card exp-hero-card ${m.alive && !m.attacked ? 'clickable' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
                 ${m.emojiFx ? `<span class="exp-emoji-fx">${m.emojiFx.emoji}</span>` : ''}
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
@@ -22383,7 +22436,7 @@ function renderExpeditionBattle() {
         if (h.isMonster) {
             const crossHit = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.monsters || []).find(x => x.index === i) || null);
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-            return `<div class="exp-card exp-monster-card ${h.isBoss ? 'exp-boss' : ''} ${h.alive && b.selectedAttacker != null ? 'swap-targetable' : ''} ${h.alive ? '' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedSummoned != null && b.lokiSwap && b.monsters[b.selectedSummoned] === b.lokiSwap.hero && b.lokiSwap.monster === h ? 'loki-target' : ''} ${crossHitClass}" onclick="expeditionHeroClick(${i})">
+            return `<div class="exp-card exp-monster-card ${h.isBoss ? 'exp-boss' : ''} ${(h.traitKey === 'guard' || h.traitKey === 'highGuard') && h.alive ? 'guard-target' : ''} ${h.alive && b.selectedAttacker != null ? 'swap-targetable' : ''} ${h.alive ? '' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedSummoned != null && b.lokiSwap && b.monsters[b.selectedSummoned] === b.lokiSwap.hero && b.lokiSwap.monster === h ? 'loki-target' : ''} ${crossHitClass}" onclick="expeditionHeroClick(${i})">
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(h)}</div>
