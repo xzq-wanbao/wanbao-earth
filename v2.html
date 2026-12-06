@@ -18655,8 +18655,8 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-monster-card.attacked { border-color: #475569; }
         .exp-battlefield .exp-monster-card.dead { border-color: #334155; }
         .exp-card.exp-hit, .exp-hero-card.exp-hit, .exp-monster-card.exp-hit { animation: exp-hit-shake .42s ease; }
-        .exp-status-bar { min-height: 1.1rem; height: auto; position: relative; padding: .05rem 0; margin: .05rem 0; justify-content: center; }
-        .exp-status-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .16rem; min-height: 1rem; overflow: visible; padding-right: 0; }
+        .exp-status-bar { min-height: 1.1rem; height: auto; position: relative; display: flex; align-items: center; justify-content: flex-start; padding: .05rem 0; margin: .05rem 0; }
+        .exp-status-chips { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: .16rem; min-height: 1rem; overflow: visible; padding-right: 0; }
         .exp-status-more { display: none; position: absolute; right: 0; top: .08rem; padding: .12rem .3rem; border-radius: .25rem; background: #164e63; color: #cffafe; border: 1px solid #22d3ee; font-size: .62rem; font-weight: 900; }
         .exp-status-bar.has-overflow .exp-status-more { display: block; }
         .exp-status-tooltip { display: none; position: absolute; left: 0; top: calc(100% + .2rem); z-index: 30; min-width: 100%; max-width: 16rem; padding: .35rem; border: 1px solid #22d3ee; border-radius: .4rem; background: #0b1220; box-shadow: 0 10px 30px rgba(0,0,0,.7); }
@@ -18962,8 +18962,8 @@ function ensureExpeditionStyle() {
             .exp-battlefield .exp-stat-icon { width: 1rem; min-width: 1rem; font-size: .62rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
             .exp-battlefield .exp-compact-stat b { font-size: .55rem; }
             .exp-battlefield .exp-info-box { position: absolute; left: .28rem; right: .28rem; top: 4.85rem; bottom: .3rem; font-size: .5rem; line-height: 1.14; min-height: 0; padding: .16rem .2rem; margin: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
-            .exp-battlefield .exp-status-bar { position: absolute; left: .28rem; right: .28rem; top: 4.08rem; height: .52rem; justify-content: center; min-height: 0; font-size: .42rem; line-height: 1; gap: .08rem; max-height: .62rem; overflow: hidden; margin: 0; padding: 0; display: flex; align-items: center; }
-            .exp-battlefield .exp-status-bar > .exp-status-chips { display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: .08rem; width: 100%; overflow: hidden; }
+            .exp-battlefield .exp-status-bar { position: absolute; left: .28rem; right: .28rem; top: 4.08rem; height: .52rem; justify-content: flex-start; min-height: 0; font-size: .42rem; line-height: 1; gap: .08rem; max-height: .62rem; overflow: hidden; margin: 0; padding: 0; display: flex; align-items: center; }
+            .exp-battlefield .exp-status-bar > .exp-status-chips { display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: .08rem; width: 100%; overflow: hidden; }
             .exp-battlefield .exp-status-bar .exp-status-chip { font-size: .42rem; line-height: 1; padding: .02rem .16rem; height: .55rem; white-space: nowrap; }
             .exp-battlefield .exp-status-bar .exp-status-more { display: none; }
             .exp-battlefield .exp-status-bar:has(.exp-status-chips:empty) { display: none; }
@@ -22465,14 +22465,14 @@ function expeditionMonsterStatusChips(m) {
     (m.burnStacks || []).forEach(stack => { if (stack.turns > 0) burnGroups[stack.turns] = (burnGroups[stack.turns] || 0) + stack.amount; });
     Object.keys(burnGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
         const total = burnGroups[turns];
-        chips.push(expeditionStatusChip('burn', '灼烧' + total + '（' + turns + '回合）', '灼烧：每回合受到' + total + '伤害（受护甲减免），期间无法治疗，剩余' + turns + '回合'));
+        chips.push(expeditionStatusChip('burn', '灼烧' + total + '（' + turns + '）', '灼烧：每回合受到' + total + '伤害（受护甲减免），期间无法治疗，剩余' + turns + '回合'));
     });
     if (m.weakTurns > 0) chips.push(expeditionStatusChip('weak', '虚弱' + m.weakTurns, '虚弱：攻击力 -25%'));
     const bleedGroups = {};
     (m.bleedStacks || []).forEach(stack => { if (stack.turns > 0) bleedGroups[stack.turns] = (bleedGroups[stack.turns] || 0) + stack.amount; });
     Object.keys(bleedGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
         const total = bleedGroups[turns];
-        chips.push(expeditionStatusChip('bleed', '流血' + total + '（' + turns + '回合）', '流血：每回合损失' + total + '生命（无视护甲），剩余' + turns + '回合'));
+        chips.push(expeditionStatusChip('bleed', '流血' + total + '（' + turns + '）', '流血：每回合损失' + total + '生命（无视护甲），剩余' + turns + '回合'));
     });
     if (m.vulnerableTurns > 0) chips.push(expeditionStatusChip('vulnerable', '易伤' + m.vulnerableTurns, '易伤：受到伤害 +50%'));
     if (m.stunTurns > 0) chips.push(expeditionStatusChip('stun', '冻结' + m.stunTurns, '冻结：本回合无法主动攻击，也无法进行反击'));
@@ -22491,7 +22491,7 @@ function expeditionHeroStatusChips(h) {
     if (Array.isArray(h.bleedStacks) && h.bleedStacks.length) {
         const total = h.bleedStacks.reduce((sum, s) => sum + (s.amount || 0), 0);
         const turns = Math.max(...h.bleedStacks.map(s => s.turns));
-        chips.push(expeditionStatusChip('bleed', '流血' + total + '（' + turns + '回合）', '流血：每回合损失' + total + '生命（无视护甲），可清除'));
+        chips.push(expeditionStatusChip('bleed', '流血' + total + '（' + turns + '）', '流血：每回合损失' + total + '生命（无视护甲），可清除'));
     }
     if (h.atkDownTurns > 0) chips.push(expeditionStatusChip('atkdown', '攻击-' + h.atkDownAmount, '圣言：下回合攻击力 -' + h.atkDownAmount));
     if (h.tauntTurns > 0) chips.push(expeditionStatusChip('taunt', '嘲讽', '嘲讽：怪物优先攻击该英雄，剩余' + h.tauntTurns + '回合'));
