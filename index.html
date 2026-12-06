@@ -19519,6 +19519,7 @@ function buildExpeditionBattle() {
         valkyrieDescentUsed: false,
         bossRewardGranted: false,
         reserveMonsterIds,
+        wreckQueue: [],
         lokiSwap: null,
         animating: false,
         finishing: false,
@@ -19650,10 +19651,20 @@ function expeditionFenrirDevour(fenrir, index) {
 function expeditionTryWreckCommand(deadMonster, index) {
     if (!deadMonster || index == null || index < 0) return;
     const b = getExpeditionState().battle;
-    if (!b || b.monsters[index] !== deadMonster) return;
-    const commander = b.monsters.some(m => m && m.alive && !m.isHero && m.traitKey === 'wreckCommand');
+    if (!b || !Array.isArray(b.monsters)) return;
+    const occupant = b.monsters[index];
+    const commander = expeditionAllMonsters(b).some(m => m && m.alive && m.traitKey === 'wreckCommand');
     if (!commander) return;
     if (!Array.isArray(b.reserveMonsterIds) || !b.reserveMonsterIds.length) return;
+    if (occupant && occupant.isHero) {
+        b.wreckQueue = b.wreckQueue || [];
+        if (!b.wreckQueue.some(x => x.index === index)) {
+            b.wreckQueue.push({ index, deadName: deadMonster.name });
+            expeditionLog('⚓ ' + deadMonster.name + ' 阵亡，但位置被英雄占据；残骸号令暂缓，换位结束后召唤替补');
+        }
+        return;
+    }
+    if (occupant !== deadMonster) return;
     const ex = getExpeditionState();
     const target = expeditionTargetById(ex.targetId);
     const reserveId = b.reserveMonsterIds.shift();
@@ -19661,6 +19672,30 @@ function expeditionTryWreckCommand(deadMonster, index) {
     replacement.damagedThisRound = false;
     b.monsters[index] = replacement;
     expeditionLog('⚓ ' + deadMonster.name + ' 阵亡，残骸号令：' + replacement.name + ' 替补登场');
+}
+
+function expeditionResolveWreckQueue(b) {
+    if (!b || !Array.isArray(b.wreckQueue) || !b.wreckQueue.length) return;
+    const queued = b.wreckQueue;
+    b.wreckQueue = [];
+    const commander = expeditionAllMonsters(b).some(m => m && m.alive && m.traitKey === 'wreckCommand');
+    if (!commander) return;
+    queued.forEach(item => {
+        const occupant = b.monsters[item.index];
+        if (occupant && occupant.isHero) {
+            b.wreckQueue.push(item);
+            return;
+        }
+        if (occupant && occupant.alive) return;
+        if (!Array.isArray(b.reserveMonsterIds) || !b.reserveMonsterIds.length) return;
+        const ex = getExpeditionState();
+        const target = expeditionTargetById(ex.targetId);
+        const reserveId = b.reserveMonsterIds.shift();
+        const replacement = createExpeditionMonster(reserveId, false, target.monsterPoints, target.atkCap);
+        replacement.damagedThisRound = false;
+        b.monsters[item.index] = replacement;
+        expeditionLog('⚓ ' + (item.deadName || '阵亡怪物') + ' 的位置空出，残骸号令：' + replacement.name + ' 替补登场');
+    });
 }
 
 function expeditionAddPoison(h, amount = 1, source = null) {
@@ -19855,7 +19890,8 @@ function expeditionDamageSwappedMonster(m, amount, options = {}) {
     if (m.hp <= 0) {
         m.hp = 0;
         m.alive = false;
-        expeditionOnMonsterDeath(m, -1);
+        const wreckIndex = b.lokiSwap && b.lokiSwap.monster === m ? b.lokiSwap.monsterIndex : -1;
+        expeditionOnMonsterDeath(m, wreckIndex);
         expeditionLog('☠️ ' + m.name + ' 被击倒');
         if (m.traitKey === 'deathBurst') {
             const ti = b.heroes.findIndex(h => h && h.alive && !h.isMonster);
@@ -19941,7 +19977,8 @@ function expeditionDamageHero(index, amount, options = {}) {
         h.hp = 0;
         h.alive = false;
         if (h.isMonster) {
-            expeditionOnMonsterDeath(h);
+            const wreckIndex = b.lokiSwap && b.lokiSwap.monster === h ? b.lokiSwap.monsterIndex : -1;
+            expeditionOnMonsterDeath(h, wreckIndex);
             if (h.traitKey === 'deathBurst') {
                 const ti = b.heroes.findIndex(x => x && x.alive && !x.isMonster);
                 if (ti >= 0) {
@@ -21879,6 +21916,7 @@ function finishExpeditionTurn(b) {
         expeditionLog('🎭 洛基的命运戏法结束，双方换回原位');
         b.lokiSwap = null;
     }
+    expeditionResolveWreckQueue(b);
     b.pendingFree = false;
     b.swapFirst = null;
     b.lokiHero = null;
