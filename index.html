@@ -3752,7 +3752,7 @@ const EXPEDITION_TARGETS = [
         "name": "格莱普尼尔之渊",
         "icon": "🐺",
         "risk": "绝境",
-        "reward": "无奖励 · 50 回合内击败芬里尔通关",
+        "reward": "无奖励 · 50 回合内击败芬里尔胜利",
         "desc": "诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。",
         "monsterPoints": 320,
         "bossPoints": 640,
@@ -19291,6 +19291,21 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
         state.resources.gold = gold - value;
         return true;
     },
+    getTurn() {
+        return state.turn || 1;
+    },
+    getTurnLimit() {
+        return (CONFIG.victory && CONFIG.victory.turnLimit) || 50;
+    },
+    advanceTurns(count) {
+        const turns = Math.max(0, Number(count) || 0);
+        if (typeof nextTurn !== 'function') {
+            state.turn = (state.turn || 1) + turns;
+            return state.turn;
+        }
+        for (let i = 0; i < turns && !state.gameOver; i++) nextTurn();
+        return state.turn;
+    },
     refreshMainUI() {
         if (typeof updateUI === 'function') updateUI();
     },
@@ -19316,6 +19331,18 @@ function expeditionAddMainGold(amount) {
 
 function expeditionSpendMainGold(amount) {
     return EXPEDITION_MAIN_BRIDGE.spendGold(amount);
+}
+
+function expeditionGetMainTurn() {
+    return EXPEDITION_MAIN_BRIDGE.getTurn();
+}
+
+function expeditionGetMainTurnLimit() {
+    return EXPEDITION_MAIN_BRIDGE.getTurnLimit();
+}
+
+function expeditionAdvanceMainTurns(count) {
+    return EXPEDITION_MAIN_BRIDGE.advanceTurns(count);
 }
 
 function expeditionRefreshMainUI() {
@@ -19934,6 +19961,7 @@ function ensureExpeditionStyle() {
         .exp-battle-header { min-height: 2.4rem; padding: .4rem .75rem; align-items: center; justify-content: space-between; }
         .exp-battle-header .exp-close { margin-left: auto !important; }
         .exp-battle-round { font-size: 1.05rem; font-weight: 900; color: #fde68a; letter-spacing: .06em; }
+        .exp-main-turn { margin-left: auto; font-size: .68rem; font-weight: 800; color: #67e8f9; white-space: nowrap; }
         .exp-grid { display: grid; gap: .65rem; }
         .exp-section-title { color: #67e8f9; font-weight: 800; font-size: .8rem; letter-spacing: .05em; border-bottom: 1px solid #164e63; padding-bottom: .25rem; margin: .5rem 0 .55rem; }
         .exp-card { border: 1px solid #334155; border-radius: .7rem; background: linear-gradient(180deg, rgba(30,41,59,.95), rgba(15,23,42,.95)); padding: .55rem; position: relative; }
@@ -20937,6 +20965,7 @@ function expeditionApplyOpeningEffects() {
 }
 
 function buildExpeditionBattle() {
+    expeditionAdvanceMainTurns(3);
     const ex = getExpeditionState();
     const target = expeditionTargetById(ex.targetId);
     const pickedSmall = expeditionRandomSmallMonsterIds(target);
@@ -23771,10 +23800,12 @@ function renderExpedition() {
     const prevLog = canQueryExpedition ? expeditionModalEl.querySelector('.exp-log') : null;
     const prevLogScroll = prevLog ? prevLog.scrollTop : 0;
     const ex = getExpeditionState();
+    const mainTurn = expeditionGetMainTurn();
+    const mainTurnLimit = expeditionGetMainTurnLimit();
     const autoLogScroll = !!(ex.battle && ex.battle.logAutoScroll);
     const header = ex.phase === 'battle'
         ? `<div class="exp-header exp-battle-header">
-            <div class="exp-battle-round">回合 ${ex.battle ? ex.battle.round : 1}</div>
+            <div class="exp-battle-round">主回合 ${mainTurn}/${mainTurnLimit} · 本场第 ${ex.battle ? ex.battle.round : 1} 回合</div>
             <button class="exp-close" onclick="closeExpedition()">×</button>
         </div>`
         : `
@@ -23783,6 +23814,7 @@ function renderExpedition() {
             <div>
                 <div class="exp-title">奥丁的诸界远征</div>
             </div>
+            <div class="exp-main-turn">回合 ${mainTurn}/${mainTurnLimit}</div>
             <div class="exp-tabs">
                 <button class="exp-tab ${!['shop', 'deck', 'bestiary', 'heroes'].includes(ex.panel) ? 'active' : ''}" onclick="setExpeditionPanel('expedition')">⚔️ 诸界征途</button>
                 <button class="exp-tab ${ex.panel === 'heroes' ? 'active' : ''}" onclick="setExpeditionPanel('heroes')" ${ex.phase === 'battle' ? 'disabled' : ''}>🏛️ 英灵殿</button>
@@ -23804,7 +23836,7 @@ function renderExpedition() {
     else if (ex.phase === 'defeat') body = renderExpeditionDefeat();
     else body = renderExpeditionSetup();
     const battleMode = ex.phase === 'battle';
-    const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 失败不会永久损失英雄 · 卡画位置已预留</div>`;
+    const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 每次进入战斗消耗 3 个主回合 · 失败不会永久损失英雄</div>`;
     expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
     const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
