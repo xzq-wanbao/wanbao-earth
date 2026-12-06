@@ -19065,7 +19065,8 @@ function closeEngineeringPanel() {
 }
 
 
-// ==================== src/22e-expedition.js：长船远征（独立 3v3 小游戏） ====================
+// ==================== src/22e0-expedition-core.js：长船远征：状态、数据与卡牌升级 ====================
+// ==================== 长船远征：状态、数据与卡牌升级 ====================
 // 独立模块：只使用本文件与 03e-expedition-data.js 的数据。
 // 删除本模块、数据模块和入口按钮即可移除，不影响主游戏。
 
@@ -19451,6 +19452,9 @@ function expeditionArt(item, cls = '') {
     return `<span class="exp-art exp-emoji ${rarity} ${cls}">${(item && item.icon) || '🃏'}</span>`;
 }
 
+
+// ==================== src/22e1-expedition-style.js：长船远征：界面样式 ====================
+// ==================== 长船远征：界面样式 ====================
 function ensureExpeditionStyle() {
     if (document.getElementById('expedition-style')) return;
     const style = document.createElement('style');
@@ -20171,6 +20175,10 @@ function ensureExpeditionStyle() {
     `;
     document.head.appendChild(style);
 }
+
+
+// ==================== src/22e2-expedition-setup.js：长船远征：入口、编队与战斗初始化 ====================
+// ==================== 长船远征：入口、编队与战斗初始化 ====================
 function ensureExpeditionModal() {
     ensureExpeditionStyle();
     if (expeditionModalEl && document.body.contains(expeditionModalEl)) return expeditionModalEl;
@@ -20676,6 +20684,9 @@ function startExpedition() {
     renderExpedition();
 }
 
+
+// ==================== src/22e3-expedition-combat.js：长船远征：战斗结算、伤害与死亡 ====================
+// ==================== 长船远征：战斗结算、伤害与死亡 ====================
 function expeditionLog(text) {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -21723,6 +21734,9 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     renderExpedition();
 }
 
+
+// ==================== src/22e4-expedition-cards.js：长船远征：手牌、卡牌效果与状态 ====================
+// ==================== 长船远征：手牌、卡牌效果与状态 ====================
 function expeditionHandCardCost(b, handIndex, card) {
     if (card.id === 'mjolnir' && b.mjolnirFreeRound === b.round) return 0;
     const discount = ((b.handDiscounts && b.handDiscounts[handIndex]) || 0) + (b.tempHandDiscount || 0);
@@ -22773,6 +22787,9 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     b.activeCardId = previousCardId;
 }
 
+
+// ==================== src/22e5-expedition-turn.js：长船远征：回合、结算与日志 ====================
+// ==================== 长船远征：回合、结算与日志 ====================
 function toggleExpeditionDamagePreview() {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -23345,6 +23362,9 @@ function syncExpeditionBattleCardWidths() {
     }
 }
 
+
+// ==================== src/22e6-expedition-render.js：长船远征：战斗与界面渲染 ====================
+// ==================== 长船远征：战斗与界面渲染 ====================
 function renderExpedition() {
     ensureExpeditionModal();
     const canQueryExpedition = !!(expeditionModalEl && typeof expeditionModalEl.querySelector === 'function');
