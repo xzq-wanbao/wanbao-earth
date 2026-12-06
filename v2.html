@@ -2754,9 +2754,9 @@ const EXPEDITION_MONSTERS = [
         "tags": [
             "witch"
         ],
-        "traitKey": "regenerate",
+        "traitKey": "ironCurse",
         "skillName": "铁枝诅咒",
-        "trait": "每回合恢复 2 生命",
+        "trait": "攻击时施加禁疗（2回合）",
         "combatType": "ranged"
     },
     {
@@ -2772,9 +2772,9 @@ const EXPEDITION_MONSTERS = [
             "wolf",
             "boss"
         ],
-        "traitKey": "enrage",
+        "traitKey": "sunChase",
         "skillName": "逐日",
-        "trait": "生命低于一半时，攻击 +5",
+        "trait": "每次反击后攻击力 +1",
         "combatType": "melee"
     },
     {
@@ -2789,7 +2789,7 @@ const EXPEDITION_MONSTERS = [
         "tags": [
             "wolf"
         ],
-        "traitKey": "battleFury",
+        "traitKey": "moonChase",
         "skillName": "逐月",
         "trait": "每次攻击后攻击力 +1",
         "combatType": "melee"
@@ -3307,9 +3307,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 130,
         "armor": 25,
         "combatType": "melee",
-        "traitKey": "regenerate",
+        "traitKey": "ironRegrowth",
         "skillName": "铁枝回春",
-        "trait": "每回合恢复 2 生命",
+        "trait": "每次攻击或反击时恢复10生命",
         "tags": [
             "森林"
         ],
@@ -3324,9 +3324,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 120,
         "armor": 15,
         "combatType": "melee",
-        "traitKey": "battleFury",
+        "traitKey": "wolfHunt",
         "skillName": "围猎",
-        "trait": "每次攻击后攻击力 +1",
+        "trait": "协助英雄攻击首领，不攻击对位英雄；会被反击",
         "tags": [
             "狼"
         ],
@@ -3341,9 +3341,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 130,
         "armor": 20,
         "combatType": "melee",
-        "traitKey": "enrage",
+        "traitKey": "forestHunt",
         "skillName": "森林追猎",
-        "trait": "生命低于一半时攻击 +5",
+        "trait": "优先攻击生命最少的英雄",
         "tags": [
             "狼"
         ],
@@ -3554,7 +3554,7 @@ const EXPEDITION_MONSTERS = [
         "image": "assets/expedition/abyss_wolf.png",
         "rarity": "orange"
     }
-];;;
+];;;;;
  
 const EXPEDITION_TARGETS = [
     {"id":"monastery","stage":1,"name":"海岸修道院","icon":"⛪","risk":"极低","reward":"金币 100 + 神话卡","desc":"长船靠岸的第一站，劫掠沿海修士与民兵。","monsterPoints":50,"bossPoints":100,"atkCap":15,"encounters":["monastery_monk","monastery_abbot","monastery_militia"],"backupEncounters":["monastery_pilgrim","monastery_deacon","monastery_guard"],"goldReward":100},
@@ -19646,6 +19646,7 @@ function ensureExpeditionStyle() {
         .exp-status-chip.armor-regen { color: #67e8f9; }
         .exp-status-chip.thorns { color: #86efac; }
         .exp-status-chip.taunt { color: #fbbf24; }
+        .exp-status-chip.healblock { color: #fb7185; }
         .exp-status-chip.fear { color: #c4b5fd; }
         .exp-damage-pop { position: absolute; top: -.45rem; right: .55rem; z-index: 8; color: #fca5a5; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.9); pointer-events: none; animation: exp-damage-pop .72s ease-out forwards; }
         .exp-damage-pop.armor { color: #93c5fd; font-size: .78rem; }
@@ -21217,6 +21218,7 @@ function expeditionResolveLokiMonsterDuel() {
         expeditionDamageHero(heroIndex, counter);
         boss.lokiDueled = true;
         expeditionLog('⚔️ ' + boss.name + ' 反击 ' + swapped.name + '，造成 ' + counter + ' 伤害');
+        expeditionMonsterAfterCounter(boss);
     }
     return true;
 }
@@ -21612,6 +21614,7 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
         const summonedCounter = expeditionMonsterAtkValue(m);
         expeditionDamageSummonedHero(h, summonedCounter, heroIndex);
         expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + summonedCounter + ' 伤害');
+        expeditionMonsterAfterCounter(m);
     }
     b.selectedSummoned = null;
     if (expeditionCheckBattleEnd()) { renderExpedition(); return; }
@@ -21682,6 +21685,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
             const counter = expeditionMonsterAtkValue(m);
             expeditionDamageHero(heroIndex, counter);
             expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + counter + ' 伤害');
+            expeditionMonsterAfterCounter(m);
         }
     }
     if (expeditionCheckBattleEnd()) {
@@ -21987,6 +21991,8 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (targetType === 'enemy' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].alive || b.monsters[targetIndex].isHero)) return;
     if (targetType === 'enemy' && card.effect && card.effect.type === 'trickDecoy' && b.monsters[targetIndex].isBoss) return;
     if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
+    const healTarget = targetType === 'summonedHero' ? b.monsters[targetIndex] : (targetType === 'hero' ? b.heroes[targetIndex] : null);
+    if (healTarget && healTarget.healBlockTurns > 0 && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { showMsg('目标处于禁疗状态，无法被治疗。', 'warning'); return; }
     if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'enemy' && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'hero' && b.heroes[targetIndex].hp > b.heroes[targetIndex].maxHp / 2) return;
@@ -22114,8 +22120,59 @@ function expeditionShowUnitEmojiFx(unit, emoji) {
     }, 820);
 }
 
+function expeditionIsHealBlocked(unit) {
+    return !!(unit && (unit.healBlockTurns || 0) > 0);
+}
+
+function expeditionApplyHealBlock(target, turns = 2, source = null) {
+    if (!target || !target.alive) return;
+    target.healBlockTurns = Math.max(target.healBlockTurns || 0, turns);
+    target.healBlockFresh = true;
+    expeditionLog('🚫 ' + target.name + ' 被施加禁疗（' + target.healBlockTurns + ' 回合）');
+}
+
+function expeditionClearHealBlock(target) {
+    if (!target || !(target.healBlockTurns > 0)) return;
+    target.healBlockTurns = 0;
+    target.healBlockFresh = false;
+    expeditionLog('💡 ' + target.name + ' 的禁疗被清除');
+}
+
+function expeditionHealMonster(monster, amount) {
+    if (!monster || !monster.alive || amount <= 0) return 0;
+    const before = monster.hp;
+    monster.hp = Math.min(monster.maxHp, monster.hp + amount);
+    const actual = monster.hp - before;
+    if (actual > 0) expeditionLogMonster('💚 ' + monster.name + ' 恢复 ' + actual + ' 生命（' + monster.hp + '/' + monster.maxHp + '）');
+    return actual;
+}
+
+function expeditionMonsterAfterAttack(m) {
+    if (!m || !m.alive) return;
+    if (m.traitKey === 'ironRegrowth') expeditionHealMonster(m, 10);
+    if (m.traitKey === 'moonChase') {
+        m.atk += 1;
+        expeditionLogMonster('🌑 ' + m.name + ' 的逐月生效：攻击力 +1（当前 ' + m.atk + '）');
+    }
+}
+
+function expeditionMonsterAfterCounter(m) {
+    if (!m || !m.alive) return;
+    if (m.traitKey === 'ironCurse') expeditionHealMonster(m, 10);
+    if (m.traitKey === 'sunChase') {
+        m.atk += 1;
+        expeditionLogMonster('☀️ ' + m.name + ' 的逐日生效：攻击力 +1（当前 ' + m.atk + '）');
+    }
+}
+
+function expeditionApplyIronCurse(m, target) {
+    if (!m || !target || !target.alive || m.traitKey !== 'ironCurse') return;
+    expeditionApplyHealBlock(target, 2, m);
+}
+
 function expeditionHealHero(h, amount) {
     if (!h || !h.alive || amount <= 0) return 0;
+    if (expeditionIsHealBlocked(h)) { expeditionLog('🚫 ' + h.name + ' 处于禁疗状态，无法回血'); return 0; }
     const before = h.hp;
     h.hp = Math.min(h.maxHp, h.hp + amount);
     const actual = h.hp - before;
@@ -22336,7 +22393,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         }
     } else if (e.type === 'healAllOverflow') {
         expeditionFriendlyHeroes(b).forEach(h => {
-            if (h.alive) {
+            if (h.alive && !expeditionIsHealBlocked(h)) {
                 const missing = Math.max(0, h.maxHp - h.hp);
                 const healed = Math.min(missing, e.amount || 12);
                 const actualHeal = expeditionHealHero(h, healed);
@@ -22354,6 +22411,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             h.bleedStacks = [];
             h.poisonStacks = 0;
             h.poisonSource = null;
+            expeditionClearHealBlock(h);
             expeditionHealHero(h, e.heal || 15);
             drawExpeditionCards(e.draw || 1);
         }
@@ -22566,7 +22624,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'atkAll') {
         expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) { h.atk += e.amount; h.tempAtk = (h.tempAtk || 0) + e.amount; } });
     } else if (e.type === 'regenAll') {
-        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) { h.regenTurns = e.turns; h.regenAmount = e.amount; } });
+        expeditionFriendlyHeroes(b).forEach(h => { if (h.alive && !expeditionIsHealBlocked(h)) { h.regenTurns = e.turns; h.regenAmount = e.amount; } });
     } else if (e.type === 'drawFree') {
         const drawn = drawExpeditionCards(1);
         const id = drawn[0];
@@ -22763,9 +22821,9 @@ function expeditionPreviewEndTurn() {
     const regrowthHero = heroes.find(h => h.alive && h.traitKey === 'regrowth');
     heroes.forEach(h => {
         if (!h.alive) return;
-        if (regrowthHero) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(regrowthHero, 3, 5));
-        if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(h, 5, 8));
-        if (h.regenTurns > 0) h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
+        if (regrowthHero && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(regrowthHero, 3, 5));
+        if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(h, 5, 8));
+        if (h.regenTurns > 0 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
     });
     return { heroes, summoned: monsters.find(m => m.isHero && m.alive && !expeditionIsSwappedHero(m)) || null };
 }
@@ -22825,6 +22883,24 @@ function endExpeditionTurn() {
             expeditionLog(`❄️ ${m.name} 被冻结，跳过行动`);
             return;
         }
+        if (m.traitKey === 'wolfHunt') {
+            const boss = expeditionBossUnit();
+            if (boss && boss.alive && boss !== m) {
+                const huntAtk = expeditionMonsterAtkValue(m);
+                expeditionLogMonster('🏹 ' + m.name + ' 围猎：协助英雄攻击 ' + boss.name + '，造成 ' + huntAtk + ' 伤害');
+                expeditionDamageAnyMonster(boss, huntAtk);
+                if (boss.alive && (boss.stunTurns || 0) <= 0) {
+                    const counter = expeditionMonsterAtkValue(boss);
+                    expeditionDamageMonster(i, counter);
+                    expeditionLogMonster('⚔️ ' + boss.name + ' 反击 ' + m.name + '，造成 ' + counter + ' 伤害');
+                    expeditionMonsterAfterCounter(boss);
+                    boss.lokiDueled = true;
+                }
+                m.attacked = true;
+                expeditionMonsterAfterAttack(m);
+                return;
+            }
+        }
         if (m.traitKey === 'swarm') {
             const targets = b.heroes.filter(h => h && h.alive && !h.isMonster);
             for (let hitIndex = 0; hitIndex < 3 && targets.length; hitIndex++) {
@@ -22848,8 +22924,10 @@ function endExpeditionTurn() {
             if (m.alive && m.traitKey === 'flameFury') m.atk += 2;
             return;
         }
-        const tauntIndex = b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
-        if (tauntIndex < 0) {
+        const forestTarget = m.traitKey === 'forestHunt' ? b.heroes.map((h, idx) => ({ h, idx })).filter(x => x.h && x.h.alive && !x.h.isMonster).sort((a, c) => a.h.hp - c.h.hp || a.idx - c.idx)[0] : null;
+        const forestTi = forestTarget ? forestTarget.idx : -1;
+        const tauntIndex = forestTi >= 0 ? -1 : b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
+        if (tauntIndex < 0 && forestTi < 0) {
             const summonedTarget = b.monsters.find(x => x.isHero && x.alive && !expeditionIsSwappedHero(x));
             if (summonedTarget) {
                 const sdmg = expeditionMonsterAtkValue(m);
@@ -22862,7 +22940,7 @@ function endExpeditionTurn() {
                 return;
             }
         }
-        const ti = expeditionMonsterTargetIndex(b.heroes, i);
+        const ti = forestTi >= 0 ? forestTi : expeditionMonsterTargetIndex(b.heroes, i);
         if (ti < 0) return;
         let dmg = expeditionMonsterAtkValue(m);
         const targetUnit = b.heroes[ti];
@@ -22884,10 +22962,12 @@ function endExpeditionTurn() {
             expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
         }
         expeditionDamageHero(ti, dmg);
+        if (m.alive && m.traitKey === 'ironCurse') expeditionApplyIronCurse(m, targetUnit);
         if (targetUnit && targetUnit.isMonster && targetUnit.alive && m.alive && targetUnit.combatType !== 'ranged' && m.combatType !== 'ranged' && (targetUnit.stunTurns || 0) <= 0) {
             const counter = expeditionMonsterAtkValue(targetUnit);
             expeditionLog(`⚔️ 怪物互相攻击：${targetUnit.name} 反击 ${m.name} 造成 ${counter} 伤害`);
             expeditionDamageMonster(i, counter);
+            expeditionMonsterAfterCounter(targetUnit);
         }
         const hero = b.heroes[ti];
         if (m.alive && m.traitKey === 'decree' && hero && !hero.isMonster && hero.alive) {
@@ -22927,6 +23007,7 @@ function endExpeditionTurn() {
             m.atk += 2;
             expeditionLog(`🔥 ${m.name} 每次攻击后攻击力 +2`);
         }
+        expeditionMonsterAfterAttack(m);
         m.attacked = true;
     });
     if (expeditionCheckBattleEnd()) {
@@ -23017,12 +23098,13 @@ function finishExpeditionTurn(b) {
             expeditionLogMonster('📖 ' + m.name + ' 的诵经获得 5 点护甲');
         }
     });
-    expeditionAllMonsters(b).forEach(m => { m.damagedThisRound = false; m.flatAtkDown = 0; if (m.decoyTurns > 0) m.decoyTurns--; });
+    expeditionAllMonsters(b).forEach(m => { m.damagedThisRound = false; m.flatAtkDown = 0; if (m.decoyTurns > 0) m.decoyTurns--; if (m.healBlockTurns > 0) { if (m.healBlockFresh) m.healBlockFresh = false; else m.healBlockTurns--; } });
     friendlyHeroes.forEach(h => {
         if (h.atkDownTurns > 0) { h.atkDownTurns--; if (h.atkDownTurns <= 0) h.atkDownAmount = 0; }
         if (h.thornsTurns > 0) h.thornsTurns--;
         if (h.tauntTurns > 0) h.tauntTurns--;
         if (h.ignoreCounterTurns > 0) h.ignoreCounterTurns--;
+        if (h.healBlockTurns > 0) { if (h.healBlockFresh) h.healBlockFresh = false; else h.healBlockTurns--; }
     });
     friendlyHeroes.forEach(h => {
         h.attacked = false;
@@ -23759,6 +23841,7 @@ function expeditionMonsterStatusChips(m) {
     const chips = [];
     const b = getExpeditionState().battle;
     if (m.decoyTurns > 0) chips.push(expeditionStatusChip('taunt', '替身', '替身：被其他目标攻击，受到的伤害 -50%'));
+    if (m.healBlockTurns > 0) chips.push(expeditionStatusChip('healblock', '禁疗' + m.healBlockTurns, '禁疗：该目标无法回血，剩余' + m.healBlockTurns + '回合'));
     if (b && m.fenrirMarkRound === b.round) chips.push(expeditionStatusChip('bleed', '裂甲', '裂甲：本回合对其造成的伤害无视护甲'));
     if (expeditionIsWeak(m)) chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -25%'));
     const burnGroups = {};
@@ -23788,6 +23871,7 @@ function expeditionHeroStatusChips(h) {
     if (h.thornsTurns > 0) chips.push(expeditionStatusChip('thorns', '荆棘' + (h.thornsAmount || 0), '荆棘：被怪物攻击时反伤' + (h.thornsAmount || 0) + '点，剩余' + h.thornsTurns + '回合'));
     if (h.immuneCharges > 0) chips.push(expeditionStatusChip('shield', '免疫' + h.immuneCharges, '免疫：抵挡接下来 ' + h.immuneCharges + ' 次伤害'));
     if (h.poisonStacks > 0) chips.push(expeditionStatusChip('poison', '中毒' + h.poisonStacks, '中毒：每回合损失 ' + h.poisonStacks + '% 生命，可叠加，可清除'));
+    if (h.healBlockTurns > 0) chips.push(expeditionStatusChip('healblock', '禁疗' + h.healBlockTurns, '禁疗：该目标无法回血，剩余' + h.healBlockTurns + '回合'));
     if (Array.isArray(h.bleedStacks) && h.bleedStacks.length) {
         const total = h.bleedStacks.reduce((sum, s) => sum + (s.amount || 0), 0);
         const turns = Math.max(...h.bleedStacks.map(s => s.turns));
