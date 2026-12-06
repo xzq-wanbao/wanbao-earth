@@ -19701,6 +19701,11 @@ function expeditionTryMonsterRetreat(monster, index) {
     return true;
 }
 
+function expeditionLogCardDamage(card, target, amount) {
+    if (!card || !target) return;
+    expeditionLog(`${card.icon || '⚔️'} ${card.name}：对 ${target.name} 造成 ${amount} 伤害`);
+}
+
 function expeditionDamageMonster(index, amount, options = {}) {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -20881,6 +20886,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'valkyrieAxe') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
+            expeditionLogCardDamage(card, m, e.amount || 18);
             expeditionDamageMonster(targetIndex, e.amount || 18);
             expeditionReturnCardToHand(card.id);
             expeditionLog('🪓 女武神的回旋飞斧返回手牌');
@@ -20888,6 +20894,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'thorStrike') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
+            expeditionLogCardDamage(card, m, e.amount || 30);
             expeditionDamageMonster(targetIndex, e.amount || 30);
             if (!m.alive) {
                 b.cardCostMods = b.cardCostMods || {};
@@ -21140,6 +21147,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'mjolnir') {
         const target = b.monsters[targetIndex];
         if (target && target.alive) {
+            expeditionLogCardDamage(card, target, e.amount);
             expeditionDamageMonster(targetIndex, e.amount);
             if (!target.alive) {
                 const di = b.discard.lastIndexOf(card.id);
@@ -21152,6 +21160,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'damage') {
         const target = b.monsters[targetIndex];
         const damage = (e.lowHpAmount && target && target.hp <= target.maxHp / 2) ? e.lowHpAmount : e.amount;
+        expeditionLogCardDamage(card, target, damage);
         expeditionDamageMonster(targetIndex, damage, { ignoreArmor: !!e.ignoreArmor });
     } else if (e.type === 'heal') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
@@ -21184,6 +21193,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             return cursor < targets.length;
         }, 550);
     } else if (e.type === 'damageHeal') {
+        expeditionLogCardDamage(card, b.monsters[targetIndex], e.amount);
         expeditionDamageMonster(targetIndex, e.amount);
         const hero = b.heroes.filter(h => h.alive).sort((a, c) => (a.hp / a.maxHp) - (c.hp / c.maxHp))[0];
         if (hero) expeditionHealHero(hero, e.heal || 0);
