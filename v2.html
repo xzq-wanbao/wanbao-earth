@@ -22894,7 +22894,6 @@ function endExpeditionTurn() {
                     expeditionDamageMonster(i, counter);
                     expeditionLogMonster('⚔️ ' + boss.name + ' 反击 ' + m.name + '，造成 ' + counter + ' 伤害');
                     expeditionMonsterAfterCounter(boss);
-                    boss.lokiDueled = true;
                 }
                 m.attacked = true;
                 expeditionMonsterAfterAttack(m);
