@@ -835,7 +835,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <section>
                         <h3 class="text-yellow-400 font-bold text-lg mb-2">🏆 核心机制</h3>
                         <ul class="list-disc pl-5 space-y-1 text-gray-300">
-                            <li><b>胜利条件：</b> 在 <span class="text-yellow-300">50 回合内</span>于沙漠建造 <span class="text-yellow-300">永恒金字塔</span>（默认 10000💰；普塔 9000💰；维拉科查 3000🔨/🔬/🎭/💰）；<span class="text-yellow-300">40 回合内 3 星 / 45 回合内 2 星 / 50 回合内 1 星</span>。或在 <span class="text-yellow-300">50 回合内</span>把 <span class="text-amber-300">契约声望</span>提升到 <span class="text-yellow-300">100 点</span>，达成「声望加冕」<span class="text-yellow-300">（50 回合内 3 星）</span>。</li>
+                            <li><b>胜利条件：</b> 在 <span class="text-yellow-300">50 回合内</span>于沙漠建造 <span class="text-yellow-300">永恒金字塔</span>（默认 10000💰；普塔 9000💰；维拉科查 3000🔨/🔬/🎭/💰）；<span class="text-yellow-300">40 回合内 3 星 / 45 回合内 2 星 / 50 回合内 1 星</span>。或在 <span class="text-yellow-300">50 回合内</span>把 <span class="text-amber-300">契约声望</span>提升到 <span class="text-yellow-300">100 点</span>，达成「声望加冕」<span class="text-yellow-300">（50 回合内 3 星）</span>；或在第九关 <span class="text-yellow-300">50 回合内</span>击败芬里尔，达成「<span class="text-amber-300">诸神黄昏 ★★★三星</span>」（诸界远征终局，第三种正式通关方式）。</li>
                             <li><b>可重复游玩性：</b> 通过不断尝试各种神明搭配，以不同的方式获得胜利。</li>
                             <li><b>改造地形：</b> 可花费资源永久改造部分地形，重塑地球生态圈。</li>
                             <li><b>区域连接：</b> 所有新区域必须与 <span class="text-purple-400">主广场</span> 连接。可以通过隧道、桥梁、运河或已建成的区域进行延伸。区域只可跨一格非交通类人造工程进行建造，不可拆除连接点内的区域（拆除会导致其他区域与主广场断开）。</li>
@@ -14084,6 +14084,18 @@ function renderVictoryScreen() {
         vScreen.classList.add('flex', 'pop-in');
         return;
     }
+    if (state.gameResult === 'expedition') {
+        if (icon) icon.textContent = '🌅';
+        if (title) { title.textContent = '诸神黄昏 ★★★三星'; title.className = 'text-5xl font-bold text-amber-300 mb-4'; }
+        if (starEl) {
+            starEl.innerHTML = [0, 1, 2].map(() => '<span class="text-yellow-400">★</span>').join('');
+            starEl.setAttribute('aria-label', '3 星通关');
+        }
+        if (desc) desc.innerHTML = `你在第 <b>${state.turn}</b> 回合于第九关击败芬里尔，<br>50 回合内击败芬里尔，通关诸界远征。<br><b>诸神黄昏 ★★★三星</b><br><span class="text-base text-gray-300">第三种正式通关方式</span>`;
+        vScreen.classList.remove('hidden');
+        vScreen.classList.add('flex', 'pop-in');
+        return;
+    }
     if (state.gameResult === 'reputation') {
         const repStars = getReputationStars(state.turn);
         if (icon) icon.textContent = '👑';
@@ -14155,7 +14167,7 @@ function closeVictoryScreen() {
 }
 
 function restoreResultScreen() {
-    if (state.victoryAchieved && (state.gameResult === 'victory' || state.gameResult === 'reputation')) renderVictoryScreen();
+    if (state.victoryAchieved && (state.gameResult === 'victory' || state.gameResult === 'reputation' || state.gameResult === 'expedition')) renderVictoryScreen();
 }
 function createParticles(q, r, c) { const p = hexToPixel(q, r); for(let i=0; i<8; i++) particles.push({x:p.x, y:p.y, vx:(Math.random()-0.5)*3, vy:(Math.random()-0.5)*3, life:1, c}); if (!particlesLoop) loopParticles(); }
 function createParticlesAtPlaza(color) {
@@ -19306,6 +19318,16 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
         for (let i = 0; i < turns && !state.gameOver; i++) nextTurn();
         return state.turn;
     },
+    showFinalVictory() {
+        if (state.victoryAchieved) return false;
+        state.victoryAchieved = true;
+        state.gameOver = false;
+        state.gameResult = 'expedition';
+        if (typeof renderVictoryScreen === 'function') renderVictoryScreen();
+        if (typeof updateUI === 'function') updateUI();
+        if (typeof autoSave === 'function') autoSave();
+        return true;
+    },
     refreshMainUI() {
         if (typeof updateUI === 'function') updateUI();
     },
@@ -19343,6 +19365,10 @@ function expeditionGetMainTurnLimit() {
 
 function expeditionAdvanceMainTurns(count) {
     return EXPEDITION_MAIN_BRIDGE.advanceTurns(count);
+}
+
+function expeditionShowMainVictory() {
+    return EXPEDITION_MAIN_BRIDGE.showFinalVictory();
 }
 
 function expeditionRefreshMainUI() {
@@ -21619,6 +21645,10 @@ function expeditionDelayBattleEnd(outcome) {
             ex.result = { target: expeditionTargetById(ex.targetId) };
         }
         renderExpedition();
+        if (outcome === 'result' && ex.result && ex.result.finalTarget && ex.result.finalVictory) {
+            closeExpedition();
+            expeditionShowMainVictory();
+        }
     }, 750);
     return true;
 }
