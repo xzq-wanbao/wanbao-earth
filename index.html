@@ -2491,17 +2491,17 @@ const EXPEDITION_CARDS = [
     {"id":"odin_ravens","name":"奥丁的双鸦之眼","icon":"🐦‍⬛","cost":0,"target":"none","effect":{"type":"drawMythicPriority","amount":2,"discount":1},"text":"抽 2 张牌（神话牌优先），抽到的牌能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"heimdall_shield","name":"海姆达尔的圣盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"immunity","charges":1},"text":"使一名英雄免疫 1 次伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"valhalla_song","name":"瓦尔哈拉战歌","icon":"📣","cost":1,"target":"none","effect":{"type":"warSong","amount":3},"text":"本回合所有英雄攻击 +3，并无视反击","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化"]},
-    {"id":"idun_apple","name":"伊登的永生之果","icon":"🍎","cost":2,"target":"deadHero","effect":{"type":"revive","percent":0.5},"text":"复活一名阵亡英雄，使其恢复 50% 最大生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","复活"]},
+    {"id":"idun_apple","name":"伊登的永生之果","icon":"🍎","cost":3,"target":"deadHero","effect":{"type":"revive","percent":0.5},"text":"复活一名阵亡英雄，使其恢复 50% 最大生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","复活"]},
     {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":1,"target":"none","effect":{"type":"jormungandr","amount":10,"extra":1},"text":"对所有目标造成 10 点伤害；若击杀一名目标，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击"]},
     {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁目标所有护甲；若目标无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
     {"id":"muspelheim_flame","name":"穆斯贝尔之焰","icon":"🔥","cost":2,"target":"none","effect":{"type":"muspelheim","amount":5,"turns":3},"text":"对所有目标施加灼烧 5（持续 3 回合）；目标死亡时，将剩余灼烧转移给一名随机目标","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧"]},
     {"id":"hervard_embers","name":"赫瓦尔德的余烬","icon":"🔥","cost":2,"target":"none","effect":{"type":"hervardEmbers"},"text":"使牌组里所有伤害牌附加 1 灼烧（2 回合），可叠加","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"vidar_boots","name":"维达尔的复仇铁靴","icon":"🥾","cost":1,"target":"enemy","effect":{"type":"vidar","amount":15,"boosted":25},"text":"对一名目标造成 15 点伤害；若本回合其已受到其他卡牌伤害，则造成 25 点伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"earl_spring","name":"厄尔的治愈泉水","icon":"⛲","cost":2,"target":"none","effect":{"type":"healAllOverflow","amount":12},"text":"为所有友方英雄恢复 12 点生命，超出生命上限的部分转化为等量护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","护盾"]},
+    {"id":"earl_spring","name":"厄尔的治愈泉水","icon":"⛲","cost":2,"target":"none","effect":{"type":"healAllOverflow","amount":13},"text":"为所有友方英雄恢复 13 点生命，超出生命上限的部分转化为等量护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","护盾"]},
     {"id":"baldr_light","name":"巴德尔的光明庇佑","icon":"✨","cost":1,"target":"hero","effect":{"type":"cleanseHealDraw","heal":15,"draw":1},"text":"清除一名英雄所有负面状态，恢复 15 点生命，并抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","抽牌"]},
     {"id":"asgard_wall","name":"阿斯加德的城墙","icon":"🏰","cost":2,"target":"none","effect":{"type":"armorAllTaunt","base":10,"taunt":20},"text":"所有英雄获得 10 点护甲；拥有嘲讽的英雄获得 20 点护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机目标造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
-    {"id":"norn_rewrite","name":"诺恩三女神的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["抽牌","强化"]},
+    {"id":"norn_rewrite","name":"诺恩三女神的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["抽牌","强化"]},
     {"id":"tyr_spear","name":"提尔的破阵长矛","icon":"🔱","cost":1,"target":"enemy","effect":{"type":"tyrSpear","amount":18,"lowHpAmount":23,"ignoreArmor":true},"text":"对一名目标造成 18 点伤害（无视护甲）；若其半血以下则造成 23 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击"]},
     {"id":"valkyrie_descent","name":"瓦尔基里降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄入场并占据该空位（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["召唤","强化"]},
     {"id":"norn_draw","name":"诺恩三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
@@ -2517,7 +2517,7 @@ const EXPEDITION_CARDS = [
     {"id":"valkyrie_sacrifice","name":"女武神的终焉献祭","icon":"⚔️","cost":2,"target":"hero","effect":{"type":"valkyrieSacrifice","amount":30},"text":"牺牲 1 名英雄，对所有目标造成 30 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","献祭"]},
     {"id":"frostfire_doom","name":"诸神黄昏的霜火天罚","icon":"🌨️","cost":3,"target":"none","effect":{"type":"frostfireDoom","amount":20,"burn":3,"burnTurns":3},"text":"对所有目标造成 20 点伤害；对生命值低于 50% 的目标施加冻结（1 回合），并施加灼烧 3（持续 3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","冻结","灼烧"]},
     {"id":"loki_axes","name":"洛基的连环飞斧","icon":"🪓","cost":0,"target":"none","effect":{"type":"lokiAxes","amount":3,"hits":5,"extraPerEnergy":3},"text":"对随机目标造成 3 点伤害，重复 5 次；消耗当前剩余能量，每消耗 1 点再次释放 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
-    {"id":"loki_decoy","name":"洛基的诡计替身","icon":"🎭","cost":3,"target":"enemy","effect":{"type":"trickDecoy","turns":1,"reduction":0.5},"text":"使一名非首领怪物获得嘲讽（1 回合），其他怪物本回合的攻击以它为目标，但受到的伤害 -50%","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","控制"]},
+    {"id":"loki_decoy","name":"洛基的诡计替身","icon":"🎭","cost":3,"target":"enemy","effect":{"type":"trickDecoy","turns":1,"reduction":0},"text":"使一名非首领怪物获得嘲讽（1 回合），其他怪物本回合的攻击以它为目标","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","控制"]},
     {"id":"fenrir_mark","name":"芬里尔的撕裂标记","icon":"🐺","cost":1,"target":"enemy","effect":{"type":"fenrirMark","amount":10},"text":"对一名目标造成 10 点伤害（无视护甲）；本回合内，你对该目标造成的伤害皆无视护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
     {"id":"skadi_frost","name":"斯卡蒂的瞬息寒封","icon":"❄️","cost":0,"target":"none","effect":{"type":"skadiFrost"},"text":"抽到此牌时自动打出：随机使一名非首领怪物冻结（1 回合）；若场上无非首领怪物，此牌转变为【斯卡蒂的雪峰回响】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
     {"id":"skadi_echo","name":"斯卡蒂的雪峰回响","icon":"🏔️","cost":1,"target":"none","effect":{"type":"skadiEcho"},"text":"对首领施加恐惧（1 回合），并抽 1 张牌","rarity":"mythic","mythic":true,"derived":true,"tags":["冻结","抽牌"]}
@@ -21169,6 +21169,7 @@ function buildExpeditionBattle() {
         showDamagePreview: true,
         cardCostMods: {},
         valkyrieDescentUsed: false,
+        nornRewriteUsed: false,
         bossRewardGranted: false,
         smallKillGold: 0,
         reserveMonsterIds,
@@ -22384,6 +22385,7 @@ function expeditionCardPlayable(b, card) {
     if (card.effect && card.effect.type === 'unplayableTorch') return false;
     if (card.target === 'deadHero' && !expeditionAllHeroes(b).some(h => h && !h.alive)) return false;
     if (card.effect && card.effect.type === 'copyMythicHand') {
+        if (b.nornRewriteUsed) return false;
         return b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length >= 2;
     }
     return true;
@@ -22492,6 +22494,7 @@ function playExpeditionCard(handIndex) {
     if (!expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出。', 'warning'); return; }
     if (card.effect && card.effect.type === 'unplayableTorch') { expeditionNotify('这张牌无法打出。', 'warning'); return; }
     if (card.effect && card.effect.type === 'copyMythicHand') {
+        if (b.nornRewriteUsed) { expeditionNotify('命定复写每场战斗只能使用一次。', 'warning'); return; }
         const mythicCount = b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length;
         if (mythicCount < 2) { expeditionNotify('手牌中没有其他神话牌可复制。', 'warning'); return; }
     }
@@ -22519,6 +22522,7 @@ function playExpeditionCard(handIndex) {
         if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(nornIndex, 1);
         returnExpeditionCardToRandomDeck(pendingCard.id);
         b.pendingCard = null;
+        b.nornRewriteUsed = true;
         b.hand.push(card.id);
         b.handDiscounts.push(0);
         expeditionNotify('诺恩复写了 ' + card.name, 'success');
@@ -22894,8 +22898,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const m = b.monsters[targetIndex];
         if (m && m.alive && !m.isBoss && !m.isHero) {
             m.decoyTurns = Math.max(m.decoyTurns || 0, e.turns || 1);
-            m.decoyReduction = e.reduction || 0.5;
-            expeditionLog('🎭 洛基的诡计替身：' + m.name + ' 获得嘲讽，受到的伤害 -50%');
+            m.decoyReduction = e.reduction ?? 0;
+            expeditionLog('🎭 洛基的诡计替身：' + m.name + ' 获得嘲讽，其他怪物本回合攻击它');
         }
     } else if (e.type === 'fenrirMark') {
         const m = b.monsters[targetIndex];
@@ -23473,7 +23477,7 @@ function expeditionPreviewEndTurn() {
         if (!m.alive || m.isHero || m.fearTurns > 0 || m.stunTurns > 0) return;
         const decoy = monsters.find((x, di) => di !== i && x.alive && !x.isHero && (x.decoyTurns || 0) > 0);
         if (decoy) {
-            hit(decoy, Math.max(1, Math.floor(expeditionMonsterAtkValue(m) * (1 - (decoy.decoyReduction || 0.5)))));
+            hit(decoy, Math.max(1, Math.floor(expeditionMonsterAtkValue(m) * (1 - (decoy.decoyReduction ?? 0)))));
             return;
         }
         const tauntIndex = heroes.findIndex(h => h.alive && (h.tauntTurns || 0) > 0);
@@ -23588,7 +23592,7 @@ function endExpeditionTurn() {
         const decoy = expeditionAllMonsters(b).find(x => x !== m && x && x.alive && (x.decoyTurns || 0) > 0);
         if (decoy) {
             const raw = expeditionMonsterAtkValue(m);
-            const dmg = Math.max(1, Math.floor(raw * (1 - (decoy.decoyReduction || 0.5))));
+            const dmg = Math.max(1, Math.floor(raw * (1 - (decoy.decoyReduction ?? 0))));
             expeditionLog('👹 ' + m.name + ' 攻击替身 ' + decoy.name);
             expeditionDamageAnyMonster(decoy, dmg);
             expeditionMonsterAfterAttack(m, { target: decoy });
@@ -24296,7 +24300,7 @@ function renderExpeditionDeck() {
             <div><b>冻结</b>：本回合无法主动攻击，也无法进行反击。</div>
             <div><b>恐惧</b>：本回合无法主动攻击。</div>
             <div><b>裂甲</b>：本回合对其造成的伤害无视护甲。</div>
-            <div><b>替身</b>：被其他目标攻击时，受到的伤害 -50%。</div>
+            <div><b>替身</b>：其他怪物本回合优先攻击它。</div>
             <div><b>免疫</b>：抵挡接下来的若干次伤害。</div>
             <div><b>嘲讽（英雄）</b>：怪物优先攻击该英雄。</div>
             <div><b>嘲讽（怪物）</b>：英雄普通攻击必须优先攻击该怪物；手牌不受限制。</div>
@@ -24525,7 +24529,7 @@ function expeditionStatusChip(cls, text, title) {
 function expeditionMonsterStatusChips(m) {
     const chips = [];
     const b = getExpeditionState().battle;
-    if (m.decoyTurns > 0) chips.push(expeditionStatusChip('taunt', '替身', '替身：被其他目标攻击，受到的伤害 -50%'));
+    if (m.decoyTurns > 0) chips.push(expeditionStatusChip('taunt', '替身', '替身：其他怪物本回合优先攻击它'));
     if (m.healBlockTurns > 0) { const status = expeditionGetStatusDefinition('healblock'); chips.push(expeditionStatusChip(status.chipClass, status.label + m.healBlockTurns, status.description + '，剩余' + m.healBlockTurns + '回合')); }
     if (b && m.fenrirMarkRound === b.round) chips.push(expeditionStatusChip('bleed', '裂甲', '裂甲：本回合对其造成的伤害无视护甲'));
     if (expeditionIsWeak(m)) chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -2'));
