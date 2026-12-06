@@ -21876,6 +21876,28 @@ function syncExpeditionBattlePairBorders() {
     }
 }
 
+function syncExpeditionBattleCardWidths() {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    if (!expeditionModalEl || typeof expeditionModalEl.querySelectorAll !== 'function') return;
+    const heroGrid = expeditionModalEl.querySelector('.exp-heroes');
+    const monsterGrid = expeditionModalEl.querySelector('.exp-monsters');
+    if (!heroGrid || !monsterGrid) return;
+    if (window.matchMedia('(max-width: 980px)').matches) {
+        heroGrid.style.gridTemplateColumns = '';
+        monsterGrid.style.gridTemplateColumns = '';
+        return;
+    }
+    heroGrid.style.gridTemplateColumns = '';
+    monsterGrid.style.gridTemplateColumns = '';
+    const cards = Array.from(expeditionModalEl.querySelectorAll('.exp-heroes .exp-card, .exp-monsters .exp-card'));
+    if (!cards.length) return;
+    const maxWidth = Math.max(...cards.map(card => card.getBoundingClientRect().width));
+    if (maxWidth > 0) {
+        heroGrid.style.gridTemplateColumns = maxWidth + 'px';
+        monsterGrid.style.gridTemplateColumns = maxWidth + 'px';
+    }
+}
+
 function syncExpeditionBattleCardHeights() {
     if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
     if (window.matchMedia('(max-width: 980px)').matches) return;
@@ -21949,6 +21971,7 @@ function renderExpedition() {
     const nextPicker = canQueryExpedition ? expeditionModalEl.querySelector('.exp-picker') : null;
     if (nextPicker) nextPicker.scrollTop = prevPickerScroll;
     refreshExpeditionStatusBars();
+    syncExpeditionBattleCardWidths();
     syncExpeditionBattleCardHeights();
     syncExpeditionBattlePairBorders();
     const hitFx = ex.battle && ex.battle.hitFx;
