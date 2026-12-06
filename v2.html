@@ -2854,7 +2854,7 @@ const EXPEDITION_MONSTERS = [
         "name": "熔岩猎犬",
         "icon": "🐺",
         "image": "assets/expedition/muspel_hound.png",
-        "rarity": "orange",
+        "rarity": "purple",
         "atk": 16,
         "hp": 200,
         "armor": 15,
@@ -2925,7 +2925,7 @@ const EXPEDITION_MONSTERS = [
         "name": "毒雾海蛇",
         "icon": "🐍",
         "image": "assets/expedition/venom_serpent.png",
-        "rarity": "blue",
+        "rarity": "purple",
         "atk": 13,
         "hp": 120,
         "armor": 15,
@@ -2943,7 +2943,7 @@ const EXPEDITION_MONSTERS = [
         "name": "冰霜亡魂",
         "icon": "🧊",
         "image": "assets/expedition/ice_revenant.png",
-        "rarity": "purple",
+        "rarity": "orange",
         "atk": 15,
         "hp": 160,
         "armor": 30,
@@ -3075,7 +3075,7 @@ const EXPEDITION_MONSTERS = [
             "洞穴"
         ],
         "image": "assets/expedition/rock_worm.png",
-        "rarity": "blue"
+        "rarity": "purple"
     },
     {
         "id": "sea_witch",
@@ -3263,7 +3263,7 @@ const EXPEDITION_MONSTERS = [
             "亡灵"
         ],
         "image": "assets/expedition/pirate_draugr.png",
-        "rarity": "purple"
+        "rarity": "blue"
     },
     {
         "id": "deep_crab",
@@ -3297,7 +3297,7 @@ const EXPEDITION_MONSTERS = [
             "海怪"
         ],
         "image": "assets/expedition/siren.png",
-        "rarity": "purple"
+        "rarity": "blue"
     },
     {
         "id": "iron_treant",
@@ -3399,7 +3399,7 @@ const EXPEDITION_MONSTERS = [
             "霜原"
         ],
         "image": "assets/expedition/snow_troll.png",
-        "rarity": "purple"
+        "rarity": "orange"
     },
     {
         "id": "abyss_priest",
@@ -3416,7 +3416,7 @@ const EXPEDITION_MONSTERS = [
             "深渊"
         ],
         "image": "assets/expedition/abyss_priest.png",
-        "rarity": "orange"
+        "rarity": "purple"
     },
     {
         "id": "kraken_tentacle",
@@ -3467,7 +3467,7 @@ const EXPEDITION_MONSTERS = [
             "火焰"
         ],
         "image": "assets/expedition/flame_wraith.png",
-        "rarity": "orange"
+        "rarity": "purple"
     },
     {
         "id": "lava_giant",
@@ -3484,7 +3484,7 @@ const EXPEDITION_MONSTERS = [
             "火焰"
         ],
         "image": "assets/expedition/lava_giant.png",
-        "rarity": "purple"
+        "rarity": "orange"
     },
     {
         "id": "ember_drake",
@@ -3535,7 +3535,7 @@ const EXPEDITION_MONSTERS = [
             "冥界"
         ],
         "image": "assets/expedition/hel_hound.png",
-        "rarity": "purple"
+        "rarity": "orange"
     },
     {
         "id": "abyss_wolf",
@@ -3554,7 +3554,7 @@ const EXPEDITION_MONSTERS = [
         "image": "assets/expedition/abyss_wolf.png",
         "rarity": "orange"
     }
-];;
+];;;
  
 const EXPEDITION_TARGETS = [
     {"id":"monastery","stage":1,"name":"海岸修道院","icon":"⛪","risk":"极低","reward":"金币 100 + 神话卡","desc":"长船靠岸的第一站，劫掠沿海修士与民兵。","monsterPoints":50,"bossPoints":100,"atkCap":15,"encounters":["monastery_monk","monastery_abbot","monastery_militia"],"backupEncounters":["monastery_pilgrim","monastery_deacon","monastery_guard"],"goldReward":100},
@@ -23386,7 +23386,7 @@ function setExpeditionDeckFilter(kind, value) {
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
-                <div class="exp-unit-name">${isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${isBackup ? '<span class="exp-bestiary-backup-tag">备用</span>' : ''}${m.name}</div>
+                <div class="exp-unit-name">${isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
                 ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.hp, '⚔️', null, false)}
             </div>
         </div>
