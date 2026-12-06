@@ -19893,6 +19893,17 @@ function expeditionApplyLegendaryTags(card) {
     card.tags = [...tags];
 }
 
+function expeditionApplyDefaultLegendaryChoices(ex) {
+    if (!ex || !ex.legendaryChoiceUnlocked) return false;
+    let changed = false;
+    expeditionDefaultDeckIds().forEach(id => {
+        const choices = ex.cardUpgrades[id] || {};
+        if (!choices[1]) return;
+        if (!choices[2]) { choices[2] = 'power'; ex.cardUpgrades[id] = choices; changed = true; }
+    });
+    return changed;
+}
+
 function expeditionUnlockEpicCards(ex) {
     if (!ex || ex.epicCardsUnlocked) return false;
     ex.epicCardsUnlocked = true;
@@ -21861,6 +21872,7 @@ function expeditionDelayBattleEnd(outcome) {
                     stageRewardNote = '全部卡牌升级为史诗';
                 } else if (stage === 2) {
                     ex.legendaryChoiceUnlocked = true;
+                    expeditionApplyDefaultLegendaryChoices(ex);
                     stageRewardNote = '全部卡牌解锁传说抉择';
                 }
                 expeditionAddMainGold(stageGold);
@@ -24348,7 +24360,7 @@ function renderExpeditionDeck() {
         const selected = ex.deckIds.includes(card.id);
         const choices = ex.cardUpgrades[base.id] || {};
         const tier = choices[2] ? 2 : (choices[1] ? 1 : 0);
-        const nextTier = base.trueMythic ? 0 : (tier === 0 ? 0 : (tier === 1 && ex.legendaryChoiceUnlocked ? 2 : 0));
+        const nextTier = base.trueMythic ? 0 : (tier === 0 ? 0 : (ex.legendaryChoiceUnlocked ? 2 : 0));
         const routeOptions = nextTier ? expeditionCardUpgradeOptions(base.id, nextTier) : [];
         const tierClass = nextTier === 1 ? 'epic' : 'legendary';
         const routesHtml = routeOptions.length
