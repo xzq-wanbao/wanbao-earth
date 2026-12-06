@@ -2786,7 +2786,7 @@ const EXPEDITION_MONSTERS = [
         "name": "魔狼哈提",
         "icon": "🌑",
         "image": "assets/expedition/hati.png",
-        "rarity": "blue",
+        "rarity": "orange",
         "atk": 14,
         "hp": 140,
         "armor": 20,
@@ -3215,7 +3215,7 @@ const EXPEDITION_MONSTERS = [
             "洞穴"
         ],
         "image": "assets/expedition/cave_bat.png",
-        "rarity": "blue"
+        "rarity": "purple"
     },
     {
         "id": "stalagmite_beast",
@@ -3324,7 +3324,7 @@ const EXPEDITION_MONSTERS = [
         "id": "wolf_hunter",
         "name": "狼群猎手",
         "icon": "🐺",
-        "atk": 14,
+        "atk": 10,
         "hp": 120,
         "armor": 15,
         "combatType": "melee",
@@ -3352,7 +3352,7 @@ const EXPEDITION_MONSTERS = [
             "狼"
         ],
         "image": "assets/expedition/forest_warg.png",
-        "rarity": "blue"
+        "rarity": "purple"
     },
     {
         "id": "frost_warg",
@@ -3420,7 +3420,7 @@ const EXPEDITION_MONSTERS = [
             "深渊"
         ],
         "image": "assets/expedition/abyss_priest.png",
-        "rarity": "purple"
+        "rarity": "orange"
     },
     {
         "id": "kraken_tentacle",
@@ -3455,7 +3455,7 @@ const EXPEDITION_MONSTERS = [
             "深渊"
         ],
         "image": "assets/expedition/sunken_guard.png",
-        "rarity": "purple"
+        "rarity": "orange"
     },
     {
         "id": "flame_wraith",
@@ -3559,7 +3559,7 @@ const EXPEDITION_MONSTERS = [
         "image": "assets/expedition/abyss_wolf.png",
         "rarity": "orange"
     }
-];;;;;;;
+];;;;;;;;
  
 const EXPEDITION_TARGETS = [
     {
@@ -3569,7 +3569,7 @@ const EXPEDITION_TARGETS = [
         "name": "海岸修道院",
         "icon": "⛪",
         "risk": "极低",
-        "reward": "金币 100 + 神话卡",
+        "reward": "小怪金币 · 首领首杀神话卡",
         "desc": "长船靠岸的第一站，劫掠沿海修士与民兵。",
         "monsterPoints": 50,
         "bossPoints": 100,
@@ -3593,7 +3593,7 @@ const EXPEDITION_TARGETS = [
         "name": "沉船墓穴",
         "icon": "⚓",
         "risk": "低",
-        "reward": "金币 200 + 神话卡",
+        "reward": "小怪金币 · 首领首杀神话卡",
         "desc": "迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡。",
         "monsterPoints": 70,
         "bossPoints": 140,
@@ -3617,7 +3617,7 @@ const EXPEDITION_TARGETS = [
         "name": "巨魔洞窟",
         "icon": "🪨",
         "risk": "中",
-        "reward": "金币 300 + 神话卡",
+        "reward": "小怪金币 · 首领首杀神话卡",
         "desc": "深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地。",
         "monsterPoints": 90,
         "bossPoints": 180,
@@ -3641,7 +3641,7 @@ const EXPEDITION_TARGETS = [
         "name": "蛇岛",
         "icon": "🐍",
         "risk": "中高",
-        "reward": "金币 400 + 神话卡",
+        "reward": "小怪金币 · 首领首杀神话卡",
         "desc": "北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此。",
         "monsterPoints": 120,
         "bossPoints": 240,
@@ -3665,7 +3665,7 @@ const EXPEDITION_TARGETS = [
         "name": "霜巨人的王座",
         "icon": "🏔️",
         "risk": "高",
-        "reward": "金币 500 + 神话卡",
+        "reward": "小怪金币 · 首领首杀神话卡",
         "desc": "约顿海姆的极寒要塞，正面迎战冰霜巨人领主。",
         "monsterPoints": 150,
         "bossPoints": 300,
@@ -3689,7 +3689,7 @@ const EXPEDITION_TARGETS = [
         "name": "铁森林",
         "icon": "🌲",
         "risk": "高",
-        "reward": "金币 600 + 神话卡",
+        "reward": "小怪金币 · 首领首杀神话卡",
         "desc": "女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎。",
         "monsterPoints": 180,
         "bossPoints": 360,
@@ -3712,7 +3712,7 @@ const EXPEDITION_TARGETS = [
         "name": "穆斯贝尔海姆熔炉",
         "icon": "🔥",
         "risk": "极高",
-        "reward": "金币 700 + 神话卡",
+        "reward": "小怪金币 · 首领首杀神话卡",
         "desc": "南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉。",
         "monsterPoints": 220,
         "bossPoints": 440,
@@ -3735,7 +3735,7 @@ const EXPEDITION_TARGETS = [
         "name": "深渊神殿",
         "icon": "🌊",
         "risk": "极高",
-        "reward": "金币 800 + 神话卡",
+        "reward": "小怪金币 · 首领首杀神话卡",
         "desc": "世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭。",
         "monsterPoints": 260,
         "bossPoints": 520,
@@ -19443,6 +19443,7 @@ function getExpeditionState() {
             unlockedCards: [],
             mythicOwned: {},
             mythicSelected: {},
+            bossMythicClaimed: {},
             heroMythic: {},
             deckFilterCost: -1,
             deckFilterCostMigrated: true,
@@ -19466,6 +19467,7 @@ function getExpeditionState() {
     if (!Array.isArray(ex.unlockedCards)) ex.unlockedCards = [];
     if (!ex.mythicOwned || typeof ex.mythicOwned !== 'object') ex.mythicOwned = {};
     if (!ex.mythicSelected || typeof ex.mythicSelected !== 'object') ex.mythicSelected = {};
+    if (!ex.bossMythicClaimed || typeof ex.bossMythicClaimed !== 'object') ex.bossMythicClaimed = {};
     EXPEDITION_CARDS.filter(c => c.trueMythic && ex.mythicOwned[c.id]).forEach(card => {
         const current = ex.mythicSelected[card.replaceId];
         if (!current || !ex.mythicOwned[current]) ex.mythicSelected[card.replaceId] = card.id;
@@ -21040,6 +21042,7 @@ function buildExpeditionBattle() {
         cardCostMods: {},
         valkyrieDescentUsed: false,
         bossRewardGranted: false,
+        smallKillGold: 0,
         reserveMonsterIds,
         wreckQueue: [],
         lokiSwap: null,
@@ -21237,6 +21240,21 @@ function expeditionAddHeroBleed(h, amount = 1, turns = 2) {
     expeditionLog('🩸 ' + h.name + ' 流血 +' + amount + '（' + turns + ' 回合）');
 }
 
+const EXPEDITION_KILL_GOLD = { blue: 100, purple: 300, orange: 500 };
+
+function expeditionRewardMonsterKill(monster) {
+    if (!monster || monster.isBoss || monster.isHero || monster.expGoldRewarded) return;
+    const currentTarget = expeditionTargetById(getExpeditionState().targetId);
+    if (expeditionIsFinalTarget(currentTarget)) return;
+    const gold = EXPEDITION_KILL_GOLD[monster.rarity] || 0;
+    if (gold <= 0) return;
+    monster.expGoldRewarded = true;
+    const b = getExpeditionState().battle;
+    if (b) b.smallKillGold = (b.smallKillGold || 0) + gold;
+    expeditionAddMainGold(gold);
+    expeditionLog('💰 击败 ' + monster.name + '，获得 ' + gold + ' 金币');
+}
+
 function expeditionOnMonsterDeath(deadMonster, index = -1) {
     const b = getExpeditionState().battle;
     if (!b || !deadMonster) return;
@@ -21395,6 +21413,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
 if (m.hp <= 0) {
         m.hp = 0;
         m.alive = false;
+        expeditionRewardMonsterKill(m);
         expeditionOnMonsterDeath(m, index);
         expeditionTransferBurnOnDeath(m, index);
         expeditionLog(`☠️ ${m.name} 被击倒`);
@@ -21468,6 +21487,7 @@ function expeditionDamageSwappedMonster(m, amount, options = {}) {
     if (m.hp <= 0) {
         m.hp = 0;
         m.alive = false;
+        expeditionRewardMonsterKill(m);
         const wreckIndex = b.lokiSwap && b.lokiSwap.monster === m ? b.lokiSwap.monsterIndex : -1;
         expeditionOnMonsterDeath(m, wreckIndex);
         expeditionLog('☠️ ' + m.name + ' 被击倒');
@@ -21553,6 +21573,7 @@ function expeditionDamageHero(index, amount, options = {}) {
         h.hp = 0;
         h.alive = false;
         if (h.isMonster) {
+            expeditionRewardMonsterKill(h);
             const wreckIndex = b.lokiSwap && b.lokiSwap.monster === h ? b.lokiSwap.monsterIndex : -1;
             expeditionOnMonsterDeath(h, wreckIndex);
             expeditionApplyDeathBurst(h);
@@ -21648,14 +21669,22 @@ function expeditionDelayBattleEnd(outcome) {
                     finalName: expeditionFinalName(target)
                 };
             } else {
+                const killGold = b.smallKillGold || 0;
                 let mythicReward = null;
+                let bossRepeatGold = 0;
+                let bossFirstMythic = false;
                 if (!b.bossRewardGranted) {
                     b.bossRewardGranted = true;
-                    mythicReward = expeditionGrantBossMythicReward();
+                    if (!ex.bossMythicClaimed[target.id]) {
+                        ex.bossMythicClaimed[target.id] = true;
+                        mythicReward = expeditionGrantBossMythicReward();
+                        bossFirstMythic = true;
+                    } else {
+                        bossRepeatGold = 500;
+                        expeditionAddMainGold(bossRepeatGold);
+                    }
                 }
-                const goldReward = target.goldReward || ((target.stage || 1) * 100);
-                expeditionAddMainGold(goldReward);
-                ex.result = { target, goldReward, mythicReward };
+                ex.result = { target, goldReward: killGold + bossRepeatGold, killGold, mythicReward, bossRepeatGold, bossFirstMythic };
             }
             expeditionRefreshMainUI();
             expeditionSaveMainGame();
@@ -24609,8 +24638,12 @@ function renderExpeditionBetween() {
 
     const target = ex.result ? ex.result.target : expeditionTargetById(ex.targetId);
     const rewardCard = ex.result && ex.result.mythicReward;
+    const killGold = (ex.result && ex.result.killGold) || 0;
+    const bossRepeatGold = (ex.result && ex.result.bossRepeatGold) || 0;
     const baseName = rewardCard ? ((expeditionBaseCardById(rewardCard.replaceId) || {}).name || '牌库卡牌') : '';
-    let rewardHtml = '<div class="exp-meta mt-2">神话卡：已全部获得</div>';
+    let rewardHtml = bossRepeatGold > 0
+        ? '<div class="exp-meta mt-2 text-yellow-300">该关首领已首杀：重复击败奖励 +' + bossRepeatGold + '💰</div>'
+        : '<div class="exp-meta mt-2">神话卡：已全部获得</div>';
     if (rewardCard) {
         const tags = (rewardCard.tags || []).map(tag => '<span class="exp-card-tag">' + tag + '</span>').join('');
         rewardHtml = '<div class="exp-card exp-shop-card exp-deck-card exp-rarity-mythic exp-true-mythic exp-result-mythic-card">' +
@@ -24628,6 +24661,7 @@ function renderExpeditionBetween() {
         <div class="exp-card mt-3 text-left exp-result-loot">
             <div class="exp-name">战利品</div>
             <div class="exp-meta mt-1 text-yellow-300">金币 +${ex.result && ex.result.goldReward ? ex.result.goldReward : 0}💰</div>
+            <div class="exp-meta">小怪掉落 ${killGold}💰${bossRepeatGold > 0 ? ' · 重复首领 ' + bossRepeatGold + '💰' : ''}</div>
             ${rewardHtml}
         </div>
         <div class="exp-actions mt-4">
