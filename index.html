@@ -18750,6 +18750,8 @@ function ensureExpeditionStyle() {
         .exp-deck-choice-list { display: flex; flex-wrap: wrap; gap: .25rem; }
         .exp-deck-choice-card { border: 1px solid #0e7490; border-radius: .3rem; padding: .2rem .35rem; font-size: .64rem; color: #e0f2fe; background: #0f172a; cursor: pointer; text-align: left; }
         .exp-deck-choice-card:hover { border-color: #facc15; }
+        .exp-log-card { color: #fbbf24; font-weight: 800; }
+        .exp-log-monster { color: #f87171; font-weight: 700; }
         .exp-log-round { display: block; font-size: .85rem; font-weight: 900; color: #fde68a; letter-spacing: .03em; margin: .12rem 0 .2rem; }
         .exp-log-wrap { position: relative; flex: 1 1 auto; min-height: 14rem; max-height: 22rem; width: 100%; }
         .exp-log { height: 100%; min-height: 0; max-height: none; overflow-y: auto; font-size: .7rem; color: #94a3b8; border: 1px dashed #334155; border-radius: .45rem; padding: .35rem .8rem .35rem .5rem; background: rgba(2,6,23,.35); scrollbar-width: none; scrollbar-color: transparent transparent; }
@@ -19464,12 +19466,12 @@ function expeditionApplyOpeningEffects() {
         }
         if (m.traitKey === 'stoneArmor') {
             m.armor += 10;
-            expeditionLog('🛡️ ' + m.name + ' 的石甲获得 10 点护甲');
+            expeditionLogMonster('🛡️ ' + m.name + ' 的石甲获得 10 点护甲');
         }
         if (m.traitKey === 'shell10') {
             m.armor += 10;
             if (m.armor > 30) { const heal = Math.min(10, m.maxHp - m.hp); if (heal > 0) m.hp += heal; }
-            expeditionLog('🦀 ' + m.name + ' 的甲壳获得 10 点护甲');
+            expeditionLogMonster('🦀 ' + m.name + ' 的甲壳获得 10 点护甲');
         }
     });
 }
@@ -19704,7 +19706,11 @@ function expeditionTryMonsterRetreat(monster, index) {
 
 function expeditionLogCardDamage(card, target, amount) {
     if (!card || !target) return;
-    expeditionLog(`${card.icon || '⚔️'} ${card.name}：对 ${target.name} 造成 ${amount} 伤害`);
+    expeditionLog(`<span class="exp-log-card">${card.icon || '⚔️'} ${card.name}：对 ${target.name} 造成 ${amount} 伤害</span>`);
+}
+
+function expeditionLogMonster(text) {
+    expeditionLog(`<span class="exp-log-monster">${text}</span>`);
 }
 
 function expeditionDamageMonster(index, amount, options = {}) {
@@ -19767,7 +19773,7 @@ if (m.hp <= 0) {
             const ti = index < b.heroes.length ? index : expeditionFirstAliveHeroIndex(b.heroes);
             if (ti >= 0) {
                 expeditionDamageHero(ti, m.deathBurstAmount || 5);
-                expeditionLog(`💥 ${m.name} 的死亡爆发`);
+                expeditionLogMonster(`💥 ${m.name} 的死亡爆发`);
             }
         }
         if (m.traitKey === 'deathAll') {
@@ -19776,7 +19782,7 @@ if (m.hp <= 0) {
                 if (b.heroes.includes(hero)) expeditionDamageHero(b.heroes.indexOf(hero), 10);
                 else expeditionDamageSummonedHero(hero, 10, b.monsters.indexOf(hero));
             });
-            expeditionLog('🏴‍☠️ ' + m.name + ' 的亡者掠夺：全体英雄受到 10 伤害');
+            expeditionLogMonster('🏴‍☠️ ' + m.name + ' 的亡者掠夺：全体英雄受到 10 伤害');
         }
     }
     if (m.alive && m.traitKey === 'devour') expeditionFenrirDevour(m, index);
@@ -20116,6 +20122,15 @@ function resolveEnemyCardOnSwappedMonster(heroIndex) {
         if (b.monsters[swap.monsterIndex] === swap.monster && swap.monster.alive) {
             b.heroes[swap.heroIndex] = swap.monster;
             b.monsters[swap.monsterIndex] = swap.hero;
+            if (b.hitFx) {
+                const fxIndex = swap.monsterIndex;
+                const fx = (b.hitFx.monsters || []).find(x => x.index === fxIndex);
+                if (fx) {
+                    b.hitFx.monsters = b.hitFx.monsters.filter(x => x.index !== fxIndex);
+                    b.hitFx.heroes = (b.hitFx.heroes || []).concat([{ ...fx, index: swap.heroIndex }]);
+                }
+                if (b.hitFx.monster && b.hitFx.monster.index === fxIndex) b.hitFx.monster = null;
+            }
         } else {
             b.lokiSwap = null;
         }
@@ -20827,6 +20842,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     if (!b) return;
     const previousCardId = b.activeCardId;
     b.activeCardId = card.id;
+    b.hitFx = { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
+    expeditionLog(`<span class="exp-log-card">✨ 使用 ${card.name}</span>`);
     const e = card.effect || {};
     if (e.type === 'skadiEcho') {
         const boss = b.monsters.find(m => m.alive && m.isBoss && !m.isHero) || b.monsters.find(m => m.alive && m.isBoss);
@@ -20878,7 +20895,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             if (!alive.length) return false;
             const pick = alive[Math.floor(Math.random() * alive.length)];
             const hitDamage = e.amount || 2;
-            expeditionLog(`🪓 ${card.name}：对 ${pick.m.name} 造成 ${hitDamage} 伤害`);
+            expeditionLog(`<span class="exp-log-card">🪓 ${card.name}：对 ${pick.m.name} 造成 ${hitDamage} 伤害</span>`);
             expeditionDamageMonster(pick.i, hitDamage);
             hits--;
             return hits > 0;
@@ -20945,6 +20962,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
             const amount = (m.hp <= m.maxHp / 2) ? (e.lowHpAmount || 23) : (e.amount || 18);
+            expeditionLogCardDamage(card, m, amount);
             expeditionDamageMonster(targetIndex, amount, { ignoreArmor: true });
         }
     } else if (e.type === 'drawOverflowEnergy') {
@@ -21204,7 +21222,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             const m = targets[cursor++];
             if (m.alive) {
                 const idx = b.monsters.indexOf(m);
-                expeditionLog(`🪓 ${card.name}：对 ${m.name} 造成 ${e.amount} 伤害`);
+                expeditionLog(`<span class="exp-log-card">🪓 ${card.name}：对 ${m.name} 造成 ${e.amount} 伤害</span>`);
                 expeditionDamageMonster(idx, e.amount, { ignoreArmor: !!e.ignoreArmor });
                 if (e.atkDownAmount) m.flatAtkDown = (m.flatAtkDown || 0) + e.atkDownAmount;
             }
@@ -21293,14 +21311,14 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'damageAll') {
         b.monsters.forEach((m, i) => {
             if (!m.alive || m.isHero) return;
-            expeditionLog(`💥 ${card.name}：对 ${m.name} 造成 ${e.amount} 伤害`);
+            expeditionLog(`<span class="exp-log-card">💥 ${card.name}：对 ${m.name} 造成 ${e.amount} 伤害</span>`);
             expeditionDamageMonster(i, e.amount);
         });
     } else if (e.type === 'damageAllBoss') {
         b.monsters.forEach((m, i) => {
             if (!m.alive || m.isHero) return;
             const hitDamage = i === 1 ? (e.bossAmount || e.amount) : e.amount;
-            expeditionLog(`💥 ${card.name}：对 ${m.name} 造成 ${hitDamage} 伤害`);
+            expeditionLog(`<span class="exp-log-card">💥 ${card.name}：对 ${m.name} 造成 ${hitDamage} 伤害</span>`);
             expeditionDamageMonster(i, hitDamage);
         });
     } else if (e.type === 'teamHeal') {
@@ -21363,7 +21381,6 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         }
     });
     b.activeCardId = previousCardId;
-    expeditionLog(`✨ 使用 ${card.name}`);
 }
 
 function toggleExpeditionDamagePreview() {
@@ -21503,7 +21520,7 @@ function endExpeditionTurn() {
             for (let hitIndex = 0; hitIndex < 3 && targets.length; hitIndex++) {
                 const target = targets[Math.floor(Math.random() * targets.length)];
                 const swarmDamage = expeditionMonsterAtkValue(m);
-                expeditionLog('🦇 ' + m.name + ' 群袭：对 ' + target.name + ' 造成 ' + swarmDamage + ' 伤害');
+                expeditionLogMonster('🦇 ' + m.name + ' 群袭：对 ' + target.name + ' 造成 ' + swarmDamage + ' 伤害');
                 expeditionDamageHero(b.heroes.indexOf(target), swarmDamage);
                 if (!target.alive) targets.splice(targets.indexOf(target), 1);
             }
@@ -21548,7 +21565,7 @@ function endExpeditionTurn() {
         if (m.alive && m.traitKey === 'dragDeep' && targetHeroBefore && !targetHeroBefore.isMonster && targetHeroBefore.alive && targetHeroBefore.hp < targetHeroBefore.maxHp * 0.25) {
             m.alive = false;
             targetHeroBefore.alive = false;
-            expeditionLog('🌊 ' + m.name + ' 拖入深海：' + targetHeroBefore.name + ' 与 ' + m.name + ' 同时退场');
+            expeditionLogMonster('🌊 ' + m.name + ' 拖入深海：' + targetHeroBefore.name + ' 与 ' + m.name + ' 同时退场');
             return;
         }
         if (targetUnit && targetUnit.isMonster) {
@@ -21566,7 +21583,7 @@ function endExpeditionTurn() {
         if (m.alive && m.traitKey === 'decree' && hero && !hero.isMonster && hero.alive) {
             hero.atkDownTurns = 2;
             hero.atkDownAmount = 2;
-            expeditionLog('📜 ' + m.name + ' 的圣言：' + hero.name + ' 下回合攻击 -2');
+            expeditionLogMonster('📜 ' + m.name + ' 的圣言：' + hero.name + ' 下回合攻击 -2');
         }
         if (m.alive && hero && !hero.isMonster) {
             if (m.traitKey === 'devourLife') {
@@ -21580,7 +21597,7 @@ function endExpeditionTurn() {
             if (m.traitKey === 'dragDeep' && hero.alive && hero.hp < hero.maxHp * 0.25) {
                 m.alive = false;
                 hero.alive = false;
-                expeditionLog('🌊 ' + m.name + ' 拖入深海：' + hero.name + ' 与 ' + m.name + ' 同时退场');
+                expeditionLogMonster('🌊 ' + m.name + ' 拖入深海：' + hero.name + ' 与 ' + m.name + ' 同时退场');
             }
         }
         if (hero && hero.alive && hero.thornsTurns > 0 && (hero.thornsAmount || 0) > 0) {
@@ -21679,15 +21696,15 @@ function finishExpeditionTurn(b) {
         if (!m.alive || m.isHero) return;
         if (m.traitKey === 'prayer') {
             const heal = Math.min(5, m.maxHp - m.hp);
-            if (heal > 0) { m.hp += heal; expeditionLog('🙏 ' + m.name + ' 的祈祷恢复 ' + heal + ' 生命'); }
+            if (heal > 0) { m.hp += heal; expeditionLogMonster('🙏 ' + m.name + ' 的祈祷恢复 ' + heal + ' 生命'); }
         }
         if (m.traitKey === 'evensong' && !m.damagedThisRound) {
             const heal = Math.min(8, m.maxHp - m.hp);
-            if (heal > 0) { m.hp += heal; expeditionLog('🌙 ' + m.name + ' 的晚祷恢复 ' + heal + ' 生命'); }
+            if (heal > 0) { m.hp += heal; expeditionLogMonster('🌙 ' + m.name + ' 的晚祷恢复 ' + heal + ' 生命'); }
         }
         if (m.traitKey === 'chant' && !m.damagedThisRound) {
             m.armor += 5;
-            expeditionLog('📖 ' + m.name + ' 的诵经获得 5 点护甲');
+            expeditionLogMonster('📖 ' + m.name + ' 的诵经获得 5 点护甲');
         }
     });
     b.monsters.forEach(m => { m.damagedThisRound = false; m.flatAtkDown = 0; if (m.decoyTurns > 0) m.decoyTurns--; });
@@ -21743,13 +21760,13 @@ function finishExpeditionTurn(b) {
         }
         if (m.alive && m.traitKey === 'stoneArmor') {
             m.armor += 10;
-            expeditionLog('🛡️ ' + m.name + ' 的石甲获得 10 点护甲');
+            expeditionLogMonster('🛡️ ' + m.name + ' 的石甲获得 10 点护甲');
         }
         if (m.alive && m.traitKey === 'shell10') {
             m.armor += 10;
             if (m.armor > 30) {
                 const heal = Math.min(10, m.maxHp - m.hp);
-                if (heal > 0) { m.hp += heal; expeditionLog('🦀 ' + m.name + ' 的甲壳恢复 ' + heal + ' 生命'); }
+                if (heal > 0) { m.hp += heal; expeditionLogMonster('🦀 ' + m.name + ' 的甲壳恢复 ' + heal + ' 生命'); }
             }
         }
     });
