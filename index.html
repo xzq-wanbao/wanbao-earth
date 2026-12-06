@@ -19924,7 +19924,7 @@ const EXPEDITION_STATUS_REGISTRY = Object.freeze({
     burn: { label: '灼烧', chipClass: 'burn', description: '每回合受到伤害，期间无法回血' },
     bleed: { label: '流血', chipClass: 'bleed', description: '每回合损失生命，无视护甲' },
     poison: { label: '中毒', chipClass: 'poison', description: '每回合损失最大生命的一定比例' },
-    weak: { label: '虚弱', chipClass: 'weak', description: '攻击力降低' },
+    weak: { label: '虚弱', chipClass: 'weak', description: '攻击力 -2' },
     vulnerable: { label: '易伤', chipClass: 'vulnerable', description: '受到的伤害增加' },
     stun: { label: '冻结', chipClass: 'stun', description: '无法主动攻击或反击' },
     fear: { label: '恐惧', chipClass: 'fear', description: '无法主动攻击' },
@@ -21223,7 +21223,7 @@ function expeditionFirstAliveHeroIndex(heroes) {
 
 function expeditionMonsterAtkValue(m) {
     let atk = m.atk || 0;
-    if (m.traitKey !== 'abyssFury' && (m.weakTurns > 0 || expeditionIsWeak(m))) atk = Math.floor(atk * 0.75);
+    if (m.traitKey !== 'abyssFury' && (m.weakTurns > 0 || expeditionIsWeak(m))) atk = Math.max(0, atk - 2);
     if (m.flatAtkDown) atk = Math.max(0, atk - m.flatAtkDown);
     if ((m.traitKey === 'enrage' || m.traitKey === 'abyssFury') && m.hp < m.maxHp / 2) atk += 5;
     if (m.traitKey === 'fear') atk += 1;
@@ -21242,7 +21242,8 @@ function expeditionHeroAtkValue(h) {
     if (h.traitKey === 'oath' && b && b.heroes.some(x => !x.alive)) atk += 2;
     if (h.traitKey === 'berserk' && h.hp < h.maxHp / 2) atk += 3;
     if (h.traitKey === 'veteran' && !h.veteranUsed) atk += 2;
-    if (expeditionIsWeak(h) && h.classKey !== 'berserker') atk = Math.floor(atk * 0.75);
+    if (expeditionIsWeak(h) && h.classKey !== 'berserker') atk = Math.max(0, atk - 2);
+    if (h.weakTurns > 0) atk = Math.max(0, atk - 2);
     if (b && b.monsters.some(m => m.alive && m.traitKey === 'wail')) atk -= 3;
     if (b && b.monsters.some(m => m.alive && m.traitKey === 'wail1')) atk -= 1;
     if (h.atkDownTurns > 0 && h.atkDownAmount > 0) atk = Math.max(0, atk - h.atkDownAmount);
@@ -22285,7 +22286,8 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
         atk += 3;
         expeditionLog(`🪓 ${h.name} 的狂怒生效`);
     }
-    if (expeditionIsWeak(h)) atk = Math.floor(atk * 0.75);
+    if (expeditionIsWeak(h) && h.classKey !== 'berserker') atk = Math.max(0, atk - 2);
+    if (h.weakTurns > 0) atk = Math.max(0, atk - 2);
     if (h.traitKey === 'veteran' && !h.veteranUsed) {
         h.veteranUsed = true;
         atk += 2;
@@ -24281,7 +24283,7 @@ function renderExpeditionDeck() {
             <div><b>灼烧</b>：每回合损失等同层数的生命，受护甲减免，期间无法回血。</div>
             <div><b>流血</b>：每回合损失等同层数的生命，无视护甲，按剩余回合结算。</div>
             <div><b>中毒</b>：每层每回合损失最大生命的 1%，可叠加、永久，可被清除；5 层即每回合 5%。</div>
-            <div><b>虚弱</b>：攻击力 -25%。</div>
+            <div><b>虚弱</b>：攻击力 -2。</div>
             <div><b>易伤</b>：受到伤害 +50%。</div>
             <div><b>冻结</b>：本回合无法主动攻击，也无法进行反击。</div>
             <div><b>恐惧</b>：本回合无法主动攻击。</div>
@@ -24518,14 +24520,14 @@ function expeditionMonsterStatusChips(m) {
     if (m.decoyTurns > 0) chips.push(expeditionStatusChip('taunt', '替身', '替身：被其他目标攻击，受到的伤害 -50%'));
     if (m.healBlockTurns > 0) { const status = expeditionGetStatusDefinition('healblock'); chips.push(expeditionStatusChip(status.chipClass, status.label + m.healBlockTurns, status.description + '，剩余' + m.healBlockTurns + '回合')); }
     if (b && m.fenrirMarkRound === b.round) chips.push(expeditionStatusChip('bleed', '裂甲', '裂甲：本回合对其造成的伤害无视护甲'));
-    if (expeditionIsWeak(m)) chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -25%'));
+    if (expeditionIsWeak(m)) chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -2'));
     const burnGroups = {};
     (m.burnStacks || []).forEach(stack => { if (stack.turns > 0) burnGroups[stack.turns] = (burnGroups[stack.turns] || 0) + stack.amount; });
     Object.keys(burnGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
         const total = burnGroups[turns];
         chips.push(expeditionStatusChip('burn', '灼烧' + total + '(' + turns + ')', '灼烧：每回合受到' + total + '伤害（受护甲减免），期间无法回血，剩余' + turns + '回合'));
     });
-    if (m.weakTurns > 0) chips.push(expeditionStatusChip('weak', '虚弱' + m.weakTurns, '虚弱：攻击力 -25%'));
+    if (m.weakTurns > 0) chips.push(expeditionStatusChip('weak', '虚弱' + m.weakTurns, '虚弱：攻击力 -2'));
     const bleedGroups = {};
     (m.bleedStacks || []).forEach(stack => { if (stack.turns > 0) bleedGroups[stack.turns] = (bleedGroups[stack.turns] || 0) + stack.amount; });
     Object.keys(bleedGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
@@ -24540,7 +24542,7 @@ function expeditionMonsterStatusChips(m) {
 
 function expeditionHeroStatusChips(h) {
     const chips = [];
-    if (expeditionIsWeak(h) && h.classKey !== 'berserker') chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -25%'));
+    if (expeditionIsWeak(h) && h.classKey !== 'berserker') chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -2'));
     if (h.regenTurns > 0) { const status = expeditionGetStatusDefinition('regen'); chips.push(expeditionStatusChip(status.chipClass, status.label + h.regenTurns, status.description)); }
     if (h.armorRegenTurns > 0) chips.push(expeditionStatusChip('armor-regen', '铁甲' + h.armorRegenTurns, '铁甲：每回合获得护甲'));
     if (h.thornsTurns > 0) chips.push(expeditionStatusChip('thorns', '荆棘' + (h.thornsAmount || 0), '荆棘：被怪物攻击时反伤' + (h.thornsAmount || 0) + '点，剩余' + h.thornsTurns + '回合'));
