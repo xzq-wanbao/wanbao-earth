@@ -2825,9 +2825,9 @@ const EXPEDITION_MONSTERS = [
             "giant",
             "fire"
         ],
-        "traitKey": "battleFury",
+        "traitKey": "fireHeavy",
         "skillName": "烈焰重击",
-        "trait": "每次攻击后攻击力 +1",
+        "trait": "免疫灼烧；攻击时，若目标处于灼烧状态，本次伤害额外 +5",
         "combatType": "melee"
     },
     {
@@ -2844,9 +2844,9 @@ const EXPEDITION_MONSTERS = [
             "fire",
             "boss"
         ],
-        "traitKey": "flameFury",
+        "traitKey": "fireSword",
         "skillName": "炎魔之剑",
-        "trait": "每次攻击后攻击力 +2",
+        "trait": "免疫灼烧；攻击时对所有英雄施加灼烧1（2回合）",
         "combatType": "melee"
     },
     {
@@ -2862,9 +2862,9 @@ const EXPEDITION_MONSTERS = [
             "beast",
             "fire"
         ],
-        "traitKey": "enrage",
+        "traitKey": "fireBite",
         "skillName": "熔火撕咬",
-        "trait": "生命低于一半时，攻击 +5",
+        "trait": "免疫灼烧；攻击时施加灼烧1（2回合）流血1（2回合）",
         "combatType": "melee"
     },
     {
@@ -3461,9 +3461,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 180,
         "armor": 20,
         "combatType": "melee",
-        "traitKey": "battleFury",
+        "traitKey": "fireDeath",
         "skillName": "火焰缠身",
-        "trait": "每次攻击后攻击力 +1",
+        "trait": "免疫灼烧；阵亡时对所有英雄施加灼烧5（3回合）",
         "tags": [
             "火焰"
         ],
@@ -3478,9 +3478,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 230,
         "armor": 35,
         "combatType": "melee",
-        "traitKey": "stoneSkin",
+        "traitKey": "fireBody",
         "skillName": "熔岩之躯",
-        "trait": "护甲较高",
+        "trait": "免疫灼烧；攻击或反击时施加灼烧1（2回合）",
         "tags": [
             "火焰"
         ],
@@ -3495,9 +3495,9 @@ const EXPEDITION_MONSTERS = [
         "hp": 200,
         "armor": 25,
         "combatType": "ranged",
-        "traitKey": "enrage",
+        "traitKey": "fireBreath",
         "skillName": "炽焰吐息",
-        "trait": "生命低于一半时攻击 +5",
+        "trait": "免疫灼烧；攻击时施加灼烧2（2回合）",
         "tags": [
             "火焰"
         ],
@@ -3555,7 +3555,7 @@ const EXPEDITION_MONSTERS = [
         "image": "assets/expedition/abyss_wolf.png",
         "rarity": "orange"
     }
-];;;;;;
+];;;;;;;
  
 const EXPEDITION_TARGETS = [
     {"id":"monastery","stage":1,"name":"海岸修道院","icon":"⛪","risk":"极低","reward":"金币 100 + 神话卡","desc":"长船靠岸的第一站，劫掠沿海修士与民兵。","monsterPoints":50,"bossPoints":100,"atkCap":15,"encounters":["monastery_monk","monastery_abbot","monastery_militia"],"backupEncounters":["monastery_pilgrim","monastery_deacon","monastery_guard"],"goldReward":100},
@@ -19627,6 +19627,33 @@ expeditionRegisterTrait('abyssFury', {});
 expeditionRegisterTrait('deepConstrict', {});
 expeditionRegisterTrait('abyssPrayer', {});
 
+
+expeditionRegisterTrait('fireHeavy', { immunities: ['burn'] });
+expeditionRegisterTrait('fireSword', {
+    immunities: ['burn'],
+    onAttack() {
+        expeditionAllHeroes().forEach(h => { if (h && h.alive) expeditionAddBurnStack(h, 1, 2); });
+    }
+});
+expeditionRegisterTrait('fireBite', {
+    immunities: ['burn'],
+    onAttack({ target }) {
+        if (!target || !target.alive) return;
+        expeditionAddBurnStack(target, 1, 2);
+        expeditionAddHeroBleed(target, 1, 2);
+    }
+});
+expeditionRegisterTrait('fireDeath', { immunities: ['burn'] });
+expeditionRegisterTrait('fireBody', {
+    immunities: ['burn'],
+    onAttack({ target }) { if (target && target.alive) expeditionAddBurnStack(target, 1, 2); },
+    onCounter({ target }) { if (target && target.alive) expeditionAddBurnStack(target, 1, 2); }
+});
+expeditionRegisterTrait('fireBreath', {
+    immunities: ['burn'],
+    onAttack({ target }) { if (target && target.alive) expeditionAddBurnStack(target, 2, 2); }
+});
+
 expeditionRegisterTrait('swarm', {
     targetMode: 'randomHeroes',
     hits: 3
@@ -20968,6 +20995,11 @@ function expeditionApplyDeathBurst(deadMonster) {
     if (!deadMonster) return;
     const b = getExpeditionState().battle;
     if (!b) return;
+    if (deadMonster.traitKey === 'fireDeath') {
+        expeditionAllHeroes(b).forEach(h => { if (h && h.alive) expeditionAddBurnStack(h, 5, 3); });
+        expeditionLogMonster('🔥 ' + deadMonster.name + ' 的火焰缠身：所有英雄灼烧 5（3回合）');
+        return;
+    }
     if (deadMonster.traitKey === 'frostBurst') {
         const monsterIndex = b.monsters.indexOf(deadMonster);
         const heroIndex = b.heroes.indexOf(deadMonster);
@@ -21356,7 +21388,7 @@ function expeditionResolveLokiMonsterDuel() {
         expeditionDamageHero(heroIndex, counter);
         boss.lokiDueled = true;
         expeditionLog('⚔️ ' + boss.name + ' 反击 ' + swapped.name + '，造成 ' + counter + ' 伤害');
-        expeditionMonsterAfterCounter(boss);
+        expeditionMonsterAfterCounter(boss, { target: swapped });
     }
     return true;
 }
@@ -21749,7 +21781,7 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
         const summonedCounter = expeditionMonsterAtkValue(m);
         expeditionDamageSummonedHero(h, summonedCounter, heroIndex);
         expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + summonedCounter + ' 伤害');
-        expeditionMonsterAfterCounter(m);
+        expeditionMonsterAfterCounter(m, { target: h });
     }
     b.selectedSummoned = null;
     if (expeditionCheckBattleEnd()) { renderExpedition(); return; }
@@ -21820,7 +21852,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
             const counter = expeditionMonsterAtkValue(m);
             expeditionDamageHero(heroIndex, counter);
             expeditionLog('⚔️ ' + m.name + ' 反击 ' + h.name + '，造成 ' + counter + ' 伤害');
-            expeditionMonsterAfterCounter(m);
+            expeditionMonsterAfterCounter(m, { target: h });
         }
     }
     if (expeditionCheckBattleEnd()) {
@@ -22182,8 +22214,17 @@ function expeditionTriggerBurnFx(monster) {
     }, 700);
 }
 
+function expeditionIsBurning(unit) {
+    return !!(unit && Array.isArray(unit.burnStacks) && unit.burnStacks.some(stack => (stack.turns || 0) > 0));
+}
+
 function expeditionAddBurnStack(monster, amount, turns) {
-    if (monster) expeditionTriggerBurnFx(monster);
+    if (!monster || !monster.alive) return;
+    if (expeditionIsStatusImmune(monster, 'burn')) {
+        expeditionLog('🔥 ' + monster.name + ' 免疫灼烧');
+        return;
+    }
+    expeditionTriggerBurnFx(monster);
     expeditionAddTimedStack(monster, 'burnStacks', amount, turns);
 }
 
@@ -22314,9 +22355,9 @@ function expeditionMonsterAfterAttack(m, context = {}) {
     expeditionRunTraitTrigger(m.traitKey, 'onAttack', { monster: m, target: context.target || null });
 }
 
-function expeditionMonsterAfterCounter(m) {
+function expeditionMonsterAfterCounter(m, context = {}) {
     if (!m || !m.alive) return;
-    expeditionRunTraitTrigger(m.traitKey, 'onCounter', { monster: m });
+    expeditionRunTraitTrigger(m.traitKey, 'onCounter', { monster: m, target: context.target || null });
 }
 
 function expeditionHealHero(h, amount) {
@@ -23039,7 +23080,7 @@ function endExpeditionTurn() {
                     const counter = expeditionMonsterAtkValue(boss);
                     expeditionDamageMonster(i, counter);
                     expeditionLogMonster('⚔️ ' + boss.name + ' 反击 ' + m.name + '，造成 ' + counter + ' 伤害');
-                    expeditionMonsterAfterCounter(boss);
+                    expeditionMonsterAfterCounter(boss, { target: m });
                 }
                 m.attacked = true;
                 expeditionMonsterAfterAttack(m, { target: boss });
@@ -23093,6 +23134,10 @@ function endExpeditionTurn() {
             dmg += 5;
             expeditionLogMonster('🐍 ' + m.name + ' 的巨躯绞杀：目标无护甲，伤害 +5');
         }
+        if (m.traitKey === 'fireHeavy' && targetUnit && expeditionIsBurning(targetUnit)) {
+            dmg += 5;
+            expeditionLogMonster('🔥 ' + m.name + ' 的烈焰重击：目标处于灼烧，伤害 +5');
+        }
         if (targetUnit && targetUnit.isMonster) {
             b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
             if (!Array.isArray(b.hitFx.attackers)) b.hitFx.attackers = [];
@@ -23115,7 +23160,7 @@ function endExpeditionTurn() {
             const counter = expeditionMonsterAtkValue(targetUnit);
             expeditionLog(`⚔️ 怪物互相攻击：${targetUnit.name} 反击 ${m.name} 造成 ${counter} 伤害`);
             expeditionDamageMonster(i, counter);
-            expeditionMonsterAfterCounter(targetUnit);
+            expeditionMonsterAfterCounter(targetUnit, { target: m });
         }
         const hero = b.heroes[ti];
         if (m.alive && m.traitKey === 'decree' && hero && !hero.isMonster && hero.alive) {
