@@ -961,7 +961,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     </section>
                     <section>
                         <h3 class="text-cyan-300 font-bold text-lg mb-2">🐺 诸界远征 · 终局</h3>
-                        <p class="text-gray-300">第九关「格莱普尼尔之渊」不提供金币与神话卡奖励。在 <b class="text-yellow-300">50 回合内</b> 击败芬里尔即可通关，通关名为 <b class="text-amber-300">诸神黄昏 ★★★三星</b>。超过 50 回合仍未击败芬里尔，或第 50 回合后才击败，则视为未通关。</p>
+                        <p class="text-gray-300">第九关「格莱普尼尔之渊」不提供金币与神话卡奖励；每次进入战斗消耗 3 个主回合，回合数与主游戏同步。在 <b class="text-yellow-300">50 回合内</b> 击败芬里尔即可通关，通关名为 <b class="text-amber-300">诸神黄昏 ★★★三星</b>。超过 50 回合仍未击败芬里尔，或第 50 回合后才击败，则视为未通关。</p>
                     </section>
                 </div>
             </div>
@@ -21590,7 +21590,7 @@ function expeditionDelayBattleEnd(outcome) {
             if (expeditionIsFinalTarget(target)) {
                 b.bossRewardGranted = true;
                 const limit = expeditionFinalRoundLimit(target);
-                const finalRound = b.round || 1;
+                const finalRound = expeditionGetMainTurn();
                 const finalVictory = finalRound <= limit;
                 ex.phase = 'result';
                 ex.result = {
@@ -23612,30 +23612,6 @@ function finishExpeditionTurn(b) {
     b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
-    const finalEx = getExpeditionState();
-    const finalTarget = expeditionTargetById(finalEx.targetId);
-    if (expeditionIsFinalTarget(finalTarget)) {
-        const limit = expeditionFinalRoundLimit(finalTarget);
-        const bossAlive = b.monsters.some(m => m && m.isBoss && m.alive);
-        if (b.round > limit && bossAlive) {
-            b.finishing = false;
-            finalEx.phase = 'result';
-            finalEx.result = {
-                target: finalTarget,
-                goldReward: 0,
-                mythicReward: null,
-                finalTarget: true,
-                finalVictory: false,
-                finalRound: limit,
-                roundLimit: limit,
-                finalName: expeditionFinalName(finalTarget),
-                finalTimeout: true
-            };
-            expeditionSaveMainGame();
-            renderExpedition();
-            return;
-        }
-    }
     expeditionAllMonsters(b).forEach(m => {
         m.iceArmorUsed = false;
         if (m.alive && m.traitKey === 'frostArmor30') m.armor = 30;
@@ -23969,7 +23945,7 @@ function renderExpeditionBestiary() {
     }).join('');
     return `<div class="exp-section-title">怪物图鉴 · 按关卡</div>
         <div class="exp-prompt mb-2">每关 6 只怪物：首领固定在 2 号位置，两名小怪每次进入战斗时从小怪池随机抽取。</div>
-        <div class="exp-bestiary-final">终局：第 9 关 50 回合内击败芬里尔，通关为「诸神黄昏 ★★★三星」；第九关无金币与神话卡奖励。</div>
+        <div class="exp-bestiary-final">终局：第 9 关 50 回合内击败芬里尔，通关为「诸神黄昏 ★★★三星」；每次战斗消耗 3 个主回合，第九关无金币与神话卡奖励。</div>
         ${blocks}`;
 }
 
