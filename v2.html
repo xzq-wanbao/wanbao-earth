@@ -18952,14 +18952,30 @@ function canDemolish(t) {
 // ==================== src/22-input.js：鼠标/触摸/滚轮输入 ====================
 // ==================== src/22-input.js：鼠标/触摸/滚轮输入 ====================
 // Event Listeners (Revised)
+let mapTooltipTimer = null;
+const MAP_TOOLTIP_DELAY = 500;
+
+function clearMapTooltipTimer() {
+    if (mapTooltipTimer) {
+        clearTimeout(mapTooltipTimer);
+        mapTooltipTimer = null;
+    }
+}
+
+function hideMapTooltipNow() {
+    const tt = document.getElementById('tooltip');
+    if (tt) tt.classList.add('hidden');
+}
+
 canvas.addEventListener('mousedown', e => { 
+    clearMapTooltipTimer();
+    hideMapTooltipNow();
     isDown = true; hasMoved = false; 
     state.drag.startX = e.clientX; state.drag.startY = e.clientY; 
 });
 
 canvas.addEventListener('mousemove', e => { 
     if (isDown) {
-        // 拖拽逻辑
         const dx = e.clientX - state.drag.startX; 
         const dy = e.clientY - state.drag.startY; 
         if (Math.abs(dx) > 5 || Math.abs(dy) > 5) hasMoved = true; 
@@ -18971,7 +18987,16 @@ canvas.addEventListener('mousemove', e => {
     } else {
         const hex = pixelToHex(e.clientX, e.clientY);
         const t = state.map.get(`${hex.q},${hex.r}`);
-        updateHoverTooltip(e, t);
+        clearMapTooltipTimer();
+        hideMapTooltipNow();
+        if (t) {
+            const clientX = e.clientX;
+            const clientY = e.clientY;
+            mapTooltipTimer = setTimeout(() => {
+                mapTooltipTimer = null;
+                if (!isDown) updateHoverTooltip({ clientX, clientY }, t);
+            }, MAP_TOOLTIP_DELAY);
+        }
     }
 });
 
@@ -18993,8 +19018,8 @@ canvas.addEventListener('mouseup', e => {
 
 canvas.addEventListener('mouseleave', () => {
     isDown = false; 
-    const tt = document.getElementById('tooltip');
-    if (tt) tt.classList.add('hidden');
+    clearMapTooltipTimer();
+    hideMapTooltipNow();
 });
 
 // === 修改后的触摸事件处理 (支持长按显示收益) ===
