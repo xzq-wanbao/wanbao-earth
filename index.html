@@ -20237,10 +20237,12 @@ function ensureExpeditionStyle() {
         .exp-damage-preview-row { display: flex; justify-content: space-between; gap: .5rem; font-size: .68rem; color: #cbd5e1; padding: .08rem 0; }
         .exp-damage-preview-row b { color: #fca5a5; }
         .exp-damage-preview-row.dead b, .exp-damage-preview-row.dead span { color: #ef4444; }
-        .exp-deck-choice { border: 1px solid #38bdf8; border-radius: .5rem; background: rgba(8,47,73,.75); padding: .4rem; margin-bottom: .35rem; }
-        .exp-deck-choice-title { font-weight: 800; color: #bae6fd; font-size: .72rem; margin-bottom: .3rem; }
-        .exp-deck-choice-list { display: flex; flex-wrap: wrap; gap: .25rem; }
-        .exp-deck-choice-card { border: 1px solid #0e7490; border-radius: .3rem; padding: .2rem .35rem; font-size: .64rem; color: #e0f2fe; background: #0f172a; cursor: pointer; text-align: left; }
+        .exp-deck-choice { border: 1px solid #38bdf8; border-radius: .5rem; background: rgba(8,47,73,.75); padding: .4rem; margin-bottom: .35rem; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; max-height: 100%; overflow: hidden; }
+        .exp-deck-choice-title { font-weight: 800; color: #bae6fd; font-size: .72rem; margin-bottom: .3rem; flex: 0 0 auto; }
+        .exp-deck-choice-list { display: grid; grid-template-columns: 1fr; gap: .2rem; overflow-y: auto; min-height: 0; flex: 1 1 auto; padding-right: .15rem; }
+        .exp-deck-choice-card { border: 1px solid #0e7490; border-radius: .3rem; padding: .22rem .35rem; font-size: .62rem; color: #e0f2fe; background: #0f172a; cursor: pointer; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .exp-deck-choice .exp-actions { flex: 0 0 auto; }
+        .exp-deck-choice .exp-btn { padding: .28rem .5rem; font-size: .65rem; }
         .exp-deck-choice-card:hover { border-color: #facc15; }
         .exp-log-card { color: #fbbf24; font-weight: 800; }
         .exp-log-monster { color: #f87171; font-weight: 700; }
@@ -24571,12 +24573,11 @@ function renderExpeditionBattle() {
                 <span class="exp-stat-box">能量 ${b.energy}/${b.maxEnergy}</span>
             </div>
             <div class="exp-prompt">${prompt}</div>
-            ${deckChoiceHtml}
-            ${previewHtml}
-            <div class="exp-log-wrap">
+            ${b.deckChoice ? deckChoiceHtml : previewHtml}
+            ${b.deckChoice ? '' : `<div class="exp-log-wrap">
             <div class="exp-log" onscroll="refreshExpeditionLogScrollbar()">${[...(b.logHistory || []), ...(b.log || [])].join('<br>')}</div>
             <div class="exp-log-bar" onpointerdown="startExpeditionLogDrag(event)"><div class="exp-log-thumb"></div></div>
-        </div>
+        </div>`}
             <div class="exp-actions exp-battle-actions">
                 <button class="exp-btn primary exp-end-turn" onclick="endExpeditionTurn()">结束回合</button>
             </div>
