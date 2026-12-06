@@ -3570,7 +3570,7 @@ const EXPEDITION_TARGETS = [
         "icon": "⛪",
         "risk": "极低",
         "reward": "小怪金币 · 首领首杀神话卡",
-        "desc": "长船靠岸的第一站，劫掠沿海修士与民兵。",
+        "desc": "长船靠岸的第一站，劫掠沿海修士与民兵。晨雾笼罩钟楼，修道院的粮仓与圣物都静候奥丁的信徒。",
         "monsterPoints": 50,
         "bossPoints": 100,
         "atkCap": 15,
@@ -3594,7 +3594,7 @@ const EXPEDITION_TARGETS = [
         "icon": "⚓",
         "risk": "低",
         "reward": "小怪金币 · 首领首杀神话卡",
-        "desc": "迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡。",
+        "desc": "迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡。潮水退去时，沉船的黄金与旧日诅咒一同浮出水面。",
         "monsterPoints": 70,
         "bossPoints": 140,
         "atkCap": 17,
@@ -3618,7 +3618,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🪨",
         "risk": "中",
         "reward": "小怪金币 · 首领首杀神话卡",
-        "desc": "深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地。",
+        "desc": "深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地。冰层下传来远古心跳，巨魔号角在峡谷深处回荡。",
         "monsterPoints": 90,
         "bossPoints": 180,
         "atkCap": 18,
@@ -3642,7 +3642,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🐍",
         "risk": "中高",
         "reward": "小怪金币 · 首领首杀神话卡",
-        "desc": "北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此。",
+        "desc": "北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此。毒雾遮住航道，只有最老练的船长敢靠近蛇岛祭坛。",
         "monsterPoints": 120,
         "bossPoints": 240,
         "atkCap": 20,
@@ -3666,7 +3666,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🏔️",
         "risk": "高",
         "reward": "小怪金币 · 首领首杀神话卡",
-        "desc": "约顿海姆的极寒要塞，正面迎战冰霜巨人领主。",
+        "desc": "约顿海姆的极寒要塞，正面迎战冰霜巨人领主。暴雪掩埋旧日战场，王座上的寒冰仍在等待挑战者。",
         "monsterPoints": 150,
         "bossPoints": 300,
         "atkCap": 21,
@@ -3690,7 +3690,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🌲",
         "risk": "高",
         "reward": "小怪金币 · 首领首杀神话卡",
-        "desc": "女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎。",
+        "desc": "女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎。铁枝缠绕月光，森林深处传来狼群与咒歌的回声。",
         "monsterPoints": 180,
         "bossPoints": 360,
         "atkCap": 23,
@@ -3714,7 +3714,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🔥",
         "risk": "极高",
         "reward": "小怪金币 · 首领首杀神话卡",
-        "desc": "南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉。",
+        "desc": "南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉。熔岩河贯穿大地，火焰巨人的战鼓在锻造炉深处轰鸣。",
         "monsterPoints": 220,
         "bossPoints": 440,
         "atkCap": 24,
@@ -3738,7 +3738,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🌊",
         "risk": "极高",
         "reward": "小怪金币 · 首领首杀神话卡",
-        "desc": "世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭。",
+        "desc": "世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭。深渊潮声吞没祈祷，古老神祇的低语从海沟深处传来。",
         "monsterPoints": 260,
         "bossPoints": 520,
         "atkCap": 24,
@@ -3762,7 +3762,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🐺",
         "risk": "绝境",
         "reward": "50 回合内击败芬里尔胜利",
-        "desc": "诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。",
+        "desc": "诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。永夜吞没天光，诸神黄昏的号角已经吹响。",
         "monsterPoints": 320,
         "bossPoints": 640,
         "atkCap": 25,
@@ -20441,8 +20441,12 @@ function ensureExpeditionStyle() {
         .exp-target-card .exp-target-copy { flex: 1 1 auto; min-width: 0; height: 5.67rem; display: flex; flex-direction: column; }
         .exp-target-card .exp-name { font-size: .66rem; line-height: 1.15; }
         .exp-target-card .exp-meta { overflow-wrap: anywhere; line-height: 1.25; }
-        .exp-target-card .exp-meta.mt-1 { margin-top: auto; }
-        .exp-target-card.selected { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.22); }
+        .exp-target-card .exp-meta.mt-1 { margin-top: auto; min-height: 3.3em; max-height: 4.4em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+        .exp-target-card.exp-target-blue .exp-target-art { border-color: #3b82f6 !important; box-shadow: 0 0 10px rgba(59,130,246,.28) !important; }
+        .exp-target-card.exp-target-purple .exp-target-art { border-color: #a855f7 !important; box-shadow: 0 0 12px rgba(168,85,247,.34) !important; }
+        .exp-target-card.exp-target-orange .exp-target-art { border-color: #f97316 !important; box-shadow: 0 0 12px rgba(249,115,22,.36) !important; }
+        .exp-target-card.exp-target-red .exp-target-art { border-color: #ef4444 !important; box-shadow: 0 0 14px rgba(239,68,68,.4) !important; }
+        .exp-target-card.selected { border-color: #334155 !important; box-shadow: 0 0 0 2px rgba(251,191,36,.45), 0 0 22px rgba(251,191,36,.25) !important; }
         .exp-footer { padding: .55rem 1rem; border-top: 1px solid #164e63; background: rgba(8,47,73,.35); font-size: .68rem; color: #94a3b8; }
         .exp-result { max-width: 36rem; margin: 2rem auto; text-align: center; }
         .exp-loot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; text-align: left; }
@@ -24085,8 +24089,8 @@ function renderExpeditionHeroSlot(index) {
 
 function renderExpeditionSetup() {
     const ex = getExpeditionState();
-    const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
-        <div class="exp-target-card-body">${expeditionArt(t, 'exp-target-art')}<div class="exp-target-copy"><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta">${t.finalTarget ? t.reward : `风险：${t.risk} · ${t.reward}`}</div><div class="exp-meta mt-1">${t.desc || ''}</div></div></div>
+    const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${t.stage <= 3 ? 'exp-target-blue' : t.stage >= 9 ? 'exp-target-red' : t.stage >= 7 ? 'exp-target-orange' : 'exp-target-purple'} ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
+        <div class="exp-target-card-body">${expeditionArt(t, 'exp-target-art')}<div class="exp-target-copy"><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta">风险：${t.risk}</div><div class="exp-meta mt-1">${t.desc || ''}</div></div></div>
     </div>`).join('');
     const target = expeditionTargetById(ex.targetId);
     const preview = [0, 1, 2].map(i => {
