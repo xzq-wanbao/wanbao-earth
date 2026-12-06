@@ -18101,6 +18101,16 @@ function expeditionDefaultDeckIds() {
     return EXPEDITION_CARDS.filter(c => c.mythic !== true).slice(0, EXPEDITION_MAX_DECK).map(c => c.id);
 }
 
+function expeditionApplyMythicDeck(ex) {
+    const baseIds = expeditionDefaultDeckIds();
+    ex.deckIds = baseIds.map(baseId => {
+        const selectedId = ex.mythicSelected && ex.mythicSelected[baseId];
+        if (!selectedId || !ex.mythicOwned || !ex.mythicOwned[selectedId]) return baseId;
+        const picked = EXPEDITION_CARDS.find(c => c.id === selectedId && c.trueMythic && c.replaceId === baseId);
+        return picked ? picked.id : baseId;
+    });
+}
+
 function getExpeditionState() {
     if (!state.expedition) {
         state.expedition = {
@@ -18112,6 +18122,7 @@ function getExpeditionState() {
             cardUpgrades: {},
             unlockedCards: [],
             mythicOwned: {},
+            mythicSelected: {},
             heroMythic: {},
             deckFilterCost: -1,
             deckFilterCostMigrated: true,
@@ -18136,6 +18147,16 @@ function getExpeditionState() {
     if (!ex.cardUpgrades || typeof ex.cardUpgrades !== 'object') ex.cardUpgrades = {};
     if (!Array.isArray(ex.unlockedCards)) ex.unlockedCards = [];
     if (!ex.mythicOwned || typeof ex.mythicOwned !== 'object') ex.mythicOwned = {};
+    if (!ex.mythicSelected || typeof ex.mythicSelected !== 'object') ex.mythicSelected = {};
+    EXPEDITION_CARDS.filter(c => c.trueMythic && ex.mythicOwned[c.id]).forEach(card => {
+        const current = ex.mythicSelected[card.replaceId];
+        if (!current || !ex.mythicOwned[current]) ex.mythicSelected[card.replaceId] = card.id;
+    });
+    Object.keys(ex.mythicSelected).forEach(baseId => {
+        const selected = ex.mythicSelected[baseId];
+        const card = EXPEDITION_CARDS.find(c => c.id === selected && c.trueMythic && c.replaceId === baseId);
+        if (!card || !ex.mythicOwned[selected]) delete ex.mythicSelected[baseId];
+    });
     if (!ex.heroMythic || typeof ex.heroMythic !== 'object') ex.heroMythic = {};
     if (ex.mjolnirOwned) ex.mythicOwned.mjolnir = true;
     if (!ex.phase) ex.phase = 'setup';
@@ -18148,11 +18169,7 @@ function getExpeditionState() {
     if (!['shop', 'deck', 'bestiary', 'heroes'].includes(ex.panel)) ex.panel = 'expedition';
     if (ex.phase === 'battle' && ['shop', 'deck', 'bestiary', 'heroes'].includes(ex.panel)) ex.panel = 'expedition';
     ex.unlockedCards = ex.unlockedCards.filter(id => EXPEDITION_CARDS.some(c => c.id === id && c.mythic === true));
-    ex.deckIds = expeditionDefaultDeckIds();
-    EXPEDITION_CARDS.filter(c => c.trueMythic && ex.mythicOwned[c.id]).forEach(card => {
-        const slot = ex.deckIds.indexOf(card.replaceId);
-        if (slot >= 0) ex.deckIds[slot] = card.id;
-    });
+    expeditionApplyMythicDeck(ex);
     if (!ex.deckFilterCostMigrated) {
         if (ex.deckFilterCost === 0) ex.deckFilterCost = -1;
         ex.deckFilterCostMigrated = true;
@@ -19480,6 +19497,7 @@ function buildExpeditionBattle() {
         showDamagePreview: true,
         cardCostMods: {},
         valkyrieDescentUsed: false,
+        bossRewardGranted: false,
         reserveMonsterIds,
         lokiSwap: null,
         animating: false,
@@ -19853,7 +19871,12 @@ function expeditionDelayBattleEnd(outcome) {
         b.animating = false;
         ex.phase = outcome;
         if (outcome === 'result') {
-            ex.result = { target: expeditionTargetById(ex.targetId), renown: 1 };
+            let mythicReward = null;
+            if (!b.bossRewardGranted) {
+                b.bossRewardGranted = true;
+                mythicReward = expeditionGrantBossMythicReward();
+            }
+            ex.result = { target: expeditionTargetById(ex.targetId), renown: 1, mythicReward };
             ex.renown = (ex.renown || 0) + 1;
             ex.plunder = (ex.plunder || 0) + 3;
         } else {
@@ -22024,25 +22047,27 @@ function renderExpeditionShop() {
         return [card ? card.name : id, id];
     })];
     const filter = ex.shopBaseFilter || 'all';
-    const ownerForBase = (baseId) => EXPEDITION_CARDS.find(c => c.trueMythic && ex.mythicOwned[c.id] && c.replaceId === baseId);
     const renderShopCard = (card) => {
-        const owner = ownerForBase(card.replaceId);
-        const isSelected = !!owner && owner.id === card.id;
-        const blocked = !!owner && !isSelected;
-        const baseName = (expeditionBaseCardById(card.replaceId) || {}).name || '牌库卡牌';
-        const stateClass = isSelected ? 'exp-mythic-selected' : (blocked ? 'exp-mythic-disabled' : '');
-        const button = isSelected
-            ? '<button class="exp-btn w-full mt-2" disabled>已选择</button>'
-            : blocked
-                ? '<button class="exp-btn w-full mt-2" disabled>已选择其他神话</button>'
-                : `<button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${(state.resources.gold || 0) < price ? 'disabled' : ''}>购买 · ${price}💰</button>`;
+        const baseId = card.replaceId;
+        const baseName = (expeditionBaseCardById(baseId) || {}).name || '牌库卡牌';
+        const owned = !!ex.mythicOwned[card.id];
+        const selected = ex.mythicSelected[baseId] === card.id;
+        const stateClass = selected ? 'exp-mythic-selected' : '';
+        let button;
+        if (selected) {
+            button = '<button class="exp-btn w-full mt-2" disabled>已装备</button>';
+        } else if (owned) {
+            button = `<button class="exp-btn primary w-full mt-2" onclick="selectExpeditionMythicCard('${card.id}')">替换 · 免费</button>`;
+        } else {
+            button = `<button class="exp-btn primary w-full mt-2" onclick="purchaseExpeditionMythicCard('${card.id}')" ${(state.resources.gold || 0) < price ? 'disabled' : ''}>购买 · ${price}💰</button>`;
+        }
         return `<div class="exp-card exp-shop-card exp-deck-card exp-rarity-mythic exp-true-mythic ${stateClass}">
             <div class="flex items-center gap-2">
                 <span class="text-xl">${card.icon}</span>
                 <span class="font-bold exp-shop-card-name" title="${card.name}">${card.name}</span>
                 <span class="exp-deck-cost">${card.cost}</span>
             </div>
-            <div class="exp-card-tags"><span class="exp-rarity-badge mythic">神话</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
+            <div class="exp-card-tags"><span class="exp-rarity-badge mythic">神话</span>${owned ? '<span class="exp-card-tag">已拥有</span>' : ''}${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
             <div class="exp-info-box">${card.text}</div>
             <div class="exp-meta">替换：${baseName}</div>
             ${button}
@@ -22059,19 +22084,30 @@ function renderExpeditionShop() {
     }).join('');
     const filtersHtml = baseFilters.map(([label, value]) => `<button class="exp-filter-btn ${filter === value ? 'active' : ''}" onclick="setExpeditionShopBase('${value}')">${label}</button>`).join('');
     return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${state.resources.gold || 0}</span></div>
-        <div class="exp-prompt mb-2">这里只出售真正的神话卡。</div>
+        <div class="exp-prompt mb-2">这里只出售真正的神话卡。每张 500💰；同类型神话可全部拥有并随时免费替换，不再互斥。</div>
         <div class="exp-shop-base-filter">${filtersHtml}</div>
         ${groupsHtml}
-        <div class="exp-prompt mt-2">每张需要 1000 主游戏金币；同一张牌只能选择一张神话替换。</div>`;
+        <div class="exp-prompt mt-2">击败首领还会随机掉落一张尚未拥有的神话卡。</div>`;
+}
+
+function selectExpeditionMythicCard(cardId) {
+    const ex = getExpeditionState();
+    const card = expeditionBaseCardById(cardId);
+    if (!card || !card.trueMythic || !ex.mythicOwned[cardId]) return;
+    ex.mythicSelected[card.replaceId] = cardId;
+    expeditionApplyMythicDeck(ex);
+    if (typeof updateUI === 'function') updateUI();
+    if (typeof autoSave === 'function') autoSave();
+    showMsg('已替换为：' + card.name, 'success');
+    renderExpedition();
 }
 
 function purchaseExpeditionMythicCard(cardId) {
     const ex = getExpeditionState();
     const card = expeditionBaseCardById(cardId);
-    if (!card || !card.trueMythic || ex.mythicOwned[cardId]) return;
-    const owner = EXPEDITION_CARDS.find(c => c.trueMythic && ex.mythicOwned[c.id] && c.replaceId === card.replaceId);
-    if (owner) {
-        showMsg('同一张牌只能选择一张神话替换。', 'warning');
+    if (!card || !card.trueMythic) return;
+    if (ex.mythicOwned[cardId]) {
+        selectExpeditionMythicCard(cardId);
         return;
     }
     const price = 500;
@@ -22081,16 +22117,28 @@ function purchaseExpeditionMythicCard(cardId) {
     }
     state.resources.gold -= price;
     ex.mythicOwned[cardId] = true;
-    ex.deckIds = expeditionDefaultDeckIds();
-    EXPEDITION_CARDS.filter(c => c.trueMythic && ex.mythicOwned[c.id]).forEach(c => {
-        const slot = ex.deckIds.indexOf(c.replaceId);
-        if (slot >= 0) ex.deckIds[slot] = c.id;
-    });
+    ex.mythicSelected[card.replaceId] = cardId;
+    expeditionApplyMythicDeck(ex);
     if (typeof updateUI === 'function') updateUI();
     if (typeof autoSave === 'function') autoSave();
-    showMsg('获得真正的神话卡：' + card.name + '；牌库中的 ' + (expeditionBaseCardById(card.replaceId) || {}).name + ' 已被替换。', 'success');
+    showMsg('获得神话卡：' + card.name + '；已替换牌库中的 ' + (expeditionBaseCardById(card.replaceId) || {}).name + '。', 'success');
     renderExpedition();
 }
+
+function expeditionGrantBossMythicReward() {
+    const ex = getExpeditionState();
+    const pool = EXPEDITION_CARDS.filter(card => card.trueMythic && !ex.mythicOwned[card.id]);
+    if (!pool.length) return null;
+    const card = pool[Math.floor(Math.random() * pool.length)];
+    ex.mythicOwned[card.id] = true;
+    if (!ex.mythicSelected[card.replaceId] || !ex.mythicOwned[ex.mythicSelected[card.replaceId]]) {
+        ex.mythicSelected[card.replaceId] = card.id;
+    }
+    expeditionApplyMythicDeck(ex);
+    if (typeof autoSave === 'function') autoSave();
+    return card;
+}
+
 function recruitExpeditionHero(id, cost) {
     const ex = getExpeditionState();
     if (ex.roster.includes(id)) return;
@@ -22444,6 +22492,7 @@ function renderExpeditionResult() {
             <div class="exp-name">战利品</div>
             <div class="exp-meta mt-1">${target.reward}</div>
             <div class="exp-meta mt-1">远征声望：${ex.renown || 0} · 远征币：${ex.plunder || 0}（+3）</div>
+            ${ex.result && ex.result.mythicReward ? `<div class="exp-meta mt-2 text-amber-300">获得神话卡：${ex.result.mythicReward.icon} ${ex.result.mythicReward.name}</div>` : ''}
         </div>
         <div class="exp-actions mt-4">
             <button class="exp-btn primary" onclick="resetExpeditionSetup()">再次远征</button>
