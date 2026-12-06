@@ -408,7 +408,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
 
         <div class="absolute bottom-[27.5rem] left-4 pointer-events-auto w-max z-20">
             <button id="btn-expedition" onclick="openExpedition()" class="bg-slate-800/90 hover:bg-slate-700 text-white w-10 h-10 rounded-full shadow-lg border border-cyan-500/80 flex items-center justify-center transition backdrop-blur-sm text-xl" title="奥丁的诸界远征">
-                <span>🛶</span>
+                <span>⚔️</span>
             </button>
         </div>
 
@@ -12216,6 +12216,8 @@ function draw() {
     visible.forEach(t => drawTileYields(ctx, t, activeGods));
     // 商店标记压在数值条之上，确保地图上始终可辨认、可点击
     if (shopTile) drawShopMapMarker(ctx, shopTile);
+    const expeditionTile = state.map.get(`${EXPEDITION_MAP_Q},${EXPEDITION_MAP_R}`);
+    if (expeditionTile) drawExpeditionMapMarker(ctx, expeditionTile);
     // 村庄/遗迹/宝藏标签（与商店标签同款式），压在数值条之上
     visible.forEach(t => {
         if (state.showPlaceNames === false) return;
@@ -12267,7 +12269,7 @@ function drawMapLabel(ctx, x, labelY, label, accent = '#fbbf24') {
     ctx.lineWidth = 1;
     ctx.fillRect(x - textWidth / 2 - 5, labelY - labelHeight / 2, textWidth + 10, labelHeight);
     ctx.strokeRect(x - textWidth / 2 - 5, labelY - labelHeight / 2, textWidth + 10, labelHeight);
-    ctx.fillStyle = '#fde68a';
+    ctx.fillStyle = style.text || '#fde68a';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(label, x, labelY + 0.5);
@@ -12330,7 +12332,50 @@ function drawShopMapMarker(ctx, t) {
 }
 
 // 六边形内部的商店标签（比地图下方标签更紧凑）
-function drawHexInnerLabel(ctx, x, labelY, label) {
+const EXPEDITION_MAP_Q = -8;
+const EXPEDITION_MAP_R = -6;
+
+function isExpeditionMapTile(t) {
+    return !!t && t.q === EXPEDITION_MAP_Q && t.r === EXPEDITION_MAP_R;
+}
+
+function drawExpeditionMapMarker(ctx, t) {
+    const p = hexToPixel(t.q, t.r);
+    const size = HEX_SIZE * state.camera.zoom;
+    if (p.x < -size * 2 || p.x > window.innerWidth + size * 2 || p.y < -size * 2 || p.y > window.innerHeight + size * 2) return;
+    const x = p.x;
+    const y = p.y;
+    ctx.save();
+    traceHexPath(ctx, x, y, size + 0.5);
+    ctx.fillStyle = '#4b5563';
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#60a5fa';
+    ctx.stroke();
+    ctx.save();
+    traceHexPath(ctx, x, y, size + 0.5);
+    ctx.clip();
+    const ringWidth = 6;
+    const ringRadius = Math.max(1, size + 0.5 - 1.5 - ringWidth / 2);
+    ctx.lineWidth = ringWidth;
+    ctx.strokeStyle = '#38bdf8';
+    traceHexPath(ctx, x, y, ringRadius);
+    ctx.stroke();
+    ctx.restore();
+    const iconSize = size * 0.95;
+    const iconY = y - size * 0.12;
+    if (!drawEmojiIcon(ctx, '⚔️', x, iconY, iconSize)) {
+        ctx.font = Math.max(12, iconSize) + 'px "Segoe UI Emoji","Apple Color Emoji",sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#bae6fd';
+        ctx.fillText('⚔️', x, iconY);
+    }
+    drawHexInnerLabel(ctx, x, y + size * 0.6, '远征', { stroke: '#38bdf8', text: '#bae6fd' });
+    ctx.restore();
+}
+
+function drawHexInnerLabel(ctx, x, labelY, label, style = {}) {
     const fontSize = Math.max(9, Math.round(HEX_SIZE * state.camera.zoom * 0.26));
     ctx.save();
     ctx.font = `bold ${fontSize}px "Microsoft YaHei",sans-serif`;
@@ -12338,7 +12383,7 @@ function drawHexInnerLabel(ctx, x, labelY, label) {
     const labelHeight = fontSize + 7;
     ctx.fillStyle = 'rgba(15,23,42,0.92)';
     ctx.fillRect(x - textWidth / 2 - 4, labelY - labelHeight / 2, textWidth + 8, labelHeight);
-    ctx.strokeStyle = '#fbbf24';
+    ctx.strokeStyle = style.stroke || '#fbbf24';
     ctx.lineWidth = 1;
     ctx.strokeRect(x - textWidth / 2 - 4, labelY - labelHeight / 2, textWidth + 8, labelHeight);
     ctx.fillStyle = '#fde68a';
@@ -15672,6 +15717,27 @@ function showTileTooltip(t, clientX, clientY) {
     const tt = document.getElementById('tooltip');
     if (!tt) return;
 
+    if (isExpeditionMapTile(t)) {
+        document.getElementById('tt-header').innerHTML = '<span class="text-sky-300">⚔️ 奥丁的诸界远征</span>';
+        document.getElementById('tt-pos').innerText = '点击进入远征';
+        document.getElementById('tt-yields').innerHTML = '<div class="text-xs text-gray-300">前往诸界，挑选关卡并挑战芬里尔。</div>';
+        const adj = document.getElementById('tt-adj-help');
+        if (adj) adj.classList.add('hidden');
+        const owner = document.getElementById('tt-owner');
+        if (owner) {
+            owner.innerText = '点击打开';
+            owner.className = 'text-xs text-sky-300 font-bold mt-1 text-right';
+        }
+        tt.classList.remove('hidden');
+        const rect = tt.getBoundingClientRect();
+        let left = clientX + 15;
+        let top = clientY - 100;
+        if (left + rect.width > window.innerWidth) left = window.innerWidth - rect.width - 15;
+        if (top < 0) top = clientY + 15;
+        tt.style.left = `${left}px`;
+        tt.style.top = `${top}px`;
+        return;
+    }
     if (isShopMapTile(t)) {
         document.getElementById('tt-header').innerHTML = '<span class="text-amber-300">🪽 墨丘利的神秘商店</span>';
         document.getElementById('tt-pos').innerText = '点击进入商店';
@@ -16306,6 +16372,27 @@ function updateHoverTooltip(e, t) {
     }
 
     // 地图商店：悬停时给出明确的进入提示
+    if (isExpeditionMapTile(t)) {
+        document.getElementById('tt-header').innerHTML = '<span class="text-sky-300">⚔️ 奥丁的诸界远征</span>';
+        document.getElementById('tt-pos').innerText = '点击进入远征';
+        document.getElementById('tt-yields').innerHTML = '<div class="text-xs text-gray-300">前往诸界，挑选关卡并挑战芬里尔。</div>';
+        const adj = document.getElementById('tt-adj-help');
+        if (adj) adj.classList.add('hidden');
+        const owner = document.getElementById('tt-owner');
+        if (owner) {
+            owner.innerText = '点击打开';
+            owner.className = 'text-xs text-sky-300 font-bold mt-1 text-right';
+        }
+        tt.classList.remove('hidden');
+        const rect = tt.getBoundingClientRect();
+        let left = e.clientX + 15;
+        let top = e.clientY - 100;
+        if (left + rect.width > window.innerWidth) left = window.innerWidth - rect.width - 15;
+        if (top < 0) top = e.clientY + 15;
+        tt.style.left = `${left}px`;
+        tt.style.top = `${top}px`;
+        return;
+    }
     if (isShopMapTile(t)) {
         tt.classList.remove('hidden');
         document.getElementById('tt-header').innerHTML = '<span class="text-amber-300">🪽 墨丘利的神秘商店</span>';
@@ -18893,6 +18980,7 @@ canvas.addEventListener('mouseup', e => {
     if (!hasMoved) { 
         const hex = pixelToHex(e.clientX, e.clientY); 
         const t = state.map.get(`${hex.q},${hex.r}`); 
+        if (isExpeditionMapTile(t)) { openExpedition(); return; }
         if (isShopMapTile(t)) { openShopModal(); return; }
         if (t) { state.selectedTile = t; updateSelectionUI(t); draw(); if (t.village) openVillageModal(t); } 
         else { 
@@ -19010,6 +19098,7 @@ canvas.addEventListener('touchend', e => {
         const rect = canvas.getBoundingClientRect();
         const hex = pixelToHex(touch.clientX - rect.left, touch.clientY - rect.top);
         const t = state.map.get(`${hex.q},${hex.r}`);
+        if (isExpeditionMapTile(t)) { openExpedition(); return; }
         if (isShopMapTile(t)) { openShopModal(); return; }
         if (t) { 
             state.selectedTile = t; 
