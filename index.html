@@ -20307,8 +20307,13 @@ function ensureExpeditionStyle() {
         .exp-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
         .exp-prompt { color: #fde68a; font-size: .74rem; text-align: center; }
         .exp-select { width: 100%; margin-top: .3rem; border-radius: .4rem; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: .7rem; padding: .28rem; }
-        .exp-target-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
-        .exp-target-card { cursor: pointer; }
+        .exp-target-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: .6rem; }
+        .exp-target-card { cursor: pointer; height: 100%; min-height: 8.2rem; }
+        .exp-target-card-body { display: flex; align-items: center; gap: .55rem; height: 100%; }
+        .exp-target-card .exp-target-art { flex: 0 0 9.6rem; width: 9.6rem; height: 6.4rem; border-radius: .55rem; font-size: 4.2rem; }
+        .exp-target-card .exp-target-copy { flex: 1 1 auto; min-width: 0; }
+        .exp-target-card .exp-name { font-size: .7rem; line-height: 1.2; }
+        .exp-target-card .exp-meta { overflow-wrap: anywhere; line-height: 1.25; }
         .exp-target-card.selected { border-color: #fbbf24; box-shadow: 0 0 0 2px rgba(251,191,36,.22); }
         .exp-footer { padding: .55rem 1rem; border-top: 1px solid #164e63; background: rgba(8,47,73,.35); font-size: .68rem; color: #94a3b8; }
         .exp-result { max-width: 36rem; margin: 2rem auto; text-align: center; }
@@ -23891,7 +23896,7 @@ function renderExpeditionHeroSlot(index) {
 function renderExpeditionSetup() {
     const ex = getExpeditionState();
     const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
-        <div class="flex items-center gap-2">${expeditionArt(t, 'text-4xl')}<div><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta">${t.finalTarget ? t.reward : `风险：${t.risk} · ${t.reward}`}</div><div class="exp-meta mt-1">${t.desc || ''}</div></div></div>
+        <div class="exp-target-card-body">${expeditionArt(t, 'exp-target-art')}<div class="exp-target-copy"><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta">${t.finalTarget ? t.reward : `风险：${t.risk} · ${t.reward}`}</div><div class="exp-meta mt-1">${t.desc || ''}</div></div></div>
     </div>`).join('');
     const target = expeditionTargetById(ex.targetId);
     const preview = [0, 1, 2].map(i => {
