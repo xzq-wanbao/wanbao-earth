@@ -20109,6 +20109,28 @@ function expeditionCheckBattleEnd() {
     return false;
 }
 
+function expeditionResolveLokiMonsterDuel() {
+    const b = getExpeditionState().battle;
+    if (!b || !b.lokiSwap) return false;
+    const swap = b.lokiSwap;
+    const swapped = swap.monster;
+    const heroIndex = b.heroes.indexOf(swapped);
+    if (!swapped || !swapped.alive || heroIndex < 0) return false;
+    if ((swapped.stunTurns || 0) > 0 || (swapped.fearTurns || 0) > 0) return false;
+    const boss = expeditionBossUnit();
+    if (!boss || boss === swapped || !boss.alive || boss.isHero) return false;
+    const swappedAtk = expeditionMonsterAtkValue(swapped);
+    expeditionLog('🎭 洛基的命运戏法：' + swapped.name + ' 向 ' + boss.name + ' 发动攻击');
+    expeditionDamageAnyMonster(boss, swappedAtk);
+    if (boss.alive && swapped.alive && !swapped.ranged && !boss.ranged && (boss.stunTurns || 0) <= 0) {
+        const counter = expeditionMonsterAtkValue(boss);
+        expeditionDamageHero(heroIndex, counter);
+        boss.lokiDueled = true;
+        expeditionLog('⚔️ ' + boss.name + ' 反击 ' + swapped.name + '，造成 ' + counter + ' 伤害');
+    }
+    return true;
+}
+
 function expeditionLokiSwapInfo() {
     const b = getExpeditionState().battle;
     return b && b.lokiSwap ? b.lokiSwap : null;
@@ -21693,8 +21715,14 @@ function endExpeditionTurn() {
         renderExpedition();
         return;
     }
+    expeditionResolveLokiMonsterDuel();
+    if (expeditionCheckBattleEnd()) {
+        renderExpedition();
+        return;
+    }
     b.monsters.forEach((m, i) => {
         if (!m.alive || m.isHero) return;
+        if (m.lokiDueled) { m.lokiDueled = false; return; }
         if (m.fearTurns > 0) {
             m.fearTurns--;
             m.attacked = true;
