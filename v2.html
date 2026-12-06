@@ -2520,67 +2520,1041 @@ const EXPEDITION_CARDS = [
 ]
 
 const EXPEDITION_MONSTERS = [
-    {"id":"frost_giant","name":"冰霜巨人","icon":"🧊","rarity":"orange","atk":10,"hp":100,"armor":40,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1","combatType":"melee"},
-    {"id":"draugr","name":"亡灵战士","icon":"💀","image":"assets/expedition/draugr.png","rarity":"blue","atk":11,"hp":80,"armor":0,"tags":["undead"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"阵亡时对正对位目标造成 12 伤害","combatType":"melee","deathBurstAmount":12},
-    {"id":"sea_serpent","name":"海巨蛇","icon":"🐍","rarity":"purple","atk":20,"hp":240,"armor":35,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束时，恢复 10 生命","combatType":"ranged","image":"assets/expedition/sea_serpent.png","regenAmount":10},
-    {"id":"dire_wolf","name":"霜狼","icon":"🐺","rarity":"blue","atk":10,"hp":60,"armor":10,"tags":["beast"],"traitKey":"enrage","skillName":"狂怒","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
-    {"id":"stone_troll","name":"石巨魔","icon":"🪨","image":"assets/expedition/stone_troll.png","rarity":"orange","atk":18,"hp":200,"armor":50,"tags":["giant"],"traitKey":"hardSkin1","skillName":"坚硬皮肤","trait":"受到的伤害 -1（卡牌和英雄伤害）","combatType":"melee"},
-    {"id":"valkyrie","name":"堕落女武神","icon":"🦅","rarity":"purple","atk":10,"hp":120,"armor":20,"tags":["undead"],"traitKey":"battleFury","skillName":"恐惧","trait":"每次攻击后攻击力 +1","combatType":"ranged"},
-    {"id":"bog_hydra","name":"沼泽九头蛇","icon":"🐍","rarity":"purple","atk":10,"hp":100,"armor":15,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束治疗 2 生命","combatType":"ranged"},
-    {"id":"gorgon_queen","name":"蛇发女王","icon":"🐍","rarity":"orange","atk":10,"hp":120,"armor":25,"tags":["serpent","undead"],"traitKey":"fear","skillName":"恐惧","trait":"攻击英雄时伤害 +1","combatType":"ranged"},
-    {"id":"drowned_king","name":"沉船鬼王","icon":"👑","rarity":"orange","atk":17,"hp":160,"armor":25,"tags":["undead","giant"],"traitKey":"wreckCommand","skillName":"残骸号令","trait":"每当有怪物阵亡时，由本关未出场的怪物替补登场","combatType":"melee","image":"assets/expedition/drowned_king.png"},
-    {"id":"frost_jarl","name":"霜巨人领主","icon":"🧊","rarity":"orange","atk":23,"hp":320,"armor":50,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1","combatType":"melee","image":"assets/expedition/frost_jarl.png"},
-    {"id":"abyss_leviathan","name":"深渊利维坦","icon":"🐋","rarity":"orange","atk":16,"hp":180,"armor":30,"tags":["serpent","dragon"],"traitKey":"enrage","skillName":"深渊狂怒","trait":"生命低于一半时，攻击 +5","combatType":"ranged","image":"assets/expedition/abyss_leviathan.png"},
-    {"id":"coastal_guard","name":"海岸守军","icon":"🛡️","rarity":"blue","atk":10,"hp":60,"armor":20,"tags":["human"],"traitKey":"stoneSkin","skillName":"列阵","trait":"护甲较高","combatType":"melee"},
-    {"id":"drowned_ghost","name":"溺水水鬼","icon":"👻","image":"assets/expedition/drowned_ghost.png","rarity":"purple","atk":11,"hp":80,"armor":10,"tags":["undead"],"traitKey":"wail1","skillName":"哀嚎","trait":"所有英雄攻击 -1","combatType":"ranged"},
-    {"id":"iron_witch","name":"铁森林女巫","icon":"🧙","image":"assets/expedition/iron_witch.png","rarity":"purple","atk":14,"hp":140,"armor":10,"tags":["witch"],"traitKey":"regenerate","skillName":"铁枝诅咒","trait":"每回合恢复 2 生命","combatType":"ranged"},
-    {"id":"skoll","name":"魔狼斯库尔","icon":"☀️","image":"assets/expedition/skoll.png","rarity":"orange","atk":21,"hp":280,"armor":30,"tags":["wolf","boss"],"traitKey":"enrage","skillName":"逐日","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
-    {"id":"hati","name":"魔狼哈提","icon":"🌑","image":"assets/expedition/hati.png","rarity":"orange","atk":14,"hp":140,"armor":20,"tags":["wolf"],"traitKey":"battleFury","skillName":"逐月","trait":"每次攻击后攻击力 +1","combatType":"melee"},
-    {"id":"jormungandr","name":"巨蟒·耶梦加得","icon":"🐍","image":"assets/expedition/jormungandr.png","rarity":"red","atk":24,"hp":360,"armor":40,"tags":["serpent","boss"],"traitKey":"regenerate","skillName":"中庭之毒","trait":"每回合恢复 2 生命","combatType":"ranged"},
-    {"id":"fire_giant","name":"穆斯贝尔炎魔","icon":"🌋","image":"assets/expedition/fire_giant.png","rarity":"orange","atk":16,"hp":200,"armor":30,"tags":["giant","fire"],"traitKey":"battleFury","skillName":"烈焰重击","trait":"每次攻击后攻击力 +1","combatType":"melee"},
-    {"id":"surtr","name":"苏尔特尔","icon":"🔥","image":"assets/expedition/surtr.png","rarity":"red","atk":24,"hp":400,"armor":50,"tags":["giant","fire","boss"],"traitKey":"flameFury","skillName":"炎魔之剑","trait":"每次攻击后攻击力 +2","combatType":"melee"},
-    {"id":"muspel_hound","name":"熔岩猎犬","icon":"🐺","image":"assets/expedition/muspel_hound.png","rarity":"purple","atk":16,"hp":200,"armor":15,"tags":["beast","fire"],"traitKey":"enrage","skillName":"熔火撕咬","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
-    {"id":"gleipnir_wraith","name":"锁链怨灵","icon":"⛓️","image":"assets/expedition/gleipnir_wraith.png","rarity":"orange","atk":17,"hp":220,"armor":30,"tags":["undead"],"traitKey":"wail","skillName":"断链哀鸣","trait":"所有英雄攻击力 -3","combatType":"ranged"},
-    {"id":"hel_wolf","name":"冥界魔狼","icon":"🐺","image":"assets/expedition/hel_wolf.png","rarity":"orange","atk":17,"hp":220,"armor":25,"tags":["wolf","undead"],"traitKey":"enrage","skillName":"冥界追猎","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
-    {"id":"fenrir","name":"巨狼·芬里尔","icon":"🐺","image":"assets/expedition/fenrir.png","rarity":"red","atk":25,"hp":440,"armor":40,"tags":["wolf","boss"],"traitKey":"devour","skillName":"格莱普尼尔之颚","trait":"生命低于 25% 时，吞噬一名相邻怪物并回满生命","combatType":"melee"},
-    {"id":"venom_serpent","name":"毒雾海蛇","icon":"🐍","image":"assets/expedition/venom_serpent.png","rarity":"purple","atk":13,"hp":120,"armor":15,"tags":["serpent"],"traitKey":"poisonLeech","skillName":"毒雾再生","trait":"攻击施加中毒 2；中毒所造成的伤害为自身恢复等额生命","combatType":"ranged","poisonAmount":2},
-    {"id":"ice_revenant","name":"冰霜亡魂","icon":"🧊","image":"assets/expedition/ice_revenant.png","rarity":"purple","atk":15,"hp":160,"armor":30,"tags":["undead","ice"],"traitKey":"frostArmor","skillName":"霜魂护甲","trait":"每回合首次受伤 -1","combatType":"melee"},
-    {"id":"rune_troll","name":"符文巨魔","icon":"🪨","image":"assets/expedition/rune_troll.png","rarity":"orange","atk":15,"hp":160,"armor":50,"tags":["giant"],"traitKey":"stoneSkin","skillName":"符文石肤","trait":"护甲极高","combatType":"melee"},
-    {"id":"deep_serpent","name":"深海巨蛇","icon":"🌊","image":"assets/expedition/deep_serpent.png","rarity":"orange","atk":16,"hp":180,"armor":20,"tags":["serpent"],"traitKey":"regenerate","skillName":"深渊再生","trait":"每回合恢复 2 生命","combatType":"ranged"},
-    {"id":"monastery_monk","name":"修道士","icon":"📜","atk":10,"hp":50,"armor":0,"combatType":"melee","traitKey":"evensong","skillName":"晚祷","trait":"回合结束时，若自身本回合未受到过伤害，恢复 8 点生命","tags":["凡人","治疗"],"image":"assets/expedition/monastery_monk.png"},
-    {"id":"monastery_militia","name":"民兵","icon":"🛡️","atk":10,"hp":60,"armor":10,"combatType":"melee","traitKey":"retreat","skillName":"且战且退","trait":"首次生命值低于 50% 时退场，并由本关未出场的怪物替补登场","tags":["凡人"],"image":"assets/expedition/monastery_militia.png"},
-    {"id":"monastery_abbot","name":"修道院长","icon":"👑","atk":15,"hp":120,"armor":15,"combatType":"melee","traitKey":"decree","skillName":"圣言","trait":"攻击后，使目标英雄下回合攻击力降低 2","tags":["凡人","首领"],"image":"assets/expedition/monastery_abbot.png"},
-    {"id":"cave_troll","name":"洞穴巨魔","icon":"🪨","atk":12,"hp":110,"armor":35,"combatType":"melee","traitKey":"ambush","skillName":"洞穴伏击","trait":"开局对对位的英雄造成 20 伤害","tags":["巨魔"],"image":"assets/expedition/cave_troll.png"},
-    {"id":"rock_worm","name":"岩石蠕虫","icon":"🐍","atk":12,"hp":90,"armor":25,"combatType":"melee","traitKey":"burrow","skillName":"岩层钻行","trait":"生命低于 50% 时退场，5 回合后满血回归","tags":["洞穴"],"image":"assets/expedition/rock_worm.png"},
-    {"id":"sea_witch","name":"海巫","icon":"🧙","atk":13,"hp":110,"armor":15,"combatType":"ranged","traitKey":"seaSong","skillName":"溺亡吟唱","trait":"全体怪物攻击力 +2","tags":["海妖"],"image":"assets/expedition/sea_witch.png"},
-    {"id":"monastery_pilgrim","name":"朝圣者","icon":"🕊️","atk":10,"hp":45,"armor":0,"combatType":"melee","traitKey":"prayer","skillName":"祈祷","trait":"每回合结束恢复 5 生命","tags":["凡人"],"image":"assets/expedition/monastery_pilgrim.png"},
-    {"id":"monastery_deacon","name":"执事","icon":"📖","atk":10,"hp":55,"armor":5,"combatType":"melee","traitKey":"chant","skillName":"诵经","trait":"回合结束时，若自身本回合未受到过伤害，获得 5 点护甲","tags":["凡人"],"image":"assets/expedition/monastery_deacon.png"},
-    {"id":"monastery_guard","name":"教堂守卫","icon":"🛡️","atk":10,"hp":60,"armor":12,"combatType":"melee","traitKey":"guard","skillName":"守卫","trait":"嘲讽","tags":["凡人"],"image":"assets/expedition/monastery_guard.png"},
-    {"id":"drowned_sailor","name":"溺亡水手","icon":"⚓","atk":11,"hp":70,"armor":5,"combatType":"melee","traitKey":"dragDeep","skillName":"拖入深海","trait":"若正对位英雄血量低于 25% 则双方同时退场","tags":["亡灵"],"image":"assets/expedition/drowned_sailor.png"},
-    {"id":"tomb_ghoul","name":"墓穴食尸鬼","icon":"💀","atk":11,"hp":80,"armor":10,"combatType":"melee","traitKey":"devourLife","skillName":"啃噬","trait":"攻击时，恢复等额生命值，并施加流血 1（2 回合）","tags":["亡灵"],"image":"assets/expedition/tomb_ghoul.png"},
-    {"id":"bog_witch","name":"沼泽尸巫","icon":"🧙","atk":11,"hp":70,"armor":5,"combatType":"ranged","traitKey":"poisonAttack","skillName":"沼咒","trait":"攻击施加中毒 1","tags":["亡灵"],"image":"assets/expedition/bog_witch.png"},
-    {"id":"cave_bat","name":"洞穴巨蝠","icon":"🦇","atk":6,"hp":80,"armor":10,"combatType":"melee","traitKey":"swarm","skillName":"群袭","trait":"每回合随机攻击英雄 3 次","tags":["洞穴"],"image":"assets/expedition/cave_bat.png"},
-    {"id":"stalagmite_beast","name":"石笋兽","icon":"🪨","atk":12,"hp":100,"armor":30,"combatType":"melee","traitKey":"stoneArmor","skillName":"石甲","trait":"每回合开始时获得 10 护甲","tags":["洞穴"],"image":"assets/expedition/stalagmite_beast.png"},
-    {"id":"cave_spider","name":"地底巨蛛","icon":"🕸️","atk":12,"hp":90,"armor":20,"combatType":"melee","traitKey":"poisonAttack","skillName":"毒牙","trait":"攻击施加中毒 2","tags":["洞穴"],"image":"assets/expedition/cave_spider.png","poisonAmount":2},
-    {"id":"pirate_draugr","name":"海盗亡灵","icon":"⚓","atk":13,"hp":110,"armor":15,"combatType":"melee","traitKey":"deathAll","skillName":"亡者掠夺","trait":"死亡时对全体英雄造成 10 伤害","tags":["亡灵"],"image":"assets/expedition/pirate_draugr.png"},
-    {"id":"deep_crab","name":"深海巨蟹","icon":"🦀","atk":13,"hp":120,"armor":30,"combatType":"melee","traitKey":"shell10","skillName":"甲壳","trait":"每回合开始时获得 10 护甲；若护甲高于 30，则每回合恢复 10 生命","tags":["海怪"],"image":"assets/expedition/deep_crab.png"},
-    {"id":"siren","name":"海妖","icon":"🧙","atk":13,"hp":100,"armor":10,"combatType":"ranged","traitKey":"charm","skillName":"魅惑之歌","trait":"英雄无法攻击此单位","tags":["海怪"],"image":"assets/expedition/siren.png"},
-    {"id":"iron_treant","name":"铁枝树妖","icon":"🌳","atk":14,"hp":130,"armor":25,"combatType":"melee","traitKey":"regenerate","skillName":"铁枝回春","trait":"每回合恢复 2 生命","tags":["森林"],"image":"assets/expedition/iron_treant.png"},
-    {"id":"wolf_hunter","name":"狼群猎手","icon":"🐺","atk":14,"hp":120,"armor":15,"combatType":"melee","traitKey":"battleFury","skillName":"围猎","trait":"每次攻击后攻击力 +1","tags":["狼"],"image":"assets/expedition/wolf_hunter.png"},
-    {"id":"forest_warg","name":"森林巨狼","icon":"🐺","atk":14,"hp":130,"armor":20,"combatType":"melee","traitKey":"enrage","skillName":"森林追猎","trait":"生命低于一半时攻击 +5","tags":["狼"],"image":"assets/expedition/forest_warg.png"},
-    {"id":"frost_warg","name":"霜原魔狼","icon":"🐺","atk":15,"hp":150,"armor":20,"combatType":"melee","traitKey":"enrage","skillName":"霜原追猎","trait":"生命低于一半时攻击 +5","tags":["霜原"],"image":"assets/expedition/frost_warg.png"},
-    {"id":"ice_ghoul","name":"冰霜尸鬼","icon":"💀","atk":15,"hp":160,"armor":25,"combatType":"melee","traitKey":"deathBurst","skillName":"霜魂爆发","trait":"死亡时对正对位目标造成 5 伤害","tags":["霜原"],"image":"assets/expedition/ice_ghoul.png"},
-    {"id":"snow_troll","name":"雪山巨魔","icon":"🪨","atk":15,"hp":180,"armor":40,"combatType":"melee","traitKey":"stoneSkin","skillName":"雪岩皮","trait":"护甲较高","tags":["霜原"],"image":"assets/expedition/snow_troll.png"},
-    {"id":"abyss_priest","name":"深渊祭司","icon":"🧙","atk":16,"hp":170,"armor":25,"combatType":"ranged","traitKey":"fear","skillName":"深渊祷言","trait":"攻击力 +1","tags":["深渊"],"image":"assets/expedition/abyss_priest.png"},
-    {"id":"kraken_tentacle","name":"海渊触手","icon":"🌊","atk":16,"hp":190,"armor":20,"combatType":"ranged","traitKey":"regenerate","skillName":"海渊再生","trait":"每回合恢复 2 生命","tags":["深渊"],"image":"assets/expedition/kraken_tentacle.png"},
-    {"id":"sunken_guard","name":"沉没守卫","icon":"🛡️","atk":16,"hp":200,"armor":35,"combatType":"melee","traitKey":"highGuard","skillName":"沉没壁垒","trait":"高阶嘲讽","tags":["深渊"],"image":"assets/expedition/sunken_guard.png"},
-    {"id":"flame_wraith","name":"火焰亡魂","icon":"🔥","atk":16,"hp":180,"armor":20,"combatType":"melee","traitKey":"battleFury","skillName":"火焰缠身","trait":"每次攻击后攻击力 +1","tags":["火焰"],"image":"assets/expedition/flame_wraith.png"},
-    {"id":"lava_giant","name":"熔岩巨人","icon":"🌋","atk":16,"hp":230,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"熔岩之躯","trait":"护甲较高","tags":["火焰"],"image":"assets/expedition/lava_giant.png"},
-    {"id":"ember_drake","name":"炽焰飞龙","icon":"🐉","atk":16,"hp":200,"armor":25,"combatType":"ranged","traitKey":"enrage","skillName":"炽焰吐息","trait":"生命低于一半时攻击 +5","tags":["火焰"],"image":"assets/expedition/ember_drake.png"},
-    {"id":"chain_guard","name":"锁链守卫","icon":"⛓️","atk":17,"hp":220,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"锁链壁垒","trait":"护甲较高","tags":["锁链"],"image":"assets/expedition/chain_guard.png"},
-    {"id":"hel_hound","name":"冥界猎犬","icon":"🐺","atk":17,"hp":210,"armor":20,"combatType":"melee","traitKey":"battleFury","skillName":"冥界追咬","trait":"每次攻击后攻击力 +1","tags":["冥界"],"image":"assets/expedition/hel_hound.png"},
-    {"id":"abyss_wolf","name":"深渊狼灵","icon":"🐺","atk":17,"hp":230,"armor":25,"combatType":"melee","traitKey":"enrage","skillName":"深渊狂怒","trait":"生命低于一半时攻击 +5","tags":["冥界"],"image":"assets/expedition/abyss_wolf.png"}
-]
+    {
+        "id": "frost_giant",
+        "name": "冰霜巨人",
+        "icon": "🧊",
+        "rarity": "orange",
+        "atk": 10,
+        "hp": 100,
+        "armor": 40,
+        "tags": [
+            "giant"
+        ],
+        "traitKey": "frostArmor",
+        "skillName": "寒冰护甲",
+        "trait": "每回合首次受伤 -1",
+        "combatType": "melee"
+    },
+    {
+        "id": "draugr",
+        "name": "亡灵战士",
+        "icon": "💀",
+        "image": "assets/expedition/draugr.png",
+        "rarity": "blue",
+        "atk": 11,
+        "hp": 80,
+        "armor": 0,
+        "tags": [
+            "undead"
+        ],
+        "traitKey": "deathBurst",
+        "skillName": "死亡爆发",
+        "trait": "阵亡时对正对位目标造成 12 伤害",
+        "combatType": "melee",
+        "deathBurstAmount": 12
+    },
+    {
+        "id": "sea_serpent",
+        "name": "海巨蛇",
+        "icon": "🐍",
+        "rarity": "red",
+        "atk": 20,
+        "hp": 240,
+        "armor": 35,
+        "tags": [
+            "serpent",
+            "dragon"
+        ],
+        "traitKey": "regenerate",
+        "skillName": "再生",
+        "trait": "每回合结束时，恢复 10 生命",
+        "combatType": "ranged",
+        "image": "assets/expedition/sea_serpent.png",
+        "regenAmount": 10
+    },
+    {
+        "id": "dire_wolf",
+        "name": "霜狼",
+        "icon": "🐺",
+        "rarity": "blue",
+        "atk": 10,
+        "hp": 60,
+        "armor": 10,
+        "tags": [
+            "beast"
+        ],
+        "traitKey": "enrage",
+        "skillName": "狂怒",
+        "trait": "生命低于一半时，攻击 +5",
+        "combatType": "melee"
+    },
+    {
+        "id": "stone_troll",
+        "name": "石巨魔",
+        "icon": "🪨",
+        "image": "assets/expedition/stone_troll.png",
+        "rarity": "red",
+        "atk": 18,
+        "hp": 200,
+        "armor": 50,
+        "tags": [
+            "giant"
+        ],
+        "traitKey": "hardSkin1",
+        "skillName": "坚硬皮肤",
+        "trait": "受到的伤害 -1（卡牌和英雄伤害）",
+        "combatType": "melee"
+    },
+    {
+        "id": "valkyrie",
+        "name": "堕落女武神",
+        "icon": "🦅",
+        "rarity": "purple",
+        "atk": 10,
+        "hp": 120,
+        "armor": 20,
+        "tags": [
+            "undead"
+        ],
+        "traitKey": "battleFury",
+        "skillName": "恐惧",
+        "trait": "每次攻击后攻击力 +1",
+        "combatType": "ranged"
+    },
+    {
+        "id": "bog_hydra",
+        "name": "沼泽九头蛇",
+        "icon": "🐍",
+        "rarity": "purple",
+        "atk": 10,
+        "hp": 100,
+        "armor": 15,
+        "tags": [
+            "serpent",
+            "dragon"
+        ],
+        "traitKey": "regenerate",
+        "skillName": "再生",
+        "trait": "每回合结束治疗 2 生命",
+        "combatType": "ranged"
+    },
+    {
+        "id": "gorgon_queen",
+        "name": "蛇发女王",
+        "icon": "🐍",
+        "rarity": "orange",
+        "atk": 10,
+        "hp": 120,
+        "armor": 25,
+        "tags": [
+            "serpent",
+            "undead"
+        ],
+        "traitKey": "fear",
+        "skillName": "恐惧",
+        "trait": "攻击英雄时伤害 +1",
+        "combatType": "ranged"
+    },
+    {
+        "id": "drowned_king",
+        "name": "沉船鬼王",
+        "icon": "👑",
+        "rarity": "red",
+        "atk": 17,
+        "hp": 160,
+        "armor": 25,
+        "tags": [
+            "undead",
+            "giant"
+        ],
+        "traitKey": "wreckCommand",
+        "skillName": "残骸号令",
+        "trait": "每当有怪物阵亡时，由本关未出场的怪物替补登场",
+        "combatType": "melee",
+        "image": "assets/expedition/drowned_king.png"
+    },
+    {
+        "id": "frost_jarl",
+        "name": "霜巨人领主",
+        "icon": "🧊",
+        "rarity": "red",
+        "atk": 23,
+        "hp": 320,
+        "armor": 50,
+        "tags": [
+            "giant"
+        ],
+        "traitKey": "frostArmor",
+        "skillName": "寒冰护甲",
+        "trait": "每回合首次受伤 -1",
+        "combatType": "melee",
+        "image": "assets/expedition/frost_jarl.png"
+    },
+    {
+        "id": "abyss_leviathan",
+        "name": "深渊利维坦",
+        "icon": "🐋",
+        "rarity": "orange",
+        "atk": 16,
+        "hp": 180,
+        "armor": 30,
+        "tags": [
+            "serpent",
+            "dragon"
+        ],
+        "traitKey": "enrage",
+        "skillName": "深渊狂怒",
+        "trait": "生命低于一半时，攻击 +5",
+        "combatType": "ranged",
+        "image": "assets/expedition/abyss_leviathan.png"
+    },
+    {
+        "id": "coastal_guard",
+        "name": "海岸守军",
+        "icon": "🛡️",
+        "rarity": "blue",
+        "atk": 10,
+        "hp": 60,
+        "armor": 20,
+        "tags": [
+            "human"
+        ],
+        "traitKey": "stoneSkin",
+        "skillName": "列阵",
+        "trait": "护甲较高",
+        "combatType": "melee"
+    },
+    {
+        "id": "drowned_ghost",
+        "name": "溺水水鬼",
+        "icon": "👻",
+        "image": "assets/expedition/drowned_ghost.png",
+        "rarity": "purple",
+        "atk": 11,
+        "hp": 80,
+        "armor": 10,
+        "tags": [
+            "undead"
+        ],
+        "traitKey": "wail1",
+        "skillName": "哀嚎",
+        "trait": "所有英雄攻击 -1",
+        "combatType": "ranged"
+    },
+    {
+        "id": "iron_witch",
+        "name": "铁森林女巫",
+        "icon": "🧙",
+        "image": "assets/expedition/iron_witch.png",
+        "rarity": "purple",
+        "atk": 14,
+        "hp": 140,
+        "armor": 10,
+        "tags": [
+            "witch"
+        ],
+        "traitKey": "regenerate",
+        "skillName": "铁枝诅咒",
+        "trait": "每回合恢复 2 生命",
+        "combatType": "ranged"
+    },
+    {
+        "id": "skoll",
+        "name": "魔狼斯库尔",
+        "icon": "☀️",
+        "image": "assets/expedition/skoll.png",
+        "rarity": "red",
+        "atk": 21,
+        "hp": 280,
+        "armor": 30,
+        "tags": [
+            "wolf",
+            "boss"
+        ],
+        "traitKey": "enrage",
+        "skillName": "逐日",
+        "trait": "生命低于一半时，攻击 +5",
+        "combatType": "melee"
+    },
+    {
+        "id": "hati",
+        "name": "魔狼哈提",
+        "icon": "🌑",
+        "image": "assets/expedition/hati.png",
+        "rarity": "blue",
+        "atk": 14,
+        "hp": 140,
+        "armor": 20,
+        "tags": [
+            "wolf"
+        ],
+        "traitKey": "battleFury",
+        "skillName": "逐月",
+        "trait": "每次攻击后攻击力 +1",
+        "combatType": "melee"
+    },
+    {
+        "id": "jormungandr",
+        "name": "巨蟒·耶梦加得",
+        "icon": "🐍",
+        "image": "assets/expedition/jormungandr.png",
+        "rarity": "red",
+        "atk": 24,
+        "hp": 360,
+        "armor": 40,
+        "tags": [
+            "serpent",
+            "boss"
+        ],
+        "traitKey": "regenerate",
+        "skillName": "中庭之毒",
+        "trait": "每回合恢复 2 生命",
+        "combatType": "ranged"
+    },
+    {
+        "id": "fire_giant",
+        "name": "穆斯贝尔炎魔",
+        "icon": "🌋",
+        "image": "assets/expedition/fire_giant.png",
+        "rarity": "orange",
+        "atk": 16,
+        "hp": 200,
+        "armor": 30,
+        "tags": [
+            "giant",
+            "fire"
+        ],
+        "traitKey": "battleFury",
+        "skillName": "烈焰重击",
+        "trait": "每次攻击后攻击力 +1",
+        "combatType": "melee"
+    },
+    {
+        "id": "surtr",
+        "name": "苏尔特尔",
+        "icon": "🔥",
+        "image": "assets/expedition/surtr.png",
+        "rarity": "red",
+        "atk": 24,
+        "hp": 400,
+        "armor": 50,
+        "tags": [
+            "giant",
+            "fire",
+            "boss"
+        ],
+        "traitKey": "flameFury",
+        "skillName": "炎魔之剑",
+        "trait": "每次攻击后攻击力 +2",
+        "combatType": "melee"
+    },
+    {
+        "id": "muspel_hound",
+        "name": "熔岩猎犬",
+        "icon": "🐺",
+        "image": "assets/expedition/muspel_hound.png",
+        "rarity": "orange",
+        "atk": 16,
+        "hp": 200,
+        "armor": 15,
+        "tags": [
+            "beast",
+            "fire"
+        ],
+        "traitKey": "enrage",
+        "skillName": "熔火撕咬",
+        "trait": "生命低于一半时，攻击 +5",
+        "combatType": "melee"
+    },
+    {
+        "id": "gleipnir_wraith",
+        "name": "锁链怨灵",
+        "icon": "⛓️",
+        "image": "assets/expedition/gleipnir_wraith.png",
+        "rarity": "orange",
+        "atk": 17,
+        "hp": 220,
+        "armor": 30,
+        "tags": [
+            "undead"
+        ],
+        "traitKey": "wail",
+        "skillName": "断链哀鸣",
+        "trait": "所有英雄攻击力 -3",
+        "combatType": "ranged"
+    },
+    {
+        "id": "hel_wolf",
+        "name": "冥界魔狼",
+        "icon": "🐺",
+        "image": "assets/expedition/hel_wolf.png",
+        "rarity": "orange",
+        "atk": 17,
+        "hp": 220,
+        "armor": 25,
+        "tags": [
+            "wolf",
+            "undead"
+        ],
+        "traitKey": "enrage",
+        "skillName": "冥界追猎",
+        "trait": "生命低于一半时，攻击 +5",
+        "combatType": "melee"
+    },
+    {
+        "id": "fenrir",
+        "name": "巨狼·芬里尔",
+        "icon": "🐺",
+        "image": "assets/expedition/fenrir.png",
+        "rarity": "red",
+        "atk": 25,
+        "hp": 440,
+        "armor": 40,
+        "tags": [
+            "wolf",
+            "boss"
+        ],
+        "traitKey": "devour",
+        "skillName": "格莱普尼尔之颚",
+        "trait": "生命低于 25% 时，吞噬一名相邻怪物并回满生命",
+        "combatType": "melee"
+    },
+    {
+        "id": "venom_serpent",
+        "name": "毒雾海蛇",
+        "icon": "🐍",
+        "image": "assets/expedition/venom_serpent.png",
+        "rarity": "blue",
+        "atk": 13,
+        "hp": 120,
+        "armor": 15,
+        "tags": [
+            "serpent"
+        ],
+        "traitKey": "poisonLeech",
+        "skillName": "毒雾再生",
+        "trait": "攻击施加中毒 2；中毒所造成的伤害为自身恢复等额生命",
+        "combatType": "ranged",
+        "poisonAmount": 2
+    },
+    {
+        "id": "ice_revenant",
+        "name": "冰霜亡魂",
+        "icon": "🧊",
+        "image": "assets/expedition/ice_revenant.png",
+        "rarity": "purple",
+        "atk": 15,
+        "hp": 160,
+        "armor": 30,
+        "tags": [
+            "undead",
+            "ice"
+        ],
+        "traitKey": "frostArmor",
+        "skillName": "霜魂护甲",
+        "trait": "每回合首次受伤 -1",
+        "combatType": "melee"
+    },
+    {
+        "id": "rune_troll",
+        "name": "符文巨魔",
+        "icon": "🪨",
+        "image": "assets/expedition/rune_troll.png",
+        "rarity": "purple",
+        "atk": 15,
+        "hp": 160,
+        "armor": 50,
+        "tags": [
+            "giant"
+        ],
+        "traitKey": "stoneSkin",
+        "skillName": "符文石肤",
+        "trait": "护甲极高",
+        "combatType": "melee"
+    },
+    {
+        "id": "deep_serpent",
+        "name": "深海巨蛇",
+        "icon": "🌊",
+        "image": "assets/expedition/deep_serpent.png",
+        "rarity": "orange",
+        "atk": 16,
+        "hp": 180,
+        "armor": 20,
+        "tags": [
+            "serpent"
+        ],
+        "traitKey": "regenerate",
+        "skillName": "深渊再生",
+        "trait": "每回合恢复 2 生命",
+        "combatType": "ranged"
+    },
+    {
+        "id": "monastery_monk",
+        "name": "修道士",
+        "icon": "📜",
+        "atk": 10,
+        "hp": 50,
+        "armor": 0,
+        "combatType": "melee",
+        "traitKey": "evensong",
+        "skillName": "晚祷",
+        "trait": "回合结束时，若自身本回合未受到过伤害，恢复 8 点生命",
+        "tags": [
+            "凡人",
+            "治疗"
+        ],
+        "image": "assets/expedition/monastery_monk.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "monastery_militia",
+        "name": "民兵",
+        "icon": "🛡️",
+        "atk": 10,
+        "hp": 60,
+        "armor": 10,
+        "combatType": "melee",
+        "traitKey": "retreat",
+        "skillName": "且战且退",
+        "trait": "首次生命值低于 50% 时退场，并由本关未出场的怪物替补登场",
+        "tags": [
+            "凡人"
+        ],
+        "image": "assets/expedition/monastery_militia.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "monastery_abbot",
+        "name": "修道院长",
+        "icon": "👑",
+        "atk": 15,
+        "hp": 120,
+        "armor": 15,
+        "combatType": "melee",
+        "traitKey": "decree",
+        "skillName": "圣言",
+        "trait": "攻击后，使目标英雄下回合攻击力降低 2",
+        "tags": [
+            "凡人",
+            "首领"
+        ],
+        "image": "assets/expedition/monastery_abbot.png",
+        "rarity": "red"
+    },
+    {
+        "id": "cave_troll",
+        "name": "洞穴巨魔",
+        "icon": "🪨",
+        "atk": 12,
+        "hp": 110,
+        "armor": 35,
+        "combatType": "melee",
+        "traitKey": "ambush",
+        "skillName": "洞穴伏击",
+        "trait": "开局对对位的英雄造成 20 伤害",
+        "tags": [
+            "巨魔"
+        ],
+        "image": "assets/expedition/cave_troll.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "rock_worm",
+        "name": "岩石蠕虫",
+        "icon": "🐍",
+        "atk": 12,
+        "hp": 90,
+        "armor": 25,
+        "combatType": "melee",
+        "traitKey": "burrow",
+        "skillName": "岩层钻行",
+        "trait": "生命低于 50% 时退场，5 回合后满血回归",
+        "tags": [
+            "洞穴"
+        ],
+        "image": "assets/expedition/rock_worm.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "sea_witch",
+        "name": "海巫",
+        "icon": "🧙",
+        "atk": 13,
+        "hp": 110,
+        "armor": 15,
+        "combatType": "ranged",
+        "traitKey": "seaSong",
+        "skillName": "溺亡吟唱",
+        "trait": "全体怪物攻击力 +2",
+        "tags": [
+            "海妖"
+        ],
+        "image": "assets/expedition/sea_witch.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "monastery_pilgrim",
+        "name": "朝圣者",
+        "icon": "🕊️",
+        "atk": 10,
+        "hp": 45,
+        "armor": 0,
+        "combatType": "melee",
+        "traitKey": "prayer",
+        "skillName": "祈祷",
+        "trait": "每回合结束恢复 5 生命",
+        "tags": [
+            "凡人"
+        ],
+        "image": "assets/expedition/monastery_pilgrim.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "monastery_deacon",
+        "name": "执事",
+        "icon": "📖",
+        "atk": 10,
+        "hp": 55,
+        "armor": 5,
+        "combatType": "melee",
+        "traitKey": "chant",
+        "skillName": "诵经",
+        "trait": "回合结束时，若自身本回合未受到过伤害，获得 5 点护甲",
+        "tags": [
+            "凡人"
+        ],
+        "image": "assets/expedition/monastery_deacon.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "monastery_guard",
+        "name": "教堂守卫",
+        "icon": "🛡️",
+        "atk": 10,
+        "hp": 60,
+        "armor": 12,
+        "combatType": "melee",
+        "traitKey": "guard",
+        "skillName": "守卫",
+        "trait": "嘲讽",
+        "tags": [
+            "凡人"
+        ],
+        "image": "assets/expedition/monastery_guard.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "drowned_sailor",
+        "name": "溺亡水手",
+        "icon": "⚓",
+        "atk": 11,
+        "hp": 70,
+        "armor": 5,
+        "combatType": "melee",
+        "traitKey": "dragDeep",
+        "skillName": "拖入深海",
+        "trait": "若正对位英雄血量低于 25% 则双方同时退场",
+        "tags": [
+            "亡灵"
+        ],
+        "image": "assets/expedition/drowned_sailor.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "tomb_ghoul",
+        "name": "墓穴食尸鬼",
+        "icon": "💀",
+        "atk": 11,
+        "hp": 80,
+        "armor": 10,
+        "combatType": "melee",
+        "traitKey": "devourLife",
+        "skillName": "啃噬",
+        "trait": "攻击时，恢复等额生命值，并施加流血 1（2 回合）",
+        "tags": [
+            "亡灵"
+        ],
+        "image": "assets/expedition/tomb_ghoul.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "bog_witch",
+        "name": "沼泽尸巫",
+        "icon": "🧙",
+        "atk": 11,
+        "hp": 70,
+        "armor": 5,
+        "combatType": "ranged",
+        "traitKey": "poisonAttack",
+        "skillName": "沼咒",
+        "trait": "攻击施加中毒 1",
+        "tags": [
+            "亡灵"
+        ],
+        "image": "assets/expedition/bog_witch.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "cave_bat",
+        "name": "洞穴巨蝠",
+        "icon": "🦇",
+        "atk": 6,
+        "hp": 80,
+        "armor": 10,
+        "combatType": "melee",
+        "traitKey": "swarm",
+        "skillName": "群袭",
+        "trait": "每回合随机攻击英雄 3 次",
+        "tags": [
+            "洞穴"
+        ],
+        "image": "assets/expedition/cave_bat.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "stalagmite_beast",
+        "name": "石笋兽",
+        "icon": "🪨",
+        "atk": 12,
+        "hp": 100,
+        "armor": 30,
+        "combatType": "melee",
+        "traitKey": "stoneArmor",
+        "skillName": "石甲",
+        "trait": "每回合开始时获得 10 护甲",
+        "tags": [
+            "洞穴"
+        ],
+        "image": "assets/expedition/stalagmite_beast.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "cave_spider",
+        "name": "地底巨蛛",
+        "icon": "🕸️",
+        "atk": 12,
+        "hp": 90,
+        "armor": 20,
+        "combatType": "melee",
+        "traitKey": "poisonAttack",
+        "skillName": "毒牙",
+        "trait": "攻击施加中毒 2",
+        "tags": [
+            "洞穴"
+        ],
+        "image": "assets/expedition/cave_spider.png",
+        "poisonAmount": 2,
+        "rarity": "blue"
+    },
+    {
+        "id": "pirate_draugr",
+        "name": "海盗亡灵",
+        "icon": "⚓",
+        "atk": 13,
+        "hp": 110,
+        "armor": 15,
+        "combatType": "melee",
+        "traitKey": "deathAll",
+        "skillName": "亡者掠夺",
+        "trait": "死亡时对全体英雄造成 10 伤害",
+        "tags": [
+            "亡灵"
+        ],
+        "image": "assets/expedition/pirate_draugr.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "deep_crab",
+        "name": "深海巨蟹",
+        "icon": "🦀",
+        "atk": 13,
+        "hp": 120,
+        "armor": 30,
+        "combatType": "melee",
+        "traitKey": "shell10",
+        "skillName": "甲壳",
+        "trait": "每回合开始时获得 10 护甲；若护甲高于 30，则每回合恢复 10 生命",
+        "tags": [
+            "海怪"
+        ],
+        "image": "assets/expedition/deep_crab.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "siren",
+        "name": "海妖",
+        "icon": "🧙",
+        "atk": 13,
+        "hp": 100,
+        "armor": 10,
+        "combatType": "ranged",
+        "traitKey": "charm",
+        "skillName": "魅惑之歌",
+        "trait": "英雄无法攻击此单位",
+        "tags": [
+            "海怪"
+        ],
+        "image": "assets/expedition/siren.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "iron_treant",
+        "name": "铁枝树妖",
+        "icon": "🌳",
+        "atk": 14,
+        "hp": 130,
+        "armor": 25,
+        "combatType": "melee",
+        "traitKey": "regenerate",
+        "skillName": "铁枝回春",
+        "trait": "每回合恢复 2 生命",
+        "tags": [
+            "森林"
+        ],
+        "image": "assets/expedition/iron_treant.png",
+        "rarity": "orange"
+    },
+    {
+        "id": "wolf_hunter",
+        "name": "狼群猎手",
+        "icon": "🐺",
+        "atk": 14,
+        "hp": 120,
+        "armor": 15,
+        "combatType": "melee",
+        "traitKey": "battleFury",
+        "skillName": "围猎",
+        "trait": "每次攻击后攻击力 +1",
+        "tags": [
+            "狼"
+        ],
+        "image": "assets/expedition/wolf_hunter.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "forest_warg",
+        "name": "森林巨狼",
+        "icon": "🐺",
+        "atk": 14,
+        "hp": 130,
+        "armor": 20,
+        "combatType": "melee",
+        "traitKey": "enrage",
+        "skillName": "森林追猎",
+        "trait": "生命低于一半时攻击 +5",
+        "tags": [
+            "狼"
+        ],
+        "image": "assets/expedition/forest_warg.png",
+        "rarity": "blue"
+    },
+    {
+        "id": "frost_warg",
+        "name": "霜原魔狼",
+        "icon": "🐺",
+        "atk": 15,
+        "hp": 150,
+        "armor": 20,
+        "combatType": "melee",
+        "traitKey": "enrage",
+        "skillName": "霜原追猎",
+        "trait": "生命低于一半时攻击 +5",
+        "tags": [
+            "霜原"
+        ],
+        "image": "assets/expedition/frost_warg.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "ice_ghoul",
+        "name": "冰霜尸鬼",
+        "icon": "💀",
+        "atk": 15,
+        "hp": 160,
+        "armor": 25,
+        "combatType": "melee",
+        "traitKey": "deathBurst",
+        "skillName": "霜魂爆发",
+        "trait": "死亡时对正对位目标造成 5 伤害",
+        "tags": [
+            "霜原"
+        ],
+        "image": "assets/expedition/ice_ghoul.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "snow_troll",
+        "name": "雪山巨魔",
+        "icon": "🪨",
+        "atk": 15,
+        "hp": 180,
+        "armor": 40,
+        "combatType": "melee",
+        "traitKey": "stoneSkin",
+        "skillName": "雪岩皮",
+        "trait": "护甲较高",
+        "tags": [
+            "霜原"
+        ],
+        "image": "assets/expedition/snow_troll.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "abyss_priest",
+        "name": "深渊祭司",
+        "icon": "🧙",
+        "atk": 16,
+        "hp": 170,
+        "armor": 25,
+        "combatType": "ranged",
+        "traitKey": "fear",
+        "skillName": "深渊祷言",
+        "trait": "攻击力 +1",
+        "tags": [
+            "深渊"
+        ],
+        "image": "assets/expedition/abyss_priest.png",
+        "rarity": "orange"
+    },
+    {
+        "id": "kraken_tentacle",
+        "name": "海渊触手",
+        "icon": "🌊",
+        "atk": 16,
+        "hp": 190,
+        "armor": 20,
+        "combatType": "ranged",
+        "traitKey": "regenerate",
+        "skillName": "海渊再生",
+        "trait": "每回合恢复 2 生命",
+        "tags": [
+            "深渊"
+        ],
+        "image": "assets/expedition/kraken_tentacle.png",
+        "rarity": "orange"
+    },
+    {
+        "id": "sunken_guard",
+        "name": "沉没守卫",
+        "icon": "🛡️",
+        "atk": 16,
+        "hp": 200,
+        "armor": 35,
+        "combatType": "melee",
+        "traitKey": "highGuard",
+        "skillName": "沉没壁垒",
+        "trait": "高阶嘲讽",
+        "tags": [
+            "深渊"
+        ],
+        "image": "assets/expedition/sunken_guard.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "flame_wraith",
+        "name": "火焰亡魂",
+        "icon": "🔥",
+        "atk": 16,
+        "hp": 180,
+        "armor": 20,
+        "combatType": "melee",
+        "traitKey": "battleFury",
+        "skillName": "火焰缠身",
+        "trait": "每次攻击后攻击力 +1",
+        "tags": [
+            "火焰"
+        ],
+        "image": "assets/expedition/flame_wraith.png",
+        "rarity": "orange"
+    },
+    {
+        "id": "lava_giant",
+        "name": "熔岩巨人",
+        "icon": "🌋",
+        "atk": 16,
+        "hp": 230,
+        "armor": 35,
+        "combatType": "melee",
+        "traitKey": "stoneSkin",
+        "skillName": "熔岩之躯",
+        "trait": "护甲较高",
+        "tags": [
+            "火焰"
+        ],
+        "image": "assets/expedition/lava_giant.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "ember_drake",
+        "name": "炽焰飞龙",
+        "icon": "🐉",
+        "atk": 16,
+        "hp": 200,
+        "armor": 25,
+        "combatType": "ranged",
+        "traitKey": "enrage",
+        "skillName": "炽焰吐息",
+        "trait": "生命低于一半时攻击 +5",
+        "tags": [
+            "火焰"
+        ],
+        "image": "assets/expedition/ember_drake.png",
+        "rarity": "orange"
+    },
+    {
+        "id": "chain_guard",
+        "name": "锁链守卫",
+        "icon": "⛓️",
+        "atk": 17,
+        "hp": 220,
+        "armor": 35,
+        "combatType": "melee",
+        "traitKey": "stoneSkin",
+        "skillName": "锁链壁垒",
+        "trait": "护甲较高",
+        "tags": [
+            "锁链"
+        ],
+        "image": "assets/expedition/chain_guard.png",
+        "rarity": "orange"
+    },
+    {
+        "id": "hel_hound",
+        "name": "冥界猎犬",
+        "icon": "🐺",
+        "atk": 17,
+        "hp": 210,
+        "armor": 20,
+        "combatType": "melee",
+        "traitKey": "battleFury",
+        "skillName": "冥界追咬",
+        "trait": "每次攻击后攻击力 +1",
+        "tags": [
+            "冥界"
+        ],
+        "image": "assets/expedition/hel_hound.png",
+        "rarity": "purple"
+    },
+    {
+        "id": "abyss_wolf",
+        "name": "深渊狼灵",
+        "icon": "🐺",
+        "atk": 17,
+        "hp": 230,
+        "armor": 25,
+        "combatType": "melee",
+        "traitKey": "enrage",
+        "skillName": "深渊狂怒",
+        "trait": "生命低于一半时攻击 +5",
+        "tags": [
+            "冥界"
+        ],
+        "image": "assets/expedition/abyss_wolf.png",
+        "rarity": "orange"
+    }
+];;
  
 const EXPEDITION_TARGETS = [
     {"id":"monastery","stage":1,"name":"海岸修道院","icon":"⛪","risk":"极低","reward":"金币 100 + 神话卡","desc":"长船靠岸的第一站，劫掠沿海修士与民兵。","monsterPoints":50,"bossPoints":100,"atkCap":15,"encounters":["monastery_monk","monastery_abbot","monastery_militia"],"backupEncounters":["monastery_pilgrim","monastery_deacon","monastery_guard"],"goldReward":100},
@@ -18688,6 +19662,8 @@ function ensureExpeditionStyle() {
         .exp-enemy-preview .exp-monster-card.exp-rarity-orange { border-color: #f97316; box-shadow: 0 0 0 1px rgba(249,115,22,.3), 0 0 18px rgba(249,115,22,.14); }
         .exp-enemy-preview .exp-monster-card.exp-rarity-red,
         .exp-enemy-preview .exp-monster-card.exp-rarity-mythic { border-color: #ef4444; box-shadow: 0 0 0 1px rgba(239,68,68,.3), 0 0 18px rgba(239,68,68,.14); }
+        .exp-enemy-preview .exp-monster-card.exp-boss,
+        .exp-bestiary-card { border-color: transparent !important; box-shadow: none !important; }
         .exp-boss-tag { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; }
         .exp-combat-tag { display: inline-block; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-left: .3rem; vertical-align: middle; border: 1px solid currentColor; }
         .exp-combat-tag.melee { color: #fca5a5; background: #450a0a; }
