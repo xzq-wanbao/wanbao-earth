@@ -18706,7 +18706,9 @@ function ensureExpeditionStyle() {
         .exp-battlefield.attacking-blesser .exp-hero-card.clickable { cursor: url("assets/emoji/cursor/1f33f.png") 25 25, pointer; }
         .exp-battlefield.card-targeting-cursor .exp-monster-card.targetable:not(.exp-boss),
         .exp-battlefield.card-targeting-cursor.card-targeting-boss .exp-monster-card.targetable.exp-boss,
-        .exp-battlefield.card-targeting-cursor .exp-hero-card.clickable { cursor: var(--exp-card-cursor, crosshair); }
+        .exp-battlefield.card-targeting-cursor .exp-hero-card.clickable,
+        .exp-battlefield.card-targeting-cursor .exp-hero-card.revive-target,
+        .exp-battlefield.targeting-deadHero .exp-hero-card.revive-target { cursor: var(--exp-card-cursor, crosshair); }
         .exp-battlefield.hero-targeting-enemies .exp-monster-card.targetable,
         .exp-battlefield.hero-targeting-all .exp-monster-card.targetable,
         .exp-battlefield.hero-targeting-all .exp-heroes .exp-hero-card.clickable:not(.attacker):not(.exp-hero-dim) { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
@@ -18791,7 +18793,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield:not(.targeting-hero):not(.targeting-heroSwap):not(.targeting-heroMonster):not(.targeting-deadHero) .exp-hero-card.clickable:not(.attacker):not(.swap-first):not(.attacked) { border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,.28), 0 0 14px rgba(34,197,94,.12); }
         .exp-battlefield .exp-hero-card.clickable:not(.attacked):hover { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.4), 0 0 24px rgba(250,204,21,.25) !important; }
         .exp-battlefield.targeting-deadHero .exp-heroes .exp-hero-card:not(.dead) { opacity: .28 !important; filter: grayscale(1) !important; pointer-events: none; cursor: not-allowed; }
-        .exp-battlefield.targeting-deadHero .exp-heroes .exp-hero-card.dead { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,.45), 0 0 22px rgba(59,130,246,.3); filter: grayscale(.2); opacity: 1; pointer-events: auto; cursor: crosshair; }
+        .exp-battlefield.targeting-deadHero .exp-heroes .exp-hero-card.dead { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59,130,246,.45), 0 0 22px rgba(59,130,246,.3); filter: grayscale(.2); opacity: 1; pointer-events: auto; cursor: var(--exp-card-cursor, crosshair); }
         .exp-battlefield.targeting-heroMonster .exp-monster-card.targetable { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
         .exp-battlefield.targeting-heroMonster.loki-hero-picked .exp-heroes .exp-hero-card:not(.loki-selected) { opacity: .28 !important; filter: grayscale(1) !important; pointer-events: none; cursor: not-allowed; }
         .exp-battlefield.targeting-heroMonster.loki-monster-picked .exp-monsters .exp-monster-card:not(.loki-selected) { opacity: .28 !important; filter: grayscale(1) !important; pointer-events: none; cursor: not-allowed; }
@@ -18887,7 +18889,10 @@ function ensureExpeditionStyle() {
         .exp-deck-card.exp-rarity-rare { border-color: #22d3ee !important; }
         .exp-deck-card.exp-rarity-epic { border-color: #a855f7 !important; box-shadow: 0 0 0 1px rgba(168,85,247,.18); }
         .exp-deck-card.exp-rarity-legendary { border-color: #f59e0b !important; box-shadow: 0 0 0 1px rgba(245,158,11,.25); }
+        .exp-hand-card.disabled { opacity: .42; filter: grayscale(1); border-color: #475569 !important; box-shadow: none !important; }
+        .exp-hand-card.disabled .exp-art { filter: grayscale(1); opacity: .55; }
         .exp-deck-card.exp-rarity-mythic, .exp-hand-card.mythic, .exp-mythic-shop-card { border-color: #ef4444 !important; box-shadow: 0 0 0 2px rgba(239,68,68,.35), 0 0 18px rgba(239,68,68,.22) !important; }
+        .exp-hand-card.disabled, .exp-hand-card.mythic.disabled { border-color: #475569 !important; box-shadow: none !important; filter: grayscale(1); }
         .exp-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; margin: .25rem 0; }
         .exp-filter-label { width: 3.2rem; flex: 0 0 3.2rem; font-size: .68rem; font-weight: 800; color: #67e8f9; }
         .exp-filter-btn { border: 1px solid #334155; background: #0f172a; color: #cbd5e1; border-radius: 999px; padding: .2rem .5rem; font-size: .64rem; font-weight: 700; }
@@ -20312,6 +20317,7 @@ function expeditionCardPlayable(b, card) {
     }
     if (card.effect && card.effect.type === 'drawDeckChoice' && !b.deck.length) return false;
     if (card.effect && card.effect.type === 'unplayableTorch') return false;
+    if (card.target === 'deadHero' && !b.heroes.some(h => h && !h.isMonster && !h.alive)) return false;
     if (card.effect && card.effect.type === 'copyMythicHand') {
         return b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length >= 2;
     }
@@ -20418,6 +20424,7 @@ function playExpeditionCard(handIndex) {
     b.selectedSummoned = null;
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card) return;
+    if (!expeditionCardPlayable(b, card)) { showMsg('这张牌当前无法打出。', 'warning'); return; }
     if (card.effect && card.effect.type === 'unplayableTorch') { showMsg('这张牌无法打出。', 'warning'); return; }
     if (card.effect && card.effect.type === 'copyMythicHand') {
         const mythicCount = b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length;
