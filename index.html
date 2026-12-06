@@ -19458,6 +19458,10 @@ function ensureExpeditionStyle() {
     style.textContent = `
         #expedition-modal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: rgba(2, 6, 23, .82); backdrop-filter: blur(6px); }
         #expedition-modal.hidden { display: none; }
+        .exp-local-toast { position: fixed; top: 4.7rem; left: 50%; transform: translate(-50%, -.4rem); z-index: 130; max-width: min(30rem, calc(100vw - 2rem)); padding: .55rem .9rem; border: 1px solid #38bdf8; border-radius: .5rem; background: rgba(8, 47, 73, .96); color: #bae6fd; font-size: .72rem; font-weight: 800; line-height: 1.25; text-align: center; box-shadow: 0 10px 30px rgba(2,6,23,.45); opacity: 0; pointer-events: none; transition: opacity .15s ease, transform .15s ease; }
+        .exp-local-toast.show { opacity: 1; transform: translate(-50%, 0); }
+        .exp-local-toast.warning { border-color: #eab308; color: #fef08a; background: rgba(66, 32, 6, .96); }
+        .exp-local-toast.success { border-color: #22c55e; color: #bbf7d0; background: rgba(5, 46, 22, .96); }
         .exp-shell { position: relative; width: min(760px, 96vw); height: min(850px, 96vh); display: flex; flex-direction: column; overflow: hidden; border-radius: 1rem; border: 1px solid #0e7490; background: radial-gradient(circle at 50% 0%, #12324a 0%, #0b1220 55%, #070b14 100%); box-shadow: 0 24px 80px rgba(0,0,0,.7); color: #e2e8f0; }
         .exp-header { display: flex; align-items: center; gap: .75rem; padding: .8rem 1rem; border-bottom: 1px solid #164e63; background: rgba(8, 47, 73, .5); }
         .exp-title { font-weight: 800; color: #67e8f9; letter-spacing: .04em; }
@@ -20177,6 +20181,29 @@ function ensureExpeditionModal() {
     return expeditionModalEl;
 }
 
+let expeditionLocalToastEl = null;
+let expeditionLocalToastTimer = null;
+
+function expeditionNotify(message, type = 'info') {
+    if (!expeditionModalEl || expeditionModalEl.classList.contains('hidden')) return;
+    if (!expeditionLocalToastEl || !document.body.contains(expeditionLocalToastEl)) {
+        expeditionLocalToastEl = document.createElement('div');
+        expeditionLocalToastEl.className = 'exp-local-toast';
+        expeditionLocalToastEl.setAttribute('role', 'status');
+        expeditionLocalToastEl.setAttribute('aria-live', 'polite');
+        document.body.appendChild(expeditionLocalToastEl);
+    }
+    expeditionLocalToastEl.className = 'exp-local-toast ' + (type || 'info');
+    expeditionLocalToastEl.textContent = String(message || '');
+    void expeditionLocalToastEl.offsetWidth;
+    expeditionLocalToastEl.classList.add('show');
+    if (expeditionLocalToastTimer) clearTimeout(expeditionLocalToastTimer);
+    expeditionLocalToastTimer = setTimeout(() => {
+        expeditionLocalToastTimer = null;
+        if (expeditionLocalToastEl) expeditionLocalToastEl.classList.remove('show');
+    }, 2200);
+}
+
 function openExpedition() {
     ensureExpeditionModal();
     const ex = getExpeditionState();
@@ -20188,13 +20215,14 @@ function openExpedition() {
 
 function closeExpedition() {
     if (expeditionModalEl) expeditionModalEl.classList.add('hidden');
+    if (expeditionLocalToastEl) expeditionLocalToastEl.classList.remove('show');
 }
 
 function setExpeditionPanel(panel) {
     const ex = getExpeditionState();
     ex.pickerSlot = null;
     if (['shop', 'deck', 'bestiary', 'heroes'].includes(panel) && ex.phase === 'battle') {
-        showMsg('战斗中无法打开奥丁的密室或牌库管理。', 'warning');
+        expeditionNotify('战斗中无法打开奥丁的密室或牌库管理。', 'warning');
         return;
     }
     ex.panel = ['shop', 'deck', 'bestiary', 'heroes'].includes(panel) ? panel : 'expedition';
@@ -20209,10 +20237,10 @@ function toggleExpeditionDeckCard(cardId) {
     const scrollTop = prevBody ? prevBody.scrollTop : 0;
     const idx = ex.deckIds.indexOf(cardId);
     if (idx >= 0) {
-        if (ex.deckIds.length <= 1) return showMsg('牌库至少保留 1 张牌。', 'warning');
+        if (ex.deckIds.length <= 1) return expeditionNotify('牌库至少保留 1 张牌。', 'warning');
         ex.deckIds.splice(idx, 1);
     } else {
-        if (ex.deckIds.length >= EXPEDITION_MAX_DECK) return showMsg('牌库最多携带 ' + EXPEDITION_MAX_DECK + ' 张牌。', 'warning');
+        if (ex.deckIds.length >= EXPEDITION_MAX_DECK) return expeditionNotify('牌库最多携带 ' + EXPEDITION_MAX_DECK + ' 张牌。', 'warning');
         ex.deckIds.push(cardId);
     }
     renderExpedition();
@@ -20637,7 +20665,7 @@ function startExpedition() {
     const ex = getExpeditionState();
     ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
     if (ex.heroSlots.some(id => !id) || ex.selectedHeroIds.length !== 3) {
-        showMsg('请选择 3 名半神后再出征。', 'warning');
+        expeditionNotify('请选择 3 名半神后再出征。', 'warning');
         return;
     }
     ex.encounterIndex = 0;
@@ -21362,7 +21390,7 @@ function expeditionHeroClick(index) {
             const switched = b.heroes[index];
             if (expeditionIsSwappedMonster(switched) && switched.alive) {
                 const guard = expeditionGuardInfo(b);
-                if (!expeditionGuardCardAllows(guard, 'heroes', index)) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
+                if (!expeditionGuardCardAllows(guard, 'heroes', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
                 resolveEnemyCardOnSwappedMonster(index);
             }
             return;
@@ -21479,14 +21507,14 @@ function expeditionEnemyClick(index) {
         }
         if (card && card.target === 'heroMonster') {
             const guard = expeditionGuardInfo(b);
-            if (guard.tier === 'high' && clicked && !clicked.isHero && !expeditionGuardCardAllows(guard, 'monsters', index)) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
+            if (guard.tier === 'high' && clicked && !clicked.isHero && !expeditionGuardCardAllows(guard, 'monsters', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
             if (b.lokiHero != null) resolveLokiSwap(index);
             else if (clicked && clicked.alive && !clicked.isHero) { b.lokiMonster = index; renderExpedition(); }
             return;
         }
         if (card && card.target === 'enemy') {
             const guard = expeditionGuardInfo(b);
-            if (!expeditionGuardCardAllows(guard, 'monsters', index)) { showMsg('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
+            if (!expeditionGuardCardAllows(guard, 'monsters', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
             resolveExpeditionCard(index, 'enemy');
         }
         return;
@@ -21512,16 +21540,16 @@ function expeditionEnemyClick(index) {
         renderExpedition();
         return;
     }
-    if (clicked && clicked.alive && !clicked.isHero && clicked.traitKey === 'charm') { showMsg('魅惑之歌：英雄无法攻击此单位。', 'warning'); return; }
+    if (clicked && clicked.alive && !clicked.isHero && clicked.traitKey === 'charm') { expeditionNotify('魅惑之歌：英雄无法攻击此单位。', 'warning'); return; }
     if (b.selectedSummoned != null) {
         const guard = expeditionGuardInfo(b);
-        if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { showMsg('守卫正在嘲讽，必须优先攻击守卫。', 'warning'); return; }
+        if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { expeditionNotify('守卫正在嘲讽，必须优先攻击守卫。', 'warning'); return; }
         expeditionSummonedHeroAttack(b.selectedSummoned, index);
         return;
     }
     if (b.selectedAttacker == null) return;
     const guard = expeditionGuardInfo(b);
-    if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { showMsg('守卫正在嘲讽，必须优先攻击守卫。', 'warning'); return; }
+    if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { expeditionNotify('守卫正在嘲讽，必须优先攻击守卫。', 'warning'); return; }
     expeditionHeroAttack(b.selectedAttacker, index);
 }
 
@@ -21836,11 +21864,11 @@ function playExpeditionCard(handIndex) {
     b.selectedSummoned = null;
     const card = expeditionCardById(b.hand[handIndex]);
     if (!card) return;
-    if (!expeditionCardPlayable(b, card)) { showMsg('这张牌当前无法打出。', 'warning'); return; }
-    if (card.effect && card.effect.type === 'unplayableTorch') { showMsg('这张牌无法打出。', 'warning'); return; }
+    if (!expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出。', 'warning'); return; }
+    if (card.effect && card.effect.type === 'unplayableTorch') { expeditionNotify('这张牌无法打出。', 'warning'); return; }
     if (card.effect && card.effect.type === 'copyMythicHand') {
         const mythicCount = b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length;
-        if (mythicCount < 2) { showMsg('手牌中没有其他神话牌可复制。', 'warning'); return; }
+        if (mythicCount < 2) { expeditionNotify('手牌中没有其他神话牌可复制。', 'warning'); return; }
     }
     if (b.pendingCard === handIndex) {
         b.pendingCard = null;
@@ -21855,11 +21883,11 @@ function playExpeditionCard(handIndex) {
     const pendingCard = pendingCardId ? expeditionCardById(pendingCardId) : null;
     if (pendingCard && pendingCard.target === 'handMythic') {
         if (card.rarity !== 'mythic') {
-            showMsg('请选择一张神话牌复制。', 'warning');
+            expeditionNotify('请选择一张神话牌复制。', 'warning');
             return;
         }
         const cost = expeditionHandCardCost(b, b.pendingCard, pendingCard);
-        if (b.energy < cost) { showMsg('能量不足。', 'warning'); return; }
+        if (b.energy < cost) { expeditionNotify('能量不足。', 'warning'); return; }
         const nornIndex = b.pendingCard;
         b.energy -= cost;
         b.hand.splice(nornIndex, 1);
@@ -21868,22 +21896,22 @@ function playExpeditionCard(handIndex) {
         b.pendingCard = null;
         b.hand.push(card.id);
         b.handDiscounts.push(0);
-        showMsg('诺恩复写了 ' + card.name, 'success');
+        expeditionNotify('诺恩复写了 ' + card.name, 'success');
         renderExpedition();
         return;
     }
     if (card.effect && card.effect.type === 'summonReserve') {
-        if (b.valkyrieDescentUsed) { showMsg('瓦尔基里降临每场限用一次。', 'warning'); return; }
+        if (b.valkyrieDescentUsed) { expeditionNotify('瓦尔基里降临每场限用一次。', 'warning'); return; }
         const emptySlot = b.monsters.some(m => !m.alive && !m.isHero);
         const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
         const reserveId = ex.roster.find(id => !deployed.has(id));
-        if (!emptySlot) { showMsg('敌方场上没有空位，无法释放瓦尔基里降临。', 'warning'); return; }
-        if (!reserveId) { showMsg('没有可出场的友方英雄。', 'warning'); return; }
+        if (!emptySlot) { expeditionNotify('敌方场上没有空位，无法释放瓦尔基里降临。', 'warning'); return; }
+        if (!reserveId) { expeditionNotify('没有可出场的友方英雄。', 'warning'); return; }
     }
     const freePending = b.pendingFree && b.pendingCard === handIndex;
     const handCost = expeditionHandCardCost(b, handIndex, card);
     if (!freePending && b.energy < handCost) {
-        showMsg('能量不足。', 'warning');
+        expeditionNotify('能量不足。', 'warning');
         return;
     }
     if (card.target === 'deckChoice') {
@@ -21943,7 +21971,7 @@ function finishExpeditionDeckChoice() {
     if (b.energy < cost) {
         b.deck.push(...choice.selected);
         b.deckChoice = null;
-        showMsg('能量不足。', 'warning');
+        expeditionNotify('能量不足。', 'warning');
         renderExpedition();
         return;
     }
@@ -21992,7 +22020,7 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (targetType === 'enemy' && card.effect && card.effect.type === 'trickDecoy' && b.monsters[targetIndex].isBoss) return;
     if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     const healTarget = targetType === 'summonedHero' ? b.monsters[targetIndex] : (targetType === 'hero' ? b.heroes[targetIndex] : null);
-    if (healTarget && healTarget.healBlockTurns > 0 && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { showMsg('目标处于禁疗状态，无法被恢复。', 'warning'); return; }
+    if (healTarget && healTarget.healBlockTurns > 0 && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { expeditionNotify('目标处于禁疗状态，无法被恢复。', 'warning'); return; }
     if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'enemy' && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'hero' && b.heroes[targetIndex].hp > b.heroes[targetIndex].maxHp / 2) return;
@@ -23532,14 +23560,14 @@ function upgradeExpeditionHeroMythic(heroId) {
     if (ex.heroMythic[heroId]) return;
     const price = 500;
     if ((state.resources.gold || 0) < price) {
-        showMsg('金币不足，需要 500💰。', 'warning');
+        expeditionNotify('金币不足，需要 500💰。', 'warning');
         return;
     }
     state.resources.gold -= price;
     ex.heroMythic[heroId] = true;
     if (typeof updateUI === 'function') updateUI();
     if (typeof autoSave === 'function') autoSave();
-    showMsg('英灵殿：' + expeditionHeroById(heroId).name + ' 已升为神话，攻击 +3、生命 +30。', 'success');
+    expeditionNotify('英灵殿：' + expeditionHeroById(heroId).name + ' 已升为神话，攻击 +3、生命 +30。', 'success');
     renderExpedition();
 }
 
@@ -23710,7 +23738,7 @@ function selectExpeditionMythicCard(cardId) {
     expeditionApplyMythicDeck(ex);
     if (typeof updateUI === 'function') updateUI();
     if (typeof autoSave === 'function') autoSave();
-    showMsg('已替换为：' + card.name, 'success');
+    expeditionNotify('已替换为：' + card.name, 'success');
     renderExpedition();
 }
 
@@ -23724,7 +23752,7 @@ function purchaseExpeditionMythicCard(cardId) {
     }
     const price = 500;
     if ((state.resources.gold || 0) < price) {
-        showMsg('金币不足，需要 500💰。', 'warning');
+        expeditionNotify('金币不足，需要 500💰。', 'warning');
         return;
     }
     state.resources.gold -= price;
@@ -23733,7 +23761,7 @@ function purchaseExpeditionMythicCard(cardId) {
     expeditionApplyMythicDeck(ex);
     if (typeof updateUI === 'function') updateUI();
     if (typeof autoSave === 'function') autoSave();
-    showMsg('获得神话卡：' + card.name + '；已替换牌库中的 ' + (expeditionBaseCardById(card.replaceId) || {}).name + '。', 'success');
+    expeditionNotify('获得神话卡：' + card.name + '；已替换牌库中的 ' + (expeditionBaseCardById(card.replaceId) || {}).name + '。', 'success');
     renderExpedition();
 }
 
