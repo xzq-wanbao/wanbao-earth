@@ -21747,12 +21747,12 @@ function endExpeditionTurn() {
             m.attacked = true;
             return;
         }
-        const decoy = b.monsters.map((x, di) => ({ m: x, i: di })).find(x => x.i !== i && x.m.alive && !x.m.isHero && (x.m.decoyTurns || 0) > 0);
+        const decoy = expeditionAllMonsters(b).find(x => x !== m && x && x.alive && (x.decoyTurns || 0) > 0);
         if (decoy) {
             const raw = expeditionMonsterAtkValue(m);
-            const dmg = Math.max(1, Math.floor(raw * (1 - (decoy.m.decoyReduction || 0.5))));
-            expeditionLog('👹 ' + m.name + ' 攻击替身 ' + decoy.m.name);
-            expeditionDamageMonster(decoy.i, dmg);
+            const dmg = Math.max(1, Math.floor(raw * (1 - (decoy.decoyReduction || 0.5))));
+            expeditionLog('👹 ' + m.name + ' 攻击替身 ' + decoy.name);
+            expeditionDamageAnyMonster(decoy, dmg);
             m.attacked = true;
             if (m.alive && m.traitKey === 'battleFury') m.atk += 1;
             if (m.alive && m.traitKey === 'flameFury') m.atk += 2;
