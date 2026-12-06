@@ -2448,7 +2448,7 @@ const EXPEDITION_HEROES = [
     {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":60,"armor":10,"cost":4,"traitKey":"dragonslayer","trait":"攻击首领时伤害 +5，且不会触发其反击","image":"assets/expedition/sigurd.png"},
     {"id":"brynhildr","name":"布伦希尔德","title":"女武神庇佑","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":80,"armor":20,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲","image":"assets/expedition/brynhildr.png"},
     {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 8 点生命","image":"assets/expedition/sinfjotli.png"},
-    {"id":"freyr","name":"格萝亚","title":"女巫吟咏","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":50,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时恢复所有队友 3 生命","image":"assets/expedition/groa.png"},
+    {"id":"freyr","name":"格萝亚","title":"女巫吟咏","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":50,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时恢复所有队友 2 生命","image":"assets/expedition/groa.png"},
     {"id":"hildr","name":"赫尔薇尔","title":"收割者","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"咒斧手","attackIcon":"🪓","atk":6,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每有一名怪物阵亡，本场战斗攻击 +3","image":"assets/expedition/hervor.png"},
     {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1","image":"assets/expedition/starkad.png"}
 ]
@@ -20904,7 +20904,7 @@ const EXPEDITION_MYTHIC_HERO_TRAITS = {
     sigurd: '攻击首领时伤害 +8，且不会触发其反击',
     brynhildr: '回合开始时获得 8 点护甲',
     sinfjotli: '生命低于 50% 时，每回合恢复 12 点生命',
-    freyr: '每回合结束时恢复所有队友 5 生命',
+    freyr: '每回合结束时恢复所有队友 4 生命',
     hildr: '每有一名怪物阵亡，本场战斗攻击 +5',
     starkad: '每打出一张牌，本回合自身攻击 +1，攻击目标时施加灼烧 1（2 回合）'
 };
@@ -20919,12 +20919,18 @@ function expeditionApplyStarkadMythicBurn(h, m) {
     expeditionLog('🔥 ' + h.name + ' 的神话符文：对 ' + m.name + ' 施加灼烧 1（2 回合）');
 }
 
+function expeditionHeroMythicBonus(hero) {
+    const classKey = hero && hero.classKey;
+    return ['holyswordsman', 'ironshield', 'berserker'].includes(classKey) ? { atk: 6, hp: 30 } : { atk: 3, hp: 20 };
+}
+
 function createExpeditionHero(heroId) {
     const base = expeditionHeroById(heroId);
     const ex = getExpeditionState();
     const mythic = !!(ex.heroMythic && ex.heroMythic[heroId]);
-    const maxHp = base.hp + (mythic ? 30 : 0);
-    const atk = base.atk + (mythic ? 3 : 0);
+    const mythicBonus = expeditionHeroMythicBonus(base);
+    const maxHp = base.hp + (mythic ? mythicBonus.hp : 0);
+    const atk = base.atk + (mythic ? mythicBonus.atk : 0);
     return {
         id: base.id,
         isHero: true,
@@ -23495,7 +23501,7 @@ function expeditionPreviewEndTurn() {
     const regrowthHero = heroes.find(h => h.alive && h.traitKey === 'regrowth');
     heroes.forEach(h => {
         if (!h.alive) return;
-        if (regrowthHero && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(regrowthHero, 3, 5));
+        if (regrowthHero && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(regrowthHero, 2, 4));
         if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(h, 8, 12));
         if (h.regenTurns > 0 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
     });
@@ -23761,7 +23767,7 @@ function finishExpeditionTurn(b) {
     const friendlyHeroes = expeditionFriendlyHeroes(b);
     const regrowthHero = friendlyHeroes.find(h => h.alive && h.traitKey === 'regrowth');
     if (regrowthHero) {
-        friendlyHeroes.forEach(h => { if (h.alive) expeditionHealHero(h, expeditionHeroTraitValue(regrowthHero, 3, 5)); });
+        friendlyHeroes.forEach(h => { if (h.alive) expeditionHealHero(h, expeditionHeroTraitValue(regrowthHero, 2, 4)); });
     }
     friendlyHeroes.forEach(h => {
         if (h.alive && h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2) expeditionHealHero(h, expeditionHeroTraitValue(h, 8, 12));
@@ -24218,7 +24224,7 @@ function renderExpeditionBestiary() {
         </div>`;
     }).join('');
     return `<div class="exp-section-title">英灵殿 · 英雄管理</div>
-        <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 500💰，永久提升攻击 +3、生命 +30。</div>
+        <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 500💰，近战 +6 攻击 / +30 生命，远程 +3 攻击 / +20 生命。</div>
         <div class="exp-hero-hall-grid">${cards}</div>
         <div class="exp-prompt mt-2">神话英雄会以红色神话边框显示，并同步到布阵、战斗和图鉴。</div>`;
 }
@@ -24236,7 +24242,9 @@ function upgradeExpeditionHeroMythic(heroId) {
     ex.heroMythic[heroId] = true;
     expeditionRefreshMainUI();
     expeditionSaveMainGame();
-    expeditionNotify('英灵殿：' + expeditionHeroById(heroId).name + ' 已升为神话，攻击 +3、生命 +30。', 'success');
+    const mythicBase = expeditionHeroById(heroId);
+    const mythicBonus = expeditionHeroMythicBonus(mythicBase);
+    expeditionNotify('英灵殿：' + mythicBase.name + ' 已升为神话，攻击 +' + mythicBonus.atk + '、生命 +' + mythicBonus.hp + '。', 'success');
     renderExpedition();
 }
 
