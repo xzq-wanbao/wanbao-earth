@@ -21911,22 +21911,25 @@ function syncExpeditionBattleCardWidths() {
     }
 }
 
-﻿﻿function syncExpeditionBattleCardHeights() {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    if (window.matchMedia('(max-width: 980px)').matches) return;
+﻿﻿﻿function syncExpeditionBattleCardHeights() {
+    if (typeof window === 'undefined') return;
     if (!expeditionModalEl || typeof expeditionModalEl.querySelectorAll !== 'function') return;
-    const heroes = Array.from(expeditionModalEl.querySelectorAll('.exp-heroes .exp-hero-card'));
-    const monsters = Array.from(expeditionModalEl.querySelectorAll('.exp-monsters .exp-monster-card'));
-    if (heroes.length !== 3 || monsters.length !== 3) return;
-    const cards = heroes.concat(monsters);
-    cards.forEach(card => { card.style.minHeight = ''; });
-    const heights = cards.map(card => card.getBoundingClientRect().height);
-    for (let i = 0; i < 3; i++) {
-        const maxHeight = Math.max(heights[i], heights[i + 3]);
-        if (maxHeight > 0) {
-            heroes[i].style.minHeight = maxHeight + 'px';
-            monsters[i].style.minHeight = maxHeight + 'px';
-        }
+    const cards = Array.from(expeditionModalEl.querySelectorAll('.exp-heroes .exp-card, .exp-monsters .exp-card'));
+    if (!cards.length) return;
+    const baselineHeights = cards.map(card => card.getBoundingClientRect().height);
+    let maxHeight = 0;
+    for (let pass = 0; pass < 3; pass++) {
+        cards.forEach(card => {
+            card.style.height = 'auto';
+            card.style.minHeight = '0';
+        });
+        maxHeight = Math.max(...cards.map((card, i) => Math.max(baselineHeights[i], card.scrollHeight, card.getBoundingClientRect().height)));
+        if (!(maxHeight > 0)) return;
+        cards.forEach(card => {
+            card.style.height = maxHeight + 'px';
+            card.style.minHeight = maxHeight + 'px';
+        });
+        if (!cards.some(card => card.scrollHeight > maxHeight + 1)) break;
     }
 }
 
