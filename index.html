@@ -19188,9 +19188,9 @@ function expeditionHeroPower(h) {
 }
 
 const EXPEDITION_FORMATION_PRESETS = [
-    { name: '预设·标准', heroes: ['starkad', 'brynhildr', 'hildr'] },
     { name: '预设·强攻', heroes: ['sinfjotli', 'sigurd', 'hildr'] },
-    { name: '预设·防守', heroes: ['brynhildr', 'sigurd', 'freyr'] }
+    { name: '预设·标准', heroes: ['starkad', 'brynhildr', 'freyr'] },
+    { name: '预设·防守', heroes: ['hildr', 'brynhildr', 'freyr'] }
 ];
 
 function applyExpeditionPreset(index) {
@@ -21828,8 +21828,8 @@ function renderExpeditionSetup() {
             <button class="exp-btn exp-start-btn" onclick="startExpedition()" ${placed !== 3 ? 'disabled' : ''}>开始战斗</button>
         </div>
         <div class="exp-actions exp-preset-actions">
-            <button class="exp-btn" onclick="applyExpeditionPreset(0)">预设·标准</button>
-            <button class="exp-btn" onclick="applyExpeditionPreset(1)">预设·强攻</button>
+            <button class="exp-btn" onclick="applyExpeditionPreset(0)">预设·强攻</button>
+            <button class="exp-btn" onclick="applyExpeditionPreset(1)">预设·标准</button>
             <button class="exp-btn" onclick="applyExpeditionPreset(2)">预设·防守</button>
         </div>
         <div class="exp-prompt mt-2">点击空框选择英雄，位置对应敌方上/中/下；击杀中间首领即可获胜。</div>`;
