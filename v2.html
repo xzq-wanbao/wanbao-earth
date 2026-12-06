@@ -2521,7 +2521,7 @@ const EXPEDITION_CARDS = [
 
 const EXPEDITION_MONSTERS = [
     {"id":"frost_giant","name":"冰霜巨人","icon":"🧊","rarity":"orange","atk":10,"hp":100,"armor":40,"tags":["giant"],"traitKey":"frostArmor","skillName":"寒冰护甲","trait":"每回合首次受伤 -1","combatType":"melee"},
-    {"id":"draugr","name":"亡灵战士","icon":"💀","image":"assets/expedition/draugr.png","rarity":"blue","atk":11,"hp":80,"armor":0,"tags":["undead"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"阵亡时对正对位英雄造成 12 伤害","combatType":"melee","deathBurstAmount":12},
+    {"id":"draugr","name":"亡灵战士","icon":"💀","image":"assets/expedition/draugr.png","rarity":"blue","atk":11,"hp":80,"armor":0,"tags":["undead"],"traitKey":"deathBurst","skillName":"死亡爆发","trait":"阵亡时对正对位目标造成 12 伤害","combatType":"melee","deathBurstAmount":12},
     {"id":"sea_serpent","name":"海巨蛇","icon":"🐍","rarity":"purple","atk":20,"hp":240,"armor":35,"tags":["serpent","dragon"],"traitKey":"regenerate","skillName":"再生","trait":"每回合结束时，恢复 10 生命","combatType":"ranged","image":"assets/expedition/sea_serpent.png","regenAmount":10},
     {"id":"dire_wolf","name":"霜狼","icon":"🐺","rarity":"blue","atk":10,"hp":60,"armor":10,"tags":["beast"],"traitKey":"enrage","skillName":"狂怒","trait":"生命低于一半时，攻击 +5","combatType":"melee"},
     {"id":"stone_troll","name":"石巨魔","icon":"🪨","image":"assets/expedition/stone_troll.png","rarity":"orange","atk":18,"hp":200,"armor":50,"tags":["giant"],"traitKey":"hardSkin1","skillName":"坚硬皮肤","trait":"受到的伤害 -1（卡牌和英雄伤害）","combatType":"melee"},
@@ -2555,7 +2555,7 @@ const EXPEDITION_MONSTERS = [
     {"id":"sea_witch","name":"海巫","icon":"🧙","atk":13,"hp":110,"armor":15,"combatType":"ranged","traitKey":"seaSong","skillName":"溺亡吟唱","trait":"全体怪物攻击力 +2","tags":["海妖"],"image":"assets/expedition/sea_witch.png"},
     {"id":"monastery_pilgrim","name":"朝圣者","icon":"🕊️","atk":10,"hp":45,"armor":0,"combatType":"melee","traitKey":"prayer","skillName":"祈祷","trait":"每回合结束恢复 5 生命","tags":["凡人"],"image":"assets/expedition/monastery_pilgrim.png"},
     {"id":"monastery_deacon","name":"执事","icon":"📖","atk":10,"hp":55,"armor":5,"combatType":"melee","traitKey":"chant","skillName":"诵经","trait":"回合结束时，若自身本回合未受到过伤害，获得 5 点护甲","tags":["凡人"],"image":"assets/expedition/monastery_deacon.png"},
-    {"id":"monastery_guard","name":"教堂守卫","icon":"🛡️","atk":10,"hp":60,"armor":12,"combatType":"melee","traitKey":"guard","skillName":"守卫","trait":"永久嘲讽","tags":["凡人"],"image":"assets/expedition/monastery_guard.png"},
+    {"id":"monastery_guard","name":"教堂守卫","icon":"🛡️","atk":10,"hp":60,"armor":12,"combatType":"melee","traitKey":"guard","skillName":"守卫","trait":"嘲讽","tags":["凡人"],"image":"assets/expedition/monastery_guard.png"},
     {"id":"drowned_sailor","name":"溺亡水手","icon":"⚓","atk":11,"hp":70,"armor":5,"combatType":"melee","traitKey":"dragDeep","skillName":"拖入深海","trait":"若正对位英雄血量低于 25% 则双方同时退场","tags":["亡灵"],"image":"assets/expedition/drowned_sailor.png"},
     {"id":"tomb_ghoul","name":"墓穴食尸鬼","icon":"💀","atk":11,"hp":80,"armor":10,"combatType":"melee","traitKey":"devourLife","skillName":"啃噬","trait":"攻击时，恢复等额生命值，并施加流血 1（2 回合）","tags":["亡灵"],"image":"assets/expedition/tomb_ghoul.png"},
     {"id":"bog_witch","name":"沼泽尸巫","icon":"🧙","atk":11,"hp":70,"armor":5,"combatType":"ranged","traitKey":"poisonAttack","skillName":"沼咒","trait":"攻击施加中毒 1","tags":["亡灵"],"image":"assets/expedition/bog_witch.png"},
@@ -2569,11 +2569,11 @@ const EXPEDITION_MONSTERS = [
     {"id":"wolf_hunter","name":"狼群猎手","icon":"🐺","atk":14,"hp":120,"armor":15,"combatType":"melee","traitKey":"battleFury","skillName":"围猎","trait":"每次攻击后攻击力 +1","tags":["狼"],"image":"assets/expedition/wolf_hunter.png"},
     {"id":"forest_warg","name":"森林巨狼","icon":"🐺","atk":14,"hp":130,"armor":20,"combatType":"melee","traitKey":"enrage","skillName":"森林追猎","trait":"生命低于一半时攻击 +5","tags":["狼"],"image":"assets/expedition/forest_warg.png"},
     {"id":"frost_warg","name":"霜原魔狼","icon":"🐺","atk":15,"hp":150,"armor":20,"combatType":"melee","traitKey":"enrage","skillName":"霜原追猎","trait":"生命低于一半时攻击 +5","tags":["霜原"],"image":"assets/expedition/frost_warg.png"},
-    {"id":"ice_ghoul","name":"冰霜尸鬼","icon":"💀","atk":15,"hp":160,"armor":25,"combatType":"melee","traitKey":"deathBurst","skillName":"霜魂爆发","trait":"死亡时对正对位英雄造成 5 伤害","tags":["霜原"],"image":"assets/expedition/ice_ghoul.png"},
+    {"id":"ice_ghoul","name":"冰霜尸鬼","icon":"💀","atk":15,"hp":160,"armor":25,"combatType":"melee","traitKey":"deathBurst","skillName":"霜魂爆发","trait":"死亡时对正对位目标造成 5 伤害","tags":["霜原"],"image":"assets/expedition/ice_ghoul.png"},
     {"id":"snow_troll","name":"雪山巨魔","icon":"🪨","atk":15,"hp":180,"armor":40,"combatType":"melee","traitKey":"stoneSkin","skillName":"雪岩皮","trait":"护甲较高","tags":["霜原"],"image":"assets/expedition/snow_troll.png"},
     {"id":"abyss_priest","name":"深渊祭司","icon":"🧙","atk":16,"hp":170,"armor":25,"combatType":"ranged","traitKey":"fear","skillName":"深渊祷言","trait":"攻击力 +1","tags":["深渊"],"image":"assets/expedition/abyss_priest.png"},
     {"id":"kraken_tentacle","name":"海渊触手","icon":"🌊","atk":16,"hp":190,"armor":20,"combatType":"ranged","traitKey":"regenerate","skillName":"海渊再生","trait":"每回合恢复 2 生命","tags":["深渊"],"image":"assets/expedition/kraken_tentacle.png"},
-    {"id":"sunken_guard","name":"沉没守卫","icon":"🛡️","atk":16,"hp":200,"armor":35,"combatType":"melee","traitKey":"highGuard","skillName":"沉没壁垒","trait":"永久高阶嘲讽","tags":["深渊"],"image":"assets/expedition/sunken_guard.png"},
+    {"id":"sunken_guard","name":"沉没守卫","icon":"🛡️","atk":16,"hp":200,"armor":35,"combatType":"melee","traitKey":"highGuard","skillName":"沉没壁垒","trait":"高阶嘲讽","tags":["深渊"],"image":"assets/expedition/sunken_guard.png"},
     {"id":"flame_wraith","name":"火焰亡魂","icon":"🔥","atk":16,"hp":180,"armor":20,"combatType":"melee","traitKey":"battleFury","skillName":"火焰缠身","trait":"每次攻击后攻击力 +1","tags":["火焰"],"image":"assets/expedition/flame_wraith.png"},
     {"id":"lava_giant","name":"熔岩巨人","icon":"🌋","atk":16,"hp":230,"armor":35,"combatType":"melee","traitKey":"stoneSkin","skillName":"熔岩之躯","trait":"护甲较高","tags":["火焰"],"image":"assets/expedition/lava_giant.png"},
     {"id":"ember_drake","name":"炽焰飞龙","icon":"🐉","atk":16,"hp":200,"armor":25,"combatType":"ranged","traitKey":"enrage","skillName":"炽焰吐息","trait":"生命低于一半时攻击 +5","tags":["火焰"],"image":"assets/expedition/ember_drake.png"},
@@ -19760,6 +19760,28 @@ function expeditionLogMonster(text) {
     expeditionLog(`<span class="exp-log-monster">${text}</span>`);
 }
 
+function expeditionApplyDeathBurst(deadMonster) {
+    if (!deadMonster || deadMonster.traitKey !== 'deathBurst') return;
+    const b = getExpeditionState().battle;
+    if (!b) return;
+    const amount = deadMonster.deathBurstAmount || 5;
+    const monsterIndex = b.monsters.indexOf(deadMonster);
+    if (monsterIndex >= 0) {
+        const target = b.heroes[monsterIndex];
+        if (!target || !target.alive) return;
+        expeditionDamageHero(monsterIndex, amount);
+        expeditionLogMonster('💥 ' + deadMonster.name + ' 的死亡爆发：对 ' + target.name + ' 造成 ' + amount + ' 伤害');
+        return;
+    }
+    const heroIndex = b.heroes.indexOf(deadMonster);
+    if (heroIndex < 0) return;
+    const target = b.monsters[heroIndex];
+    if (!target || !target.alive) return;
+    if (target.isHero) expeditionDamageSummonedHero(target, amount, heroIndex);
+    else expeditionDamageMonster(heroIndex, amount);
+    expeditionLogMonster('💥 ' + deadMonster.name + ' 的死亡爆发：对 ' + target.name + ' 造成 ' + amount + ' 伤害');
+}
+
 function expeditionDamageMonster(index, amount, options = {}) {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -19816,13 +19838,7 @@ if (m.hp <= 0) {
         expeditionOnMonsterDeath(m, index);
         expeditionTransferBurnOnDeath(m, index);
         expeditionLog(`☠️ ${m.name} 被击倒`);
-        if (m.traitKey === 'deathBurst') {
-            const ti = index < b.heroes.length ? index : expeditionFirstAliveHeroIndex(b.heroes);
-            if (ti >= 0) {
-                expeditionDamageHero(ti, m.deathBurstAmount || 5);
-                expeditionLogMonster(`💥 ${m.name} 的死亡爆发`);
-            }
-        }
+        expeditionApplyDeathBurst(m);
         if (m.traitKey === 'deathAll') {
             expeditionFriendlyHeroes(b).forEach(hero => {
                 if (!hero || !hero.alive) return;
@@ -19893,13 +19909,7 @@ function expeditionDamageSwappedMonster(m, amount, options = {}) {
         const wreckIndex = b.lokiSwap && b.lokiSwap.monster === m ? b.lokiSwap.monsterIndex : -1;
         expeditionOnMonsterDeath(m, wreckIndex);
         expeditionLog('☠️ ' + m.name + ' 被击倒');
-        if (m.traitKey === 'deathBurst') {
-            const ti = b.heroes.findIndex(h => h && h.alive && !h.isMonster);
-            if (ti >= 0) {
-                expeditionDamageHero(ti, m.deathBurstAmount || 5);
-                expeditionLogMonster('💥 ' + m.name + ' 的死亡爆发');
-            }
-        }
+        expeditionApplyDeathBurst(m);
         if (m.traitKey === 'deathAll') {
             expeditionAllHeroes(b).forEach(hero => {
                 if (!hero || !hero.alive) return;
@@ -19979,13 +19989,7 @@ function expeditionDamageHero(index, amount, options = {}) {
         if (h.isMonster) {
             const wreckIndex = b.lokiSwap && b.lokiSwap.monster === h ? b.lokiSwap.monsterIndex : -1;
             expeditionOnMonsterDeath(h, wreckIndex);
-            if (h.traitKey === 'deathBurst') {
-                const ti = b.heroes.findIndex(x => x && x.alive && !x.isMonster);
-                if (ti >= 0) {
-                    expeditionDamageHero(ti, h.deathBurstAmount || 5);
-                    expeditionLogMonster(`💥 ${h.name} 的死亡爆发`);
-                }
-            }
+            expeditionApplyDeathBurst(h);
             if (h.traitKey === 'deathAll') {
                 expeditionAllHeroes(b).forEach(hero => {
                     if (!hero || !hero.alive) return;
@@ -20396,13 +20400,13 @@ function expeditionEnemyClick(index) {
     if (clicked && clicked.alive && !clicked.isHero && clicked.traitKey === 'charm') { showMsg('魅惑之歌：英雄无法攻击此单位。', 'warning'); return; }
     if (b.selectedSummoned != null) {
         const guard = expeditionGuardInfo(b);
-        if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { showMsg('守卫正在永久嘲讽，必须优先攻击守卫。', 'warning'); return; }
+        if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { showMsg('守卫正在嘲讽，必须优先攻击守卫。', 'warning'); return; }
         expeditionSummonedHeroAttack(b.selectedSummoned, index);
         return;
     }
     if (b.selectedAttacker == null) return;
     const guard = expeditionGuardInfo(b);
-    if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { showMsg('守卫正在永久嘲讽，必须优先攻击守卫。', 'warning'); return; }
+    if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { showMsg('守卫正在嘲讽，必须优先攻击守卫。', 'warning'); return; }
     expeditionHeroAttack(b.selectedAttacker, index);
 }
 
