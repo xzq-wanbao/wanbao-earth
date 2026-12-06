@@ -20157,6 +20157,12 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-enemy.guard-high-taunt .exp-card.guard-target,
         .exp-battlefield.targeting-heroMonster.guard-high-taunt .exp-card.guard-target,
         .exp-battlefield.attacking.guard-high-taunt .exp-card.guard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
+
+        /* 敌方阵容预览压扁高度 */
+        .exp-enemy-preview { align-items: stretch; }
+        .exp-enemy-preview .exp-monster-card { min-height: 0; }
+        .exp-enemy-preview .exp-random-monster { min-height: 0; height: 100%; }
+        .exp-enemy-preview .exp-monster-card .exp-info-box { min-height: 0; }
     `;
     document.head.appendChild(style);
 }
