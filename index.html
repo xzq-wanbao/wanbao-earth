@@ -21864,8 +21864,13 @@ function syncExpeditionBattlePairBorders() {
         });
         const heroSwapped = heroCard && heroCard.classList.contains('exp-monster-card');
         const monsterSwapped = monsterCard && monsterCard.classList.contains('exp-hero-card');
-        if (!heroSwapped && !monsterSwapped) continue;
-        const source = heroSwapped ? heroCard : monsterCard;
+        const special = (card) => !!card && (card.classList.contains('guard-target') || card.classList.contains('exp-boss') || card.classList.contains('attacker') || card.classList.contains('dead') || card.classList.contains('exp-hit'));
+        let source = null;
+        if (heroSwapped) source = heroCard;
+        else if (monsterSwapped) source = monsterCard;
+        else if (special(monsterCard)) source = monsterCard;
+        else if (special(heroCard)) source = heroCard;
+        else source = monsterCard || heroCard;
         const color = getComputedStyle(source).borderTopColor;
         [heroCard, monsterCard].forEach(card => {
             if (!card) return;
