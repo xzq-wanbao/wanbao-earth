@@ -21852,13 +21852,13 @@ function expeditionDelayBattleEnd(outcome) {
             } else {
                 const stage = target.stage || 1;
                 const stageGold = stage <= 8 ? (stage + 1) * 100 : 0;
-                let stageRewardNote = stageGold > 0 ? '通关金币 ' + stageGold : '无金币奖励';
+                let stageRewardNote = '';
                 if (stage === 1) {
                     expeditionUnlockEpicCards(ex);
-                    stageRewardNote = '全部卡牌升级为史诗 · 通关金币 ' + stageGold;
+                    stageRewardNote = '全部卡牌升级为史诗';
                 } else if (stage === 2) {
                     ex.legendaryChoiceUnlocked = true;
-                    stageRewardNote = '全部卡牌解锁传说抉择 · 通关金币 ' + stageGold;
+                    stageRewardNote = '全部卡牌解锁传说抉择';
                 }
                 expeditionAddMainGold(stageGold);
                 let mythicReward = null;
@@ -24915,7 +24915,7 @@ function renderExpeditionBetween() {
         <div class="exp-card mt-3 text-left exp-result-loot">
             <div class="exp-name">战利品</div>
             <div class="exp-meta mt-1 text-yellow-300">金币 +${ex.result && ex.result.goldReward ? ex.result.goldReward : 0}💰</div>
-            <div class="exp-meta">${stageRewardNote}${bossRepeatGold > 0 ? ' · 重复首领 +' + bossRepeatGold + '💰' : ''}</div>
+            ${stageRewardNote || bossRepeatGold > 0 ? '<div class="exp-meta">' + [stageRewardNote, bossRepeatGold > 0 ? '重复首领 +' + bossRepeatGold + '💰' : ''].filter(Boolean).join(' · ') + '</div>' : ''}
             ${rewardHtml}
         </div>
         <div class="exp-actions mt-4">
