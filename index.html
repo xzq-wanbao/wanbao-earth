@@ -19512,7 +19512,7 @@ function expeditionLog(text) {
     const b = getExpeditionState().battle;
     if (!b) return;
     b.log.push(text);
-    if (b.log.length > 6) b.log.shift();
+    if (b.log.length > 30) b.log.shift();
 }
 
 function expeditionFirstAliveHeroIndex(heroes) {
