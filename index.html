@@ -18798,7 +18798,8 @@ function ensureExpeditionStyle() {
         .exp-monster-combat-line { margin-top: .25rem; margin-bottom: .1rem; }
         .exp-battlefield.targeting-enemy .exp-monster-card.targetable:hover,
         .exp-battlefield.targeting-hero .exp-hero-card.clickable:hover { border-color: #fde68a; box-shadow: 0 0 0 2px rgba(253,230,138,.6), 0 0 30px rgba(250,204,21,.35); }
-        .exp-result-mythic-card { width: 100%; max-width: 22rem; margin: .5rem auto 0; text-align: left; }
+        .exp-result-loot { width: 100%; max-width: 19.5rem; margin-left: auto; margin-right: auto; }
+        .exp-result-mythic-card { width: 100%; max-width: none; margin: .5rem 0 0; text-align: left; }
         .exp-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding-top: .25rem; }
         .exp-btn { border: 1px solid #0e7490; background: #164e63; color: #cffafe; font-weight: 800; border-radius: .5rem; padding: .45rem .8rem; font-size: .78rem; transition: .12s; }
         .exp-btn:hover { background: #155e75; transform: translateY(-1px); }
@@ -22489,7 +22490,7 @@ function renderExpeditionBetween() {
         <div class="text-5xl">🛶</div>
         <h3 class="text-2xl font-bold text-amber-300 mt-2">远征完成</h3>
         <p class="text-sm text-gray-300 mt-2">你洗劫了${target.name}，带着战利品返回长船。</p>
-        <div class="exp-card mt-3 text-left">
+        <div class="exp-card mt-3 text-left exp-result-loot">
             <div class="exp-name">战利品</div>
             <div class="exp-meta mt-1 text-yellow-300">金币 +${ex.result && ex.result.goldReward ? ex.result.goldReward : 0}💰</div>
             ${rewardHtml}
