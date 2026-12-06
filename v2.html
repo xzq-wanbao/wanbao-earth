@@ -22827,6 +22827,7 @@ function expeditionMonsterAfterCounter(m, context = {}) {
 
 function expeditionHealHero(h, amount) {
     if (!h || !h.alive || amount <= 0) return 0;
+    if (expeditionIsBurning(h)) { expeditionLog('🔥 ' + h.name + ' 处于灼烧状态，无法回血'); return 0; }
     if (expeditionIsHealBlocked(h)) { expeditionLog('🚫 ' + h.name + ' 处于禁疗状态，无法回血'); return 0; }
     const before = h.hp;
     h.hp = Math.min(h.maxHp, h.hp + amount);
@@ -23711,6 +23712,16 @@ function expeditionApplyHeroDots(b) {
                 expeditionLog('☠️ ' + poisonSource.name + ' 吸收中毒伤害，恢复 ' + heal + ' 生命');
             }
         }
+        if (Array.isArray(h.burnStacks)) {
+            for (const stack of h.burnStacks) {
+                if (!h.alive || stack.turns <= 0) continue;
+                const dmg = stack.amount || 1;
+                expeditionLog('🔥 ' + h.name + ' 灼烧受到 ' + dmg + ' 伤害');
+                damage(dmg, { statusDamage: true });
+                stack.turns--;
+            }
+            h.burnStacks = h.burnStacks.filter(stack => stack.turns > 0);
+        }
         if (Array.isArray(h.bleedStacks)) {
             for (const stack of h.bleedStacks) {
                 if (!h.alive || stack.turns <= 0) continue;
@@ -24528,6 +24539,14 @@ function expeditionHeroStatusChips(h) {
     if (h.immuneCharges > 0) chips.push(expeditionStatusChip('shield', '免疫' + h.immuneCharges, '免疫：抵挡接下来 ' + h.immuneCharges + ' 次伤害'));
     if (h.poisonStacks > 0) chips.push(expeditionStatusChip('poison', '中毒' + h.poisonStacks, '中毒：每回合损失 ' + h.poisonStacks + '% 生命，可叠加，可清除'));
     if (h.healBlockTurns > 0) { const status = expeditionGetStatusDefinition('healblock'); chips.push(expeditionStatusChip(status.chipClass, status.label + h.healBlockTurns, status.description + '，剩余' + h.healBlockTurns + '回合')); }
+    if (Array.isArray(h.burnStacks) && h.burnStacks.length) {
+        const burnGroups = {};
+        h.burnStacks.forEach(stack => { if (stack.turns > 0) burnGroups[stack.turns] = (burnGroups[stack.turns] || 0) + (stack.amount || 0); });
+        Object.keys(burnGroups).sort((a, b) => Number(a) - Number(b)).forEach(turns => {
+            const total = burnGroups[turns];
+            chips.push(expeditionStatusChip('burn', '灼烧' + total + '(' + turns + ')', '灼烧：每回合受到' + total + '伤害（受护甲减免），期间无法回血，剩余' + turns + '回合'));
+        });
+    }
     if (Array.isArray(h.bleedStacks) && h.bleedStacks.length) {
         const total = h.bleedStacks.reduce((sum, s) => sum + (s.amount || 0), 0);
         const turns = Math.max(...h.bleedStacks.map(s => s.turns));
