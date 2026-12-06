@@ -21465,7 +21465,11 @@ function endExpeditionTurn() {
             expeditionLog('🌊 ' + m.name + ' 拖入深海：' + targetHeroBefore.name + ' 与 ' + m.name + ' 同时退场');
             return;
         }
-        expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
+        if (targetUnit && targetUnit.isMonster) {
+            expeditionLog(`⚔️ 怪物互相攻击：${m.name} 对 ${targetUnit.name} 造成 ${dmg} 伤害`);
+        } else {
+            expeditionLog(`👹 ${m.name} 攻击 ${b.heroes[ti].name}`);
+        }
         expeditionDamageHero(ti, dmg);
         const hero = b.heroes[ti];
         if (m.alive && m.traitKey === 'decree' && hero && !hero.isMonster && hero.alive) {
