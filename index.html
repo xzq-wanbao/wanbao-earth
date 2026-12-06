@@ -22465,7 +22465,7 @@ function renderExpeditionBattle() {
             return `<div class="exp-card exp-monster-card exp-burrowed"><div class="exp-burrow-mark">🪱</div><div class="exp-burrow-name">${m.name}</div><div class="exp-burrow-note">岩层钻行 · ${m.burrowTurns} 回合后回归</div></div>`;
         }
         if (m.isHero) {
-            const crossHit = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.heroes || []).find(x => x.index === i) || null);
+            const crossHit = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
             return `<div class="exp-card exp-hero-card ${m.alive && !m.attacked ? 'clickable' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
                 ${m.emojiFx ? `<span class="exp-emoji-fx">${m.emojiFx.emoji}</span>` : ''}
@@ -22499,7 +22499,7 @@ function renderExpeditionBattle() {
     }).join('');
     const heroCards = b.heroes.map((h, i) => {
         if (h.isMonster) {
-            const crossHit = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.monsters || []).find(x => x.index === i) || null);
+            const crossHit = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
             return `<div class="exp-card exp-monster-card ${h.isBoss ? 'exp-boss' : ''} ${(h.traitKey === 'guard' || h.traitKey === 'highGuard') && h.alive ? 'guard-target' : ''} ${h.alive && b.selectedAttacker != null ? 'swap-targetable' : ''} ${h.alive ? '' : 'dead'} ${h.attacked ? 'attacked' : ''} ${b.selectedSummoned != null && b.lokiSwap && b.monsters[b.selectedSummoned] === b.lokiSwap.hero && b.lokiSwap.monster === h ? 'loki-target' : ''} ${crossHitClass}" onclick="expeditionHeroClick(${i})">
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
