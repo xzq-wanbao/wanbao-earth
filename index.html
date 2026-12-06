@@ -18572,7 +18572,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { width: 100%; justify-items: stretch; align-items: stretch; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { width: var(--exp-battle-card-width, 100%) !important; max-width: none !important; box-sizing: border-box; }
         .exp-battlefield .exp-info-box { width: 100%; max-width: none; box-sizing: border-box; }
-        .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { grid-template-columns: 1fr; }
+        .exp-battlefield .exp-heroes, .exp-battlefield .exp-monsters { display: flex !important; flex-direction: column !important; align-items: stretch !important; grid-template-columns: 1fr; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { display: flex; flex-direction: column; min-height: 10rem; }
         .exp-battlefield .exp-hero-card, .exp-battlefield .exp-monster-card { min-height: 10.8rem; }
         .exp-battlefield .exp-info-box { flex: 1 1 auto; }
