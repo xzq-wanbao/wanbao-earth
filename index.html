@@ -18734,7 +18734,11 @@ function ensureExpeditionStyle() {
         .exp-deck-choice-card { border: 1px solid #0e7490; border-radius: .3rem; padding: .2rem .35rem; font-size: .64rem; color: #e0f2fe; background: #0f172a; cursor: pointer; text-align: left; }
         .exp-deck-choice-card:hover { border-color: #facc15; }
         .exp-log-round { display: block; font-size: .85rem; font-weight: 900; color: #fde68a; letter-spacing: .03em; margin: .12rem 0 .2rem; }
-        .exp-log { flex: 1; font-size: .7rem; color: #94a3b8; min-height: 14rem; max-height: none; overflow: auto; border: 1px dashed #334155; border-radius: .45rem; padding: .35rem .5rem; background: rgba(2,6,23,.35); }
+        .exp-log-wrap { position: relative; flex: 1 1 auto; min-height: 14rem; max-height: 22rem; width: 100%; }
+        .exp-log { height: 100%; min-height: 0; max-height: none; overflow-y: auto; font-size: .7rem; color: #94a3b8; border: 1px dashed #334155; border-radius: .45rem; padding: .35rem .8rem .35rem .5rem; background: rgba(2,6,23,.35); scrollbar-width: none; scrollbar-color: transparent transparent; }
+        .exp-log::-webkit-scrollbar { width: 0; height: 0; }
+        .exp-log-bar { position: absolute; top: .28rem; right: .12rem; bottom: .28rem; width: 6px; border-radius: 999px; background: rgba(15,23,42,.85); cursor: pointer; touch-action: none; opacity: .45; }
+        .exp-log-thumb { position: absolute; left: 0; right: 0; min-height: 18px; border-radius: 999px; background: #22d3ee; }
         .exp-hand { display: flex; gap: .45rem; overflow-x: auto; padding: .2rem .1rem .45rem; min-height: 7.4rem; }
         .exp-hand-area { display: flex; align-items: stretch; gap: .6rem; }
         .exp-hand-main { flex: 1; min-width: 0; }
@@ -18933,8 +18937,11 @@ function ensureExpeditionStyle() {
             .exp-center { display: flex; flex-direction: column; gap: .15rem; padding: .1rem 0; overflow: hidden; height: 27.44rem; align-self: start; }
             .exp-center .exp-stat-box { font-size: .55rem; padding: .18rem .25rem; }
             .exp-center .exp-prompt { font-size: .52rem; line-height: 1.15; }
-            .exp-center .exp-log { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto; font-size: .5rem; line-height: 1.18; padding: .2rem; scrollbar-width: none; }
-            .exp-center .exp-log::-webkit-scrollbar { display: none; }
+            .exp-center .exp-log { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: scroll; font-size: .5rem; line-height: 1.18; padding: .2rem .3rem .2rem .2rem; scrollbar-width: thin; scrollbar-color: #22d3ee #0f172a; }
+            .exp-center .exp-log::-webkit-scrollbar { width: 6px; height: 6px; }
+        .exp-center .exp-log::-webkit-scrollbar-track { background: #0f172a; border-radius: 999px; }
+        .exp-center .exp-log::-webkit-scrollbar-thumb { background: #22d3ee; border-radius: 999px; }
+        .exp-center .exp-log::-webkit-scrollbar-thumb:hover { background: #67e8f9; }
             .exp-battle-actions { flex: 0 0 auto; gap: .18rem; flex-wrap: wrap; }
             .exp-battle-actions .exp-btn { flex: 1; padding: .3rem .1rem; font-size: .55rem; }
             .exp-hand-section { flex: 0 0 auto; margin-top: .2rem; }
@@ -19482,6 +19489,8 @@ function buildExpeditionBattle() {
         pierceNext: false,
         firstHitMonsters: {},
         hitFx: { hero: null, monster: null, heroes: [], monsters: [], attackers: [] },
+        logHistory: [],
+        logAutoScroll: true,
         prevRoundLog: [],
         log: [`<span class="exp-log-round">⚔️ 第 1 回合开始</span>`, `⚔️ 单场遭遇：${target.name}`]
     };
@@ -19512,7 +19521,7 @@ function expeditionLog(text) {
     const b = getExpeditionState().battle;
     if (!b) return;
     b.log.push(text);
-    if (b.log.length > 30) b.log.shift();
+    if (b.log.length > 100) b.log.shift();
 }
 
 function expeditionFirstAliveHeroIndex(heroes) {
@@ -21556,6 +21565,7 @@ function finishExpeditionTurn(b) {
     b.tempHandDiscount = 0;
     b.freeCasting = false;
     b.round++;
+    b.logHistory = (b.logHistory || []).concat(b.log);
     b.prevRoundLog = b.log.slice();
     b.log = [`<span class="exp-log-round">⚔️ 第 ${b.round} 回合开始</span>`];
     b.monsters.forEach(m => {
@@ -21589,6 +21599,7 @@ function finishExpeditionTurn(b) {
     b.pierceNext = false;
     drawExpeditionCards(2, 0, false);
     expeditionCheckBattleEnd();
+    b.logAutoScroll = true;
     renderExpedition();
 }
 
@@ -21604,6 +21615,54 @@ function closeExpeditionResult() {
     const ex = getExpeditionState();
     if (ex.phase === 'result' || ex.phase === 'defeat') ex.phase = 'setup';
     renderExpedition();
+}
+
+function refreshExpeditionLogScrollbar() {
+    if (!expeditionModalEl || typeof expeditionModalEl.querySelector !== 'function') return;
+    const wrap = expeditionModalEl.querySelector('.exp-log-wrap');
+    const log = expeditionModalEl.querySelector('.exp-log');
+    const bar = expeditionModalEl.querySelector('.exp-log-bar');
+    const thumb = expeditionModalEl.querySelector('.exp-log-thumb');
+    if (!wrap || !log || !bar || !thumb) return;
+    const trackHeight = bar.clientHeight;
+    const scrollable = log.scrollHeight - log.clientHeight;
+    if (trackHeight <= 0) return;
+    if (scrollable <= 1) {
+        thumb.style.height = trackHeight + 'px';
+        thumb.style.top = '0px';
+        bar.style.opacity = '.35';
+        return;
+    }
+    bar.style.opacity = '1';
+    const thumbHeight = Math.max(18, trackHeight * (log.clientHeight / log.scrollHeight));
+    const maxTop = Math.max(0, trackHeight - thumbHeight);
+    thumb.style.height = thumbHeight + 'px';
+    thumb.style.top = (log.scrollTop / scrollable * maxTop) + 'px';
+}
+
+function startExpeditionLogDrag(event) {
+    if (!expeditionModalEl || typeof expeditionModalEl.querySelector !== 'function') return;
+    event.preventDefault();
+    const bar = event.currentTarget;
+    const log = expeditionModalEl.querySelector('.exp-log');
+    const thumb = expeditionModalEl.querySelector('.exp-log-thumb');
+    if (!bar || !log || !thumb) return;
+    const rect = bar.getBoundingClientRect();
+    const move = (ev) => {
+        const thumbHeight = thumb.offsetHeight || 18;
+        const ratio = Math.max(0, Math.min(1, (ev.clientY - rect.top - thumbHeight / 2) / Math.max(1, rect.height - thumbHeight)));
+        log.scrollTop = ratio * Math.max(0, log.scrollHeight - log.clientHeight);
+        refreshExpeditionLogScrollbar();
+    };
+    move(event);
+    const up = () => {
+        window.removeEventListener('pointermove', move);
+        window.removeEventListener('pointerup', up);
+        window.removeEventListener('pointercancel', up);
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
 }
 
 function syncExpeditionBattleCardHeights() {
@@ -21632,7 +21691,10 @@ function renderExpedition() {
     const prevBodyScroll = prevBody ? prevBody.scrollTop : 0;
     const prevPicker = canQueryExpedition ? expeditionModalEl.querySelector('.exp-picker') : null;
     const prevPickerScroll = prevPicker ? prevPicker.scrollTop : 0;
+    const prevLog = canQueryExpedition ? expeditionModalEl.querySelector('.exp-log') : null;
+    const prevLogScroll = prevLog ? prevLog.scrollTop : 0;
     const ex = getExpeditionState();
+    const autoLogScroll = !!(ex.battle && ex.battle.logAutoScroll);
     const header = ex.phase === 'battle'
         ? `<div class="exp-header exp-battle-header">
             <div class="exp-battle-round">回合 ${ex.battle ? ex.battle.round : 1}</div>
@@ -21669,6 +21731,10 @@ function renderExpedition() {
     expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
     const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
+    const nextLog = canQueryExpedition ? expeditionModalEl.querySelector('.exp-log') : null;
+    if (nextLog) nextLog.scrollTop = autoLogScroll ? nextLog.scrollHeight : prevLogScroll;
+    if (ex.battle && autoLogScroll) ex.battle.logAutoScroll = false;
+    requestAnimationFrame(refreshExpeditionLogScrollbar);
     const nextPicker = canQueryExpedition ? expeditionModalEl.querySelector('.exp-picker') : null;
     if (nextPicker) nextPicker.scrollTop = prevPickerScroll;
     refreshExpeditionStatusBars();
@@ -22321,7 +22387,10 @@ function renderExpeditionBattle() {
             <div class="exp-prompt">${prompt}</div>
             ${deckChoiceHtml}
             ${previewHtml}
-            <div class="exp-log">${[...(b.prevRoundLog || []), ...(b.log || [])].join('<br>')}</div>
+            <div class="exp-log-wrap">
+            <div class="exp-log" onscroll="refreshExpeditionLogScrollbar()">${[...(b.logHistory || []), ...(b.log || [])].join('<br>')}</div>
+            <div class="exp-log-bar" onpointerdown="startExpeditionLogDrag(event)"><div class="exp-log-thumb"></div></div>
+        </div>
             <div class="exp-actions exp-battle-actions">
                 <button class="exp-btn primary" onclick="endExpeditionTurn()">结束回合</button>
                 <button class="exp-btn" onclick="toggleExpeditionDamagePreview()">${b.showDamagePreview ? '隐藏预览' : '预览伤害'}</button>
