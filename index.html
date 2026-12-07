@@ -3626,7 +3626,7 @@ const EXPEDITION_TARGETS = [
         "name": "穆斯贝尔铸炉",
         "icon": "🔥",
         "risk": "极高",
-        "reward": "💰1100",
+        "reward": "💰1500",
         "desc": "南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉熔岩河贯穿大地，火焰巨人的战鼓在锻造炉深处轰鸣",
         "monsterPoints": 220,
         "bossPoints": 440,
@@ -3650,7 +3650,7 @@ const EXPEDITION_TARGETS = [
         "name": "尘世巨蟒之渊",
         "icon": "🌊",
         "risk": "极高",
-        "reward": "💰1200",
+        "reward": "💰1800",
         "desc": "世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭深渊潮声吞没祈祷，古老神祇的低语从海沟深处传来",
         "monsterPoints": 260,
         "bossPoints": 520,
@@ -22019,8 +22019,8 @@ function expeditionDelayBattleEnd(outcome) {
                     mythicReward = expeditionGrantBossMythicReward();
                 }
                 let goldReward = (stage <= 6 && firstClear) ? 0 : stageGold;
-                if (stageCardFirstClear && stage === 7) goldReward = 1100;
-                if (stageCardFirstClear && stage === 8) goldReward = 1200;
+                if (stageCardFirstClear && stage === 7) goldReward = 1500;
+                if (stageCardFirstClear && stage === 8) goldReward = 1800;
                 if (!stageCardFirstClear) {
                     if (!ex.stageRepeatClaimed[target.id]) {
                         ex.stageRepeatClaimed[target.id] = true;
