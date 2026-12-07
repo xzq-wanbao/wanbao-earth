@@ -2515,7 +2515,7 @@ const EXPEDITION_CARDS = [
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出位于手牌时，你每造成伤害，便对目标施加灼烧 1（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
+    {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 50% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
     {"id":"niflheim_pact","name":"尼福尔海姆的霜封契约","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"freezePact","turns":1},"text":"对一名目标施加冻结（1 回合）；若为首领，改为施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
     {"id":"hela_pact","name":"海拉的逆命血契","icon":"🩸","cost":2,"target":"hero","effect":{"type":"helaPact","ratio":0.8},"text":"使一名英雄将 80% 当前生命值转化为护甲；本回合其进行攻击时，恢复等额生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["护盾","治疗"]},
@@ -2753,7 +2753,7 @@ const EXPEDITION_MONSTERS = [
         "icon": "🔥",
         "image": "assets/expedition/surtr.png",
         "rarity": "red",
-        "atk": 20,
+        "atk": 18,
         "hp": 450,
         "armor": 50,
         "tags": [
@@ -2763,7 +2763,7 @@ const EXPEDITION_MONSTERS = [
         ],
         "traitKey": "fireSword",
         "skillName": "炎魔之剑",
-        "trait": "免疫灼烧；攻击时对所有英雄施加灼烧1（2回合）",
+        "trait": "免疫灼烧；攻击时对所有英雄施加灼烧1（1回合）",
         "combatType": "melee"
     },
     {
@@ -20049,7 +20049,7 @@ expeditionRegisterTrait('fireHeavy', { immunities: ['burn'] });
 expeditionRegisterTrait('fireSword', {
     immunities: ['burn'],
     onAttack() {
-        expeditionAllHeroes().forEach(h => { if (h && h.alive) expeditionAddBurnStack(h, 1, 2); });
+        expeditionAllHeroes().forEach(h => { if (h && h.alive) expeditionAddBurnStack(h, 1, 1); });
     }
 });
 expeditionRegisterTrait('fireBite', {
@@ -21710,7 +21710,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
         }
         if (m.alive && !options.statusDamage) {
             const torchCount = b.hand.filter(id => id === 'surtur_torch').length;
-            if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 2);
+            if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 1);
         }
         expeditionApplyActiveCardHit(m, options);
         return;
@@ -21742,7 +21742,7 @@ if (m.hp <= 0) {
     if (m.alive && m.traitKey === 'devour') expeditionFenrirDevour(m, index);
     if (m.alive && !options.statusDamage) {
         const torchCount = b.hand.filter(id => id === 'surtur_torch').length;
-        if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 2);
+        if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 1);
     }
     expeditionApplyActiveCardHit(m, options);
 }
@@ -21785,7 +21785,7 @@ function expeditionDamageSwappedMonster(m, amount, options = {}) {
         }
         if (m.alive && !options.statusDamage) {
             const torchCount = b.hand.filter(id => id === 'surtur_torch').length;
-            if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 2);
+            if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 1);
         }
         expeditionApplyActiveCardHit(m, options);
         return;
@@ -21815,7 +21815,7 @@ function expeditionDamageSwappedMonster(m, amount, options = {}) {
     }
     if (m.alive && !options.statusDamage) {
         const torchCount = b.hand.filter(id => id === 'surtur_torch').length;
-        if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 2);
+        if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 1);
     }
     expeditionApplyActiveCardHit(m, options);
 }
