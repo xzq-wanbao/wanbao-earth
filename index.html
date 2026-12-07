@@ -19538,6 +19538,7 @@ function getExpeditionState() {
             panel: 'expedition',
             heroSlots: [null, null, null],
             pickerSlot: null,
+            retreatConfirmOpen: false,
             formationPresetIndex: -1
         });
     }
@@ -19565,6 +19566,7 @@ function getExpeditionState() {
     });
     if (!ex.heroMythic || typeof ex.heroMythic !== 'object') ex.heroMythic = {};
     if (!Number.isFinite(ex.goldSpent)) ex.goldSpent = 0;
+    if (typeof ex.retreatConfirmOpen !== 'boolean') ex.retreatConfirmOpen = false;
     if (ex.mjolnirOwned) ex.mythicOwned.mjolnir = true;
     if (!ex.phase) ex.phase = 'setup';
     if (!Array.isArray(ex.selectedHeroIds)) ex.selectedHeroIds = [];
@@ -20167,6 +20169,11 @@ function ensureExpeditionStyle() {
         .exp-picker-card .exp-portrait { flex: 0 0 5.5rem; }
         .exp-picker-card .exp-unit-side { position: relative; min-height: 5.5rem; box-sizing: border-box; padding-bottom: .45rem; }
         .exp-picker-card .exp-hp-bar { position: absolute; left: 0; right: 0; bottom: 2px; margin-top: 0; }
+        .exp-retreat-mask { position: absolute; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.84); backdrop-filter: blur(5px); }
+        .exp-retreat-confirm { width: min(28rem, 92%); padding: 1rem; border: 1px solid #ef4444; border-radius: .8rem; background: linear-gradient(180deg, #1e293b, #0b1220); box-shadow: 0 20px 60px rgba(0,0,0,.8); }
+        .exp-retreat-title { font-size: 1rem; font-weight: 900; color: #fca5a5; }
+        .exp-retreat-copy { margin-top: .35rem; font-size: .72rem; color: #cbd5e1; line-height: 1.45; }
+        .exp-retreat-refund { margin-top: .55rem; padding: .45rem .55rem; border: 1px solid #f59e0b; border-radius: .45rem; background: rgba(120,53,15,.35); color: #fde68a; font-size: .72rem; line-height: 1.45; }
         .exp-card-detail-mask { position: absolute; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.82); backdrop-filter: blur(5px); }
         .exp-card-detail { position: relative; width: min(90vw, 22rem); max-height: 88%; overflow: auto; border: 1px solid #f87171; border-radius: .85rem; background: radial-gradient(circle at 50% 0%, #12324a, #0b1220 72%); box-shadow: 0 24px 70px rgba(0,0,0,.7); padding: 1rem; color: #e2e8f0; }
         .exp-card-detail-close { position: absolute; top: .45rem; right: .55rem; width: 2rem; height: 2rem; border-radius: .5rem; border: 1px solid #334155; background: #0f172a; color: #cbd5e1; font-size: 1.2rem; line-height: 1; }
@@ -20857,36 +20864,35 @@ function resetExpeditionSetup() {
     renderExpedition();
 }
 
-function retreatExpedition() {
+function openExpeditionRetreatConfirm() {
+    const ex = getExpeditionState();
+    ex.retreatConfirmOpen = true;
+    renderExpedition();
+}
+
+function cancelExpeditionRetreat() {
+    const ex = getExpeditionState();
+    ex.retreatConfirmOpen = false;
+    renderExpedition();
+}
+
+function confirmExpeditionRetreat() {
     const ex = getExpeditionState();
     const refund = Math.max(0, Math.floor(Number(ex.goldSpent) || 0));
-    const confirmText = `远征撤离将结束本次远征并重置进度。
-
-已花费的 ${refund} 金币将 100% 返还，未花费的金币保留。
-关卡赠送或升级获得的卡牌不折算金币，撤离后会一并重置。
-
-确定撤离吗？`;
-    if (typeof showGameConfirm === 'function') {
-        showGameConfirm(confirmText, () => {
-            if (refund > 0) expeditionAddMainGold(refund);
-            Object.assign(ex, {
-                phase: 'setup', panel: 'expedition', targetId: 'monastery',
-                pickerSlot: null, heroSlots: [null, null, null], selectedHeroIds: [],
-                formationPresetIndex: -1, encounterIndex: 0, battle: null, result: null,
-                showBattleDeck: false, goldSpent: 0,
-                deckIds: expeditionDefaultDeckIds(), cardUpgrades: {},
-                unlockedCards: [], epicCardsUnlocked: false, legendaryChoiceUnlocked: false, legendaryFullUnlocked: false,
-                mythicOwned: {}, mythicSelected: {}, bossMythicClaimed: {}, stageMythicClaimed: {},
-                stageRepeatClaimed: {}, expeditionBattleCount: 0, heroMythicClaimed: {}, heroMythic: {}
-            });
-            closeExpedition();
-            expeditionRefreshMainUI();
-        });
-        return;
-    }
+    ex.retreatConfirmOpen = false;
     if (refund > 0) expeditionAddMainGold(refund);
-    Object.assign(ex, { phase: 'setup', panel: 'expedition', battle: null, result: null, goldSpent: 0 });
-    renderExpedition();
+    Object.assign(ex, {
+        phase: 'setup', panel: 'expedition', targetId: 'monastery',
+        pickerSlot: null, retreatConfirmOpen: false, heroSlots: [null, null, null], selectedHeroIds: [],
+        formationPresetIndex: -1, encounterIndex: 0, battle: null, result: null,
+        showBattleDeck: false, goldSpent: 0,
+        deckIds: expeditionDefaultDeckIds(), cardUpgrades: {},
+        unlockedCards: [], epicCardsUnlocked: false, legendaryChoiceUnlocked: false, legendaryFullUnlocked: false,
+        mythicOwned: {}, mythicSelected: {}, bossMythicClaimed: {}, stageMythicClaimed: {},
+        stageRepeatClaimed: {}, expeditionBattleCount: 0, heroMythicClaimed: {}, heroMythic: {}
+    });
+    closeExpedition();
+    expeditionRefreshMainUI();
 }
 
 function expeditionClassDesc(h) {
@@ -24463,7 +24469,7 @@ function renderExpedition() {
     else body = renderExpeditionSetup();
     const battleMode = ex.phase === 'battle';
     const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 1-3关通关共1回合，4-6关共2回合，7-9关共3回合；撤退/失败消耗1回合</div>`;
-    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
+    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionRetreatConfirm() : ''}</div>`;
     const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
     const nextLog = canQueryExpedition ? expeditionModalEl.querySelector('.exp-log') : null;
@@ -24626,8 +24632,23 @@ function renderExpeditionBestiary() {
     return `<div class="exp-section-title">英灵殿 · 英雄管理</div>
         <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 1000💰，近战 +6 攻击 / +30 生命，远程 +3 攻击 / +20 生命</div>
         <div class="exp-hero-hall-grid">${cards}</div>
-        <div class="exp-actions mt-3"><button class="exp-btn danger" onclick="retreatExpedition()">远征撤离</button></div>
+        <div class="exp-actions mt-3"><button class="exp-btn danger" onclick="openExpeditionRetreatConfirm()">远征撤离</button></div>
 `;
+}
+
+function renderExpeditionRetreatConfirm() {
+    const ex = getExpeditionState();
+    const refund = Math.max(0, Math.floor(Number(ex.goldSpent) || 0));
+    return '<div class="exp-retreat-mask" onclick="cancelExpeditionRetreat()">' +
+        '<div class="exp-retreat-confirm" onclick="event.stopPropagation()">' +
+        '<div class="exp-retreat-title">远征撤离</div>' +
+        '<div class="exp-retreat-copy">撤离将结束本次远征并重置当前进度。</div>' +
+        '<div class="exp-retreat-refund">已花费 <b>' + refund + '💰</b> 将 100% 返还；未花费金币保留。</div>' +
+        '<div class="exp-meta mt-1">关卡赠送或升级获得的卡牌不折算金币，撤离后会一并重置。</div>' +
+        '<div class="exp-actions mt-3">' +
+        '<button class="exp-btn danger" onclick="confirmExpeditionRetreat()">确认撤离</button>' +
+        '<button class="exp-btn" onclick="cancelExpeditionRetreat()">取消</button>' +
+        '</div></div></div>';
 }
 
 function upgradeExpeditionHeroMythic(heroId) {
