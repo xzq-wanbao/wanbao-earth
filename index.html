@@ -20766,7 +20766,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield.attacking.guard-taunt .exp-monster-card:not(.guard-target),
         .exp-battlefield.attacking.guard-high-taunt .exp-monster-card:not(.guard-target),
         .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.exp-boss { border-color: #64748b !important; box-shadow: none !important; }
-        .exp-battlefield.heal-targeting .exp-hero-card.heal-target-invalid { border-color: #64748b !important; box-shadow: none !important; opacity: .38; pointer-events: none; cursor: not-allowed; }
+        .exp-battlefield.heal-targeting .exp-hero-card.heal-target-invalid { border-color: #64748b !important; box-shadow: none !important; opacity: .38; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
         /* 敌方阵容预览压扁高度 */
         .exp-enemy-preview { align-items: stretch; }
         .exp-enemy-preview .exp-monster-card { min-height: 0; }
@@ -22859,7 +22859,7 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (targetType === 'enemy' && card.effect && card.effect.type === 'trickDecoy' && b.monsters[targetIndex].isBoss) return;
     if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     const healTarget = targetType === 'summonedHero' ? b.monsters[targetIndex] : (targetType === 'hero' ? b.heroes[targetIndex] : null);
-    if (healTarget && healTarget.healBlockTurns > 0 && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { expeditionNotify('目标处于禁疗状态，无法被恢复', 'warning'); return; }
+    if (healTarget && expeditionIsHealBlocked(healTarget) && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { expeditionNotify('目标处于禁疗状态，无法被恢复', 'warning'); return; }
     if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'enemy' && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'hero' && b.heroes[targetIndex].hp > b.heroes[targetIndex].maxHp / 2) return;
@@ -23007,7 +23007,7 @@ function expeditionApplyFreeze(target, turns = 1) {
 }
 
 function expeditionIsHealBlocked(unit) {
-    return !!(unit && (unit.healBlockTurns || 0) > 0);
+    return !!(unit && ((unit.healBlockTurns || 0) > 0 || expeditionIsBurning(unit)));
 }
 
 function expeditionIsHealTargeting() {
