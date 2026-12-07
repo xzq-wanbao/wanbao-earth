@@ -2713,7 +2713,7 @@ const EXPEDITION_MONSTERS = [
     },
     {
         "id": "jormungandr",
-        "name": "巨蟒·耶梦加得",
+        "name": "耶梦加得",
         "icon": "🐍",
         "image": "assets/expedition/jormungandr.png",
         "rarity": "red",
@@ -2763,7 +2763,7 @@ const EXPEDITION_MONSTERS = [
         ],
         "traitKey": "fireSword",
         "skillName": "炎魔之剑",
-        "trait": "免疫灼烧；攻击时对所有英雄施加灼烧1（1回合）",
+        "trait": "免疫灼烧；攻击时对所有英雄施加灼烧1（2回合）",
         "combatType": "melee"
     },
     {
@@ -20049,7 +20049,7 @@ expeditionRegisterTrait('fireHeavy', { immunities: ['burn'] });
 expeditionRegisterTrait('fireSword', {
     immunities: ['burn'],
     onAttack() {
-        expeditionAllHeroes().forEach(h => { if (h && h.alive) expeditionAddBurnStack(h, 1, 1); });
+        expeditionAllHeroes().forEach(h => { if (h && h.alive) expeditionAddBurnStack(h, 1, 2); });
     }
 });
 expeditionRegisterTrait('fireBite', {
