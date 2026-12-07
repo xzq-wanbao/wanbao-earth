@@ -3497,7 +3497,7 @@ const EXPEDITION_TARGETS = [
             "monastery_deacon",
             "monastery_guard"
         ],
-        "goldReward": 300
+        "goldReward": 400
     },
     {
         "id": "drowned_catacomb",
@@ -3521,7 +3521,7 @@ const EXPEDITION_TARGETS = [
             "tomb_ghoul",
             "bog_witch"
         ],
-        "goldReward": 400
+        "goldReward": 500
     },
     {
         "id": "troll_cave",
@@ -3545,7 +3545,7 @@ const EXPEDITION_TARGETS = [
             "stalagmite_beast",
             "cave_spider"
         ],
-        "goldReward": 500
+        "goldReward": 600
     },
     {
         "id": "serpent_island",
@@ -3569,7 +3569,7 @@ const EXPEDITION_TARGETS = [
             "deep_crab",
             "siren"
         ],
-        "goldReward": 600
+        "goldReward": 700
     },
     {
         "id": "frost_throne",
@@ -3593,7 +3593,7 @@ const EXPEDITION_TARGETS = [
             "ice_ghoul",
             "snow_troll"
         ],
-        "goldReward": 700
+        "goldReward": 800
     },
     {
         "id": "iron_forest",
@@ -3617,7 +3617,7 @@ const EXPEDITION_TARGETS = [
             "wolf_hunter",
             "forest_warg"
         ],
-        "goldReward": 800
+        "goldReward": 900
     },
     {
         "id": "muspelheim_forge",
@@ -3626,7 +3626,7 @@ const EXPEDITION_TARGETS = [
         "name": "穆斯贝尔铸炉",
         "icon": "🔥",
         "risk": "极高",
-        "reward": "💰1500",
+        "reward": "💰1100",
         "desc": "南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉熔岩河贯穿大地，火焰巨人的战鼓在锻造炉深处轰鸣",
         "monsterPoints": 220,
         "bossPoints": 440,
@@ -3650,7 +3650,7 @@ const EXPEDITION_TARGETS = [
         "name": "尘世巨蟒之渊",
         "icon": "🌊",
         "risk": "极高",
-        "reward": "💰2000",
+        "reward": "💰1200",
         "desc": "世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭深渊潮声吞没祈祷，古老神祇的低语从海沟深处传来",
         "monsterPoints": 260,
         "bossPoints": 520,
@@ -3665,7 +3665,7 @@ const EXPEDITION_TARGETS = [
             "kraken_tentacle",
             "sunken_guard"
         ],
-        "goldReward": 1500
+        "goldReward": 1100
     },
     {
         "id": "gleipnir_abyss",
@@ -21929,9 +21929,9 @@ function expeditionDelayBattleEnd(outcome) {
                 };
             } else {
                 const stage = target.stage || 1;
-                let stageGold = stage >= 1 && stage <= 8 ? (stage + 2) * 100 : 0;
+                let stageGold = stage >= 1 && stage <= 8 ? (stage + 3) * 100 : 0;
                 if (stage === 7) stageGold = 1000;
-                if (stage === 8) stageGold = 1500;
+                if (stage === 8) stageGold = 1100;
                 let stageRewardNote = '';
                 let firstClear = false;
                 if (stage === 1) {
@@ -21971,8 +21971,8 @@ function expeditionDelayBattleEnd(outcome) {
                     mythicReward = expeditionGrantBossMythicReward();
                 }
                 let goldReward = (stage <= 6 && firstClear) ? 0 : stageGold;
-                if (stageCardFirstClear && stage === 7) goldReward = 1500;
-                if (stageCardFirstClear && stage === 8) goldReward = 2000;
+                if (stageCardFirstClear && stage === 7) goldReward = 1100;
+                if (stageCardFirstClear && stage === 8) goldReward = 1200;
                 if (!stageCardFirstClear) {
                     if (!ex.stageRepeatClaimed[target.id]) {
                         ex.stageRepeatClaimed[target.id] = true;
