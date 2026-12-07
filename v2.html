@@ -2716,7 +2716,7 @@ const EXPEDITION_MONSTERS = [
         "icon": "🐍",
         "image": "assets/expedition/jormungandr.png",
         "rarity": "red",
-        "atk": 20,
+        "atk": 25,
         "hp": 500,
         "armor": 40,
         "tags": [
@@ -2725,7 +2725,7 @@ const EXPEDITION_MONSTERS = [
         ],
         "traitKey": "midgardPoison",
         "skillName": "中庭之毒",
-        "trait": "免疫中毒；攻击施加中毒 3",
+        "trait": "免疫所有负面状态；攻击施加中毒 3",
         "combatType": "ranged"
     },
     {
@@ -2824,9 +2824,9 @@ const EXPEDITION_MONSTERS = [
         "icon": "🐺",
         "image": "assets/expedition/fenrir.png",
         "rarity": "red",
-        "atk": 25,
+        "atk": 28,
         "hp": 500,
-        "armor": 40,
+        "armor": 50,
         "tags": [
             "wolf",
             "boss"
@@ -2860,7 +2860,7 @@ const EXPEDITION_MONSTERS = [
         "icon": "🧊",
         "image": "assets/expedition/ice_revenant.png",
         "rarity": "orange",
-        "atk": 14,
+        "atk": 16,
         "hp": 150,
         "armor": 30,
         "tags": [
@@ -20037,7 +20037,7 @@ expeditionRegisterTrait('iceArmor', { immunities: ['freeze'] });
 expeditionRegisterTrait('frostHunt', { immunities: ['freeze'], targetMode: 'lowestHero' });
 expeditionRegisterTrait('frostBurst', { immunities: ['freeze'] });
 expeditionRegisterTrait('snowSkin', { immunities: ['freeze'] });
-expeditionRegisterTrait('midgardPoison', { immunities: ['poison'] });
+expeditionRegisterTrait('midgardPoison', { immunities: ['freeze', 'poison', 'burn', 'bleed', 'weak', 'vulnerable', 'stun', 'fear', 'healblock', 'atkdown', 'mark'] });
 expeditionRegisterTrait('runeSkin', {});
 expeditionRegisterTrait('abyssFury', {});
 expeditionRegisterTrait('deepConstrict', {});
