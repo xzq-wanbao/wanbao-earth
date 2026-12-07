@@ -20994,7 +20994,7 @@ const EXPEDITION_MYTHIC_HERO_TRAITS = {
     brynhildr: '回合开始时获得 8 点护甲',
     sinfjotli: '生命低于 50% 时，每回合恢复 12 点生命',
     freyr: '每回合结束时恢复所有队友 4 生命',
-    hildr: '每有一名怪物阵亡，本场战斗攻击 +5',
+    hildr: '每有一名怪物阵亡，本场战斗攻击 +3，攻击目标时施加流血 1（2 回合）',
     starkad: '每打出一张牌，本回合自身攻击 +1，攻击目标时施加灼烧 1（2 回合）'
 };
 
@@ -21544,12 +21544,18 @@ function expeditionTryHelHuntReplacement(deadMonster, index) {
     return !!expeditionSpawnReserveMonster(index, 0.5, deadMonster.name + ' 阵亡');
 }
 
+function expeditionApplyHildrMythicBleed(h, m) {
+    if (!h || !h.mythic || h.traitKey !== 'soulhunter' || !m || !m.alive) return;
+    expeditionAddBleedStack(m, 1, 2);
+    expeditionLog('🦅 ' + h.name + ' 的收割者：施加流血 1（2 回合）');
+}
+
 function expeditionOnMonsterDeath(deadMonster, index = -1) {
     const b = getExpeditionState().battle;
     if (!b || !deadMonster) return;
     const hildrs = b.heroes.concat(b.monsters.filter(m => m.isHero)).filter(h => h && h.alive && h.traitKey === 'soulhunter');
     hildrs.forEach(h => {
-        const gain = expeditionHeroTraitValue(h, 3, 5);
+        const gain = 3;
         h.atk += gain;
         expeditionLog('🦅 ' + h.name + ' 收割者：' + deadMonster.name + ' 阵亡，本场攻击 +' + gain);
     });
@@ -22460,6 +22466,7 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     let atk = expeditionHeroAtkValue(h);
     if (h.traitKey === 'dragonslayer' && m.isBoss) atk += expeditionHeroTraitValue(h, 3, 5);
     expeditionDamageHero(targetHeroIndex, atk, { ignoreArmor: h.classKey === 'axethrower' });
+    expeditionApplyHildrMythicBleed(h, m);
     expeditionApplyStarkadMythicBurn(h, m);
     expeditionLog('⚔️ ' + h.name + ' 攻击被换过来的 ' + m.name + '，造成 ' + atk + ' 伤害');
     if (m.alive && !h.ranged && !m.ranged && (m.stunTurns || 0) <= 0 && !(h.traitKey === 'dragonslayer' && m.isBoss)) {
@@ -22493,6 +22500,7 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
         expeditionHealHero(h, heal);
     }
     expeditionDamageMonster(targetIndex, atk, { ignoreArmor: h.classKey === 'axethrower', heroDamage: true });
+    expeditionApplyHildrMythicBleed(h, m);
     expeditionApplyStarkadMythicBurn(h, m);
     expeditionLog('🕊️ ' + h.name + ' 攻击 ' + m.name + '，造成 ' + atk + ' 伤害');
     if (h.bloodPactHeal > 0) {
@@ -22554,6 +22562,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     b.pierceNext = false;
     if (targetSide === 'heroes') expeditionDamageHero(monsterIndex, atk, { ignoreArmor: ignoreArmor || h.classKey === 'axethrower' });
     else expeditionDamageMonster(monsterIndex, atk, { pierce, heroDamage: true });
+    expeditionApplyHildrMythicBleed(h, m);
     expeditionApplyStarkadMythicBurn(h, m);
     if (h.classKey === 'runecarver' && atk > 0) {
         const splashOrigin = targetSide === 'heroes' && b.lokiSwap && b.lokiSwap.monster === m ? b.lokiSwap.monsterIndex : (targetSide === 'monsters' ? monsterIndex : -1);
