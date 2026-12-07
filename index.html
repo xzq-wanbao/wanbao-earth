@@ -24822,7 +24822,6 @@ function setExpeditionShopBase(baseId) {
 
 function renderExpeditionShop() {
     const ex = getExpeditionState();
-    const price = 1000;
     const baseIds = expeditionDefaultDeckIds();
     const baseFilters = [['全部', 'all'], ...baseIds.map(id => {
         const card = expeditionBaseCardById(id);
@@ -24831,6 +24830,7 @@ function renderExpeditionShop() {
     const filter = ex.shopBaseFilter || 'all';
     const renderShopCard = (card) => {
         const baseId = card.replaceId;
+        const price = expeditionMythicPurchasePrice(ex, card);
         const baseName = (expeditionBaseCardById(baseId) || {}).name || '牌库卡牌';
         const owned = !!ex.mythicOwned[card.id];
         const selected = ex.mythicSelected[baseId] === card.id;
@@ -24871,6 +24871,16 @@ function renderExpeditionShop() {
         <div class="exp-prompt mt-2">击败首领还会随机掉落一张尚未拥有的神话卡</div>`;
 }
 
+function expeditionMythicPurchasePrice(ex, card) {
+    if (!ex || !card) return 1000;
+    const ownedSameType = Object.keys(ex.mythicOwned || {}).some(id => {
+        if (!ex.mythicOwned[id]) return false;
+        const owned = expeditionBaseCardById(id);
+        return owned && owned.replaceId === card.replaceId;
+    });
+    return ownedSameType ? 2000 : 1000;
+}
+
 function selectExpeditionMythicCard(cardId) {
     const ex = getExpeditionState();
     const card = expeditionBaseCardById(cardId);
@@ -24891,9 +24901,9 @@ function purchaseExpeditionMythicCard(cardId) {
         selectExpeditionMythicCard(cardId);
         return;
     }
-    const price = 1000;
+    const price = expeditionMythicPurchasePrice(ex, card);
     if (expeditionGetMainGold() < price) {
-        expeditionNotify('金币不足，需要 1000💰', 'warning');
+        expeditionNotify('金币不足，需要 ' + price + '💰', 'warning');
         return;
     }
     expeditionSpendMainGold(price);
