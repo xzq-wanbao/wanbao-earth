@@ -24616,7 +24616,7 @@ function renderExpeditionBestiary() {
 ﻿function renderExpeditionHeroHall() {
     const ex = getExpeditionState();
     const gold = expeditionGetMainGold();
-    const price = 1000;
+    const price = 2000;
     const hallOrder = ['sigurd', 'brynhildr', 'sinfjotli', 'freyr', 'starkad', 'hildr'];
     const cards = hallOrder.map(heroId => {
         const base = expeditionHeroById(heroId);
@@ -24638,7 +24638,7 @@ function renderExpeditionBestiary() {
         </div>`;
     }).join('');
     return `<div class="exp-section-title">英灵殿 · 英雄管理</div>
-        <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 1000💰，近战 +6 攻击 / +30 生命，远程 +3 攻击 / +20 生命</div>
+        <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 2000💰，近战 +6 攻击 / +30 生命，远程 +3 攻击 / +20 生命</div>
         <div class="exp-hero-hall-grid">${cards}</div>
         <div class="exp-actions mt-3"><button class="exp-btn danger" onclick="openExpeditionResetConfirm()">重置</button></div>
 `;
@@ -24662,9 +24662,9 @@ function upgradeExpeditionHeroMythic(heroId) {
     const ex = getExpeditionState();
     if (!ex.roster.includes(heroId)) return;
     if (ex.heroMythic[heroId]) return;
-    const price = 1000;
+    const price = 2000;
     if (expeditionGetMainGold() < price) {
-        expeditionNotify('金币不足，需要 1000💰', 'warning');
+        expeditionNotify('金币不足，需要 2000💰', 'warning');
         return;
     }
     expeditionSpendMainGold(price);
