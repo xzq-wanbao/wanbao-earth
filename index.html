@@ -19523,6 +19523,7 @@ function getExpeditionState() {
             expeditionBattleCount: 0,
             heroMythicClaimed: {},
             heroMythic: {},
+            goldSpent: 0,
             deckFilterCost: -1,
             deckFilterCostMigrated: true,
             deckFilterRarity: 'all',
@@ -19563,6 +19564,7 @@ function getExpeditionState() {
         if (!card || !ex.mythicOwned[selected]) delete ex.mythicSelected[baseId];
     });
     if (!ex.heroMythic || typeof ex.heroMythic !== 'object') ex.heroMythic = {};
+    if (!Number.isFinite(ex.goldSpent)) ex.goldSpent = 0;
     if (ex.mjolnirOwned) ex.mythicOwned.mjolnir = true;
     if (!ex.phase) ex.phase = 'setup';
     if (!Array.isArray(ex.selectedHeroIds)) ex.selectedHeroIds = [];
@@ -20852,6 +20854,38 @@ function resetExpeditionSetup() {
     ex.encounterIndex = 0;
     ex.battle = null;
     ex.result = null;
+    renderExpedition();
+}
+
+function retreatExpedition() {
+    const ex = getExpeditionState();
+    const refund = Math.max(0, Math.floor(Number(ex.goldSpent) || 0));
+    const confirmText = `远征撤离将结束本次远征并重置进度。
+
+已花费的 ${refund} 金币将 100% 返还，未花费的金币保留。
+关卡赠送或升级获得的卡牌不折算金币，撤离后会一并重置。
+
+确定撤离吗？`;
+    if (typeof showGameConfirm === 'function') {
+        showGameConfirm(confirmText, () => {
+            if (refund > 0) expeditionAddMainGold(refund);
+            Object.assign(ex, {
+                phase: 'setup', panel: 'expedition', targetId: 'monastery',
+                pickerSlot: null, heroSlots: [null, null, null], selectedHeroIds: [],
+                formationPresetIndex: -1, encounterIndex: 0, battle: null, result: null,
+                showBattleDeck: false, goldSpent: 0,
+                deckIds: expeditionDefaultDeckIds(), cardUpgrades: {},
+                unlockedCards: [], epicCardsUnlocked: false, legendaryChoiceUnlocked: false, legendaryFullUnlocked: false,
+                mythicOwned: {}, mythicSelected: {}, bossMythicClaimed: {}, stageMythicClaimed: {},
+                stageRepeatClaimed: {}, expeditionBattleCount: 0, heroMythicClaimed: {}, heroMythic: {}
+            });
+            closeExpedition();
+            expeditionRefreshMainUI();
+        });
+        return;
+    }
+    if (refund > 0) expeditionAddMainGold(refund);
+    Object.assign(ex, { phase: 'setup', panel: 'expedition', battle: null, result: null, goldSpent: 0 });
     renderExpedition();
 }
 
@@ -24592,7 +24626,8 @@ function renderExpeditionBestiary() {
     return `<div class="exp-section-title">英灵殿 · 英雄管理</div>
         <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 1000💰，近战 +6 攻击 / +30 生命，远程 +3 攻击 / +20 生命</div>
         <div class="exp-hero-hall-grid">${cards}</div>
-        <div class="exp-prompt mt-2">神话英雄会以红色神话边框显示，并同步到布阵、战斗和图鉴</div>`;
+        <div class="exp-actions mt-3"><button class="exp-btn danger" onclick="retreatExpedition()">远征撤离</button></div>
+`;
 }
 
 function upgradeExpeditionHeroMythic(heroId) {
@@ -24605,6 +24640,7 @@ function upgradeExpeditionHeroMythic(heroId) {
         return;
     }
     expeditionSpendMainGold(price);
+    ex.goldSpent = (ex.goldSpent || 0) + price;
     ex.heroMythic[heroId] = true;
     expeditionRefreshMainUI();
     expeditionSaveMainGame();
@@ -24797,6 +24833,7 @@ function purchaseExpeditionMythicCard(cardId) {
         return;
     }
     expeditionSpendMainGold(price);
+    ex.goldSpent = (ex.goldSpent || 0) + price;
     ex.mythicOwned[cardId] = true;
     ex.mythicSelected[card.replaceId] = cardId;
     expeditionApplyMythicDeck(ex);
