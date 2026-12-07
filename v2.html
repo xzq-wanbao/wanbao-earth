@@ -322,12 +322,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <button id="start-normal-btn" onclick="startNewGame('normal')" class="text-left bg-slate-800 hover:bg-slate-700 border border-emerald-600 rounded-xl p-4 transition">
                     <div class="text-lg font-bold text-emerald-300 mb-1">🌱 正常模式</div>
                     <div class="text-xs text-gray-300 leading-relaxed">标准开局，适合正常游玩。</div>
-                    <div class="text-sm font-bold text-amber-300 mt-3">200🔨 · 100🎭 · 200💰</div>
+                    <div class="text-sm font-bold text-amber-300 mt-3">🔨200 · 🎭100 · 💰200</div>
                 </button>
                 <button id="start-test-btn" onclick="startNewGame('test')" class="text-left bg-slate-800 hover:bg-slate-700 border border-purple-500 rounded-xl p-4 transition">
                     <div class="text-lg font-bold text-purple-300 mb-1">🧪 测试专用</div>
                     <div class="text-xs text-gray-300 leading-relaxed">资源充足，快速测试各种系统。</div>
-                    <div class="text-sm font-bold text-amber-300 mt-3">5000🔨 · 10000🎭 · 10000💰</div>
+                    <div class="text-sm font-bold text-amber-300 mt-3">🔨5000 · 🎭10000 · 💰15000</div>
                 </button>
             </div>
             <button id="start-continue-btn" onclick="startContinueGame()" class="hidden w-full mt-3 py-2.5 rounded-lg bg-cyan-800 hover:bg-cyan-700 text-white font-bold border border-cyan-500">继续上次存档</button>
@@ -835,7 +835,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     <section>
                         <h3 class="text-yellow-400 font-bold text-lg mb-2">🏆 核心机制</h3>
                         <ul class="list-disc pl-5 space-y-1 text-gray-300">
-                            <li><b>胜利条件：</b> 在 <span class="text-yellow-300">50 回合内</span>于沙漠建造 <span class="text-yellow-300">永恒金字塔</span>（默认 10000💰；普塔 9000💰；维拉科查 3000🔨/🔬/🎭/💰）；<span class="text-yellow-300">40 回合内 3 星 / 45 回合内 2 星 / 50 回合内 1 星</span>。或在 <span class="text-yellow-300">50 回合内</span>把 <span class="text-amber-300">契约声望</span>提升到 <span class="text-yellow-300">100 点</span>，达成「声望加冕」<span class="text-yellow-300">（50 回合内 3 星）</span>；或在50 回合内击败芬里尔，达成「<span class="text-amber-300">诸神黄昏</span>」（50 回合内 3 星）。</li>
+                            <li><b>胜利条件：</b> 在 <span class="text-yellow-300">50 回合内</span>于沙漠建造 <span class="text-yellow-300">永恒金字塔</span>（默认 10000💰；普塔 9000💰；维拉科查 3000🔨/🔬/🎭/💰）；<span class="text-yellow-300">40 回合内 3 星 / 45 回合内 2 星 / 50 回合内 1 星</span>。或在 <span class="text-yellow-300">50 回合内</span>把 <span class="text-amber-300">契约声望</span>提升到 <span class="text-yellow-300">100 点</span>，达成「<span class="text-yellow-300">声望加冕</span>」（<span class="text-yellow-300">3 星</span>）；或在 <span class="text-yellow-300">40 回合内</span>击败芬里尔，达成「<span class="text-yellow-300">诸神黄昏</span>」（<span class="text-yellow-300">3 星</span>）；或<span class="text-cyan-300">未进行过远征战斗，在第 50 回合</span>击败芬里尔，达成「<span class="text-cyan-300">孤注一掷</span>」（<span class="text-cyan-300">3 星</span>）。</li>
                             <li><b>可重复游玩性：</b> 通过不断尝试各种神明搭配，以不同的方式获得胜利。</li>
                             <li><b>改造地形：</b> 可花费资源永久改造部分地形，重塑地球生态圈。</li>
                             <li><b>区域连接：</b> 所有新区域必须与 <span class="text-purple-400">主广场</span> 连接。可以通过隧道、桥梁、运河或已建成的区域进行延伸。区域只可跨一格非交通类人造工程进行建造，不可拆除连接点内的区域（拆除会导致其他区域与主广场断开）。</li>
@@ -961,7 +961,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                     </section>
                     <section>
                         <h3 class="text-cyan-300 font-bold text-lg mb-2">🐺 诸界远征 · 终局</h3>
-                        <p class="text-gray-300">第九关「格莱普尼尔之渊」不提供金币与神话卡奖励；每次进入战斗消耗 3 个主回合，回合数与主游戏同步。在 <b class="text-yellow-300">50 回合内</b> 击败芬里尔即可通关，通关名为 <b class="text-amber-300">诸神黄昏</b>（50 回合内 3 星）。超过 50 回合仍未击败芬里尔，或第 50 回合后才击败，则视为未通关。</p>
+                        <p class="text-gray-300">第九关「格莱普尼尔之渊」不提供金币与神话卡奖励；7–9 关通关共消耗 3 个主回合，回合数与主游戏同步在 <b class="text-yellow-300">40 回合内</b> 击败芬里尔，达成「<b class="text-yellow-300">诸神黄昏</b>」（<b class="text-yellow-300">3 星</b>）；若未进行过远征战斗，在第 50 回合开始最终战并击败芬里尔，达成「<b class="text-cyan-300">孤注一掷</b>」（<b class="text-cyan-300">3 星</b>）超过 50 回合仍未击败芬里尔，或第 50 回合后才击败，则视为未通关</p>
                     </section>
                 </div>
             </div>
@@ -2445,12 +2445,12 @@ const EXPEDITION_MAX_DECK = 12;
 const EXPEDITION_MAX_ENERGY = 3;
 
 const EXPEDITION_HEROES = [
-    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":60,"armor":10,"cost":4,"traitKey":"dragonslayer","trait":"攻击首领时伤害 +5，且不会触发其反击","image":"assets/expedition/sigurd.png"},
-    {"id":"brynhildr","name":"布伦希尔德","title":"女武神庇佑","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":80,"armor":20,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲","image":"assets/expedition/brynhildr.png"},
-    {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":9,"hp":60,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 8 点生命","image":"assets/expedition/sinfjotli.png"},
+    {"id":"sigurd","name":"希格德","title":"屠龙者","icon":"🗡️","rarity":"orange","classKey":"holyswordsman","className":"圣剑士","attackIcon":"🗡️","atk":9,"hp":70,"armor":10,"cost":4,"traitKey":"dragonslayer","trait":"攻击首领时伤害 +3，且不会触发其反击","image":"assets/expedition/sigurd.png"},
+    {"id":"brynhildr","name":"布伦希尔德","title":"女武神庇佑","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":6,"hp":90,"armor":10,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲","image":"assets/expedition/brynhildr.png"},
+    {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":9,"hp":80,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 8 点生命","image":"assets/expedition/sinfjotli.png"},
     {"id":"freyr","name":"格萝亚","title":"女巫吟咏","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":6,"hp":50,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时恢复所有队友 2 生命","image":"assets/expedition/groa.png"},
     {"id":"hildr","name":"赫尔薇尔","title":"收割者","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"咒斧手","attackIcon":"🪓","atk":6,"hp":50,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每有一名怪物阵亡，本场战斗攻击 +3","image":"assets/expedition/hervor.png"},
-    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":0,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1","image":"assets/expedition/starkad.png"}
+    {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":50,"armor":20,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1","image":"assets/expedition/starkad.png"}
 ]
 
 
@@ -2485,7 +2485,7 @@ const EXPEDITION_CARDS = [
     {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄恢复 8 生命","rarity":"rare","mythic":true,"tags":["治疗"]},
     {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名目标造成 3 伤害","rarity":"rare","tags":["攻击"]},
     {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"使一名英雄与一名怪物交换位置；怪物会互相攻击；下回合开始时换回","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制"]},
-    {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽 1 回合、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘"]},
+    {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽（1 回合）、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘"]},
     {"id":"valkyrie_verdict","name":"瓦尔基里的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机目标造成 8 点伤害，重复 5 次；若击杀一名目标，则再次释放 2 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
     {"id":"fimbulwinter","name":"芬布尔之冬绝望","icon":"❄️","cost":3,"target":"none","effect":{"type":"fimbulwinter","amount":20,"fearTurns":2},"text":"对所有目标随机分配 20 点伤害，并施加恐惧（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["攻击","冻结"]},
     {"id":"odin_ravens","name":"奥丁的双鸦之眼","icon":"🐦‍⬛","cost":0,"target":"none","effect":{"type":"drawMythicPriority","amount":2,"discount":1},"text":"抽 2 张牌（神话牌优先），抽到的牌能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
@@ -2494,8 +2494,9 @@ const EXPEDITION_CARDS = [
     {"id":"idun_apple","name":"伊登的永生之果","icon":"🍎","cost":3,"target":"deadHero","effect":{"type":"revive","percent":0.5},"text":"复活一名阵亡英雄，使其恢复 50% 最大生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","复活"]},
     {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":1,"target":"none","effect":{"type":"jormungandr","amount":10,"extra":1},"text":"对所有目标造成 10 点伤害；若击杀一名目标，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击"]},
     {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁目标所有护甲；若目标无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
-    {"id":"muspelheim_flame","name":"穆斯贝尔之焰","icon":"🔥","cost":2,"target":"none","effect":{"type":"muspelheim","amount":5,"turns":3},"text":"对所有目标施加灼烧 5（持续 3 回合）；目标死亡时，将剩余灼烧转移给一名随机目标","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧"]},
-    {"id":"hervard_embers","name":"赫瓦尔德的余烬","icon":"🔥","cost":2,"target":"none","effect":{"type":"hervardEmbers"},"text":"使牌组里所有伤害牌附加 1 灼烧（2 回合），可叠加","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
+    {"id":"muspelheim_flame","name":"穆斯贝尔之焰","icon":"🔥","cost":2,"target":"none","effect":{"type":"muspelheim","amount":5,"turns":3},"text":"对所有目标施加灼烧 5（3 回合）；目标死亡时，将剩余灼烧转移给一名随机目标","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧"]},
+    {"id":"loki_embers","name":"洛基的暗火余烬","icon":"🔥","cost":3,"target":"none","effect":{"type":"lokiEmbersPassive"},"text":"无法打出;位于手牌时，每回合结束时随机对 1 名敌人施加灼烧 3（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","手牌"]},
+    {"id":"hervard_embers","name":"赫瓦尔德的余烬","icon":"🔥","cost":1,"target":"none","effect":{"type":"hervardEmbers"},"text":"使牌组里所有伤害牌附加灼烧1（1 回合），可叠加","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"vidar_boots","name":"维达尔的复仇铁靴","icon":"🥾","cost":1,"target":"enemy","effect":{"type":"vidar","amount":15,"boosted":25},"text":"对一名目标造成 15 点伤害；若本回合其已受到其他卡牌伤害，则造成 25 点伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"earl_spring","name":"厄尔的治愈泉水","icon":"⛲","cost":2,"target":"none","effect":{"type":"healAllOverflow","amount":13},"text":"为所有友方英雄恢复 13 点生命，超出生命上限的部分转化为等量护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","护盾"]},
     {"id":"baldr_light","name":"巴德尔的光明庇佑","icon":"✨","cost":1,"target":"hero","effect":{"type":"cleanseHealDraw","heal":15,"draw":1},"text":"清除一名英雄所有负面状态，恢复 15 点生命，并抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","抽牌"]},
@@ -2506,14 +2507,18 @@ const EXPEDITION_CARDS = [
     {"id":"valkyrie_descent","name":"瓦尔基里降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄入场并占据该空位（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["召唤","强化"]},
     {"id":"norn_draw","name":"诺恩三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
-    {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":18},"text":"对一名目标造成 18 点伤害，打出后返回手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
+    {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出。位于手牌时，你每造成伤害，便对目标施加灼烧 1（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
+    {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出位于手牌时，你每造成伤害，便对目标施加灼烧 1（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 50% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
     {"id":"niflheim_pact","name":"尼福尔海姆的霜封契约","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"freezePact","turns":1},"text":"对一名目标施加冻结（1 回合）；若为首领，改为施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
     {"id":"hela_pact","name":"海拉的逆命血契","icon":"🩸","cost":2,"target":"hero","effect":{"type":"helaPact","ratio":0.8},"text":"使一名英雄将 80% 当前生命值转化为护甲；本回合其进行攻击时，恢复等额生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["护盾","治疗"]},
     {"id":"norn_balance","name":"诺恩三女神的权衡之局","icon":"⚖️","cost":2,"target":"heroSwap","effect":{"type":"nornBalance","armorGain":10,"draw":3,"energy":3},"text":"使两名英雄交换位置，各自护甲 +10；若本回合手牌数少于 3 张，抽 3 张牌；否则能量 +3","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","抽牌","强化"]},
-    {"id":"gallows_offering","name":"奥丁的绞刑架献祭","icon":"🪢","cost":1,"target":"hero","effect":{"type":"gallows","turns":1},"text":"使一名友方英雄获得嘲讽 1 回合；该英雄本回合每受到一次攻击，抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","抽牌"]},
+    {"id":"heimdall_horn","name":"海姆达尔的绝响号角","icon":"📯","cost":2,"target":"none","effect":{"type":"heimdallHorn"},"text":"随机从牌库中抽取 1 张 3 能量的牌，使其本回合能量变为 0","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量"]},
+    {"id":"tyr_balance_draw","name":"提尔的权衡之抽","icon":"⚖️","cost":0,"target":"none","effect":{"type":"tyrBalanceDraw"},"text":"抽 1 张牌：若其费用为 0 或 1，再抽 3 张牌；若其费用为 2 或 3，使能量 +2","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量"]},
+    {"id":"hel_soul_offering","name":"赫尔海姆的灵魂献祭","icon":"🕯️","cost":3,"target":"none","effect":{"type":"discardDrawEnergy","draw":6,"energyPerDiscard":1},"text":"丢弃所有手牌并抽 6 张牌；每因此丢弃 1 张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量","弃牌"]},
+    {"id":"hel_gatekeeper","name":"赫尔海姆的守门人","icon":"💀","cost":2,"target":"none","effect":{"type":"summonSkeletonGuard"},"text":"若敌方场上存在空位，召唤或复活 1 个具嘲讽的骸骨守卫（5 攻击 / 30 生命）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["召唤","嘲讽"]},
+    {"id":"gallows_offering","name":"奥丁的绞刑架献祭","icon":"🪢","cost":1,"target":"hero","effect":{"type":"gallows","turns":1},"text":"使一名友方英雄获得嘲讽（1 回合）；该英雄本回合每受到一次攻击，抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","抽牌"]},
     {"id":"valkyrie_sacrifice","name":"女武神的终焉献祭","icon":"⚔️","cost":2,"target":"hero","effect":{"type":"valkyrieSacrifice","amount":30},"text":"牺牲 1 名英雄，对所有目标造成 30 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","献祭"]},
     {"id":"frostfire_doom","name":"诸神黄昏的霜火天罚","icon":"🌨️","cost":3,"target":"none","effect":{"type":"frostfireDoom","amount":20,"burn":3,"burnTurns":3},"text":"对所有目标造成 20 点伤害；对生命值低于 50% 的目标施加冻结（1 回合），并施加灼烧 3（持续 3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","冻结","灼烧"]},
     {"id":"loki_axes","name":"洛基的连环飞斧","icon":"🪓","cost":0,"target":"none","effect":{"type":"lokiAxes","amount":3,"hits":5,"extraPerEnergy":3},"text":"对随机目标造成 3 点伤害，重复 5 次；消耗当前剩余能量，每消耗 1 点再次释放 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
@@ -3472,8 +3477,8 @@ const EXPEDITION_TARGETS = [
         "name": "海岸修道院",
         "icon": "⛪",
         "risk": "极低",
-        "reward": "全部卡牌升级为史诗",
-        "desc": "长船靠岸的第一站，劫掠沿海修士与民兵。晨雾笼罩钟楼，修道院的粮仓与圣物都静候奥丁的信徒。",
+        "reward": "全部卡牌升至史诗",
+        "desc": "长船靠岸的第一站，劫掠沿海修士与民兵晨雾笼罩钟楼，修道院的粮仓与圣物都静候奥丁的信徒",
         "monsterPoints": 50,
         "bossPoints": 100,
         "atkCap": 15,
@@ -3487,7 +3492,7 @@ const EXPEDITION_TARGETS = [
             "monastery_deacon",
             "monastery_guard"
         ],
-        "goldReward": 200
+        "goldReward": 300
     },
     {
         "id": "drowned_catacomb",
@@ -3496,8 +3501,8 @@ const EXPEDITION_TARGETS = [
         "name": "兰恩之海",
         "icon": "⚓",
         "risk": "低",
-        "reward": "全部卡牌解锁传说抉择",
-        "desc": "迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡。潮水退去时，沉船的黄金与旧日诅咒一同浮出水面。",
+        "reward": "全部卡牌升至传说",
+        "desc": "迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡潮水退去时，沉船的黄金与旧日诅咒一同浮出水面",
         "monsterPoints": 70,
         "bossPoints": 140,
         "atkCap": 17,
@@ -3511,7 +3516,7 @@ const EXPEDITION_TARGETS = [
             "tomb_ghoul",
             "bog_witch"
         ],
-        "goldReward": 300
+        "goldReward": 400
     },
     {
         "id": "troll_cave",
@@ -3520,8 +3525,8 @@ const EXPEDITION_TARGETS = [
         "name": "裂谷岩穴",
         "icon": "🪨",
         "risk": "中",
-        "reward": "通关金币 400",
-        "desc": "深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地。冰层下传来远古心跳，巨魔号角在峡谷深处回荡。",
+        "reward": "全部卡牌解锁传说抉择",
+        "desc": "深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地冰层下传来远古心跳，巨魔号角在峡谷深处回荡",
         "monsterPoints": 90,
         "bossPoints": 180,
         "atkCap": 18,
@@ -3535,7 +3540,7 @@ const EXPEDITION_TARGETS = [
             "stalagmite_beast",
             "cave_spider"
         ],
-        "goldReward": 400
+        "goldReward": 500
     },
     {
         "id": "serpent_island",
@@ -3544,8 +3549,8 @@ const EXPEDITION_TARGETS = [
         "name": "毒雾群岛",
         "icon": "🐍",
         "risk": "中高",
-        "reward": "通关金币 500",
-        "desc": "北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此。毒雾遮住航道，只有最老练的船长敢靠近毒雾群岛祭坛。",
+        "reward": "随机一名英雄升至神话",
+        "desc": "北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此毒雾遮住航道，只有最老练的船长敢靠近毒雾群岛祭坛",
         "monsterPoints": 120,
         "bossPoints": 240,
         "atkCap": 20,
@@ -3559,7 +3564,7 @@ const EXPEDITION_TARGETS = [
             "deep_crab",
             "siren"
         ],
-        "goldReward": 500
+        "goldReward": 600
     },
     {
         "id": "frost_throne",
@@ -3568,8 +3573,8 @@ const EXPEDITION_TARGETS = [
         "name": "约顿海姆王座",
         "icon": "🏔️",
         "risk": "高",
-        "reward": "通关金币 600",
-        "desc": "约顿海姆的极寒要塞，正面迎战冰霜巨人领主。暴雪掩埋旧日战场，王座上的寒冰仍在等待挑战者。",
+        "reward": "随机一名英雄升至神话",
+        "desc": "约顿海姆的极寒要塞，正面迎战冰霜巨人领主暴雪掩埋旧日战场，王座上的寒冰仍在等待挑战者",
         "monsterPoints": 150,
         "bossPoints": 300,
         "atkCap": 21,
@@ -3583,7 +3588,7 @@ const EXPEDITION_TARGETS = [
             "ice_ghoul",
             "snow_troll"
         ],
-        "goldReward": 600
+        "goldReward": 700
     },
     {
         "id": "iron_forest",
@@ -3592,8 +3597,8 @@ const EXPEDITION_TARGETS = [
         "name": "铁森林",
         "icon": "🌲",
         "risk": "高",
-        "reward": "通关金币 700",
-        "desc": "女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎。铁枝缠绕月光，森林深处传来狼群与咒歌的回声。",
+        "reward": "随机一名英雄升至神话",
+        "desc": "女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎铁枝缠绕月光，森林深处传来狼群与咒歌的回声",
         "monsterPoints": 180,
         "bossPoints": 360,
         "atkCap": 23,
@@ -3607,7 +3612,7 @@ const EXPEDITION_TARGETS = [
             "wolf_hunter",
             "forest_warg"
         ],
-        "goldReward": 700
+        "goldReward": 800
     },
     {
         "id": "muspelheim_forge",
@@ -3616,8 +3621,8 @@ const EXPEDITION_TARGETS = [
         "name": "穆斯贝尔铸炉",
         "icon": "🔥",
         "risk": "极高",
-        "reward": "通关金币 800",
-        "desc": "南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉。熔岩河贯穿大地，火焰巨人的战鼓在锻造炉深处轰鸣。",
+        "reward": "💰1500",
+        "desc": "南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉熔岩河贯穿大地，火焰巨人的战鼓在锻造炉深处轰鸣",
         "monsterPoints": 220,
         "bossPoints": 440,
         "atkCap": 24,
@@ -3631,7 +3636,7 @@ const EXPEDITION_TARGETS = [
             "lava_giant",
             "ember_drake"
         ],
-        "goldReward": 800
+        "goldReward": 1000
     },
     {
         "id": "abyss_temple",
@@ -3640,8 +3645,8 @@ const EXPEDITION_TARGETS = [
         "name": "尘世巨蟒之渊",
         "icon": "🌊",
         "risk": "极高",
-        "reward": "通关金币 900",
-        "desc": "世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭。深渊潮声吞没祈祷，古老神祇的低语从海沟深处传来。",
+        "reward": "💰2000",
+        "desc": "世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭深渊潮声吞没祈祷，古老神祇的低语从海沟深处传来",
         "monsterPoints": 260,
         "bossPoints": 520,
         "atkCap": 24,
@@ -3655,7 +3660,7 @@ const EXPEDITION_TARGETS = [
             "kraken_tentacle",
             "sunken_guard"
         ],
-        "goldReward": 900
+        "goldReward": 1500
     },
     {
         "id": "gleipnir_abyss",
@@ -3664,8 +3669,8 @@ const EXPEDITION_TARGETS = [
         "name": "格莱普尼尔之渊",
         "icon": "🐺",
         "risk": "绝境",
-        "reward": "50 回合内击败芬里尔胜利",
-        "desc": "诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒。永夜吞没天光，诸神黄昏的号角已经吹响。",
+        "reward": "诸神黄昏：40回合内击败芬里尔",
+        "desc": "诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒永夜吞没天光，诸神黄昏的号角已经吹响",
         "monsterPoints": 320,
         "bossPoints": 640,
         "atkCap": 25,
@@ -3681,12 +3686,12 @@ const EXPEDITION_TARGETS = [
         ],
         "goldReward": 0,
         "finalTarget": true,
-        "roundLimit": 50,
+        "roundLimit": 40,
         "finalName": "诸神黄昏"
     }
 ];
  
-// 卡画预留字段：后续给卡牌/怪物补 image 路径即可，不需要改 UI。
+// 卡画预留字段：后续给卡牌/怪物补 image 路径即可，不需要改 UI
 
 
 // ==================== src/03b-validate.js：启动数据自检 ====================
@@ -5094,9 +5099,9 @@ const VILLAGE_TRADE_AMOUNT = 20;
 const VILLAGE_TRADE_AMOUNT_MAX = 30;
 
 const VILLAGE_SPECIALTIES = {
-  food: { key: 'food', name: '粮食交换', icon: '🌾', resource: 'food', label: '食物', color: '#a3e635', desc: `每回合 ${VILLAGE_TRADE_GOLD}💰 换 ${VILLAGE_TRADE_AMOUNT}🌾（好感满后 ${VILLAGE_TRADE_GOLD_MAX}💰 换 ${VILLAGE_TRADE_AMOUNT_MAX}🌾）` },
-  industry: { key: 'industry', name: '工业交换', icon: '🔨', resource: 'industry', label: '工业', color: '#b45309', desc: `每回合 ${VILLAGE_TRADE_GOLD}💰 换 ${VILLAGE_TRADE_AMOUNT}🔨（好感满后 ${VILLAGE_TRADE_GOLD_MAX}💰 换 ${VILLAGE_TRADE_AMOUNT_MAX}🔨）` },
-  science: { key: 'science', name: '科研交换', icon: '🔬', resource: 'science', label: '科研', color: '#3b82f6', desc: `每回合 ${VILLAGE_TRADE_GOLD}💰 换 ${VILLAGE_TRADE_AMOUNT}🔬（好感满后 ${VILLAGE_TRADE_GOLD_MAX}💰 换 ${VILLAGE_TRADE_AMOUNT_MAX}🔬）` }
+  food: { key: 'food', name: '粮食交换', icon: '🌾', resource: 'food', label: '食物', color: '#a3e635', desc: `每回合 💰${VILLAGE_TRADE_GOLD} 换 🌾${VILLAGE_TRADE_AMOUNT}（好感满后 💰${VILLAGE_TRADE_GOLD_MAX} 换 🌾${VILLAGE_TRADE_AMOUNT_MAX}）` },
+  industry: { key: 'industry', name: '工业交换', icon: '🔨', resource: 'industry', label: '工业', color: '#b45309', desc: `每回合 💰${VILLAGE_TRADE_GOLD} 换 🔨${VILLAGE_TRADE_AMOUNT}（好感满后 💰${VILLAGE_TRADE_GOLD_MAX} 换 🔨${VILLAGE_TRADE_AMOUNT_MAX}）` },
+  science: { key: 'science', name: '科研交换', icon: '🔬', resource: 'science', label: '科研', color: '#3b82f6', desc: `每回合 💰${VILLAGE_TRADE_GOLD} 换 🔬${VILLAGE_TRADE_AMOUNT}（好感满后 💰${VILLAGE_TRADE_GOLD_MAX} 换 🔬${VILLAGE_TRADE_AMOUNT_MAX}）` }
 };
 const VILLAGE_SPECIALTY_ORDER = ['food', 'industry', 'science'];
 // 村庄只给对应专长的区域提供毗邻加成
@@ -5177,8 +5182,8 @@ function selectVillageTrade(q, r) {
   const spec = getVillageSpecialty(t.village);
   const gold = getVillageTradeGold(t.village);
   const amount = getVillageTradeAmount(t.village);
-  const maxNote = amount < VILLAGE_TRADE_AMOUNT_MAX ? `（好感满后 ${VILLAGE_TRADE_GOLD_MAX}💰 换 ${VILLAGE_TRADE_AMOUNT_MAX}${spec.icon}）` : '';
-  showMsg(`🤝 与 ${t.village.name} 建立长期交换：每回合 -${gold}💰 +${amount}${spec.icon}${maxNote}`, "success");
+  const maxNote = amount < VILLAGE_TRADE_AMOUNT_MAX ? `（好感满后 💰${VILLAGE_TRADE_GOLD_MAX} 换 ${spec.icon}${VILLAGE_TRADE_AMOUNT_MAX}）` : '';
+  showMsg(`🤝 与 ${t.village.name} 建立长期交换：每回合 -💰${gold} +${spec.icon}${amount}${maxNote}`, "success");
   playSfx('village_trade');
   refreshVillageView(t);
   if (state.selectedTile === t) updateSelectionUI(t);
@@ -5216,7 +5221,7 @@ function absorbVillage(q, r) {
     return;
   }
   if (state.resources.culture < absorbCost) {
-    showMsg(`文化不足（需 ${absorbCost}🎭）`, "err");
+    showMsg(`文化不足（需 🎭${absorbCost}）`, "err");
     return;
   }
 
@@ -5297,10 +5302,10 @@ function processVillageTrades() {
   });
 
   if (count > 0) {
-    const parts = [`-${totalGold}💰`];
-    if (gain.food) parts.push(`+${gain.food}🌾`);
-    if (gain.industry) parts.push(`+${gain.industry}🔨`);
-    if (gain.science) parts.push(`+${gain.science}🔬`);
+    const parts = [`-💰${totalGold}`];
+    if (gain.food) parts.push(`+🌾${gain.food}`);
+    if (gain.industry) parts.push(`+🔨${gain.industry}`);
+    if (gain.science) parts.push(`+🔬${gain.science}`);
     showMsg(`🏘️ 村庄贸易：${count} 笔完成（${parts.join(' ')}）`, "success");
   }
   if (cancelled.length > 0) {
@@ -5379,7 +5384,7 @@ function renderVillageModal(t) {
       <div class="h-2.5 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
         <div class="h-full bg-gradient-to-r from-amber-500 to-emerald-400" style="width:${friendship}%"></div>
       </div>
-      <p class="text-[11px] text-gray-500 mt-1">交换期间每回合 +${CONFIG.village.friendshipPerTurn}；手动取消或金币不足自动取消时，友好度 -10。好感度满 ${CONFIG.village.maxFriendship} 后，交换提升为 ${VILLAGE_TRADE_GOLD_MAX}💰 → ${VILLAGE_TRADE_AMOUNT_MAX} 对应资源。</p>
+      <p class="text-[11px] text-gray-500 mt-1">交换期间每回合 +${CONFIG.village.friendshipPerTurn}；手动取消或金币不足自动取消时，友好度 -10。好感度满 ${CONFIG.village.maxFriendship} 后，交换提升为 💰${VILLAGE_TRADE_GOLD_MAX} → ${VILLAGE_TRADE_AMOUNT_MAX} 对应资源。</p>
     </div>
 
     <div class="bg-slate-800 border ${active ? 'border-emerald-500' : 'border-slate-700'} rounded-lg p-3 flex items-center justify-between gap-3">
@@ -5389,13 +5394,13 @@ function renderVillageModal(t) {
       </div>
       <button onclick="selectVillageTrade(${t.q},${t.r})" class="px-3 py-1.5 rounded border text-xs font-bold whitespace-nowrap ${active ? 'bg-emerald-800 text-emerald-200 border-emerald-600 cursor-default' : 'bg-indigo-700 hover:bg-indigo-600 text-white border-indigo-500'}" ${active ? 'disabled' : ''}>${active ? `当前交换 (${getVillageTradeGold(v)}→${getVillageTradeAmount(v)})` : '建立交换'}</button>
     </div>
-    <p class="text-[11px] mt-1.5 ${friendship >= CONFIG.village.maxFriendship ? 'text-emerald-300' : 'text-gray-400'}">${friendship >= CONFIG.village.maxFriendship ? `好感度已满：每回合 ${VILLAGE_TRADE_GOLD_MAX}💰 换 ${VILLAGE_TRADE_AMOUNT_MAX}${spec.icon}。` : `好感度满 ${CONFIG.village.maxFriendship} 后：每回合 ${VILLAGE_TRADE_GOLD_MAX}💰 换 ${VILLAGE_TRADE_AMOUNT_MAX}${spec.icon}（现在 ${VILLAGE_TRADE_GOLD}💰 换 ${VILLAGE_TRADE_AMOUNT}${spec.icon}）。`}</p>
+    <p class="text-[11px] mt-1.5 ${friendship >= CONFIG.village.maxFriendship ? 'text-emerald-300' : 'text-gray-400'}">${friendship >= CONFIG.village.maxFriendship ? `好感度已满：每回合 💰${VILLAGE_TRADE_GOLD_MAX} 换 ${spec.icon}${VILLAGE_TRADE_AMOUNT_MAX}。` : `好感度满 ${CONFIG.village.maxFriendship} 后：每回合 💰${VILLAGE_TRADE_GOLD_MAX} 换 ${spec.icon}${VILLAGE_TRADE_AMOUNT_MAX}（现在 💰${VILLAGE_TRADE_GOLD} 换 ${spec.icon}${VILLAGE_TRADE_AMOUNT}）。`}</p>
 
     <div class="mt-4 pt-3 border-t border-gray-700 flex flex-wrap items-center gap-2">
       ${active ? `<button onclick="cancelVillageTrade(${t.q},${t.r})" class="px-3 py-2 rounded bg-red-800 hover:bg-red-700 text-white text-sm font-bold">取消交换 (-10友好度)</button>` : ''}
-      ${v.absorbed ? '' : `<button onclick="absorbVillage(${t.q},${t.r})" class="px-3 py-2 rounded border text-sm font-bold ${canAbsorb ? 'bg-amber-600 hover:bg-amber-500 text-black border-amber-300' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAbsorb ? '' : 'disabled'}>吸纳村庄 (${getVillageAbsorbCost()}🎭 / +${CONFIG.village.absorbPopulation}人口)</button>
+      ${v.absorbed ? '' : `<button onclick="absorbVillage(${t.q},${t.r})" class="px-3 py-2 rounded border text-sm font-bold ${canAbsorb ? 'bg-amber-600 hover:bg-amber-500 text-black border-amber-300' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAbsorb ? '' : 'disabled'}>吸纳村庄 (🎭${getVillageAbsorbCost()} / +${CONFIG.village.absorbPopulation}人口)</button>
       <span class="text-xs text-gray-500">${canAbsorb ? `友好度已满，可以吸纳（人口 +${CONFIG.village.absorbPopulation}）。` : `需友好度 ${CONFIG.village.maxFriendship} 且文化 ${getVillageAbsorbCost()}。`}</span>`}
-      ${state.shop.quirinusScepter && (state.shop.quirinusScepterCharges || 0) > 0 ? `<button onclick="upgradeVillageToPlaza(${t.q},${t.r})" class="px-3 py-2 rounded border text-sm font-bold ${canBuildCity ? 'bg-purple-700 hover:bg-purple-600 text-white border-purple-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canBuildCity ? '' : 'disabled'}>建城 100🎭</button>` : ''}
+      ${state.shop.quirinusScepter && (state.shop.quirinusScepterCharges || 0) > 0 ? `<button onclick="upgradeVillageToPlaza(${t.q},${t.r})" class="px-3 py-2 rounded border text-sm font-bold ${canBuildCity ? 'bg-purple-700 hover:bg-purple-600 text-white border-purple-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canBuildCity ? '' : 'disabled'}>建城 🎭100</button>` : ''}
     </div>
   `;
 }
@@ -5412,9 +5417,9 @@ function renderVillageOverview() {
   const gains = { food: 0, industry: 0, science: 0 };
   activeTiles.forEach(t => { gains[getVillageSpecialty(t.village).resource] += getVillageTradeAmount(t.village); });
   const gainText = [
-    gains.food ? `+${gains.food}🌾` : '',
-    gains.industry ? `+${gains.industry}🔨` : '',
-    gains.science ? `+${gains.science}🔬` : ''
+    gains.food ? `+🌾${gains.food}` : '',
+    gains.industry ? `+🔨${gains.industry}` : '',
+    gains.science ? `+🔬${gains.science}` : ''
   ].filter(Boolean).join(' ') || '—';
   const idleCount = tiles.length - activeTiles.length;
   const absorbCost = getVillageAbsorbCost();
@@ -5435,7 +5440,7 @@ function renderVillageOverview() {
       </div>
       <div class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-center">
         <div class="text-[10px] text-gray-400">金币/回合</div>
-        <div class="font-bold text-amber-300">-${goldPerTurn}💰</div>
+        <div class="font-bold text-amber-300">-💰${goldPerTurn}</div>
       </div>
       <div class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-center">
         <div class="text-[10px] text-gray-400">资源/回合</div>
@@ -5474,16 +5479,16 @@ function renderVillageOverview() {
           </div>
         </div>
         <div class="flex items-center gap-1.5 mt-2">
-          <button onclick="selectVillageTrade(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ${active ? 'bg-emerald-800 text-emerald-200 border-emerald-600 cursor-default' : 'bg-indigo-700 hover:bg-indigo-600 text-white border-indigo-500'}" ${active ? 'disabled' : ''}>${active ? `交换中 ${gold}💰→${amount}${spec.icon}` : '建立交换'}</button>
+          <button onclick="selectVillageTrade(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ${active ? 'bg-emerald-800 text-emerald-200 border-emerald-600 cursor-default' : 'bg-indigo-700 hover:bg-indigo-600 text-white border-indigo-500'}" ${active ? 'disabled' : ''}>${active ? `交换中 💰${gold}→${spec.icon}${amount}` : '建立交换'}</button>
           ${active ? `<button onclick="cancelVillageTrade(${t.q},${t.r})" class="px-2 py-1 rounded bg-red-800 hover:bg-red-700 text-white border border-red-600 text-[11px] font-bold whitespace-nowrap">取消</button>` : ''}
-          ${t.village.absorbed ? '' : `<button onclick="absorbVillage(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ml-auto ${canAbsorb ? 'bg-amber-600 hover:bg-amber-500 text-black border-amber-300' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAbsorb ? '' : 'disabled'}>吸纳 ${absorbCost}🎭</button>`}
-          ${state.shop.quirinusScepter && (state.shop.quirinusScepterCharges || 0) > 0 ? `<button onclick="upgradeVillageToPlaza(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ${canBuildCity ? 'bg-purple-700 hover:bg-purple-600 text-white border-purple-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canBuildCity ? '' : 'disabled'}>建城 100🎭</button>` : ''}
+          ${t.village.absorbed ? '' : `<button onclick="absorbVillage(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ml-auto ${canAbsorb ? 'bg-amber-600 hover:bg-amber-500 text-black border-amber-300' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAbsorb ? '' : 'disabled'}>吸纳 🎭${absorbCost}</button>`}
+          ${state.shop.quirinusScepter && (state.shop.quirinusScepterCharges || 0) > 0 ? `<button onclick="upgradeVillageToPlaza(${t.q},${t.r})" class="px-2 py-1 rounded border text-[11px] font-bold whitespace-nowrap ${canBuildCity ? 'bg-purple-700 hover:bg-purple-600 text-white border-purple-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canBuildCity ? '' : 'disabled'}>建城 🎭100</button>` : ''}
         </div>
-        <div class="text-[10px] text-gray-500 mt-1">${active ? `每回合 ${gold}💰 → ${amount}${spec.icon}` : `建立后每回合 ${gold}💰 → ${amount}${spec.icon}`} · ${friendship >= CONFIG.village.maxFriendship ? `好感已满（${VILLAGE_TRADE_GOLD_MAX}💰 → ${VILLAGE_TRADE_AMOUNT_MAX}${spec.icon}）` : `满好感 ${VILLAGE_TRADE_GOLD_MAX}💰 → ${VILLAGE_TRADE_AMOUNT_MAX}${spec.icon}`}</div>
+        <div class="text-[10px] text-gray-500 mt-1">${active ? `每回合 💰${gold} → ${spec.icon}${amount}` : `建立后每回合 💰${gold} → ${spec.icon}${amount}`} · ${friendship >= CONFIG.village.maxFriendship ? `好感已满（💰${VILLAGE_TRADE_GOLD_MAX} → ${spec.icon}${VILLAGE_TRADE_AMOUNT_MAX}）` : `满好感 💰${VILLAGE_TRADE_GOLD_MAX} → ${spec.icon}${VILLAGE_TRADE_AMOUNT_MAX}`}</div>
       </div>`;
     }).join('')}
 
-    <p class="text-[11px] text-gray-500 mt-1">交换期间每回合 +${CONFIG.village.friendshipPerTurn} 友好度；取消交换 -10。好感满 ${CONFIG.village.maxFriendship} 后，交换变为 ${VILLAGE_TRADE_GOLD_MAX}💰 换 ${VILLAGE_TRADE_AMOUNT_MAX} 对应资源。</p>
+    <p class="text-[11px] text-gray-500 mt-1">交换期间每回合 +${CONFIG.village.friendshipPerTurn} 友好度；取消交换 -10。好感满 ${CONFIG.village.maxFriendship} 后，交换变为 💰${VILLAGE_TRADE_GOLD_MAX} 换 ${VILLAGE_TRADE_AMOUNT_MAX} 对应资源。</p>
   `;
 }
 
@@ -6485,6 +6490,16 @@ function renderExpeditionModal() {
 
 // ==================== src/04e-advisor.js：左上角顾问提示 ====================
 // ==================== src/04e-advisor.js：左上角顾问提示 ====================
+function formatAdvisorCost(cost) {
+  const parts = [];
+  if (cost.food > 0) parts.push('🌾' + cost.food);
+  if (cost.industry > 0) parts.push('🔨' + cost.industry);
+  if (cost.science > 0) parts.push('🔬' + cost.science);
+  if (cost.culture > 0) parts.push('🎭' + cost.culture);
+  if (cost.gold > 0) parts.push('💰' + cost.gold);
+  return parts.length ? parts.join(' ') : '免费';
+}
+
 // 有可用信仰点时给玩家提示：能解锁神灵或继续提升神恩
 function getFaithSpendInfo() {
   const points = state.faithPoints || 0;
@@ -6526,14 +6541,14 @@ function getGoldenAgeOpportunity() {
   }
   if (flags.huitzilopochtli) {
     return state.resources.population >= state.goldenAge.popCost
-      ? { detail: `需人口 ${state.goldenAge.popCost}` } : null;
+      ? { detail: `需人口 👥${state.goldenAge.popCost}` } : null;
   }
   if (flags.hathor) {
     return state.resources.food >= state.goldenAge.foodCost
-      ? { detail: `需食物 ${state.goldenAge.foodCost}🌾` } : null;
+      ? { detail: `需食物 🌾${state.goldenAge.foodCost}` } : null;
   }
   return state.resources.culture >= state.goldenAge.cost
-    ? { detail: `文化 ${state.goldenAge.cost}🎭` } : null;
+    ? { detail: `文化 🎭${state.goldenAge.cost}` } : null;
 }
 
 function getAbsorbableVillages() {
@@ -6580,7 +6595,7 @@ function getPlazaBuildOpportunity() {
   if (!cost || !canPayCost(cost)) return null;
   const site = findPlazaBuildSite(activeGods);
   if (!site) return null;
-  return { limit, costText: costToText(cost), site };
+  return { limit, costText: formatAdvisorCost(cost), site };
 }
 
 function updateAdvisorBox() {
@@ -6607,15 +6622,27 @@ function updateAdvisorBox() {
     : [];
   const rows = [];
 
+  if (state.turn === 50 && !state.victoryAchieved) {
+    const ex = typeof getExpeditionState === 'function' ? getExpeditionState() : null;
+    if (ex && (ex.expeditionBattleCount || 0) === 0) {
+      rows.push({
+        icon: '🐺',
+        title: '可孤注一掷',
+        detail: '通过击败芬里尔达成孤注一掷胜利',
+        action: 'advisorOpenGambleExpedition()'
+      });
+    }
+  }
+
   if (faith) {
     const parts = [];
     if (faith.points > 0) {
-      parts.push(`信仰点 ${faith.points}`);
-      if (faith.exchangeable > 0) parts.push(`文化可换 ${faith.exchangeable}`);
+      parts.push(`信仰点 ⚡${faith.points}`);
+      if (faith.exchangeable > 0) parts.push(`文化可换 🎭${faith.exchangeable}`);
     } else {
-      parts.push(`文化可换 ${faith.exchangeable} 点（${getCultureExchangeCost()}🎭/点）`);
+      parts.push(`文化可换 🎭${faith.exchangeable} 点（🎭${getCultureExchangeCost()}/点）`);
     }
-    if (faith.availableMiracles > 0) parts.push(`神恩可提升 ${faith.availableMiracles} 项`);
+    if (faith.availableMiracles > 0) parts.push(`神恩可提升 ⚡${faith.availableMiracles} 项`);
     if (faith.availableGods > 0) parts.push(`${faith.availableGods} 位神明可选`);
     rows.push({
       icon: '⚡',
@@ -6653,7 +6680,7 @@ function updateAdvisorBox() {
     rows.push({
       icon: '🏛️',
       title: '可建设主广场',
-      detail: `${state.plazaCount || 0}/${plazaOpportunity.limit} 座 · ${plazaOpportunity.costText} · 建成 +${CONFIG.faith.plazaGain} 信仰点`,
+      detail: `${state.plazaCount || 0}/${plazaOpportunity.limit} 座 · ${plazaOpportunity.costText} · 建成 +⚡${CONFIG.faith.plazaGain} 信仰点`,
       action: 'advisorOpenPlaza()'
     });
   }
@@ -6661,7 +6688,7 @@ function updateAdvisorBox() {
     rows.push({
       icon: '🏘️',
       title: '可吸纳村庄',
-      detail: `${villages.length} 个 · 消耗 ${getVillageAbsorbCost()}🎭`,
+      detail: `${villages.length} 个 · 消耗 🎭${getVillageAbsorbCost()}`,
       action: 'advisorOpenVillage()'
     });
   }
@@ -6669,7 +6696,7 @@ function updateAdvisorBox() {
     rows.push({
       icon: '🏛️',
       title: '可用建城权杖',
-      detail: `${buildCityVillages.length} 个村庄 · 100🎭 升级为主广场`,
+      detail: `${buildCityVillages.length} 个村庄 · 🎭100 升级为主广场`,
       action: 'advisorOpenVillage()'
     });
   }
@@ -6677,7 +6704,7 @@ function updateAdvisorBox() {
     rows.push({
       icon: '🤝',
       title: '村庄可交换',
-      detail: `${tradableVillages.length} 个 · ${VILLAGE_TRADE_GOLD}💰/回合（满好感 ${VILLAGE_TRADE_GOLD_MAX}💰→${VILLAGE_TRADE_AMOUNT_MAX}资源）`,
+      detail: `${tradableVillages.length} 个 · 💰${VILLAGE_TRADE_GOLD}/回合（满好感 💰${VILLAGE_TRADE_GOLD_MAX}→${VILLAGE_TRADE_AMOUNT_MAX}资源）`,
       action: 'advisorOpenVillageTrade()'
     });
   }
@@ -6708,6 +6735,15 @@ function updateAdvisorBox() {
       <span class="text-cyan-400 text-xs">›</span>
     </button>`).join('') +
     `</div>`;
+}
+
+function advisorOpenGambleExpedition() {
+  openExpedition();
+  const ex = typeof getExpeditionState === 'function' ? getExpeditionState() : null;
+  if (ex && ex.phase === 'setup') {
+    ex.targetId = 'gleipnir_abyss';
+    renderExpedition();
+  }
 }
 
 function advisorOpenFaith() {
@@ -11010,11 +11046,11 @@ function canPayCost(cost) {
 
 function costToText(cost) {
     const parts = [];
-    if (cost.food > 0) parts.push(`${cost.food}🌾`);
-    if (cost.industry > 0) parts.push(`${cost.industry}🔨`);
-    if (cost.science > 0) parts.push(`${cost.science}🔬`);
-    if (cost.culture > 0) parts.push(`${cost.culture}🎭`);
-    if (cost.gold > 0) parts.push(`${cost.gold}💰`);
+    if (cost.food > 0) parts.push(`🌾${cost.food}`);
+    if (cost.industry > 0) parts.push(`🔨${cost.industry}`);
+    if (cost.science > 0) parts.push(`🔬${cost.science}`);
+    if (cost.culture > 0) parts.push(`🎭${cost.culture}`);
+    if (cost.gold > 0) parts.push(`💰${cost.gold}`);
     return parts.length ? parts.join(' ') : '免费';
 }
 
@@ -11681,7 +11717,7 @@ function resetBuildMenu() {
 
 function applyStartResourcesForMode(mode) {
     if (mode === 'test') {
-        state.resources = { ...CONFIG.start, industry: 5000, culture: 10000, gold: 10000 };
+        state.resources = { ...CONFIG.start, industry: 5000, culture: 10000, gold: 15000 };
     } else {
         state.resources = { ...CONFIG.start, industry: 200, culture: 100, gold: 200 };
     }
@@ -13673,7 +13709,7 @@ function hexRound(q, r) { let s = -q - r; let rq = Math.round(q); let rr = Math.
 function getNeighbors(q, r) { const dirs = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]]; return dirs.map(d => state.map.get(`${q+d[0]},${r+d[1]}`)).filter(t => t); }
 function simpleNoise(x, y) { return Math.sin(x * 12.9898 + y * 78.233) * 43758.5453 % 1; }
 function tileNoise(q, r, salt) { const v = Math.sin(q * 127.1 + r * 311.7 + salt * 74.7) * 43758.5453; return v - Math.floor(v); }
-function formatYield(y) { let s = []; if(y.food) s.push(`${y.food}🌾`); if(y.industry) s.push(`${y.industry}🔨`); if(y.science) s.push(`${y.science}🔬`); if(y.culture) s.push(`${y.culture}🎭`); if(y.gold) s.push(`${y.gold}💰`); return s.join(' '); }
+function formatYield(y) { let s = []; if(y.food) s.push(`🌾${y.food}`); if(y.industry) s.push(`🔨${y.industry}`); if(y.science) s.push(`🔬${y.science}`); if(y.culture) s.push(`🎭${y.culture}`); if(y.gold) s.push(`💰${y.gold}`); return s.join(' '); }
 function getResIcon(type) { if(type==='food') return '🌾'; if(type==='industry') return '🔨'; if(type==='gold') return '💰'; if(type==='science') return '🔬'; if(type==='culture') return '🎭'; return ''; }
 
 
@@ -14043,12 +14079,18 @@ function renderVictoryScreen() {
     }
     if (state.gameResult === 'expedition') {
         if (icon) icon.textContent = '🌅';
-        if (title) { title.textContent = '诸神黄昏'; title.className = 'text-5xl font-bold text-amber-300 mb-4'; }
+        if (title) {
+            const isGamble = state.expeditionVictoryTitle === '孤注一掷';
+            title.textContent = state.expeditionVictoryTitle || '诸神黄昏';
+            title.className = isGamble ? 'text-5xl font-bold text-cyan-300 mb-4' : 'text-5xl font-bold text-amber-300 mb-4';
+        }
         if (starEl) {
-            starEl.innerHTML = [0, 1, 2].map(() => '<span class="text-yellow-400">★</span>').join('');
+            const expeditionStarClass = state.expeditionVictoryTitle === '孤注一掷' ? 'text-cyan-300' : 'text-yellow-400';
+            starEl.innerHTML = [0, 1, 2].map(() => '<span class="' + expeditionStarClass + '">★</span>').join('');
             starEl.setAttribute('aria-label', '3 星通关');
         }
-        if (desc) desc.innerHTML = `你在第 <b>${state.turn}</b> 回合击败芬里尔，<br>3 星通关`;
+        const expeditionVictoryTurn = state.expeditionVictoryTitle === '孤注一掷' ? 50 : state.turn;
+        if (desc) desc.innerHTML = `你在第 <b>${expeditionVictoryTurn}</b> 回合击败芬里尔，<br><span class="${state.expeditionVictoryTitle === '孤注一掷' ? 'text-cyan-300' : 'text-yellow-300'}">3 星通关</span>`;
         vScreen.classList.remove('hidden');
         vScreen.classList.add('flex', 'pop-in');
         return;
@@ -14061,7 +14103,7 @@ function renderVictoryScreen() {
             starEl.innerHTML = [0, 1, 2].map(i => `<span class="${i < repStars ? 'text-yellow-400' : 'text-slate-600'}">★</span>`).join('');
             starEl.setAttribute('aria-label', `${repStars} 星加冕`);
         }
-        if (desc) desc.innerHTML = `你在第 <b>${state.turn}</b> 回合将<b>契约声望</b>提升到 <b>100 点</b>，<br>${repStars} 星加冕<br><span class="text-base text-gray-300">50 回合内达成 · 声望加冕</span>`;
+        if (desc) desc.innerHTML = `你在第 <b>${state.turn}</b> 回合将<b>契约声望</b>提升到 <b>100 点</b>，<br><span class="text-yellow-300">${repStars} 星加冕</span><br><span class="text-base text-gray-300">50 回合内达成 · 声望加冕</span>`;
         vScreen.classList.remove('hidden');
         vScreen.classList.add('flex', 'pop-in');
         return;
@@ -14159,7 +14201,7 @@ function formatActionGain(gain) {
     if (!gain) return '';
     const parts = [];
     ['food', 'industry', 'gold', 'science', 'culture'].forEach(k => {
-        if (gain[k]) parts.push(`+${gain[k]}${getResIcon(k)}`);
+        if (gain[k]) parts.push(`+${getResIcon(k)}${gain[k]}`);
     });
     return parts.length ? ` ${parts.join(' ')}` : '';
 }
@@ -15216,10 +15258,10 @@ function updateSelectionUI(t) {
         else if (typeof buildMenu.appendChild === 'function') buildMenu.appendChild(wrap);
     };
     if (!t.improvement && state.shop.flowerBag && (state.shop.flowerCharges || 0) > 0 && [TERRAIN.GRASS, TERRAIN.DRY_GRASS_TEMP, TERRAIN.SHRUB_TEMP].includes(t.type)) {
-        addRelicActionBtn('relic-flower-btn', `<button onclick="convertSelectedToFlowerMeadow()" class="w-full py-1.5 rounded bg-pink-800 hover:bg-pink-700 text-white font-bold border border-pink-400 text-xs">🌺 百花播撒囊：改造为花丛（+20🎭，剩 ${state.shop.flowerCharges} 次）</button>`);
+        addRelicActionBtn('relic-flower-btn', `<button onclick="convertSelectedToFlowerMeadow()" class="w-full py-1.5 rounded bg-pink-800 hover:bg-pink-700 text-white font-bold border border-pink-400 text-xs">🌺 百花播撒囊：改造为花丛（+🎭20，剩 ${state.shop.flowerCharges} 次）</button>`);
     }
     if (!t.improvement && t.type === TERRAIN.TUNDRA && state.shop.frostPine) {
-        addRelicActionBtn('relic-frostpine-btn', '<button onclick="plantFrostPineOnSelectedTundra()" class="w-full py-1.5 rounded bg-emerald-800 hover:bg-emerald-700 text-white font-bold border border-emerald-400 text-xs">🌲 霜松树种：植树（10🌾 → 针叶林）</button>');
+        addRelicActionBtn('relic-frostpine-btn', '<button onclick="plantFrostPineOnSelectedTundra()" class="w-full py-1.5 rounded bg-emerald-800 hover:bg-emerald-700 text-white font-bold border border-emerald-400 text-xs">🌲 霜松树种：植树（🌾10 → 针叶林）</button>');
     }
     if (t.isRuin || t.isShipwreck) {
         const mission = getExplorerMissionAt(t.q, t.r);
@@ -15235,10 +15277,10 @@ function updateSelectionUI(t) {
         addRelicActionBtn('explorer-mission-btn', html);
     }
     if (!t.improvement && t.type === TERRAIN.MOUNTAIN && (state.shop.vulcanPickaxe || 0) > 0) {
-        addRelicActionBtn('relic-vulcan-btn', `<button onclick="convertSelectedMountainWithPickaxe()" class="w-full py-1.5 rounded bg-stone-700 hover:bg-stone-600 text-white font-bold border border-stone-400 text-xs">⛏️ 伏尔甘的裂山镐：山脉→干草地（+60🔨，剩 ${state.shop.vulcanPickaxe} 次）</button>`);
+        addRelicActionBtn('relic-vulcan-btn', `<button onclick="convertSelectedMountainWithPickaxe()" class="w-full py-1.5 rounded bg-stone-700 hover:bg-stone-600 text-white font-bold border border-stone-400 text-xs">⛏️ 伏尔甘的裂山镐：山脉→干草地（+🔨60，剩 ${state.shop.vulcanPickaxe} 次）</button>`);
     }
     if (!t.improvement && t.type === TERRAIN.ROCKY && (state.shop.tellusHammer || 0) > 0) {
-        addRelicActionBtn('relic-tellus-btn', `<button onclick="convertSelectedRockWithHammer()" class="w-full py-1.5 rounded bg-stone-700 hover:bg-stone-600 text-white font-bold border border-stone-400 text-xs">🔨 特拉的耕地石犁：岩石→干草地（+30🔨，剩 ${state.shop.tellusHammer} 次）</button>`);
+        addRelicActionBtn('relic-tellus-btn', `<button onclick="convertSelectedRockWithHammer()" class="w-full py-1.5 rounded bg-stone-700 hover:bg-stone-600 text-white font-bold border border-stone-400 text-xs">🔨 特拉的耕地石犁：岩石→干草地（+🔨30，剩 ${state.shop.tellusHammer} 次）</button>`);
     }
     if (!t.improvement && (t.type === TERRAIN.GRASS || t.type === TERRAIN.BRUSH || ALL_DRY_GRASS.includes(t.type)) && (state.shop.tellusJar || 0) > 0) {
         addRelicActionBtn('relic-tellus-jar-btn', `<button onclick="convertSelectedGrassWithJar()" class="w-full py-1.5 rounded bg-lime-800 hover:bg-lime-700 text-white font-bold border border-lime-400 text-xs">🏺 特拉的沃土陶罐：干草地/草地/稀树草原→1级沃土（剩 ${state.shop.tellusJar} 次）</button>`);
@@ -15304,13 +15346,13 @@ function updateSelectionUI(t) {
     // Inti Golden Coronation Button Logic
     let intiHtml = '';
     if (flags.inti && t.improvement && t.level === 3 && !t.isCoronated && DISTRICT_BUILDINGS.includes(t.improvement) && t.improvement !== 'plaza') {
-        intiHtml = `<button onclick="coronateDistrict()" class="px-3 py-1 rounded bg-yellow-600 hover:bg-yellow-500 text-black font-bold border border-yellow-400 text-xs ml-2 shadow-[0_0_10px_rgba(234,179,8,0.5)]">👑 黄金加冕 (${CONFIG.economy.coronateCost}💰)</button>`;
+        intiHtml = `<button onclick="coronateDistrict()" class="px-3 py-1 rounded bg-yellow-600 hover:bg-yellow-500 text-black font-bold border border-yellow-400 text-xs ml-2 shadow-[0_0_10px_rgba(234,179,8,0.5)]">👑 黄金加冕 (💰${CONFIG.economy.coronateCost})</button>`;
     }
 
     // Illapa Charge Button Logic
     let illapaHtml = '';
     if (flags.illapa && t.improvement === 'mine' && t.level === 3 && !t.isCharged) {
-        illapaHtml = `<button onclick="chargeIndustrial()" class="px-3 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-bold border border-blue-400 text-xs ml-2 shadow-[0_0_10px_rgba(59,130,246,0.5)]">⚡ 充能 (${CONFIG.economy.chargeCost}🔬)</button>`;
+        illapaHtml = `<button onclick="chargeIndustrial()" class="px-3 py-1 rounded bg-blue-600 hover:bg-blue-500 text-white font-bold border border-blue-400 text-xs ml-2 shadow-[0_0_10px_rgba(59,130,246,0.5)]">⚡ 充能 (🔬${CONFIG.economy.chargeCost})</button>`;
     } else if (t.isCharged) {
         illapaHtml = `<span class="px-2 py-1 rounded bg-blue-900 border border-blue-600 text-blue-300 text-xs ml-2">⚡ 已充能</span>`;
     }
@@ -15318,7 +15360,7 @@ function updateSelectionUI(t) {
     // Urcuchillay Buy Alpaca Button Logic
     let urcuchillayHtml = '';
     if (flags.urcuchillay && t.improvement === 'farm' && t.level === 3 && !t.hasAlpaca) {
-        urcuchillayHtml = `<button onclick="buyAlpaca()" class="px-3 py-1 rounded bg-gray-600 hover:bg-gray-500 text-white font-bold border border-gray-400 text-xs ml-2">🦙 购买羊驼 (${CONFIG.economy.alpacaCost}💰)</button>`;
+        urcuchillayHtml = `<button onclick="buyAlpaca()" class="px-3 py-1 rounded bg-gray-600 hover:bg-gray-500 text-white font-bold border border-gray-400 text-xs ml-2">🦙 购买羊驼 (💰${CONFIG.economy.alpacaCost})</button>`;
     } else if (t.hasAlpaca) {
         urcuchillayHtml = `<span class="px-2 py-1 rounded bg-gray-800 border border-gray-600 text-gray-300 text-xs ml-2">🦙 有羊驼</span>`;
     }
@@ -15339,7 +15381,7 @@ function updateSelectionUI(t) {
 // 马纳南：主动迷雾按钮
     let manannanHtml = '';
     if (flags.manannan && t.improvement && t.level < 3 && !t.mistTurns && DISTRICT_BUILDINGS.includes(t.improvement) && t.improvement !== 'plaza') {
-        manannanHtml = `<button onclick="applyMist()" class="px-3 py-1 rounded bg-slate-600 hover:bg-slate-500 text-white font-bold border border-slate-400 text-xs ml-2 shadow-[0_0_10px_rgba(148,163,184,0.5)]">🌫️ 迷雾 (${CONFIG.economy.mistCost}💰)</button>`;
+        manannanHtml = `<button onclick="applyMist()" class="px-3 py-1 rounded bg-slate-600 hover:bg-slate-500 text-white font-bold border border-slate-400 text-xs ml-2 shadow-[0_0_10px_rgba(148,163,184,0.5)]">🌫️ 迷雾 (💰${CONFIG.economy.mistCost})</button>`;
     } else if (t.mistTurns > 0) {
         manannanHtml = `<span class="px-2 py-1 rounded bg-slate-700 border border-slate-500 text-gray-300 text-xs ml-2">🌫️ 迷雾中 (${t.mistTurns})</span>`;
     }
@@ -15372,7 +15414,7 @@ function updateSelectionUI(t) {
             const canAfford = state.resources.industry >= industryCost && state.resources.science >= scienceCost;
             const canUpgrade = canAfford && !isDarkAge && !isMist && t.level < 3;
             const btnClass = canUpgrade ? 'bg-blue-600 hover:bg-blue-500 border-blue-400 text-white' : 'bg-gray-700 border-gray-600 text-gray-400 cursor-not-allowed';
-            let costText = isFreeUpgrade ? '免费升级' : `${industryCost}🔨 ${scienceCost}🔬`;
+            let costText = isFreeUpgrade ? '免费升级' : `🔨${industryCost} 🔬${scienceCost}`;
             if (isMist) {
                 costText = "迷雾演化中";
             } else if (isDarkAge) {
@@ -19272,7 +19314,7 @@ function renderEngineeringPanel() {
             </div>
             <div class="bg-slate-800/80 border border-slate-700 rounded-lg px-3 py-2">
                 <div class="text-[11px] text-gray-400">维护费</div>
-                <div class="text-xl font-bold text-rose-300">-${data.maintenance}💰<span class="text-xs text-gray-400">/回合</span></div>
+                <div class="text-xl font-bold text-rose-300">-💰${data.maintenance}<span class="text-xs text-gray-400">/回合</span></div>
             </div>
         </div>`;
     const districtHtml = data.districts.map(engineeringCard).join('');
@@ -19311,7 +19353,7 @@ function closeEngineeringPanel() {
 
 // ==================== src/22e00-expedition-bridge.js：长船远征：主游戏接口隔离 ====================
 // ==================== 长船远征：主游戏接口适配层 ====================
-// 远征只通过这里读写主游戏的金币与存档状态，避免规则代码直接依赖主游戏内部结构。
+// 远征只通过这里读写主游戏的金币与存档状态，避免规则代码直接依赖主游戏内部结构
 const EXPEDITION_MAIN_BRIDGE = Object.freeze({
     getGold() {
         return (state.resources && state.resources.gold) || 0;
@@ -19336,15 +19378,16 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
         return (CONFIG.victory && CONFIG.victory.turnLimit) || 50;
     },
     advanceTurns(count) {
-        // 远征消耗主回合，但主地图冻结：只推进回合数，不结算产出、事件、灾难或商店计时。
+        // 远征消耗主回合，但主地图冻结：只推进回合数，不结算产出、事件、灾难或商店计时
         const turns = Math.max(0, Number(count) || 0);
         state.turn = (state.turn || 1) + turns;
         if (typeof updateUI === 'function') updateUI();
         if (typeof autoSave === 'function') autoSave();
         return state.turn;
     },
-    showFinalVictory() {
+    showFinalVictory(title = '') {
         if (state.victoryAchieved) return false;
+        state.expeditionVictoryTitle = title || '';
         state.victoryAchieved = true;
         state.gameOver = false;
         state.gameResult = 'expedition';
@@ -19392,8 +19435,8 @@ function expeditionAdvanceMainTurns(count) {
     return EXPEDITION_MAIN_BRIDGE.advanceTurns(count);
 }
 
-function expeditionShowMainVictory() {
-    return EXPEDITION_MAIN_BRIDGE.showFinalVictory();
+function expeditionShowMainVictory(title = '') {
+    return EXPEDITION_MAIN_BRIDGE.showFinalVictory(title);
 }
 
 function expeditionRefreshMainUI() {
@@ -19415,10 +19458,10 @@ function expeditionSetSavedExpedition(value) {
 
 // ==================== src/22e0-expedition-core.js：长船远征：状态、数据与卡牌升级 ====================
 // ==================== 长船远征：状态、数据与卡牌升级 ====================
-// 独立模块：只使用本文件与 03e-expedition-data.js 的数据。
-// 删除本模块、数据模块和入口按钮即可移除，不影响主游戏。
+// 独立模块：只使用本文件与 03e-expedition-data.js 的数据
+// 删除本模块、数据模块和入口按钮即可移除，不影响主游戏
 
-const EXPEDITION_FINAL_ROUND_LIMIT = 50;
+const EXPEDITION_FINAL_ROUND_LIMIT = 40;
 const EXPEDITION_FINAL_NAME = '诸神黄昏';
 
 function expeditionIsFinalTarget(target) {
@@ -19462,9 +19505,14 @@ function getExpeditionState() {
             unlockedCards: [],
             epicCardsUnlocked: false,
             legendaryChoiceUnlocked: false,
+            legendaryFullUnlocked: false,
             mythicOwned: {},
             mythicSelected: {},
             bossMythicClaimed: {},
+            stageMythicClaimed: {},
+            stageRepeatClaimed: {},
+            expeditionBattleCount: 0,
+            heroMythicClaimed: {},
             heroMythic: {},
             deckFilterCost: -1,
             deckFilterCostMigrated: true,
@@ -19487,10 +19535,15 @@ function getExpeditionState() {
     if (!ex.cardUpgrades || typeof ex.cardUpgrades !== 'object') ex.cardUpgrades = {};
     if (typeof ex.epicCardsUnlocked !== 'boolean') ex.epicCardsUnlocked = false;
     if (typeof ex.legendaryChoiceUnlocked !== 'boolean') ex.legendaryChoiceUnlocked = false;
+    if (typeof ex.legendaryFullUnlocked !== 'boolean') ex.legendaryFullUnlocked = false;
     if (!Array.isArray(ex.unlockedCards)) ex.unlockedCards = [];
     if (!ex.mythicOwned || typeof ex.mythicOwned !== 'object') ex.mythicOwned = {};
     if (!ex.mythicSelected || typeof ex.mythicSelected !== 'object') ex.mythicSelected = {};
     if (!ex.bossMythicClaimed || typeof ex.bossMythicClaimed !== 'object') ex.bossMythicClaimed = {};
+    if (!ex.stageMythicClaimed || typeof ex.stageMythicClaimed !== 'object') ex.stageMythicClaimed = {};
+    if (!ex.stageRepeatClaimed || typeof ex.stageRepeatClaimed !== 'object') ex.stageRepeatClaimed = {};
+    if (!Number.isFinite(ex.expeditionBattleCount)) ex.expeditionBattleCount = 0;
+    if (!ex.heroMythicClaimed || typeof ex.heroMythicClaimed !== 'object') ex.heroMythicClaimed = {};
     EXPEDITION_CARDS.filter(c => c.trueMythic && ex.mythicOwned[c.id]).forEach(card => {
         const current = ex.mythicSelected[card.replaceId];
         if (!current || !ex.mythicOwned[current]) ex.mythicSelected[card.replaceId] = card.id;
@@ -19676,10 +19729,10 @@ function expeditionCardUpgradeOverride(cardId, tier, choice) {
             }
         },
         taunt: {
-            1: { epic: { effect: { type: 'taunt', turns: 2 }, text: '使一名友方英雄附加嘲讽（2 回合）' } },
+            1: { epic: { effect: { type: 'taunt', turns: 1, armorGain: 4 }, text: '使一名友方英雄附加嘲讽（1 回合），护甲 +4' } },
             2: {
-                power: { effect: { type: 'taunt', turns: 2, armorGain: 6 }, text: '使一名友方英雄附加嘲讽（2 回合），+6 护甲', clearExtras: true },
-                secondary: { effect: { type: 'taunt', turns: 2, thornsAmount: 2, thornsTurns: 2 }, text: '使一名友方英雄附加嘲讽（2 回合），附加荆棘 2（2 回合）', clearExtras: true }
+                power: { effect: { type: 'taunt', turns: 1, armorGain: 8 }, text: '使一名友方英雄附加嘲讽（1 回合），+8 护甲', clearExtras: true },
+                secondary: { effect: { type: 'taunt', turns: 1, thornsAmount: 3, thornsTurns: 2 }, text: '使一名友方英雄附加嘲讽（1 回合），附加荆棘 3（2 回合）', clearExtras: true }
             }
         },
         cleave: {
@@ -19748,7 +19801,7 @@ function expeditionApplyCardUpgrade(card, base, tier, choice) {
         if (override.text) card._upgradeTextOverride = override.text;
     }
     card.name = base.name + '+' + tier;
-    if (base.mythic !== true) card.rarity = tier === 2 ? 'legendary' : 'epic';
+    if (base.trueMythic !== true) card.rarity = tier === 2 ? 'legendary' : 'epic';
     card.upgradeTier = tier;
 }
 
@@ -19777,7 +19830,7 @@ function expeditionCardUpgradeText(card, base) {
     if (e.addedBleed) extras.push('附加流血 ' + e.addedBleed.amount + '（' + e.addedBleed.turns + ' 回合）');
     if (e.bonusArmor) extras.push('护甲 +' + e.bonusArmor);
     if (e.bonus) extras.push('额外伤害 +' + e.bonus);
-    if (extras.length) text = text.replace(/[。.]\s*$/, '') + '，' + extras.join('，');
+    if (extras.length) text = text.replace(/[.]\s*$/, '') + '，' + extras.join('，');
     return text;
 }
 
@@ -19798,21 +19851,22 @@ function expeditionApplyLegendaryTags(card) {
 function expeditionApplyDefaultLegendaryChoices(ex) {
     if (!ex || !ex.legendaryChoiceUnlocked) return false;
     let changed = false;
-    expeditionDefaultDeckIds().forEach(id => {
-        const choices = ex.cardUpgrades[id] || {};
-        if (!choices[1]) return;
-        if (!choices[2]) { choices[2] = 'power'; ex.cardUpgrades[id] = choices; changed = true; }
+    EXPEDITION_CARDS.filter(card => !card.trueMythic).forEach(card => {
+        const choices = ex.cardUpgrades[card.id] || {};
+        if (!choices[1]) { choices[1] = 'epic'; changed = true; }
+        if (!choices[2]) { choices[2] = 'power'; changed = true; }
+        ex.cardUpgrades[card.id] = choices;
     });
     return changed;
 }
 
 function expeditionUnlockEpicCards(ex) {
-    if (!ex || ex.epicCardsUnlocked) return false;
+    if (!ex) return false;
     ex.epicCardsUnlocked = true;
-    expeditionDefaultDeckIds().forEach(id => {
-        const choices = ex.cardUpgrades[id] || {};
+    EXPEDITION_CARDS.filter(card => !card.trueMythic).forEach(card => {
+        const choices = ex.cardUpgrades[card.id] || {};
         choices[1] = 'epic';
-        ex.cardUpgrades[id] = choices;
+        ex.cardUpgrades[card.id] = choices;
     });
     return true;
 }
@@ -19847,7 +19901,7 @@ function expeditionArt(item, cls = '') {
 
 // ==================== src/22e0b-expedition-registry.js：长船远征：状态与触发注册表 ====================
 // ==================== 长船远征：状态与怪物触发注册表 ====================
-// 新状态优先在这里登记；新怪物被动优先注册触发点，而不是继续堆 traitKey 分支。
+// 新状态优先在这里登记；新怪物被动优先注册触发点，而不是继续堆 traitKey 分支
 const EXPEDITION_STATUS_REGISTRY = Object.freeze({
     healblock: { label: '禁疗', chipClass: 'healblock', field: 'healBlockTurns', description: '无法回血；单体恢复牌无法指定，群体恢复无效' },
     burn: { label: '灼烧', chipClass: 'burn', description: '每回合受到伤害，期间无法回血' },
@@ -20056,6 +20110,9 @@ function ensureExpeditionStyle() {
         .exp-battle-shell .exp-hand-card { flex: 0 0 calc((100% - 2.25rem) / 6); width: calc((100% - 2.25rem) / 6); height: 9.4rem; min-height: 9.4rem; box-sizing: border-box; }
         .exp-battle-shell .exp-hand-card .exp-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; line-height: 1.22; min-height: 6.1em; }
         .exp-battle-shell { width: min(960px, 97vw); height: auto; max-height: 97vh; }
+        .exp-battle-header .exp-instant-win { margin-left: auto; padding: .22rem .6rem; font-size: .64rem; border-color: #a855f7; background: linear-gradient(180deg, #7e22ce, #581c87); color: #f5d0fe; white-space: nowrap; }
+        .exp-battle-header .exp-instant-win:hover { background: linear-gradient(180deg, #9333ea, #6b21a8); }
+        .exp-battle-header .exp-instant-win + .exp-close { margin-left: .45rem !important; }
         .exp-battle-header { min-height: 2.4rem; padding: .4rem .75rem; align-items: center; justify-content: space-between; }
         .exp-battle-header .exp-close { margin-left: auto !important; }
         .exp-battle-round { font-size: 1.05rem; font-weight: 900; color: #fde68a; letter-spacing: .06em; }
@@ -20368,6 +20425,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-hero .exp-hero-card.clickable:hover { border-color: #fde68a; box-shadow: 0 0 0 2px rgba(253,230,138,.6), 0 0 30px rgba(250,204,21,.35); }
         .exp-result-loot { width: 100%; max-width: 19.5rem; margin-left: auto; margin-right: auto; }
         .exp-final-stars { margin-top: .55rem; color: #fbbf24; font-size: 1.7rem; letter-spacing: .25rem; text-shadow: 0 0 18px rgba(251,191,36,.45); }
+        .exp-final-stars-alt { color: #38bdf8; text-shadow: 0 0 18px rgba(56,189,248,.45); }
         .exp-bestiary-final { margin: .35rem 0 .6rem; padding: .5rem .6rem; border: 1px solid rgba(251,191,36,.45); border-radius: .45rem; background: rgba(251,191,36,.08); color: #fde68a; font-size: .68rem; font-weight: 700; }
         .exp-result-mythic-card { width: 100%; max-width: none; margin: .5rem 0 0; text-align: left; }
         .exp-actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; padding-top: .25rem; }
@@ -20381,18 +20439,38 @@ function ensureExpeditionStyle() {
         .exp-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
         .exp-prompt { color: #fde68a; font-size: .74rem; text-align: center; }
         .exp-select { width: 100%; margin-top: .3rem; border-radius: .4rem; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: .7rem; padding: .28rem; }
-        .exp-target-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: .55rem; }
-        .exp-target-card { cursor: pointer; height: 100%; min-height: 6.4rem; padding: .35rem; }
-        .exp-target-card-body { display: flex; align-items: flex-start; gap: .4rem; height: 100%; }
+        .exp-target-head { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+        .exp-target-rule { margin: -.1rem 0 .45rem; color: #f8fafc; font-size: .64rem; line-height: 1.45; }
+        .exp-target-rule div + div { margin-top: .12rem; color: #cbd5e1; font-size: .6rem; }
+        .exp-target-tips { display: flex; flex-direction: column; align-items: flex-end; gap: .08rem; }
+        .exp-target-mythic-tip { color: #f8fafc; font-size: .64rem; line-height: 1.3; text-align: right; white-space: nowrap; }
+                .exp-target-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: .55rem; }
+        .exp-target-card { cursor: pointer; height: auto; min-height: 6.4rem; padding: .35rem; overflow: hidden; }
+        .exp-target-card-body { display: flex; align-items: flex-start; gap: .4rem; height: 100%; min-height: 0; }
         .exp-target-card .exp-target-art { flex: 0 0 2.7rem; width: 2.7rem; height: auto; aspect-ratio: 118 / 248; border-radius: .4rem; font-size: 2.1rem; }
-        .exp-target-card .exp-target-copy { flex: 1 1 auto; min-width: 0; height: 5.67rem; display: flex; flex-direction: column; }
+        .exp-target-card .exp-target-copy { flex: 1 1 auto; min-width: 0; height: auto; min-height: 5.67rem; display: flex; flex-direction: column; overflow: hidden; }
         .exp-target-card .exp-name { font-size: .66rem; line-height: 1.15; }
         .exp-target-card .exp-meta { overflow-wrap: anywhere; font-size: .58rem; line-height: 1.18; }
+        .exp-target-card .exp-target-reward { flex: 0 0 auto; overflow: hidden; display: block; margin-top: .12rem; }
+        .exp-target-card .exp-target-alt { flex: 0 0 auto; margin-top: .12rem; color: #7dd3c7 !important; font-size: .56rem; line-height: 1.2; }
+        .exp-target-card .exp-target-desc { flex: 1 1 auto; min-height: 0; max-height: 3.9em; margin-top: auto; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+        .exp-target-card .exp-target-first-reward.exp-reward-claimed,
+        .exp-target-card .exp-target-repeat-reward.exp-reward-claimed { color: #64748b !important; opacity: .72; }
+        .exp-target-first-reward { color: #fde68a !important; }
+        .exp-target-repeat-reward { color: #7dd3c7 !important; }
         .exp-target-card .exp-meta.mt-1 { margin-top: auto; min-height: 3.3em; max-height: 4.8em; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; }
+        .exp-target-card.exp-target-blue .exp-risk { color: #60a5fa !important; }
+        .exp-target-card.exp-target-purple .exp-risk { color: #c084fc !important; }
+        .exp-target-card.exp-target-orange .exp-risk { color: #fb923c !important; }
+        .exp-target-card.exp-target-red .exp-risk { color: #f87171 !important; }
+        .exp-target-first-reward { color: #fde68a !important; }
         .exp-target-card.exp-target-blue .exp-target-art { border-color: #3b82f6 !important; box-shadow: 0 0 10px rgba(59,130,246,.28) !important; }
         .exp-target-card.exp-target-purple .exp-target-art { border-color: #a855f7 !important; box-shadow: 0 0 12px rgba(168,85,247,.34) !important; }
         .exp-target-card.exp-target-orange .exp-target-art { border-color: #f97316 !important; box-shadow: 0 0 12px rgba(249,115,22,.36) !important; }
         .exp-target-card.exp-target-red .exp-target-art { border-color: #ef4444 !important; box-shadow: 0 0 14px rgba(239,68,68,.4) !important; }
+        .exp-target-card.exp-target-cleared { border-color: #64748b !important; box-shadow: none !important; }
+        .exp-target-card.exp-target-cleared .exp-target-art { border-color: #64748b !important; box-shadow: none !important; filter: grayscale(.7); }
+        .exp-target-card.exp-target-cleared .exp-risk { color: #94a3b8 !important; }
         .exp-target-card.selected { border-color: #334155 !important; box-shadow: 0 0 0 2px rgba(251,191,36,.45), 0 0 22px rgba(251,191,36,.25) !important; }
         .exp-footer { padding: .55rem 1rem; border-top: 1px solid #164e63; background: rgba(8,47,73,.35); font-size: .68rem; color: #94a3b8; }
         .exp-result { max-width: 36rem; margin: 2rem auto; text-align: center; }
@@ -20654,6 +20732,8 @@ function ensureExpeditionStyle() {
         /* 单位边框唯一规则：绿=可行动，灰=不可行动，黄=当前可交互 */
         .exp-battlefield .exp-card { border-color: #64748b; box-shadow: none; }
         .exp-battlefield .exp-hero-card:not(.attacked):not(.dead):not(.exp-no-action) { border-color: #22c55e !important; box-shadow: 0 0 0 1px rgba(34,197,94,.32), 0 0 12px rgba(34,197,94,.10) !important; }
+        .exp-battlefield .exp-hero-card.exp-skeleton-guard:not(.dead):not(.attacked):not(.exp-no-action) { border-color: #64748b !important; box-shadow: none !important; }
+        
         .exp-battlefield .exp-monster-card { border-color: #64748b !important; box-shadow: none !important; }
         .exp-battlefield .exp-card.attacked,
         .exp-battlefield .exp-card.dead,
@@ -20745,7 +20825,7 @@ function setExpeditionPanel(panel) {
     const ex = getExpeditionState();
     ex.pickerSlot = null;
     if (['shop', 'deck', 'bestiary', 'heroes'].includes(panel) && ex.phase === 'battle') {
-        expeditionNotify('战斗中无法打开奥丁的密室或牌库管理。', 'warning');
+        expeditionNotify('战斗中无法打开奥丁的密室或牌库管理', 'warning');
         return;
     }
     ex.panel = ['shop', 'deck', 'bestiary', 'heroes'].includes(panel) ? panel : 'expedition';
@@ -20768,12 +20848,13 @@ function resetExpeditionSetup() {
 
 function expeditionClassDesc(h) {
     const map = {
-        runecarver: '刻符师：远程单位，不可反击；攻击时对相邻怪物造成 50% 溅射伤害。',
-        ironshield: '铁盾卫：近战单位，可反击；反击时伤害 +2。',
-        berserker: '狂战士：近战单位，可反击；无视半血减益。',
-        holyswordsman: '圣剑士：近战单位，可反击；全队阵亡时自动出场。若首批登场，首次生命低于 50% 时获得 +50 点护甲。',
-        axethrower: '咒斧手：远程单位，不可反击；攻击时无视护甲。',
-        blesser: '草药师：远程单位，不可反击；可选择队友恢复等同于攻击力的生命。'
+        runecarver: '刻符师：远程单位，不可反击；攻击时对相邻怪物造成 50% 溅射伤害',
+        ironshield: '铁盾卫：近战单位，可反击；反击时伤害 +2',
+        berserker: '狂战士：近战单位，可反击；无视半血减益',
+        holyswordsman: '圣剑士：近战单位，可反击；全队阵亡时自动出场若首批登场，首次生命低于 50% 时获得 +50 点护甲',
+        axethrower: '咒斧手：远程单位，不可反击；攻击时无视护甲',
+        blesser: '草药师：远程单位，不可反击；可选择队友恢复等同于攻击力的生命',
+        skeleton_guard: '近战单位，可反击'
     };
     const desc = (h && h.classKey && map[h.classKey]) || '';
     if (desc && h.className && desc.startsWith(h.className + '：')) return desc.slice(h.className.length + 1);
@@ -20851,7 +20932,7 @@ function selectExpeditionTarget(id) {
 }
 
 const EXPEDITION_MYTHIC_HERO_TRAITS = {
-    sigurd: '攻击首领时伤害 +8，且不会触发其反击',
+    sigurd: '攻击首领时伤害 +5，且不会触发其反击',
     brynhildr: '回合开始时获得 8 点护甲',
     sinfjotli: '生命低于 50% 时，每回合恢复 12 点生命',
     freyr: '每回合结束时恢复所有队友 4 生命',
@@ -20872,6 +20953,54 @@ function expeditionApplyStarkadMythicBurn(h, m) {
 function expeditionHeroMythicBonus(hero) {
     const classKey = hero && hero.classKey;
     return ['holyswordsman', 'ironshield', 'berserker'].includes(classKey) ? { atk: 6, hp: 30 } : { atk: 3, hp: 20 };
+}
+
+function createSkeletonGuard() {
+    return {
+        id: 'skeleton_guard',
+        isHero: true,
+        isMonster: false,
+        isSkeletonGuard: true,
+        isToken: true,
+        summoned: true,
+        name: '骸骨守卫',
+        title: '骸骨守卫',
+        icon: '💀',
+        image: '',
+        rarity: 'blue',
+        classKey: 'skeleton_guard',
+        className: '骸骨守卫',
+        attackIcon: '🦴',
+        traitKey: 'none',
+        skillName: '骸骨守卫',
+        trait: '嘲讽，只可反击',
+        atk: 5,
+        baseAtk: 5,
+        hp: 30,
+        maxHp: 30,
+        armor: 0,
+        baseArmor: 0,
+        combatType: 'melee',
+        ranged: false,
+        tauntTurns: 1,
+        permanentTaunt: true,
+        atkDownTurns: 0,
+        atkDownAmount: 0,
+        thornsTurns: 0,
+        thornsAmount: 0,
+        poisonStacks: 0,
+        poisonSource: null,
+        bleedStacks: [],
+        burnStacks: [],
+        weakTurns: 0,
+        vulnerableTurns: 0,
+        stunTurns: 0,
+        fearTurns: 0,
+        healBlockTurns: 0,
+        attacked: false,
+        alive: true,
+        damagedThisRound: false
+    };
 }
 
 function createExpeditionHero(heroId) {
@@ -20940,6 +21069,7 @@ function createExpeditionMonster(monsterId, isBoss = false, points = null, atkCa
         skillName: base.skillName || '技能',
         trait: base.trait,
         deathBurstAmount: base.deathBurstAmount || 5,
+        poisonAmount: base.poisonAmount || 1,
         damageReduction: base.damageReduction || 0,
         regenAmount: base.regenAmount || 2,
         isBoss,
@@ -21095,8 +21225,11 @@ function expeditionApplyOpeningEffects() {
 }
 
 function buildExpeditionBattle() {
-    expeditionAdvanceMainTurns(3);
+    const battleStartMainTurn = expeditionGetMainTurn();
+    expeditionAdvanceMainTurns(1);
     const ex = getExpeditionState();
+    const priorExpeditionBattles = ex.expeditionBattleCount || 0;
+    ex.expeditionBattleCount = priorExpeditionBattles + 1;
     const target = expeditionTargetById(ex.targetId);
     const pickedSmall = expeditionRandomSmallMonsterIds(target);
     const monsterIds = [pickedSmall[0], target.encounters[1], pickedSmall[1]];
@@ -21127,12 +21260,15 @@ function buildExpeditionBattle() {
         valkyrieDescentUsed: false,
         nornRewriteUsed: false,
         bossRewardGranted: false,
+        battleStartMainTurn,
+        noPriorExpeditionBattle: priorExpeditionBattles === 0,
         reserveMonsterIds,
         wreckQueue: [],
         lokiSwap: null,
         animating: false,
         finishing: false,
         tempHandDiscount: 0,
+        turnZeroCostIds: {},
         freeCasting: false,
         pierceNext: false,
         firstHitMonsters: {},
@@ -21154,7 +21290,7 @@ function startExpedition() {
     const ex = getExpeditionState();
     ex.selectedHeroIds = ex.heroSlots.filter(Boolean);
     if (ex.heroSlots.some(id => !id) || ex.selectedHeroIds.length !== 3) {
-        expeditionNotify('请选择 3 名半神后再出征。', 'warning');
+        expeditionNotify('请选择 3 名半神后再出征', 'warning');
         return;
     }
     ex.encounterIndex = 0;
@@ -21203,8 +21339,9 @@ function expeditionHeroAtkValue(h) {
     if (h.traitKey === 'veteran' && !h.veteranUsed) atk += 2;
     if (expeditionIsWeak(h) && h.classKey !== 'berserker') atk = Math.max(0, atk - 2);
     if (h.weakTurns > 0) atk = Math.max(0, atk - 2);
-    if (b && b.monsters.some(m => m.alive && m.traitKey === 'wail')) atk -= 3;
-    if (b && b.monsters.some(m => m.alive && m.traitKey === 'wail1')) atk -= 1;
+    const allMonstersForWail = b ? expeditionAllMonsters(b) : [];
+    if (allMonstersForWail.some(m => m && m.alive && m.traitKey === 'wail')) atk = Math.max(0, atk - 3);
+    if (allMonstersForWail.some(m => m && m.alive && m.traitKey === 'wail1')) atk = Math.max(0, atk - 1);
     if (h.atkDownTurns > 0 && h.atkDownAmount > 0) atk = Math.max(0, atk - h.atkDownAmount);
     return Math.max(0, atk);
 }
@@ -21466,7 +21603,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
     m.damagedThisRound = true;
     let incoming = amount;
     if (!options.statusDamage && m.vulnerableTurns > 0) incoming = Math.ceil(incoming * 1.5);
-    if (m.traitKey === 'hardSkin1') incoming = Math.max(0, incoming - 1);
+    if (!options.statusDamage && m.traitKey === 'hardSkin1') incoming = Math.max(0, incoming - 1);
     incoming = expeditionMitigateMonsterDamage(m, incoming, options);
     if (incoming <= 0) return;
     let remaining = incoming;
@@ -21715,7 +21852,8 @@ function expeditionAllMonstersDead() {
 function expeditionAllHeroesDead() {
     const b = getExpeditionState().battle;
     if (!b) return true;
-    return expeditionAllHeroes(b).every(h => !h.alive);
+    const realHeroes = expeditionAllHeroes(b).filter(h => !h.summoned && !h.isSkeletonGuard);
+    return realHeroes.length === 0 || realHeroes.every(h => !h.alive);
 }
 
 function expeditionTryAutoDeploySigurd() {
@@ -21748,51 +21886,103 @@ function expeditionDelayBattleEnd(outcome) {
         b.animating = false;
         ex.phase = outcome;
         if (outcome === 'result') {
+            const victoryStage = expeditionTargetById(ex.targetId).stage || 1;
+            expeditionAdvanceMainTurns(victoryStage >= 7 ? 2 : victoryStage >= 4 ? 1 : 0);
             const target = expeditionTargetById(ex.targetId);
             if (expeditionIsFinalTarget(target)) {
                 b.bossRewardGranted = true;
                 const limit = expeditionFinalRoundLimit(target);
                 const finalRound = expeditionGetMainTurn();
-                const finalVictory = finalRound <= limit;
+                const noPriorFinal = !!b.noPriorExpeditionBattle;
+                const normalVictory = finalRound <= limit;
+                const gambleVictory = noPriorFinal && b.battleStartMainTurn === 50;
+                const finalVictory = normalVictory || gambleVictory;
+                const finalAlt = gambleVictory && !normalVictory;
+                const finalName = finalAlt ? '孤注一掷' : expeditionFinalName(target);
                 ex.phase = 'result';
+                const finalFirstClear = finalVictory && !ex.stageMythicClaimed[target.id];
+                let finalMythicReward = null;
+                if (finalFirstClear) {
+                    ex.stageMythicClaimed[target.id] = true;
+                    finalMythicReward = expeditionGrantBossMythicReward();
+                }
                 ex.result = {
                     target,
                     goldReward: 0,
-                    mythicReward: null,
+                    mythicReward: finalMythicReward,
                     finalTarget: true,
                     finalVictory,
+                    finalAlt,
+                    noPriorFinal,
                     finalRound,
                     roundLimit: limit,
-                    finalName: expeditionFinalName(target)
+                    finalName
                 };
             } else {
                 const stage = target.stage || 1;
-                const stageGold = stage <= 8 ? (stage + 1) * 100 : 0;
+                let stageGold = stage >= 1 && stage <= 8 ? (stage + 2) * 100 : 0;
+                if (stage === 7) stageGold = 1000;
+                if (stage === 8) stageGold = 1500;
                 let stageRewardNote = '';
+                let firstClear = false;
                 if (stage === 1) {
-                    expeditionUnlockEpicCards(ex);
-                    stageRewardNote = '全部卡牌升级为史诗';
+                    firstClear = !ex.epicCardsUnlocked;
+                    if (firstClear) {
+                        expeditionUnlockEpicCards(ex);
+                        stageRewardNote = '全部卡牌升至史诗';
+                    }
                 } else if (stage === 2) {
-                    ex.legendaryChoiceUnlocked = true;
-                    expeditionApplyDefaultLegendaryChoices(ex);
-                    stageRewardNote = '全部卡牌解锁传说抉择';
-                }
-                expeditionAddMainGold(stageGold);
-                let mythicReward = null;
-                let bossRepeatGold = 0;
-                let bossFirstMythic = false;
-                if (!b.bossRewardGranted) {
-                    b.bossRewardGranted = true;
-                    if (!ex.bossMythicClaimed[target.id]) {
-                        ex.bossMythicClaimed[target.id] = true;
-                        mythicReward = expeditionGrantBossMythicReward();
-                        bossFirstMythic = true;
-                    } else {
-                        bossRepeatGold = 500;
-                        expeditionAddMainGold(bossRepeatGold);
+                    firstClear = !ex.legendaryChoiceUnlocked;
+                    if (firstClear) {
+                        ex.legendaryChoiceUnlocked = true;
+                        ex.legendaryFullUnlocked = false;
+                        expeditionApplyDefaultLegendaryChoices(ex);
+                        stageRewardNote = '全部卡牌升至传说';
+                    }
+                } else if (stage === 3) {
+                    firstClear = !ex.legendaryFullUnlocked;
+                    if (firstClear) {
+                        ex.legendaryChoiceUnlocked = true;
+                        ex.legendaryFullUnlocked = true;
+                        expeditionApplyDefaultLegendaryChoices(ex);
+                        stageRewardNote = '全部卡牌解锁传说抉择';
                     }
                 }
-                ex.result = { target, goldReward: stageGold + bossRepeatGold, stageGold, stageRewardNote, mythicReward, bossRepeatGold, bossFirstMythic };
+                let heroMythicReward = null;
+                if (stage >= 4 && stage <= 6 && !ex.heroMythicClaimed[target.id]) {
+                    firstClear = true;
+                    ex.heroMythicClaimed[target.id] = true;
+                    heroMythicReward = expeditionGrantRandomHeroMythicReward();
+                    if (heroMythicReward) stageRewardNote = '随机一名英雄升至神话';
+                }
+                const stageCardFirstClear = !ex.stageMythicClaimed[target.id];
+                let mythicReward = null;
+                if (stageCardFirstClear) {
+                    ex.stageMythicClaimed[target.id] = true;
+                    mythicReward = expeditionGrantBossMythicReward();
+                }
+                let goldReward = (stage <= 6 && firstClear) ? 0 : stageGold;
+                if (stageCardFirstClear && stage === 7) goldReward = 1500;
+                if (stageCardFirstClear && stage === 8) goldReward = 2000;
+                if (!stageCardFirstClear) {
+                    if (!ex.stageRepeatClaimed[target.id]) {
+                        ex.stageRepeatClaimed[target.id] = true;
+                        goldReward = stageGold;
+                    } else {
+                        goldReward = 0;
+                    }
+                }
+                expeditionAddMainGold(goldReward);
+                ex.result = {
+                    target,
+                    goldReward,
+                    stageGold,
+                    stageRewardNote,
+                    heroMythicReward,
+                    mythicReward,
+                    bossRepeatGold: 0,
+                    bossFirstMythic: !!mythicReward
+                };
             }
             expeditionRefreshMainUI();
             expeditionSaveMainGame();
@@ -21802,10 +21992,22 @@ function expeditionDelayBattleEnd(outcome) {
         renderExpedition();
         if (outcome === 'result' && ex.result && ex.result.finalTarget && ex.result.finalVictory) {
             closeExpedition();
-            expeditionShowMainVictory();
+            expeditionShowMainVictory(ex.result && ex.result.finalAlt ? '孤注一掷' : '');
         }
     }, 750);
     return true;
+}
+
+function expeditionInstantWin() {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || ex.phase !== 'battle' || b.finishing) return;
+    const boss = expeditionBossUnit();
+    if (!boss || !boss.alive) return;
+    boss.hp = 0;
+    boss.alive = false;
+    expeditionLog('🧪 测试模式：一键获胜');
+    expeditionCheckBattleEnd();
 }
 
 function expeditionCheckBattleEnd() {
@@ -21837,6 +22039,10 @@ function expeditionResolveLokiMonsterDuel() {
     const swappedAtk = expeditionMonsterAtkValue(swapped);
     expeditionLog('🎭 洛基的命运戏法：' + swapped.name + ' 向 ' + boss.name + ' 发动攻击');
     expeditionDamageAnyMonster(boss, swappedAtk);
+    if (boss.alive) {
+        if (swapped.traitKey === 'poisonAttack' || swapped.traitKey === 'poisonLeech') expeditionAddPoison(boss, swapped.poisonAmount || 1, swapped);
+        else if (swapped.traitKey === 'midgardPoison') expeditionAddPoison(boss, 3, swapped);
+    }
     if (boss.alive && swapped.alive && !swapped.ranged && !boss.ranged && (boss.stunTurns || 0) <= 0) {
         const counter = expeditionMonsterAtkValue(boss);
         expeditionDamageHero(heroIndex, counter);
@@ -21957,7 +22163,7 @@ function expeditionTryBlesserHealTarget(target) {
     const healer = b.heroes[b.selectedAttacker];
     if (!healer || !healer.alive || healer.classKey !== 'blesser') return false;
     if (!target || !target.alive || !target.isHero || target.isMonster || target === healer) return false;
-    if (expeditionIsHealBlocked(target)) { expeditionNotify('该目标处于禁疗状态，无法进行恢复交互。', 'warning'); return true; }
+    if (expeditionIsHealBlocked(target)) { expeditionNotify('该目标处于禁疗状态，无法进行恢复交互', 'warning'); return true; }
     healer.attacked = true;
     const heal = Math.max(0, healer.atk);
     expeditionHealHero(target, heal);
@@ -21987,7 +22193,7 @@ function expeditionHeroClick(index) {
             const switched = b.heroes[index];
             if (expeditionIsSwappedMonster(switched) && switched.alive) {
                 const guard = expeditionGuardInfo(b);
-                if (!expeditionGuardCardAllows(guard, 'heroes', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
+                if (!expeditionGuardCardAllows(guard, 'heroes', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫', 'warning'); return; }
                 resolveEnemyCardOnSwappedMonster(index);
             }
             return;
@@ -22100,14 +22306,14 @@ function expeditionEnemyClick(index) {
         }
         if (card && card.target === 'heroMonster') {
             const guard = expeditionGuardInfo(b);
-            if (guard.tier === 'high' && clicked && !clicked.isHero && !expeditionGuardCardAllows(guard, 'monsters', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
+            if (guard.tier === 'high' && clicked && !clicked.isHero && !expeditionGuardCardAllows(guard, 'monsters', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫', 'warning'); return; }
             if (b.lokiHero != null) resolveLokiSwap(index);
             else if (clicked && clicked.alive && !clicked.isHero) { b.lokiMonster = index; renderExpedition(); }
             return;
         }
         if (card && card.target === 'enemy') {
             const guard = expeditionGuardInfo(b);
-            if (!expeditionGuardCardAllows(guard, 'monsters', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫。', 'warning'); return; }
+            if (!expeditionGuardCardAllows(guard, 'monsters', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫', 'warning'); return; }
             resolveExpeditionCard(index, 'enemy');
         }
         return;
@@ -22115,6 +22321,7 @@ function expeditionEnemyClick(index) {
     if (expeditionTryBlesserHealTarget(clicked)) return;
     if (clicked && clicked.isHero) {
         if (!clicked.alive) return;
+        if (clicked.isSkeletonGuard) { expeditionNotify('骸骨守卫只可反击，无法主动攻击。', 'warning'); return; }
         if (b.selectedAttacker != null) {
             const healer = b.heroes[b.selectedAttacker];
             if (healer && healer.alive && healer.classKey === 'blesser') {
@@ -22133,16 +22340,16 @@ function expeditionEnemyClick(index) {
         renderExpedition();
         return;
     }
-    if (clicked && clicked.alive && !clicked.isHero && clicked.traitKey === 'charm') { expeditionNotify('魅惑之歌：英雄无法攻击此单位。', 'warning'); return; }
+    if (clicked && clicked.alive && !clicked.isHero && clicked.traitKey === 'charm') { expeditionNotify('魅惑之歌：英雄无法攻击此单位', 'warning'); return; }
     if (b.selectedSummoned != null) {
         const guard = expeditionGuardInfo(b);
-        if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { expeditionNotify('守卫正在嘲讽，必须优先攻击守卫。', 'warning'); return; }
+        if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { expeditionNotify('守卫正在嘲讽，必须优先攻击守卫', 'warning'); return; }
         expeditionSummonedHeroAttack(b.selectedSummoned, index);
         return;
     }
     if (b.selectedAttacker == null) return;
     const guard = expeditionGuardInfo(b);
-    if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { expeditionNotify('守卫正在嘲讽，必须优先攻击守卫。', 'warning'); return; }
+    if (!expeditionGuardAttackAllows(guard, 'monsters', index)) { expeditionNotify('守卫正在嘲讽，必须优先攻击守卫', 'warning'); return; }
     expeditionHeroAttack(b.selectedAttacker, index);
 }
 
@@ -22191,7 +22398,7 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     if (!expeditionGuardAttackAllows(guard, 'heroes', targetHeroIndex)) return;
     h.attacked = true;
     let atk = expeditionHeroAtkValue(h);
-    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += expeditionHeroTraitValue(h, 5, 8);
+    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += expeditionHeroTraitValue(h, 3, 5);
     expeditionDamageHero(targetHeroIndex, atk, { ignoreArmor: h.classKey === 'axethrower' });
     expeditionApplyStarkadMythicBurn(h, m);
     expeditionLog('⚔️ ' + h.name + ' 攻击被换过来的 ' + m.name + '，造成 ' + atk + ' 伤害');
@@ -22215,9 +22422,10 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
     const guard = expeditionGuardInfo(b);
     if (!expeditionGuardAttackAllows(guard, 'monsters', targetIndex)) return;
     if (m.traitKey === 'charm') return;
+    if (h.isSkeletonGuard) { expeditionNotify('骸骨守卫只可反击，无法主动攻击。', 'warning'); return; }
     h.attacked = true;
     let atk = expeditionHeroAtkValue(h);
-    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += expeditionHeroTraitValue(h, 5, 8);
+    if (h.traitKey === 'dragonslayer' && m.isBoss) atk += expeditionHeroTraitValue(h, 3, 5);
     if (h.bloodPactHeal > 0) {
         const heal = h.bloodPactHeal;
         h.bloodPactHeal = 0;
@@ -22257,7 +22465,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     b.selectedAttacker = null;
     let atk = h.atk;
     if (h.traitKey === 'dragonslayer' && m.isBoss) {
-        atk += expeditionHeroTraitValue(h, 5, 8);
+        atk += expeditionHeroTraitValue(h, 3, 5);
         expeditionLog(`🐉 ${h.name} 的屠龙者生效`);
     }
     if (h.traitKey === 'oath' && b.heroes.some(x => !x.alive)) {
@@ -22270,6 +22478,10 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     }
     if (expeditionIsWeak(h) && h.classKey !== 'berserker') atk = Math.max(0, atk - 2);
     if (h.weakTurns > 0) atk = Math.max(0, atk - 2);
+    if (h.atkDownTurns > 0 && h.atkDownAmount > 0) atk = Math.max(0, atk - h.atkDownAmount);
+    const attackAuraMonsters = expeditionAllMonsters(b);
+    if (attackAuraMonsters.some(m => m && m.alive && m.traitKey === 'wail')) atk = Math.max(0, atk - 3);
+    if (attackAuraMonsters.some(m => m && m.alive && m.traitKey === 'wail1')) atk = Math.max(0, atk - 1);
     if (h.traitKey === 'veteran' && !h.veteranUsed) {
         h.veteranUsed = true;
         atk += 2;
@@ -22323,6 +22535,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
 // ==================== src/22e4-expedition-cards.js：长船远征：手牌、卡牌效果与状态 ====================
 // ==================== 长船远征：手牌、卡牌效果与状态 ====================
 function expeditionHandCardCost(b, handIndex, card) {
+    if (b && b.turnZeroCostIds && b.turnZeroCostIds[card.id]) return 0;
     if (card.id === 'mjolnir' && b.mjolnirFreeRound === b.round) return 0;
     const discount = ((b.handDiscounts && b.handDiscounts[handIndex]) || 0) + (b.tempHandDiscount || 0);
     const permanent = (b.cardCostMods && b.cardCostMods[card.id]) || 0;
@@ -22345,8 +22558,21 @@ function expeditionReturnCardToHand(cardId) {
     }, 700);
 }
 
+function expeditionReturnValkyrieAxe(card) {
+    if (!card) return;
+    expeditionReturnCardToHand(card.id);
+    expeditionLog('🪓 女武神的回旋飞斧返回手牌');
+}
+
 function expeditionCardPlayable(b, card) {
     if (!b || !card) return false;
+    if (card.effect && card.effect.type === 'heimdallHorn') {
+        return b.deck.some(id => { const c = expeditionCardById(id); return c && (c.cost || 0) === 3; });
+    }
+    if (card.effect && card.effect.type === 'summonSkeletonGuard') {
+        const availableSlot = b.monsters.some(m => m && !m.alive && (m.isSkeletonGuard || !m.isHero));
+        if (!availableSlot) return;
+    }
     if (card.effect && card.effect.type === 'summonReserve') {
         if (b.valkyrieDescentUsed) return false;
         const emptySlot = b.monsters.some(m => !m.alive && !m.isHero);
@@ -22354,8 +22580,12 @@ function expeditionCardPlayable(b, card) {
         const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
         return emptySlot && ex.roster.some(id => !deployed.has(id));
     }
+    if (card.effect && card.effect.type === 'summonSkeletonGuard') {
+        return b.monsters.some(m => m && !m.alive && (m.isSkeletonGuard || !m.isHero));
+    }
     if (card.effect && card.effect.type === 'drawDeckChoice' && !b.deck.length) return false;
     if (card.effect && card.effect.type === 'unplayableTorch') return false;
+    if (card.effect && card.effect.type === 'lokiEmbersPassive') return false;
     if (card.target === 'deadHero' && !expeditionAllHeroes(b).some(h => h && !h.alive)) return false;
     if (card.effect && card.effect.type === 'copyMythicHand') {
         if (b.nornRewriteUsed) return false;
@@ -22467,12 +22697,12 @@ function playExpeditionCard(handIndex) {
     const pendingId = b.pendingCard != null ? b.hand[b.pendingCard] : null;
     const pendingDef = pendingId ? expeditionCardById(pendingId) : null;
     const isCopyTarget = !!(pendingDef && pendingDef.target === 'handMythic' && b.pendingCard !== handIndex && card.rarity === 'mythic');
-    if (!isCopyTarget && !expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出。', 'warning'); return; }
-    if (!isCopyTarget && card.effect && card.effect.type === 'unplayableTorch') { expeditionNotify('这张牌无法打出。', 'warning'); return; }
+    if (!isCopyTarget && !expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出', 'warning'); return; }
+    if (!isCopyTarget && card.effect && card.effect.type === 'unplayableTorch') { expeditionNotify('这张牌无法打出', 'warning'); return; }
     if (card.effect && card.effect.type === 'copyMythicHand') {
-        if (b.nornRewriteUsed) { expeditionNotify('命定复写每场战斗只能使用一次。', 'warning'); return; }
+        if (b.nornRewriteUsed) { expeditionNotify('命定复写每场战斗只能使用一次', 'warning'); return; }
         const mythicCount = b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length;
-        if (mythicCount < 2) { expeditionNotify('手牌中没有其他神话牌可复制。', 'warning'); return; }
+        if (mythicCount < 2) { expeditionNotify('手牌中没有其他神话牌可复制', 'warning'); return; }
     }
     if (b.pendingCard === handIndex) {
         b.pendingCard = null;
@@ -22487,11 +22717,11 @@ function playExpeditionCard(handIndex) {
     const pendingCard = pendingCardId ? expeditionCardById(pendingCardId) : null;
     if (pendingCard && pendingCard.target === 'handMythic') {
         if (card.rarity !== 'mythic') {
-            expeditionNotify('请选择一张神话牌复制。', 'warning');
+            expeditionNotify('请选择一张神话牌复制', 'warning');
             return;
         }
         const cost = expeditionHandCardCost(b, b.pendingCard, pendingCard);
-        if (b.energy < cost) { expeditionNotify('能量不足。', 'warning'); return; }
+        if (b.energy < cost) { expeditionNotify('能量不足', 'warning'); return; }
         const nornIndex = b.pendingCard;
         b.energy -= cost;
         b.hand.splice(nornIndex, 1);
@@ -22505,17 +22735,17 @@ function playExpeditionCard(handIndex) {
         return;
     }
     if (card.effect && card.effect.type === 'summonReserve') {
-        if (b.valkyrieDescentUsed) { expeditionNotify('瓦尔基里降临每场限用一次。', 'warning'); return; }
+        if (b.valkyrieDescentUsed) { expeditionNotify('瓦尔基里降临每场限用一次', 'warning'); return; }
         const emptySlot = b.monsters.some(m => !m.alive && !m.isHero);
         const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
         const reserveId = ex.roster.find(id => !deployed.has(id));
-        if (!emptySlot) { expeditionNotify('敌方场上没有空位，无法释放瓦尔基里降临。', 'warning'); return; }
-        if (!reserveId) { expeditionNotify('没有可出场的友方英雄。', 'warning'); return; }
+        if (!emptySlot) { expeditionNotify('敌方场上没有空位，无法释放瓦尔基里降临', 'warning'); return; }
+        if (!reserveId) { expeditionNotify('没有可出场的友方英雄', 'warning'); return; }
     }
     const freePending = b.pendingFree && b.pendingCard === handIndex;
     const handCost = expeditionHandCardCost(b, handIndex, card);
     if (!freePending && b.energy < handCost) {
-        expeditionNotify('能量不足。', 'warning');
+        expeditionNotify('能量不足', 'warning');
         return;
     }
     if (card.target === 'deckChoice') {
@@ -22575,7 +22805,7 @@ function finishExpeditionDeckChoice() {
     if (b.energy < cost) {
         b.deck.push(...choice.selected);
         b.deckChoice = null;
-        expeditionNotify('能量不足。', 'warning');
+        expeditionNotify('能量不足', 'warning');
         renderExpedition();
         return;
     }
@@ -22624,7 +22854,7 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (targetType === 'enemy' && card.effect && card.effect.type === 'trickDecoy' && b.monsters[targetIndex].isBoss) return;
     if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     const healTarget = targetType === 'summonedHero' ? b.monsters[targetIndex] : (targetType === 'hero' ? b.heroes[targetIndex] : null);
-    if (healTarget && healTarget.healBlockTurns > 0 && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { expeditionNotify('目标处于禁疗状态，无法被恢复。', 'warning'); return; }
+    if (healTarget && healTarget.healBlockTurns > 0 && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { expeditionNotify('目标处于禁疗状态，无法被恢复', 'warning'); return; }
     if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'enemy' && b.monsters[targetIndex].hp > b.monsters[targetIndex].maxHp / 2) return;
     if (card.effect && card.effect.requireLowHp && targetType === 'hero' && b.heroes[targetIndex].hp > b.heroes[targetIndex].maxHp / 2) return;
@@ -22700,7 +22930,7 @@ function expeditionStackTotal(stacks) {
 
 function expeditionCardDealsDamage(card) {
     const type = card && card.effect && card.effect.type;
-    return ['damage', 'damageAll', 'damageAllBoss', 'damageMulti', 'damageByArmor', 'damageHeal', 'mjolnir', 'valkyrieVerdict', 'jormungandr', 'fimbulwinter', 'gungnir', 'vidar', 'armorDamageRandom'].includes(type);
+    return ['damage', 'damageAll', 'damageAllBoss', 'damageMulti', 'damageByArmor', 'damageHeal', 'mjolnir', 'valkyrieVerdict', 'jormungandr', 'fimbulwinter', 'gungnir', 'vidar', 'armorDamageRandom', 'burn', 'bleed', 'poison'].includes(type);
 }
 
 function expeditionApplyCardSecondary(card, effect, targetIndex, targetType = '') {
@@ -22871,7 +23101,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         drawExpeditionCards(1);
         expeditionLog('🏔️ 斯卡蒂的雪峰回响：首领陷入恐惧，抽 1 张牌');
     } else if (e.type === 'skadiFrost') {
-        // 自动打出由抽牌触发处理，此分支仅兜底。
+        // 自动打出由抽牌触发处理，此分支仅兜底
         const nonBoss = expeditionAllMonsters(b).filter(m => m.alive && !m.isBoss);
         if (nonBoss.length) expeditionApplyFreeze(nonBoss[Math.floor(Math.random() * nonBoss.length)], 1);
     } else if (e.type === 'trickDecoy') {
@@ -22941,10 +23171,9 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     } else if (e.type === 'valkyrieAxe') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
-            expeditionLogCardDamage(card, m, e.amount || 18);
-            expeditionDamageMonster(targetIndex, e.amount || 18);
-            expeditionReturnCardToHand(card.id);
-            expeditionLog('🪓 女武神的回旋飞斧返回手牌');
+            expeditionLogCardDamage(card, m, e.amount || 16);
+            expeditionDamageMonster(targetIndex, e.amount || 16);
+            expeditionReturnValkyrieAxe(card);
         }
     } else if (e.type === 'thorStrike') {
         const m = b.monsters[targetIndex];
@@ -22985,6 +23214,81 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             expeditionLogCardDamage(card, m, amount);
             expeditionDamageMonster(targetIndex, amount, { ignoreArmor: true });
         }
+    } else if (e.type === 'heimdallHorn') {
+        const candidates = [];
+        b.deck.forEach((id, deckIndex) => {
+            const candidate = expeditionCardById(id);
+            if (candidate && (candidate.cost || 0) === 3) candidates.push({ id, deckIndex, card: candidate });
+        });
+        if (candidates.length) {
+            const picked = candidates[Math.floor(Math.random() * candidates.length)];
+            b.deck.splice(picked.deckIndex, 1);
+            b.hand.push(picked.id);
+            b.handDiscounts.push(0);
+            b.turnZeroCostIds = b.turnZeroCostIds || {};
+            b.turnZeroCostIds[picked.id] = true;
+            expeditionMarkDrawFx(1);
+            expeditionLog('📯 海姆达尔的绝响号角：抽出 ' + picked.card.name + '，本回合能量变为 0');
+        }
+    } else if (e.type === 'tyrBalanceDraw') {
+        const first = drawExpeditionCards(1, 0, false);
+        if (!first.length) {
+            expeditionLog('⚖️ 提尔的权衡之抽：牌库已空');
+        } else {
+            const firstCard = expeditionCardById(first[0]);
+            const firstCost = firstCard ? (firstCard.cost || 0) : 0;
+            let extraDrawn = 0;
+            if (firstCost <= 1) {
+                extraDrawn = drawExpeditionCards(3, 0, false).length;
+                expeditionLog('⚖️ 提尔的权衡之抽：抽到 ' + firstCard.name + '（' + firstCost + ' 费），再抽 ' + extraDrawn + ' 张');
+            } else if (firstCost <= 3) {
+                b.energy += 2;
+                expeditionLog('⚖️ 提尔的权衡之抽：抽到 ' + firstCard.name + '（' + firstCost + ' 费），能量 +2');
+            } else {
+                expeditionLog('⚖️ 提尔的权衡之抽：抽到 ' + firstCard.name + '（' + firstCost + ' 费）');
+            }
+            expeditionMarkDrawFx(1 + extraDrawn);
+        }
+    } else if (e.type === 'discardDrawEnergy') {
+        const discarded = b.hand.slice();
+        const discardedCount = discarded.length;
+        b.hand = [];
+        b.handDiscounts = [];
+        const returnedByDiscard = [];
+        const recycledCards = [];
+        const axeCards = [];
+        discarded.forEach(id => {
+            const discardedCard = expeditionCardById(id);
+            if (discardedCard && discardedCard.effect && discardedCard.effect.type === 'valkyrieAxe') {
+                const targets = b.monsters.filter(m => m && m.alive && !m.isHero);
+                if (targets.length) {
+                    const target = targets[Math.floor(Math.random() * targets.length)];
+                    const targetIndex = b.monsters.indexOf(target);
+                    expeditionLog('🪓 女武神的回旋飞斧被丢弃：随机攻击 ' + target.name + '，造成 ' + (discardedCard.effect.amount || 16) + ' 伤害');
+                    expeditionDamageMonster(targetIndex, discardedCard.effect.amount || 16);
+                }
+                axeCards.push(discardedCard);
+                returnedByDiscard.push(discardedCard.name);
+            } else {
+                recycledCards.push(id);
+            }
+        });
+        if (recycledCards.length) b.deck = shuffleExpedition((b.deck || []).concat(recycledCards));
+        b.energy += discardedCount * (e.energyPerDiscard || 1);
+        const drawTarget = Math.max(0, (e.draw || 6) - axeCards.length);
+        let drawn = 0;
+        for (let i = 0; i < drawTarget && b.hand.length < EXPEDITION_MAX_HAND; i++) {
+            if (!b.deck.length) b.deck = shuffleExpedition(b.discard.splice(0));
+            if (!b.deck.length) break;
+            const id = b.deck.pop();
+            b.hand.push(id);
+            b.handDiscounts.push(0);
+            expeditionHandleDrawTrigger(id);
+            drawn++;
+        }
+        axeCards.forEach(axe => expeditionReturnValkyrieAxe(axe));
+        expeditionMarkDrawFx(drawn);
+        expeditionLog('🕯️ 赫尔海姆的灵魂献祭：丢弃 ' + discardedCount + ' 张，能量 +' + (discardedCount * (e.energyPerDiscard || 1)) + '，抽 ' + drawn + ' 张' + (returnedByDiscard.length ? '，飞斧回到原手牌末尾' : ''));
     } else if (e.type === 'drawOverflowEnergy') {
         let overflow = 0;
         let added = 0;
@@ -23033,14 +23337,41 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                 expeditionLog('🕊️ 瓦尔基里降临：' + summoned.name + ' 占据空位');
             }
         }
+    } else if (e.type === 'summonSkeletonGuard') {
+        let slot = b.monsters.findIndex(m => m && !m.alive && m.isSkeletonGuard);
+        const reviving = slot >= 0;
+        if (!reviving) slot = b.monsters.findIndex(m => m && !m.alive && !m.isHero);
+        if (slot >= 0) {
+            if (reviving) {
+                const guard = b.monsters[slot];
+                guard.hp = guard.maxHp = 30;
+                guard.alive = true;
+                guard.armor = 0;
+                guard.attacked = false;
+                guard.tauntTurns = 1;
+                guard.permanentTaunt = true;
+                guard.burnStacks = [];
+                guard.bleedStacks = [];
+                guard.poisonStacks = 0;
+                guard.stunTurns = 0;
+                guard.fearTurns = 0;
+                guard.weakTurns = 0;
+                guard.vulnerableTurns = 0;
+                guard.healBlockTurns = 0;
+                expeditionLog('💀 赫尔海姆的守门人：骸骨守卫复活');
+            } else {
+                b.monsters[slot] = createSkeletonGuard();
+                expeditionLog('💀 赫尔海姆的守门人：骸骨守卫占据空位，永久嘲讽');
+            }
+        }
     } else if (e.type === 'hervardEmbers') {
         b.cardBurnBonus = b.cardBurnBonus || {};
         const allCardIds = [...new Set([...(b.deck || []), ...(b.hand || []), ...(b.discard || [])])];
         allCardIds.forEach(id => {
             const c = expeditionCardById(id);
             if (c && expeditionCardDealsDamage(c)) {
-                const prev = b.cardBurnBonus[id] || { amount: 0, turns: 2 };
-                b.cardBurnBonus[id] = { amount: prev.amount + 1, turns: 2 };
+                const prev = b.cardBurnBonus[id] || { amount: 0, turns: 1 };
+                b.cardBurnBonus[id] = { amount: prev.amount + 1, turns: 1 };
             }
         });
     } else if (e.type === 'vidar') {
@@ -23512,6 +23843,12 @@ function endExpeditionTurn() {
             }
             m.bleedStacks = m.bleedStacks.filter(stack => stack.turns > 0);
         }
+        if ((m.poisonStacks || 0) > 0 && m.alive) {
+            const stacks = m.poisonStacks;
+            const dmg = Math.max(1, Math.ceil(m.maxHp * stacks / 100));
+            expeditionLog('☠️ ' + m.name + ' 中毒' + stacks + '，每回合损失 ' + dmg + ' 生命');
+            expeditionDamageAnyMonster(m, dmg, { ignoreArmor: true, statusDamage: true });
+        }
     });
     if (expeditionCheckBattleEnd()) {
         renderExpedition();
@@ -23547,6 +23884,26 @@ function endExpeditionTurn() {
             m.stunTurns--;
             m.attacked = true;
             expeditionLog(`❄️ ${m.name} 被冻结，跳过行动`);
+            return;
+        }
+        const skeletonGuardIndex = b.monsters.findIndex(x => x && x.alive && x.isSkeletonGuard);
+        if (skeletonGuardIndex >= 0) {
+            const guard = b.monsters[skeletonGuardIndex];
+            const guardHits = m.traitKey === 'swarm' ? 3 : 1;
+            for (let hitIndex = 0; hitIndex < guardHits && guard.alive; hitIndex++) {
+                const guardDamage = expeditionMonsterAtkValue(m);
+                expeditionLogMonster('🦴 ' + m.name + ' 攻击骸骨守卫，造成 ' + guardDamage + ' 伤害');
+                expeditionDamageSummonedHero(guard, guardDamage, skeletonGuardIndex);
+            }
+            if (guard.alive && !m.ranged) {
+                const counter = Math.max(0, guard.atk || 0);
+                if (counter > 0) {
+                    expeditionLog('🦴 骸骨守卫反击 ' + m.name + '，造成 ' + counter + ' 伤害');
+                    expeditionDamageMonster(i, counter, { heroDamage: true });
+                }
+            }
+            expeditionMonsterAfterAttack(m, { target: guard });
+            m.attacked = true;
             return;
         }
         const targetMode = expeditionTraitTargetMode(m);
@@ -23636,6 +23993,7 @@ function endExpeditionTurn() {
             if (!b.hitFx.attackers.includes(i)) b.hitFx.attackers.push(i);
         }
         const targetHeroBefore = b.heroes[ti];
+        const targetHpBefore = targetHeroBefore ? targetHeroBefore.hp : 0;
         if (m.alive && m.traitKey === 'dragDeep' && targetHeroBefore && !targetHeroBefore.isMonster && targetHeroBefore.alive && targetHeroBefore.hp < targetHeroBefore.maxHp * 0.25) {
             m.alive = false;
             targetHeroBefore.alive = false;
@@ -23662,7 +24020,8 @@ function endExpeditionTurn() {
         }
         if (m.alive && hero && !hero.isMonster) {
             if (m.traitKey === 'devourLife') {
-                const heal = Math.min(dmg, m.maxHp - m.hp);
+                const actualDamage = Math.max(0, targetHpBefore - (hero.hp || 0));
+                const heal = Math.min(actualDamage, m.maxHp - m.hp);
                 if (heal > 0) { m.hp += heal; expeditionLog('🩸 ' + m.name + ' 啃噬恢复 ' + heal + ' 生命'); }
                 if (hero.alive) expeditionAddHeroBleed(hero, 1, 2);
             }
@@ -23747,6 +24106,15 @@ function expeditionApplyHeroDots(b) {
     });
 }
 
+function expeditionApplyLokiEmbersEndTurn(b) {
+    if (!b || !Array.isArray(b.hand) || !b.hand.includes('loki_embers')) return;
+    const targets = b.monsters.filter(m => m && m.alive && !m.isHero);
+    if (!targets.length) return;
+    const target = targets[Math.floor(Math.random() * targets.length)];
+    expeditionAddBurnStack(target, 3, 2);
+    expeditionLog('🔥 洛基的暗火余烬：回合结束，' + target.name + ' 灼烧 +3（2 回合）');
+}
+
 function finishExpeditionTurn(b) {
     b.animating = false;
     expeditionApplyHeroDots(b);
@@ -23802,9 +24170,10 @@ function finishExpeditionTurn(b) {
             expeditionLogMonster('📖 ' + m.name + ' 的诵经获得 5 点护甲');
         }
     });
+    expeditionApplyLokiEmbersEndTurn(b);
     expeditionAllMonsters(b).forEach(m => { m.damagedThisRound = false; m.flatAtkDown = 0; if (m.decoyTurns > 0) m.decoyTurns--; if (m.healBlockTurns > 0) { if (m.healBlockFresh) m.healBlockFresh = false; else m.healBlockTurns--; } });
     b.monsters.forEach(h => {
-        if (h.isHero && h.tauntTurns > 0) h.tauntTurns--;
+        if (h.isHero && h.tauntTurns > 0 && !h.permanentTaunt) h.tauntTurns--;
     });
     friendlyHeroes.forEach(h => {
         if (h.atkDownTurns > 0) { h.atkDownTurns--; if (h.atkDownTurns <= 0) h.atkDownAmount = 0; }
@@ -23846,6 +24215,7 @@ function finishExpeditionTurn(b) {
     b.lokiHero = null;
     b.lokiMonster = null;
     b.tempHandDiscount = 0;
+    b.turnZeroCostIds = {};
     b.freeCasting = false;
     b.round++;
     expeditionAllMonsters(b).forEach(m => {
@@ -24018,6 +24388,7 @@ function renderExpedition() {
     const header = ex.phase === 'battle'
         ? `<div class="exp-header exp-battle-header">
             <div class="exp-battle-round">主回合 ${mainTurn}/${mainTurnLimit} · 本场第 ${ex.battle ? ex.battle.round : 1} 回合</div>
+            <button class="exp-btn exp-instant-win" onclick="expeditionInstantWin()">🧪 一键获胜</button>
             <button class="exp-close" onclick="closeExpedition()">×</button>
         </div>`
         : `
@@ -24048,7 +24419,7 @@ function renderExpedition() {
     else if (ex.phase === 'defeat') body = renderExpeditionDefeat();
     else body = renderExpeditionSetup();
     const battleMode = ex.phase === 'battle';
-    const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 每次进入战斗消耗 3 个主回合 · 失败不会永久损失英雄</div>`;
+    const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 1-3关通关共1回合，4-6关共2回合，7-9关共3回合；撤退/失败消耗1回合</div>`;
     expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}</div>`;
     const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
@@ -24096,8 +24467,8 @@ function renderExpeditionHeroSlot(index) {
 
 function renderExpeditionSetup() {
     const ex = getExpeditionState();
-    const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${t.stage <= 3 ? 'exp-target-blue' : t.stage >= 9 ? 'exp-target-red' : t.stage >= 7 ? 'exp-target-orange' : 'exp-target-purple'} ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
-        <div class="exp-target-card-body">${expeditionArt(t, 'exp-target-art')}<div class="exp-target-copy"><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta">风险：${t.risk}</div><div class="exp-meta mt-1">${t.desc || ''}</div></div></div>
+    const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${t.stage <= 3 ? 'exp-target-blue' : t.stage >= 9 ? 'exp-target-red' : t.stage >= 7 ? 'exp-target-orange' : 'exp-target-purple'} ${ex.stageMythicClaimed[t.id] ? 'exp-target-cleared' : ''} ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
+        <div class="exp-target-card-body">${expeditionArt(t, 'exp-target-art')}<div class="exp-target-copy"><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta exp-risk">风险：${t.risk}</div><div class="exp-meta exp-target-reward exp-target-first-reward ${(ex.stageMythicClaimed[t.id] || (t.stage === 9 && expeditionGetMainTurn() >= 38)) ? 'exp-reward-claimed' : ''}">${t.stage === 9 ? (t.reward || '') : '首通奖励：' + (t.reward || '')}</div>${t.stage < 9 ? `<div class="exp-meta exp-target-reward exp-target-repeat-reward ${ex.stageRepeatClaimed[t.id] ? 'exp-reward-claimed' : ''}">重复奖励：获得 💰${t.goldReward}（仅一次）</div>` : ''}${t.stage === 9 ? '<div class="exp-meta exp-target-alt">孤注一掷：未进行过远征战斗，第 50 回合击败芬里尔</div>' : ''}<div class="exp-meta exp-target-desc">${t.desc || ''}</div></div></div>
     </div>`).join('');
     const target = expeditionTargetById(ex.targetId);
     const preview = [0, 1, 2].map(i => {
@@ -24116,7 +24487,7 @@ function renderExpeditionSetup() {
     }).join('');
     const slots = [0, 1, 2].map(renderExpeditionHeroSlot).join('');
     const placed = ex.heroSlots.filter(Boolean).length;
-    return `<div class="exp-section-title">选择劫掠目标</div>
+    return `<div class="exp-section-title">选择劫掠目标</div><div class="exp-target-rule"><div>每关首次通关随机获得 1 张神话卡，同类型不重复</div><div>1-3关卡通关增加1回合，4-6关卡通关增加2回合，7-9关卡通关增加3回合，所有关卡撤退或失败增加1回合</div></div>
         <div class="exp-target-grid">${targets}</div>
         <div class="exp-section-title">进入战斗 · 敌方阵容</div>
         <div class="exp-enemy-preview">${preview}</div>
@@ -24130,7 +24501,7 @@ function renderExpeditionSetup() {
             <button class="exp-btn" onclick="applyExpeditionPreset(1)">预设·标准</button>
             <button class="exp-btn" onclick="applyExpeditionPreset(2)">预设·防守</button>
         </div>
-        <div class="exp-prompt mt-2">点击空框选择英雄，位置对应敌方上/中/下；击杀中间首领即可获胜。</div>`;
+        <div class="exp-prompt mt-2">点击空框选择英雄，位置对应敌方上/中/下；击杀中间首领即可获胜</div>`;
 }
 
 function setExpeditionDeckFilter(kind, value) {
@@ -24180,15 +24551,15 @@ function renderExpeditionBestiary() {
         </div>`;
     }).join('');
     return `<div class="exp-section-title">怪物图鉴 · 按关卡</div>
-        <div class="exp-prompt mb-2">每关 6 只怪物：首领固定在 2 号位置，两名小怪每次进入战斗时从小怪池随机抽取。</div>
-        <div class="exp-bestiary-final">终局：第 9 关 50 回合内击败芬里尔，通关为「诸神黄昏」；每次战斗消耗 3 个主回合，第九关无金币与神话卡奖励。</div>
+        <div class="exp-prompt mb-2">每关 6 只怪物：首领固定在 2 号位置，两名小怪每次进入战斗时从小怪池随机抽取</div>
+        <div class="exp-bestiary-final">终局：第 9 关 40 回合内击败芬里尔，通关为「诸神黄昏」；7-9关通关共消耗 3 回合</div>
         ${blocks}`;
 }
 
 ﻿function renderExpeditionHeroHall() {
     const ex = getExpeditionState();
     const gold = expeditionGetMainGold();
-    const price = 500;
+    const price = 1000;
     const hallOrder = ['sigurd', 'brynhildr', 'sinfjotli', 'freyr', 'starkad', 'hildr'];
     const cards = hallOrder.map(heroId => {
         const base = expeditionHeroById(heroId);
@@ -24210,18 +24581,18 @@ function renderExpeditionBestiary() {
         </div>`;
     }).join('');
     return `<div class="exp-section-title">英灵殿 · 英雄管理</div>
-        <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 500💰，近战 +6 攻击 / +30 生命，远程 +3 攻击 / +20 生命。</div>
+        <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 1000💰，近战 +6 攻击 / +30 生命，远程 +3 攻击 / +20 生命</div>
         <div class="exp-hero-hall-grid">${cards}</div>
-        <div class="exp-prompt mt-2">神话英雄会以红色神话边框显示，并同步到布阵、战斗和图鉴。</div>`;
+        <div class="exp-prompt mt-2">神话英雄会以红色神话边框显示，并同步到布阵、战斗和图鉴</div>`;
 }
 
 function upgradeExpeditionHeroMythic(heroId) {
     const ex = getExpeditionState();
     if (!ex.roster.includes(heroId)) return;
     if (ex.heroMythic[heroId]) return;
-    const price = 500;
+    const price = 1000;
     if (expeditionGetMainGold() < price) {
-        expeditionNotify('金币不足，需要 500💰。', 'warning');
+        expeditionNotify('金币不足，需要 1000💰', 'warning');
         return;
     }
     expeditionSpendMainGold(price);
@@ -24230,7 +24601,7 @@ function upgradeExpeditionHeroMythic(heroId) {
     expeditionSaveMainGame();
     const mythicBase = expeditionHeroById(heroId);
     const mythicBonus = expeditionHeroMythicBonus(mythicBase);
-    expeditionNotify('英灵殿：' + mythicBase.name + ' 已升为神话，攻击 +' + mythicBonus.atk + '、生命 +' + mythicBonus.hp + '。', 'success');
+    expeditionNotify('英灵殿：' + mythicBase.name + ' 已升为神话，攻击 +' + mythicBonus.atk + '、生命 +' + mythicBonus.hp + '', 'success');
     renderExpedition();
 }
 
@@ -24263,7 +24634,8 @@ function renderExpeditionDeck() {
         const choices = ex.cardUpgrades[base.id] || {};
         const tier = choices[2] ? 2 : (choices[1] ? 1 : 0);
         const nextTier = base.trueMythic ? 0 : (tier === 0 ? 0 : (ex.legendaryChoiceUnlocked ? 2 : 0));
-        const routeOptions = nextTier ? expeditionCardUpgradeOptions(base.id, nextTier) : [];
+        let routeOptions = nextTier ? expeditionCardUpgradeOptions(base.id, nextTier) : [];
+    if (nextTier === 2 && !ex.legendaryFullUnlocked) routeOptions = routeOptions.slice(0, 1);
         const tierClass = nextTier === 1 ? 'epic' : 'legendary';
         const routesHtml = routeOptions.length
             ? `<div class="exp-upgrade-box" onclick="event.stopPropagation()">
@@ -24284,25 +24656,25 @@ function renderExpeditionDeck() {
         </div>`;
     }).join('');
     return `<div class="exp-section-title">牌库管理</div>
-        <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张；打出的牌会随机回到牌库。通关第 1 关自动将 12 张基础牌升级为史诗；通关第 2 关解锁全部卡的传说抉择。</div>
+        <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张；打出的牌会随机回到牌库通关第 1 关自动将 12 张基础牌升级为史诗；通关第 2 关解锁全部卡的传说抉择</div>
         <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
-            <div><b>灼烧</b>：每回合损失等同层数的生命，受护甲减免，期间无法回血。</div>
-            <div><b>流血</b>：每回合损失等同层数的生命，无视护甲，按剩余回合结算。</div>
-            <div><b>中毒</b>：每层每回合损失最大生命的 1%，可叠加、永久，可被清除；5 层即每回合 5%。</div>
-            <div><b>虚弱</b>：攻击力 -2。</div>
-            <div><b>易伤</b>：受到伤害 +50%。</div>
-            <div><b>冻结</b>：本回合无法主动攻击，也无法进行反击。</div>
-            <div><b>恐惧</b>：本回合无法主动攻击。</div>
-            <div><b>裂甲</b>：本回合对其造成的伤害无视护甲。</div>
-            <div><b>替身</b>：其他怪物本回合优先攻击它。</div>
-            <div><b>免疫</b>：抵挡接下来的若干次伤害。</div>
-            <div><b>嘲讽（英雄）</b>：怪物优先攻击该英雄。</div>
-            <div><b>嘲讽（怪物）</b>：英雄普通攻击必须优先攻击该怪物；手牌不受限制。</div>
-            <div><b>高阶嘲讽</b>：英雄普通攻击和单体手牌都只能指定该怪物。</div>
-            <div><b>荆棘</b>：被怪物攻击时反伤等同层数的伤害。</div>
-            <div><b>铁甲</b>：每回合获得护甲。</div>
-            <div><b>回复</b>：每回合恢复生命。</div>
-            <div><b>禁疗</b>：无法回血；单体恢复牌无法指定，群体恢复无效，可由巴德尔的光明庇佑清除。</div>
+            <div><b>灼烧</b>：每回合损失等同层数的生命，受护甲减免，期间无法回血</div>
+            <div><b>流血</b>：每回合损失等同层数的生命，无视护甲，按剩余回合结算</div>
+            <div><b>中毒</b>：每层每回合损失最大生命的 1%，可叠加、永久，可被清除；5 层即每回合 5%</div>
+            <div><b>虚弱</b>：攻击力 -2</div>
+            <div><b>易伤</b>：受到伤害 +50%</div>
+            <div><b>冻结</b>：本回合无法主动攻击，也无法进行反击</div>
+            <div><b>恐惧</b>：本回合无法主动攻击</div>
+            <div><b>裂甲</b>：本回合对其造成的伤害无视护甲</div>
+            <div><b>替身</b>：其他怪物本回合优先攻击它</div>
+            <div><b>免疫</b>：抵挡接下来的若干次伤害</div>
+            <div><b>嘲讽（英雄）</b>：怪物优先攻击该英雄</div>
+            <div><b>嘲讽（怪物）</b>：英雄普通攻击必须优先攻击该怪物；手牌不受限制</div>
+            <div><b>高阶嘲讽</b>：英雄普通攻击和单体手牌都只能指定该怪物</div>
+            <div><b>荆棘</b>：被怪物攻击时反伤等同层数的伤害</div>
+            <div><b>铁甲</b>：每回合获得护甲</div>
+            <div><b>回复</b>：每回合恢复生命</div>
+            <div><b>禁疗</b>：无法回血；单体恢复牌无法指定，群体恢复无效，可由巴德尔的光明庇佑清除</div>
         </div></details>
         <div class="exp-filter-row"><span class="exp-filter-label">稀有度</span>${rarityFilters.map(([label, value]) => filterBtn('rarity', value, label, ex.deckFilterRarity === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">费用</span>${costFilters.map(([label, value]) => filterBtn('cost', value, label, ex.deckFilterCost === value)).join('')}</div>
@@ -24321,6 +24693,7 @@ function upgradeExpeditionCard(cardId, tier, choice) {
         choices[1] = 'epic';
     } else {
         if (!choices[1] || (choice !== 'power' && choice !== 'secondary')) return;
+        if (!ex.legendaryFullUnlocked && choice !== 'power') return;
         choices[2] = choice;
     }
     ex.cardUpgrades[cardId] = choices;
@@ -24339,7 +24712,7 @@ function setExpeditionShopBase(baseId) {
 
 function renderExpeditionShop() {
     const ex = getExpeditionState();
-    const price = 500;
+    const price = 1000;
     const baseIds = expeditionDefaultDeckIds();
     const baseFilters = [['全部', 'all'], ...baseIds.map(id => {
         const card = expeditionBaseCardById(id);
@@ -24378,15 +24751,15 @@ function renderExpeditionShop() {
         const mythics = EXPEDITION_CARDS.filter(card => card.trueMythic && card.replaceId === baseId).sort((a, b) => (a.cost || 0) - (b.cost || 0) || a.name.localeCompare(b.name, 'zh-CN'));
         return `<div class="exp-shop-group">
             <div class="exp-shop-group-title"><span>${base ? base.icon + ' ' + base.name : baseId}</span><span class="exp-meta">${mythics.length ? mythics.length + ' 张神话' : '暂无神话替换'}</span></div>
-            ${mythics.length ? `<div class="exp-shop-grid">${mythics.map(renderShopCard).join('')}</div>` : '<div class="exp-meta">这张牌暂无神话替换。</div>'}
+            ${mythics.length ? `<div class="exp-shop-grid">${mythics.map(renderShopCard).join('')}</div>` : '<div class="exp-meta">这张牌暂无神话替换</div>'}
         </div>`;
     }).join('');
     const filtersHtml = baseFilters.map(([label, value]) => `<button class="exp-filter-btn ${filter === value ? 'active' : ''}" onclick="setExpeditionShopBase('${value}')">${label}</button>`).join('');
     return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${expeditionGetMainGold()}</span></div>
-        <div class="exp-prompt mb-2">这里只出售真正的神话卡。每张 500💰；同类型神话可全部拥有并随时免费替换，不再互斥。</div>
+        <div class="exp-prompt mb-2">这里只出售真正的神话卡每张 1000💰；同类型神话可全部拥有并随时免费替换，不再互斥</div>
         <div class="exp-shop-base-filter">${filtersHtml}</div>
         ${groupsHtml}
-        <div class="exp-prompt mt-2">击败首领还会随机掉落一张尚未拥有的神话卡。</div>`;
+        <div class="exp-prompt mt-2">击败首领还会随机掉落一张尚未拥有的神话卡</div>`;
 }
 
 function selectExpeditionMythicCard(cardId) {
@@ -24409,9 +24782,9 @@ function purchaseExpeditionMythicCard(cardId) {
         selectExpeditionMythicCard(cardId);
         return;
     }
-    const price = 500;
+    const price = 1000;
     if (expeditionGetMainGold() < price) {
-        expeditionNotify('金币不足，需要 500💰。', 'warning');
+        expeditionNotify('金币不足，需要 1000💰', 'warning');
         return;
     }
     expeditionSpendMainGold(price);
@@ -24420,13 +24793,35 @@ function purchaseExpeditionMythicCard(cardId) {
     expeditionApplyMythicDeck(ex);
     expeditionRefreshMainUI();
     expeditionSaveMainGame();
-    expeditionNotify('获得神话卡：' + card.name + '；已替换牌库中的 ' + (expeditionBaseCardById(card.replaceId) || {}).name + '。', 'success');
+    expeditionNotify('获得神话卡：' + card.name + '；已替换牌库中的 ' + (expeditionBaseCardById(card.replaceId) || {}).name + '', 'success');
     renderExpedition();
+}
+
+function expeditionGrantRandomHeroMythicReward() {
+    const ex = getExpeditionState();
+    const pool = EXPEDITION_HEROES.filter(hero => !ex.heroMythic[hero.id]);
+    if (!pool.length) return null;
+    const hero = pool[Math.floor(Math.random() * pool.length)];
+    ex.heroMythic[hero.id] = true;
+    expeditionSaveMainGame();
+    return hero;
 }
 
 function expeditionGrantBossMythicReward() {
     const ex = getExpeditionState();
-    const pool = EXPEDITION_CARDS.filter(card => card.trueMythic && !ex.mythicOwned[card.id]);
+    const allMythics = EXPEDITION_CARDS.filter(card => card.trueMythic);
+    const allTypes = [...new Set(allMythics.map(card => card.replaceId))];
+    const ownedTypes = new Set(allMythics.filter(card => ex.mythicOwned[card.id]).map(card => card.replaceId));
+    const unownedTypes = allTypes.filter(type => !ownedTypes.has(type));
+    let pool = [];
+    if (unownedTypes.length) {
+        const type = unownedTypes[Math.floor(Math.random() * unownedTypes.length)];
+        pool = allMythics.filter(card => card.replaceId === type && !ex.mythicOwned[card.id]);
+        if (!pool.length) pool = allMythics.filter(card => card.replaceId === type);
+    } else {
+        pool = allMythics.filter(card => !ex.mythicOwned[card.id]);
+        if (!pool.length) pool = allMythics;
+    }
     if (!pool.length) return null;
     const card = pool[Math.floor(Math.random() * pool.length)];
     ex.mythicOwned[card.id] = true;
@@ -24437,6 +24832,7 @@ function expeditionGrantBossMythicReward() {
     expeditionSaveMainGame();
     return card;
 }
+
 
 function renderExpeditionHeroPicker() {
     const ex = getExpeditionState();
@@ -24540,6 +24936,7 @@ function expeditionMonsterStatusChips(m) {
         const total = bleedGroups[turns];
         chips.push(expeditionStatusChip('bleed', '流血' + total + '(' + turns + ')', '流血：每回合损失' + total + '生命（无视护甲），剩余' + turns + '回合'));
     });
+    if ((m.poisonStacks || 0) > 0) chips.push(expeditionStatusChip('poison', '中毒' + m.poisonStacks, '中毒：每回合损失 ' + m.poisonStacks + '% 生命'));
     if (m.vulnerableTurns > 0) chips.push(expeditionStatusChip('vulnerable', '易伤' + m.vulnerableTurns, '易伤：受到伤害 +50%'));
     if (m.stunTurns > 0) chips.push(expeditionStatusChip('stun', '冻结' + m.stunTurns, '冻结：本回合无法主动攻击，也无法进行反击'));
     if (m.fearTurns > 0) chips.push(expeditionStatusChip('fear', '恐惧' + m.fearTurns, '恐惧：本回合无法主动攻击'));
@@ -24603,7 +25000,7 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const disabled = !copyTarget && ((!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c)) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
-        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
+        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count && !(b.returnFx && b.returnFx.id === c.id) ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
@@ -24616,7 +25013,7 @@ function renderExpeditionBattle() {
         if (m.isHero) {
             const crossHit = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-            return `<div class="exp-card exp-hero-card ${m.alive && !m.attacked ? 'clickable' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${expeditionIsHealTargetBlocked(m) ? 'heal-target-invalid' : ''} ${m.alive ? '' : 'dead'} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
+            return `<div class="exp-card exp-hero-card ${m.isSkeletonGuard ? 'exp-skeleton-guard' : ''} ${m.alive && !m.attacked && !m.isSkeletonGuard ? 'clickable' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${expeditionIsHealTargetBlocked(m) ? 'heal-target-invalid' : ''} ${m.alive ? '' : 'dead'} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
                 ${m.emojiFx ? `<span class="exp-emoji-fx">${m.emojiFx.emoji}</span>` : ''}
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
@@ -24765,7 +25162,7 @@ function renderExpeditionBetween() {
     return `<div class="exp-result">
         <div class="text-5xl">🏆</div>
         <h3 class="text-xl font-bold text-cyan-300 mt-2">第 ${ex.encounterIndex + 1} 场胜利</h3>
-        <p class="text-sm text-gray-300 mt-2">${target.name} 的下一段航路已经出现。</p>
+        <p class="text-sm text-gray-300 mt-2">${target.name} 的下一段航路已经出现</p>
         <div class="exp-actions mt-4">
             <button class="exp-btn primary" onclick="nextExpeditionEncounter()">继续远征</button>
             <button class="exp-btn" onclick="resetExpeditionSetup()">返航整备</button>
@@ -24782,17 +25179,17 @@ function renderExpeditionBetween() {
             return `<div class="exp-result exp-final-result">
                 <div class="text-5xl">🌅</div>
                 <h3 class="text-2xl font-bold text-amber-300 mt-2">${finalName}</h3>
-                <p class="text-sm text-gray-300 mt-2">你在第 ${ex.result.finalRound || 50} 回合击败芬里尔，3 星通关。</p>
-                <div class="exp-final-stars">★★★</div>
-                <div class="exp-meta mt-1">第九关无金币与神话卡奖励</div>
+                <p class="text-sm text-gray-300 mt-2">你在第 ${ex.result.finalAlt ? 50 : (ex.result.finalRound || 40)} 回合击败芬里尔，<span class="${ex.result.finalAlt ? 'text-cyan-300' : 'text-yellow-300'}">3 星通关</span></p>
+                <div class="exp-final-stars ${ex.result.finalAlt ? 'exp-final-stars-alt' : ''}">★★★</div>
+                <div class="exp-meta mt-1">第九关无金币奖励；首次通关仍可获得 1 张神话卡</div>
                 <div class="exp-actions mt-4">
                     <button class="exp-btn primary" onclick="resetExpeditionSetup()">再次远征</button>
                 </div>
             </div>`;
         }
         const detail = ex.result.finalTimeout
-            ? '50 回合结束仍未击败芬里尔，未能通关。'
-            : '第 ' + (ex.result.finalRound || 0) + ' 回合才击败芬里尔，超过 50 回合限制。';
+            ? '40 回合结束仍未击败芬里尔，未能通关'
+             : '第 ' + (ex.result.finalRound || 0) + ' 回合才击败芬里尔，超过 40 回合限制';
         return `<div class="exp-result exp-final-result">
             <div class="text-5xl">🌑</div>
             <h3 class="text-2xl font-bold text-rose-300 mt-2">诸神黄昏未至</h3>
@@ -24805,17 +25202,18 @@ function renderExpeditionBetween() {
     }
 
     const target = ex.result ? ex.result.target : expeditionTargetById(ex.targetId);
-    const rewardCard = ex.result && ex.result.mythicReward;
     const stageGold = (ex.result && ex.result.stageGold) || 0;
     const stageRewardNote = (ex.result && ex.result.stageRewardNote) || '';
-    const bossRepeatGold = (ex.result && ex.result.bossRepeatGold) || 0;
-    const baseName = rewardCard ? ((expeditionBaseCardById(rewardCard.replaceId) || {}).name || '牌库卡牌') : '';
-    let rewardHtml = bossRepeatGold > 0
-        ? '<div class="exp-meta mt-2 text-yellow-300">该关首领已首杀：重复击败奖励 +' + bossRepeatGold + '💰</div>'
-        : '<div class="exp-meta mt-2">神话卡：已全部获得</div>';
+    const heroMythicReward = ex.result && ex.result.heroMythicReward;
+    const rewardCard = ex.result && ex.result.mythicReward;
+    let rewardHtml = '';
+    if (heroMythicReward) {
+        rewardHtml += '<div class="exp-card exp-shop-card exp-result-mythic-card"><div class="flex items-center gap-2"><span class="text-2xl">' + (heroMythicReward.icon || '⭐') + '</span><span class="font-bold">' + heroMythicReward.name + '</span><span class="exp-rarity-badge mythic">神话</span></div><div class="exp-meta mt-1">英雄升至神话，基础属性与被动同步强化</div></div>';
+    }
     if (rewardCard) {
+        const baseName = (expeditionBaseCardById(rewardCard.replaceId) || {}).name || '牌库卡牌';
         const tags = (rewardCard.tags || []).map(tag => '<span class="exp-card-tag">' + tag + '</span>').join('');
-        rewardHtml = '<div class="exp-card exp-shop-card exp-deck-card exp-rarity-mythic exp-true-mythic exp-result-mythic-card">' +
+        rewardHtml += '<div class="exp-card exp-shop-card exp-deck-card exp-rarity-mythic exp-true-mythic exp-result-mythic-card">' +
             '<div class="flex items-center gap-2"><span class="text-xl">' + rewardCard.icon + '</span>' +
             '<span class="font-bold exp-shop-card-name">' + rewardCard.name + '</span>' +
             '<span class="exp-deck-cost">' + rewardCard.cost + '</span></div>' +
@@ -24826,11 +25224,11 @@ function renderExpeditionBetween() {
     return `<div class="exp-result">
         <div class="text-5xl">🛶</div>
         <h3 class="text-2xl font-bold text-amber-300 mt-2">远征完成</h3>
-        <p class="text-sm text-gray-300 mt-2">你洗劫了${target.name}，带着战利品返回长船。</p>
+        <p class="text-sm text-gray-300 mt-2">你洗劫了${target.name}，带着战利品返回长船</p>
         <div class="exp-card mt-3 text-left exp-result-loot">
             <div class="exp-name">战利品</div>
-            <div class="exp-meta mt-1 text-yellow-300">金币 +${ex.result && ex.result.goldReward ? ex.result.goldReward : 0}💰</div>
-            ${stageRewardNote || bossRepeatGold > 0 ? '<div class="exp-meta">' + [stageRewardNote, bossRepeatGold > 0 ? '重复首领 +' + bossRepeatGold + '💰' : ''].filter(Boolean).join(' · ') + '</div>' : ''}
+            ${ex.result && ex.result.goldReward ? `<div class="exp-meta mt-1 text-yellow-300">💰 ${ex.result.goldReward}</div>` : ''}
+            ${stageRewardNote ? '<div class="exp-meta">' + stageRewardNote + '</div>' : ''}
             ${rewardHtml}
         </div>
         <div class="exp-actions mt-4">
@@ -24843,7 +25241,7 @@ function renderExpeditionDefeat() {
     return `<div class="exp-result">
         <div class="text-5xl">🌫️</div>
         <h3 class="text-2xl font-bold text-rose-300 mt-2">远征失败</h3>
-        <p class="text-sm text-gray-300 mt-2">长船退回雾中。英雄受伤，但没有永久损失。</p>
+        <p class="text-sm text-gray-300 mt-2">长船退回雾中英雄受伤，但没有永久损失</p>
         <div class="exp-actions mt-4">
             <button class="exp-btn primary" onclick="resetExpeditionSetup()">重新编队</button>
                     </div>
