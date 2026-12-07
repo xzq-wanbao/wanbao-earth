@@ -24495,7 +24495,7 @@ function renderExpedition() {
     else if (ex.phase === 'defeat') body = renderExpeditionDefeat();
     else body = renderExpeditionSetup();
     const battleMode = ex.phase === 'battle';
-    const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 1-3关通关共1回合，4-6关共2回合，7-9关共3回合；撤退/失败消耗1回合</div>`;
+    const footer = battleMode ? '' : `<div class="exp-footer">1-3关卡通关增加1回合，4-6关卡通关增加2回合，7-9关卡通关增加3回合，所有关卡撤退或失败增加1回合</div>`;
     expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionResetConfirm() : ''}</div>`;
     const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
@@ -24563,7 +24563,7 @@ function renderExpeditionSetup() {
     }).join('');
     const slots = [0, 1, 2].map(renderExpeditionHeroSlot).join('');
     const placed = ex.heroSlots.filter(Boolean).length;
-    return `<div class="exp-section-title">选择劫掠目标</div><div class="exp-target-rule"><div>每关首次通关随机获得 1 张神话卡，同类型不重复</div><div>1-3关卡通关增加1回合，4-6关卡通关增加2回合，7-9关卡通关增加3回合，所有关卡撤退或失败增加1回合</div></div>
+    return `<div class="exp-section-title">选择劫掠目标</div><div class="exp-target-rule"><div>每关首次通关随机获得 1 张神话卡，同类型不重复</div></div>
         <div class="exp-target-grid">${targets}</div>
         <div class="exp-section-title">进入战斗 · 敌方阵容</div>
         <div class="exp-enemy-preview">${preview}</div>
@@ -24628,7 +24628,6 @@ function renderExpeditionBestiary() {
     }).join('');
     return `<div class="exp-section-title">怪物图鉴 · 按关卡</div>
         <div class="exp-prompt mb-2">每关 6 只怪物：首领固定在 2 号位置，两名小怪每次进入战斗时从小怪池随机抽取</div>
-        <div class="exp-bestiary-final">终局：第 9 关 40 回合内击败芬里尔，通关为「诸神黄昏」；7-9关通关共消耗 3 回合</div>
         ${blocks}`;
 }
 
@@ -24749,25 +24748,23 @@ function renderExpeditionDeck() {
         </div>`;
     }).join('');
     return `<div class="exp-section-title">牌库管理</div>
-        <div class="exp-prompt mb-2">每局最多携带 12 张牌；开局抽 3 张，每回合抽 2 张；打出的牌会随机回到牌库通关第 1 关自动将 12 张基础牌升级为史诗；通关第 2 关解锁全部卡的传说抉择</div>
         <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
             <div><b>灼烧</b>：每回合损失等同层数的生命，受护甲减免，期间无法回血</div>
-            <div><b>流血</b>：每回合损失等同层数的生命，无视护甲，按剩余回合结算</div>
-            <div><b>中毒</b>：每层每回合损失最大生命的 1%，可叠加、永久，可被清除；5 层即每回合 5%</div>
+            <div><b>流血</b>：每回合损失等同层数的生命，无视护甲</div>
+            <div><b>中毒</b>：每层每回合损失最大生命的 1%，可叠加、永久，可被清除</div>
             <div><b>虚弱</b>：攻击力 -2</div>
-            <div><b>易伤</b>：受到伤害 +50%</div>
             <div><b>冻结</b>：本回合无法主动攻击，也无法进行反击</div>
             <div><b>恐惧</b>：本回合无法主动攻击</div>
             <div><b>裂甲</b>：本回合对其造成的伤害无视护甲</div>
             <div><b>替身</b>：其他怪物本回合优先攻击它</div>
-            <div><b>免疫</b>：抵挡接下来的若干次伤害</div>
+            <div><b>免疫</b>：抵挡一次伤害</div>
             <div><b>嘲讽（英雄）</b>：怪物优先攻击该英雄</div>
             <div><b>嘲讽（怪物）</b>：英雄普通攻击必须优先攻击该怪物；手牌不受限制</div>
             <div><b>高阶嘲讽</b>：英雄普通攻击和单体手牌都只能指定该怪物</div>
             <div><b>荆棘</b>：被怪物攻击时反伤等同层数的伤害</div>
             <div><b>铁甲</b>：每回合获得护甲</div>
             <div><b>回复</b>：每回合恢复生命</div>
-            <div><b>禁疗</b>：无法回血；单体恢复牌无法指定，群体恢复无效，可由巴德尔的光明庇佑清除</div>
+            <div><b>禁疗</b>：无法回血；单体恢复牌无法指定，群体恢复无效，可被清除</div>
         </div></details>
         <div class="exp-filter-row"><span class="exp-filter-label">稀有度</span>${rarityFilters.map(([label, value]) => filterBtn('rarity', value, label, ex.deckFilterRarity === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">费用</span>${costFilters.map(([label, value]) => filterBtn('cost', value, label, ex.deckFilterCost === value)).join('')}</div>
@@ -24849,7 +24846,6 @@ function renderExpeditionShop() {
     }).join('');
     const filtersHtml = baseFilters.map(([label, value]) => `<button class="exp-filter-btn ${filter === value ? 'active' : ''}" onclick="setExpeditionShopBase('${value}')">${label}</button>`).join('');
     return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${expeditionGetMainGold()}</span></div>
-        <div class="exp-prompt mb-2">这里只出售真正的神话卡每张 1000💰；同类型神话可全部拥有并随时免费替换，不再互斥</div>
         <div class="exp-shop-base-filter">${filtersHtml}</div>
         ${groupsHtml}
         <div class="exp-prompt mt-2">击败首领还会随机掉落一张尚未拥有的神话卡</div>`;
