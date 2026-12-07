@@ -23617,7 +23617,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             if (!alive.length) { remaining = 0; return false; }
             const pick = alive[Math.floor(Math.random() * alive.length)];
             expeditionDamageAnyMonster(pick, e.amount || 8);
-            if (!pick.m.alive) {
+            if (!pick.alive) {
                 remaining += e.extraHits || 2;
                 expeditionLog('⚔️ 瓦尔基里的裁决击杀目标，追加 2 次攻击');
             }
