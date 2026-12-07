@@ -2541,7 +2541,7 @@ const EXPEDITION_MONSTERS = [
         "icon": "💀",
         "image": "assets/expedition/draugr.png",
         "rarity": "blue",
-        "atk": 11,
+        "atk": 13,
         "hp": 80,
         "armor": 0,
         "tags": [
@@ -2558,8 +2558,8 @@ const EXPEDITION_MONSTERS = [
         "name": "海巨蛇",
         "icon": "🐍",
         "rarity": "red",
-        "atk": 20,
-        "hp": 270,
+        "atk": 23,
+        "hp": 300,
         "armor": 35,
         "tags": [
             "serpent",
@@ -2579,14 +2579,14 @@ const EXPEDITION_MONSTERS = [
         "image": "assets/expedition/stone_troll.png",
         "rarity": "red",
         "atk": 18,
-        "hp": 220,
+        "hp": 240,
         "armor": 50,
         "tags": [
             "giant"
         ],
         "traitKey": "hardSkin1",
         "skillName": "坚硬皮肤",
-        "trait": "受到的伤害 -1（卡牌和英雄伤害）",
+        "trait": "受到的伤害 -2（卡牌和英雄伤害）",
         "combatType": "melee"
     },
     {
@@ -2594,7 +2594,7 @@ const EXPEDITION_MONSTERS = [
         "name": "沉船鬼王",
         "icon": "👑",
         "rarity": "red",
-        "atk": 17,
+        "atk": 18,
         "hp": 200,
         "armor": 25,
         "tags": [
@@ -2648,7 +2648,7 @@ const EXPEDITION_MONSTERS = [
         "icon": "👻",
         "image": "assets/expedition/drowned_ghost.png",
         "rarity": "purple",
-        "atk": 11,
+        "atk": 14,
         "hp": 80,
         "armor": 10,
         "tags": [
@@ -2753,7 +2753,7 @@ const EXPEDITION_MONSTERS = [
         "icon": "🔥",
         "image": "assets/expedition/surtr.png",
         "rarity": "red",
-        "atk": 18,
+        "atk": 20,
         "hp": 450,
         "armor": 50,
         "tags": [
@@ -2843,7 +2843,7 @@ const EXPEDITION_MONSTERS = [
         "icon": "🐍",
         "image": "assets/expedition/venom_serpent.png",
         "rarity": "purple",
-        "atk": 10,
+        "atk": 13,
         "hp": 140,
         "armor": 15,
         "tags": [
@@ -3066,7 +3066,7 @@ const EXPEDITION_MONSTERS = [
         "id": "drowned_sailor",
         "name": "溺亡水手",
         "icon": "⚓",
-        "atk": 11,
+        "atk": 14,
         "hp": 70,
         "armor": 5,
         "combatType": "melee",
@@ -3100,7 +3100,7 @@ const EXPEDITION_MONSTERS = [
         "id": "bog_witch",
         "name": "沼泽尸巫",
         "icon": "🧙",
-        "atk": 11,
+        "atk": 15,
         "hp": 70,
         "armor": 5,
         "combatType": "ranged",
@@ -3186,7 +3186,7 @@ const EXPEDITION_MONSTERS = [
         "id": "deep_crab",
         "name": "深海巨蟹",
         "icon": "🦀",
-        "atk": 13,
+        "atk": 14,
         "hp": 140,
         "armor": 30,
         "combatType": "melee",
@@ -3203,7 +3203,7 @@ const EXPEDITION_MONSTERS = [
         "id": "siren",
         "name": "海妖",
         "icon": "🧙",
-        "atk": 13,
+        "atk": 15,
         "hp": 120,
         "armor": 10,
         "combatType": "ranged",
@@ -3374,7 +3374,7 @@ const EXPEDITION_MONSTERS = [
         "id": "flame_wraith",
         "name": "火焰亡魂",
         "icon": "🔥",
-        "atk": 14,
+        "atk": 16,
         "hp": 200,
         "armor": 20,
         "combatType": "melee",
@@ -21679,7 +21679,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
     m.damagedThisRound = true;
     let incoming = amount;
     if (!options.statusDamage && m.vulnerableTurns > 0) incoming = Math.ceil(incoming * 1.5);
-    if (!options.statusDamage && m.traitKey === 'hardSkin1') incoming = Math.max(0, incoming - 1);
+    if (!options.statusDamage && m.traitKey === 'hardSkin1') incoming = Math.max(0, incoming - 2);
     incoming = expeditionMitigateMonsterDamage(m, incoming, options);
     if (incoming <= 0) return;
     let remaining = incoming;
@@ -21755,7 +21755,7 @@ function expeditionDamageSwappedMonster(m, amount, options = {}) {
     m.damagedThisRound = true;
     let incoming = amount;
     if (!options.statusDamage && m.vulnerableTurns > 0) incoming = Math.ceil(incoming * 1.5);
-    if (m.traitKey === 'hardSkin1') incoming = Math.max(0, incoming - 1);
+    if (m.traitKey === 'hardSkin1') incoming = Math.max(0, incoming - 2);
     incoming = expeditionMitigateMonsterDamage(m, incoming, options);
     if (incoming <= 0) return;
     let remaining = incoming;
