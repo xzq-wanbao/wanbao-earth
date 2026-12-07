@@ -19523,6 +19523,8 @@ function getExpeditionState() {
             expeditionBattleCount: 0,
             heroMythicClaimed: {},
             heroMythic: {},
+            paidHeroMythic: [],
+            paidMythicCards: [],
             goldSpent: 0,
             deckFilterCost: -1,
             deckFilterCostMigrated: true,
@@ -19566,6 +19568,8 @@ function getExpeditionState() {
     });
     if (!ex.heroMythic || typeof ex.heroMythic !== 'object') ex.heroMythic = {};
     if (!Number.isFinite(ex.goldSpent)) ex.goldSpent = 0;
+    if (!Array.isArray(ex.paidHeroMythic)) ex.paidHeroMythic = [];
+    if (!Array.isArray(ex.paidMythicCards)) ex.paidMythicCards = [];
     if (typeof ex.retreatConfirmOpen !== 'boolean') ex.retreatConfirmOpen = false;
     if (ex.mjolnirOwned) ex.mythicOwned.mjolnir = true;
     if (!ex.phase) ex.phase = 'setup';
@@ -20864,35 +20868,39 @@ function resetExpeditionSetup() {
     renderExpedition();
 }
 
-function openExpeditionRetreatConfirm() {
+function openExpeditionResetConfirm() {
     const ex = getExpeditionState();
     ex.retreatConfirmOpen = true;
     renderExpedition();
 }
 
-function cancelExpeditionRetreat() {
+function cancelExpeditionReset() {
     const ex = getExpeditionState();
     ex.retreatConfirmOpen = false;
     renderExpedition();
 }
 
-function confirmExpeditionRetreat() {
+function confirmExpeditionReset() {
     const ex = getExpeditionState();
     const refund = Math.max(0, Math.floor(Number(ex.goldSpent) || 0));
+    const paidHeroes = Array.isArray(ex.paidHeroMythic) ? ex.paidHeroMythic.slice() : [];
+    const paidCards = Array.isArray(ex.paidMythicCards) ? ex.paidMythicCards.slice() : [];
     ex.retreatConfirmOpen = false;
     if (refund > 0) expeditionAddMainGold(refund);
+    paidHeroes.forEach(id => { delete ex.heroMythic[id]; });
+    paidCards.forEach(id => {
+        delete ex.mythicOwned[id];
+        Object.keys(ex.mythicSelected).forEach(baseId => { if (ex.mythicSelected[baseId] === id) delete ex.mythicSelected[baseId]; });
+    });
+    expeditionApplyMythicDeck(ex);
     Object.assign(ex, {
         phase: 'setup', panel: 'expedition', targetId: 'monastery',
         pickerSlot: null, retreatConfirmOpen: false, heroSlots: [null, null, null], selectedHeroIds: [],
         formationPresetIndex: -1, encounterIndex: 0, battle: null, result: null,
-        showBattleDeck: false, goldSpent: 0,
-        deckIds: expeditionDefaultDeckIds(), cardUpgrades: {},
-        unlockedCards: [], epicCardsUnlocked: false, legendaryChoiceUnlocked: false, legendaryFullUnlocked: false,
-        mythicOwned: {}, mythicSelected: {}, bossMythicClaimed: {}, stageMythicClaimed: {},
-        stageRepeatClaimed: {}, expeditionBattleCount: 0, heroMythicClaimed: {}, heroMythic: {}
+        showBattleDeck: false, goldSpent: 0, paidHeroMythic: [], paidMythicCards: []
     });
-    closeExpedition();
     expeditionRefreshMainUI();
+    renderExpedition();
 }
 
 function expeditionClassDesc(h) {
@@ -24469,7 +24477,7 @@ function renderExpedition() {
     else body = renderExpeditionSetup();
     const battleMode = ex.phase === 'battle';
     const footer = battleMode ? '' : `<div class="exp-footer">独立远征系统 · 1-3关通关共1回合，4-6关共2回合，7-9关共3回合；撤退/失败消耗1回合</div>`;
-    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionRetreatConfirm() : ''}</div>`;
+    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionResetConfirm() : ''}</div>`;
     const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
     const nextLog = canQueryExpedition ? expeditionModalEl.querySelector('.exp-log') : null;
@@ -24632,22 +24640,21 @@ function renderExpeditionBestiary() {
     return `<div class="exp-section-title">英灵殿 · 英雄管理</div>
         <div class="exp-prompt mb-2">持有金币：<b class="text-yellow-300">${gold}💰</b> · 升级神话消耗 1000💰，近战 +6 攻击 / +30 生命，远程 +3 攻击 / +20 生命</div>
         <div class="exp-hero-hall-grid">${cards}</div>
-        <div class="exp-actions mt-3"><button class="exp-btn danger" onclick="openExpeditionRetreatConfirm()">远征撤离</button></div>
+        <div class="exp-actions mt-3"><button class="exp-btn danger" onclick="openExpeditionResetConfirm()">重置</button></div>
 `;
 }
 
-function renderExpeditionRetreatConfirm() {
+function renderExpeditionResetConfirm() {
     const ex = getExpeditionState();
     const refund = Math.max(0, Math.floor(Number(ex.goldSpent) || 0));
-    return '<div class="exp-retreat-mask" onclick="cancelExpeditionRetreat()">' +
+    return '<div class="exp-retreat-mask" onclick="cancelExpeditionReset()">' +
         '<div class="exp-retreat-confirm" onclick="event.stopPropagation()">' +
-        '<div class="exp-retreat-title">远征撤离</div>' +
-        '<div class="exp-retreat-copy">撤离将结束本次远征并重置当前进度。</div>' +
+        '<div class="exp-retreat-title">远征重置</div>' +
         '<div class="exp-retreat-refund">已花费 <b>' + refund + '💰</b> 将 100% 返还；未花费金币保留。</div>' +
-        '<div class="exp-meta mt-1">关卡赠送或升级获得的卡牌不折算金币，撤离后会一并重置。</div>' +
+        '<div class="exp-meta mt-1">关卡通关进度与关卡赠送/升级卡牌保留；金币购买的英雄神话和神话卡会撤销，可重新选择。</div>' +
         '<div class="exp-actions mt-3">' +
-        '<button class="exp-btn danger" onclick="confirmExpeditionRetreat()">确认撤离</button>' +
-        '<button class="exp-btn" onclick="cancelExpeditionRetreat()">取消</button>' +
+        '<button class="exp-btn danger" onclick="confirmExpeditionReset()">确认重置</button>' +
+        '<button class="exp-btn" onclick="cancelExpeditionReset()">取消</button>' +
         '</div></div></div>';
 }
 
@@ -24662,6 +24669,7 @@ function upgradeExpeditionHeroMythic(heroId) {
     }
     expeditionSpendMainGold(price);
     ex.goldSpent = (ex.goldSpent || 0) + price;
+    if (!ex.paidHeroMythic.includes(heroId)) ex.paidHeroMythic.push(heroId);
     ex.heroMythic[heroId] = true;
     expeditionRefreshMainUI();
     expeditionSaveMainGame();
@@ -24855,6 +24863,7 @@ function purchaseExpeditionMythicCard(cardId) {
     }
     expeditionSpendMainGold(price);
     ex.goldSpent = (ex.goldSpent || 0) + price;
+    if (!ex.paidMythicCards.includes(cardId)) ex.paidMythicCards.push(cardId);
     ex.mythicOwned[cardId] = true;
     ex.mythicSelected[card.replaceId] = cardId;
     expeditionApplyMythicDeck(ex);
