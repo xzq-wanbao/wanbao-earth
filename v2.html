@@ -20475,6 +20475,7 @@ function ensureExpeditionStyle() {
         .exp-target-card .exp-meta { overflow-wrap: anywhere; font-size: .58rem; line-height: 1.18; }
         .exp-target-card .exp-target-reward { flex: 0 0 auto; overflow: hidden; display: block; margin-top: .12rem; }
         .exp-target-card .exp-target-alt { flex: 0 0 auto; margin-top: .12rem; color: #7dd3c7 !important; font-size: .56rem; line-height: 1.2; }
+        .exp-target-card .exp-target-alt.exp-target-alt-disabled { color: #64748b !important; opacity: .55; filter: grayscale(1); }
         .exp-target-card .exp-target-desc { flex: 1 1 auto; min-height: 0; max-height: 3.9em; margin-top: auto; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
         .exp-target-card .exp-target-first-reward.exp-reward-claimed,
         .exp-target-card .exp-target-repeat-reward.exp-reward-claimed { color: #64748b !important; opacity: .72; }
@@ -24544,7 +24545,7 @@ function renderExpeditionHeroSlot(index) {
 function renderExpeditionSetup() {
     const ex = getExpeditionState();
     const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${t.stage <= 3 ? 'exp-target-blue' : t.stage >= 9 ? 'exp-target-red' : t.stage >= 7 ? 'exp-target-orange' : 'exp-target-purple'} ${ex.stageMythicClaimed[t.id] ? 'exp-target-cleared' : ''} ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
-        <div class="exp-target-card-body">${expeditionArt(t, 'exp-target-art')}<div class="exp-target-copy"><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta exp-risk">风险：${t.risk}</div><div class="exp-meta exp-target-reward exp-target-first-reward ${(ex.stageMythicClaimed[t.id] || (t.stage === 9 && expeditionGetMainTurn() >= 38)) ? 'exp-reward-claimed' : ''}">${t.stage === 9 ? (t.reward || '') : '首通奖励：' + (t.reward || '')}</div>${t.stage < 9 ? `<div class="exp-meta exp-target-reward exp-target-repeat-reward ${ex.stageRepeatClaimed[t.id] ? 'exp-reward-claimed' : ''}">重复奖励：获得 💰${t.goldReward}（仅一次）</div>` : ''}${t.stage === 9 ? '<div class="exp-meta exp-target-alt">孤注一掷：未进行过远征战斗，第 50 回合击败芬里尔</div>' : ''}<div class="exp-meta exp-target-desc">${t.desc || ''}</div></div></div>
+        <div class="exp-target-card-body">${expeditionArt(t, 'exp-target-art')}<div class="exp-target-copy"><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta exp-risk">风险：${t.risk}</div><div class="exp-meta exp-target-reward exp-target-first-reward ${(ex.stageMythicClaimed[t.id] || (t.stage === 9 && expeditionGetMainTurn() >= 38)) ? 'exp-reward-claimed' : ''}">${t.stage === 9 ? (t.reward || '') : '首通奖励：' + (t.reward || '')}</div>${t.stage < 9 ? `<div class="exp-meta exp-target-reward exp-target-repeat-reward ${ex.stageRepeatClaimed[t.id] ? 'exp-reward-claimed' : ''}">重复奖励：获得 💰${t.goldReward}（仅一次）</div>` : ''}${t.stage === 9 ? '<div class="exp-meta exp-target-alt ' + (ex.expeditionBattleCount > 0 ? 'exp-target-alt-disabled' : '') + '">孤注一掷：未进行过远征战斗，第 50 回合击败芬里尔</div>' : ''}<div class="exp-meta exp-target-desc">${t.desc || ''}</div></div></div>
     </div>`).join('');
     const target = expeditionTargetById(ex.targetId);
     const preview = [0, 1, 2].map(i => {
