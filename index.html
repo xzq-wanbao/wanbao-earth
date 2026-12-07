@@ -20760,6 +20760,7 @@ function ensureExpeditionStyle() {
         .exp-battlefield .exp-card.attacked,
         .exp-battlefield .exp-card.dead,
         .exp-battlefield .exp-card.exp-no-action { border-color: #64748b !important; box-shadow: none !important; }
+        .exp-battlefield .exp-hero-card.exp-no-action { opacity: .55; filter: grayscale(.85); }
         .exp-battlefield .exp-card.attacker,
         .exp-battlefield .exp-card.swap-first,
         .exp-battlefield .exp-card.loki-selected,
@@ -22219,6 +22220,7 @@ function expeditionTryBlesserHealTarget(target) {
     if (!b || !b.selectedAttacker && b.selectedAttacker !== 0) return false;
     const healer = b.heroes[b.selectedAttacker];
     if (!healer || !healer.alive || healer.classKey !== 'blesser') return false;
+    if ((healer.stunTurns || 0) > 0) { expeditionNotify('该英雄处于冻结状态，无法行动', 'warning'); return true; }
     if (!target || !target.alive || !target.isHero || target.isMonster || target === healer) return false;
     if (expeditionIsHealBlocked(target)) { expeditionNotify('该目标处于禁疗状态，无法进行恢复交互', 'warning'); return true; }
     healer.attacked = true;
@@ -22273,6 +22275,7 @@ function expeditionHeroClick(index) {
     }
     if (expeditionTryBlesserHealTarget(b.heroes[index])) return;
     const h = b.heroes[index];
+    if (h && h.alive && (h.stunTurns || 0) > 0) { expeditionNotify('该英雄处于冻结状态，无法行动', 'warning'); return; }
     if (expeditionIsSwappedMonster(h) && h && h.alive && b.selectedAttacker != null) {
         expeditionHeroAttack(b.selectedAttacker, index, 'heroes');
         return;
@@ -22476,6 +22479,7 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex) {
     const h = b.monsters[heroIndex];
     const m = b.monsters[targetIndex];
     if (!h || !h.isHero || !h.alive || !m || m.isHero || !m.alive || h.attacked) return;
+    if ((h.stunTurns || 0) > 0) { expeditionNotify('该英雄处于冻结状态，无法行动', 'warning'); return; }
     const guard = expeditionGuardInfo(b);
     if (!expeditionGuardAttackAllows(guard, 'monsters', targetIndex)) return;
     if (m.traitKey === 'charm') return;
@@ -22514,6 +22518,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters') 
     const h = b.heroes[heroIndex];
     const m = targetSide === 'heroes' ? b.heroes[monsterIndex] : b.monsters[monsterIndex];
     if (!h || !h.alive || h.isMonster || !m || !m.alive || h.attacked) return;
+    if ((h.stunTurns || 0) > 0) { expeditionNotify('该英雄处于冻结状态，无法行动', 'warning'); return; }
     const guard = expeditionGuardInfo(b);
     if (!expeditionGuardAttackAllows(guard, targetSide, monsterIndex)) return;
     if (m.traitKey === 'charm') return;
@@ -23055,6 +23060,10 @@ function expeditionApplyFreeze(target, turns = 1) {
         return false;
     }
     target.stunTurns = Math.max(target.stunTurns || 0, turns);
+    if (!target.isMonster) {
+        const b = getExpeditionState().battle;
+        target.stunAppliedRound = b ? (b.round || 1) : 1;
+    }
     return true;
 }
 
@@ -24098,7 +24107,7 @@ function endExpeditionTurn() {
             expeditionDamageMonster(i, hero.thornsAmount, { ignoreArmor: true, statusDamage: true, heroDamage: true });
             expeditionLog(`🧿 ${hero.name} 的荆棘反伤 ${hero.thornsAmount} 点`);
         }
-        if (hero && hero.alive && !hero.ranged && !m.ranged && (hero.classKey === 'berserker' || hero.classKey === 'ironshield' || hero.classKey === 'holyswordsman')) {
+        if (hero && hero.alive && (hero.stunTurns || 0) <= 0 && !hero.ranged && !m.ranged && (hero.classKey === 'berserker' || hero.classKey === 'ironshield' || hero.classKey === 'holyswordsman')) {
             const counter = expeditionHeroAtkValue(hero) + (hero.classKey === 'ironshield' ? 2 : 0);
             expeditionDamageMonster(i, counter, { heroDamage: true });
             expeditionLog(`⚔️ ${hero.name} 反击造成 ${counter} 伤害`);
@@ -24235,6 +24244,7 @@ function finishExpeditionTurn(b) {
     friendlyHeroes.forEach(h => {
         if (h.atkDownTurns > 0) { h.atkDownTurns--; if (h.atkDownTurns <= 0) h.atkDownAmount = 0; }
         if (h.thornsTurns > 0) h.thornsTurns--;
+        if (h.stunTurns > 0 && h.stunAppliedRound !== b.round) { h.stunTurns--; if (h.stunTurns <= 0) h.stunAppliedRound = null; }
         if (h.tauntTurns > 0) h.tauntTurns--;
         if (h.ignoreCounterTurns > 0) h.ignoreCounterTurns--;
         if (h.healBlockTurns > 0) { if (h.healBlockFresh) h.healBlockFresh = false; else h.healBlockTurns--; }
@@ -25022,6 +25032,7 @@ function expeditionMonsterStatusChips(m) {
 function expeditionHeroStatusChips(h) {
     const chips = [];
     if (expeditionIsWeak(h) && h.classKey !== 'berserker') chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -2'));
+    if ((h.stunTurns || 0) > 0) chips.push(expeditionStatusChip('stun', '冻结' + h.stunTurns, '冻结：暂时无法行动'));
     if (h.regenTurns > 0) { const status = expeditionGetStatusDefinition('regen'); chips.push(expeditionStatusChip(status.chipClass, status.label + h.regenTurns, status.description)); }
     if (h.armorRegenTurns > 0) chips.push(expeditionStatusChip('armor-regen', '铁甲' + h.armorRegenTurns, '铁甲：每回合获得护甲'));
     if (h.thornsTurns > 0) chips.push(expeditionStatusChip('thorns', '荆棘' + (h.thornsAmount || 0), '荆棘：被怪物攻击时反伤' + (h.thornsAmount || 0) + '点，剩余' + h.thornsTurns + '回合'));
@@ -25138,7 +25149,7 @@ function renderExpeditionBattle() {
         }
         const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
         const hitClassH = hitH ? (hitH.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-        return `<div class="exp-card exp-hero-card ${b.lokiHero === i ? 'loki-selected' : ''} ${expeditionIsHealTargetBlocked(h) ? 'heal-target-invalid' : ''} ${h.alive ? 'clickable' : 'dead'} ${h.attacked ? 'attacked' : ''} ${h.alive && h.atk <= 0 && h.classKey !== 'blesser' ? 'exp-no-action' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${b.pendingCard != null && expeditionCardById(b.hand[b.pendingCard]) && expeditionCardById(b.hand[b.pendingCard]).target === 'deadHero' && !h.alive ? 'revive-target' : ''} ${b.selectedAttacker != null && b.selectedAttacker !== i && !(b.heroes[b.selectedAttacker] && b.heroes[b.selectedAttacker].classKey === 'blesser') ? 'exp-hero-dim' : ''} ${h.mythic ? 'exp-hero-mythic' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
+        return `<div class="exp-card exp-hero-card ${b.lokiHero === i ? 'loki-selected' : ''} ${expeditionIsHealTargetBlocked(h) ? 'heal-target-invalid' : ''} ${h.alive ? ((h.stunTurns || 0) <= 0 ? 'clickable' : '') : 'dead'} ${h.attacked ? 'attacked' : ''} ${h.alive && ((h.atk <= 0 && h.classKey !== 'blesser') || (h.stunTurns || 0) > 0) ? 'exp-no-action' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${b.pendingCard != null && expeditionCardById(b.hand[b.pendingCard]) && expeditionCardById(b.hand[b.pendingCard]).target === 'deadHero' && !h.alive ? 'revive-target' : ''} ${b.selectedAttacker != null && b.selectedAttacker !== i && !(b.heroes[b.selectedAttacker] && b.heroes[b.selectedAttacker].classKey === 'blesser') ? 'exp-hero-dim' : ''} ${h.mythic ? 'exp-hero-mythic' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
         ${h.emojiFx ? `<span class="exp-emoji-fx">${h.emojiFx.emoji}</span>` : ''}
         ${hitH ? `<span class="exp-damage-pop ${hitH.amount > 0 ? 'hp' : 'armor'}">${hitH.amount > 0 ? '-' + hitH.amount : '护甲 -' + (hitH.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
