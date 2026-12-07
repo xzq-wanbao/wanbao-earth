@@ -11536,9 +11536,12 @@ function saveGame(slot = 'auto') {
 }
 
 function autoSave(force = false) {
+    // 实时自动保存已停用：自动存档只在新回合开始时写入。
+    return;
+}
+
+function autoSaveAtTurnStart() {
     if (typeof settings !== 'undefined' && settings.autosave === false) return;
-    const now = Date.now();
-    if (!force && now - lastAutoSaveAt < CONFIG.save.autoIntervalMs) return;
     writeSave(false);
 }
 
@@ -17911,7 +17914,7 @@ function nextTurn() {
         updateUI();
         draw();
         if (state.selectedTile) updateSelectionUI(state.selectedTile);
-        autoSave(true);
+
         showMsg('⏳ 黄金时停：本回合时间冻结，产出照常结算。', 'success');
         return;
     }
@@ -18740,7 +18743,7 @@ function finalizeTurn() {
     draw();
 
     if (state.selectedTile) updateSelectionUI(state.selectedTile);
-    autoSave(true);
+    autoSaveAtTurnStart();
 }
 
 
