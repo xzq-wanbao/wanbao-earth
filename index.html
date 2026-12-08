@@ -2518,7 +2518,10 @@ const EXPEDITION_CARDS = [
 {"id":"earl_spring","name":"厄尔的治愈泉水","icon":"⛲","cost":2,"target":"none","effect":{"type":"healAllOverflow","amount":15},"text":"为所有友方英雄恢复 15 点生命，超出生命上限的部分转化为等量护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","护盾"]},
     {"id":"baldr_light","name":"巴德尔的光明庇佑","icon":"✨","cost":1,"target":"hero","effect":{"type":"cleanseHealDraw","heal":15,"draw":1},"text":"清除一名英雄所有负面状态，恢复 15 点生命，并抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","抽牌"]},
     {"id":"asgard_wall","name":"阿斯加德的城墙","icon":"🏰","cost":2,"target":"none","effect":{"type":"armorAllTaunt","base":10,"taunt":20},"text":"所有英雄获得 10 点护甲；拥有嘲讽的英雄获得 20 点护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
-    {"id":"valhalla_shieldwall","name":"瓦尔哈拉盾墙","icon":"🛡️","cost":2,"target":"none","effect":{"type":"tempArmorAll","amount":20},"text":"本回合所有英雄获得 20 点临时护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
+    {"id":"nidavellir_armory","name":"尼达维勒兵器库","icon":"🛠️","cost":3,"target":"none","effect":{"type":"armoryPassive"},"text":"无法打出；位于手牌时，每回合产出 1 张【矮人锻铁盾】或【矮人锻铁斧】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","手牌"]},
+{"id":"dwarf_shield","name":"矮人锻铁盾","icon":"🛡️","cost":0,"target":"hero","effect":{"type":"armor","amount":6},"text":"使一名友方英雄获得 6 点护甲","rarity":"token","token":true,"tags":["护盾","衍生"]},
+{"id":"dwarf_axe","name":"矮人锻铁斧","icon":"🪓","cost":0,"target":"enemy","effect":{"type":"damage","amount":6},"text":"对 1 名目标造成 6 点伤害","rarity":"token","token":true,"tags":["攻击","衍生"]},
+{"id":"valhalla_shieldwall","name":"瓦尔哈拉盾墙","icon":"🛡️","cost":2,"target":"none","effect":{"type":"tempArmorAll","amount":20},"text":"本回合所有英雄获得 20 点临时护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
 {"id":"valdi_shield","name":"瓦尔迪的精工复盾","icon":"🛡️","cost":2,"target":"heroMonster","effect":{"type":"copyArmor"},"text":"复制一名目标的护甲值，使一名英雄获得等量护甲（目标可以是怪物或英雄）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
 {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机目标造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
     {"id":"norn_rewrite","name":"诺伦三女神的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["抽牌","强化"]},
@@ -19683,7 +19686,7 @@ function expeditionPreviewUpgradedCard(cardId, tier, choice) {
 
 function expeditionCardUpgradeOptions(cardId, tier) {
     const base = expeditionBaseCardById(cardId);
-    if (!base || (tier !== 1 && tier !== 2)) return [];
+    if (!base || base.token || (tier !== 1 && tier !== 2)) return [];
     const offensive = expeditionCardIsOffensive(base);
     if (tier === 1) {
         const preview = expeditionPreviewUpgradedCard(cardId, 1, 'epic');
@@ -22936,7 +22939,7 @@ function expeditionCardPlayable(b, card) {
         return emptySlot && ex.roster.some(id => !deployed.has(id));
     }
     if (card.effect && card.effect.type === 'drawDeckChoice' && !b.deck.length) return false;
-    if (card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive')) return false;
+    if (card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive' || card.effect.type === 'armoryPassive')) return false;
     if (card.effect && card.effect.type === 'lokiEmbersPassive') return false;
     if (card.effect && card.effect.type === 'copyMythicHand') {
         if (b.nornRewriteUsed) return false;
@@ -23070,7 +23073,7 @@ function playExpeditionCard(handIndex) {
     const pendingDef = pendingId ? expeditionCardById(pendingId) : null;
     const isCopyTarget = !!(pendingDef && pendingDef.target === 'handMythic' && b.pendingCard !== handIndex && card.rarity === 'mythic');
     if (!isCopyTarget && !expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出', 'warning'); return; }
-    if (!isCopyTarget && card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive')) { expeditionNotify('这张牌无法打出', 'warning'); return; }
+    if (!isCopyTarget && card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive' || card.effect.type === 'armoryPassive')) { expeditionNotify('这张牌无法打出', 'warning'); return; }
     if (card.effect && card.effect.type === 'copyMythicHand') {
         if (b.nornRewriteUsed) { expeditionNotify('命定复写每场战斗只能使用一次', 'warning'); return; }
         const mythicCount = b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length;
@@ -23131,7 +23134,7 @@ function playExpeditionCard(handIndex) {
         b.hand.splice(handIndex, 1);
         if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
         applyExpeditionCardEffect(card);
-        if (card.effect && card.effect.type !== 'summonReserve' && !b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
+        if (!card.token && card.effect && card.effect.type !== 'summonReserve' && !b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
         if (expeditionCheckBattleEnd()) {
             renderExpedition();
             return;
@@ -23279,7 +23282,7 @@ function resolveExpeditionCard(targetIndex, targetType) {
     b.pendingCard = null;
     b.selectedAttacker = null;
     applyExpeditionCardEffect(card, targetIndex, targetType);
-    if (!b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
+    if (!card.token && !b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
     if (expeditionCheckBattleEnd()) {
         renderExpedition();
         return;
@@ -24680,6 +24683,16 @@ function expeditionApplyHeroDots(b) {
     });
 }
 
+function expeditionApplyArmoryEndTurn(b) {
+    if (!b || !Array.isArray(b.hand) || !b.hand.includes('nidavellir_armory')) return;
+    if (b.hand.length >= EXPEDITION_MAX_HAND) return;
+    const tokenId = Math.random() < 0.5 ? 'dwarf_shield' : 'dwarf_axe';
+    b.hand.push(tokenId);
+    b.handDiscounts.push(0);
+    const token = expeditionCardById(tokenId);
+    expeditionLog('🛠️ 尼达维勒兵器库：产出【' + token.name + '】');
+}
+
 function expeditionApplyHerbBasketEndTurn(b) {
     if (!b || !Array.isArray(b.hand) || !b.hand.includes('frigg_herb_basket')) return;
     const heroes = typeof expeditionFriendlyHeroes === 'function' ? expeditionFriendlyHeroes(b).filter(h => h && h.alive) : [];
@@ -24792,6 +24805,7 @@ function finishExpeditionTurn(b) {
     });
     expeditionApplyLokiEmbersEndTurn(b);
     expeditionApplyHerbBasketEndTurn(b);
+    expeditionApplyArmoryEndTurn(b);
     expeditionAllMonsters(b).forEach(m => { m.damagedThisRound = false; m.flatAtkDown = 0; if (m.tempAtk) { m.atk = Math.max(0, m.atk - m.tempAtk); m.tempAtk = 0; } if (m.atkDownTurns > 0) { m.atkDownTurns--; if (m.atkDownTurns <= 0) m.atkDownAmount = 0; } if (m.decoyTurns > 0) m.decoyTurns--; if (m.healBlockTurns > 0) { if (m.healBlockFresh) m.healBlockFresh = false; else m.healBlockTurns--; } });
     b.monsters.forEach(h => {
         if (h.isHero && h.tauntTurns > 0 && !h.permanentTaunt) h.tauntTurns--;
