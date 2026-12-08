@@ -2534,7 +2534,8 @@ const EXPEDITION_CARDS = [
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
-    {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
+    {"id":"tyr_sacrifice","name":"提尔的舍身一掷","icon":"🎲","cost":1,"target":"handDiscard","effect":{"type":"tyrSacrifice"},"text":"丢弃 1 张手牌。若其能量为 1，对 1 名随机敌人造成 30 点伤害；为 2，对随机敌人造成 15 点伤害并重复 2 次；为 3，对随机敌人造成 10 点伤害并重复 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","弃牌"]},
+{"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
     {"id":"niflheim_pact","name":"尼福尔海姆的霜封契约","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"freezePact","turns":1},"text":"对一名目标施加冻结（1 回合）；若为首领，改为施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
     {"id":"hela_pact","name":"海拉的逆命血契","icon":"🩸","cost":2,"target":"hero","effect":{"type":"helaPact","ratio":0.8},"text":"使一名英雄将 80% 当前生命值转化为护甲；本回合其进行攻击时，恢复等额生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["护盾","治疗"]},
     {"id":"norn_balance","name":"诺伦三女神的权衡之局","icon":"⚖️","cost":2,"target":"heroSwap","effect":{"type":"nornBalance","armorGain":10,"draw":3,"energy":3},"text":"使两名英雄交换位置，各自护甲 +10；若本回合手牌数少于 3 张，抽 3 张牌；否则能量 +3","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","抽牌","强化"]},
@@ -19792,6 +19793,11 @@ function expeditionCardUpgradeOverride(cardId, tier, choice) {
     return (map[cardId] && map[cardId][tier] && map[cardId][tier][choice]) || null;
 }
 
+function expeditionApplyColdSeriesIcon(card, base) {
+    if (!card || !base) return;
+    if (card.rarity === 'legendary' && ['weaken', 'frost_nova', 'freeze'].includes(base.id)) card.icon = '❄️';
+}
+
 function expeditionApplyCardUpgrade(card, base, tier, choice) {
     const e = card.effect || (card.effect = {});
     const gain = expeditionCardPowerGain(base, tier);
@@ -19855,6 +19861,7 @@ function expeditionApplyCardUpgrade(card, base, tier, choice) {
     card.name = base.name + '+' + tier;
     if (base.trueMythic !== true) card.rarity = tier === 2 ? 'legendary' : 'epic';
     card.upgradeTier = tier;
+    expeditionApplyColdSeriesIcon(card, base);
 }
 
 function expeditionReplaceNumberOnce(text, oldValue, newValue) {
@@ -20649,6 +20656,8 @@ function ensureExpeditionStyle() {
         .exp-hand-card.exp-rarity-epic { border-color: #a855f7 !important; }
         .exp-hand-card.exp-rarity-legendary { border-color: #f59e0b !important; }
         .exp-hand-card.exp-kill-ready { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.45), 0 0 24px rgba(249,115,22,.3) !important; }
+        .exp-hand-card.exp-discard-invalid { opacity: .38; filter: grayscale(1); cursor: not-allowed; }
+        .exp-hand-card.exp-discard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.45), 0 0 18px rgba(250,204,21,.25) !important; cursor: pointer; }
         .exp-hand-card.exp-auto-edge { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56,189,248,.5), 0 0 28px rgba(56,189,248,.4) !important; transform: translateY(-10px) scale(1.04); z-index: 3; animation: exp-auto-edge-pulse .65s ease-in-out infinite alternate; }
         @keyframes exp-auto-edge-pulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
         .exp-monster-card.exp-killable { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.4), 0 0 20px rgba(249,115,22,.25) !important; }
@@ -22943,6 +22952,9 @@ function expeditionCardPlayable(b, card) {
     if (card.effect && card.effect.type === 'balanceHpArmor') {
         return b.monsters.some(m => m && m.alive && !m.isHero && !m.isBoss);
     }
+    if (card.effect && card.effect.type === 'tyrSacrifice') {
+        return b.hand.some((id, i) => i !== b.hand.indexOf('tyr_sacrifice') && (expeditionCardById(id) || {}).cost > 0);
+    }
     if (card.effect && card.effect.type === 'edgeDoubleArrow') {
         return expeditionAllMonsters(b).some(m => m && m.alive);
     }
@@ -23117,6 +23129,11 @@ function playExpeditionCard(handIndex) {
     if (!card) return;
     const pendingId = b.pendingCard != null ? b.hand[b.pendingCard] : null;
     const pendingDef = pendingId ? expeditionCardById(pendingId) : null;
+    if (pendingDef && pendingDef.effect && pendingDef.effect.type === 'tyrSacrifice' && b.pendingCard !== handIndex) {
+        if ((card.cost || 0) <= 0) { expeditionNotify('0 费卡不能用于舍身一掷', 'warning'); return; }
+        resolveExpeditionTyrSacrifice(handIndex);
+        return;
+    }
     const isCopyTarget = !!(pendingDef && pendingDef.target === 'handMythic' && b.pendingCard !== handIndex && card.rarity === 'mythic');
     if (!isCopyTarget && !expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出', 'warning'); return; }
     if (!isCopyTarget && card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive' || card.effect.type === 'armoryPassive')) { expeditionNotify('这张牌无法打出', 'warning'); return; }
@@ -23261,6 +23278,40 @@ function cancelExpeditionCard() {
     b.selectedAttacker = null;
     b.copyArmorSource = null;
     renderExpedition();
+}
+
+function resolveExpeditionTyrSacrifice(discardIndex) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || b.pendingCard == null) return;
+    const pendingIndex = b.pendingCard;
+    const card = expeditionCardById(b.hand[pendingIndex]);
+    const discarded = expeditionCardById(b.hand[discardIndex]);
+    if (!card || !card.effect || card.effect.type !== 'tyrSacrifice' || !discarded || pendingIndex === discardIndex) return;
+    const discardCost = discarded.cost || 0;
+    if (discardCost <= 0) { expeditionNotify('0 费卡不能用于舍身一掷', 'warning'); return; }
+    const cost = expeditionHandCardCost(b, pendingIndex, card);
+    if (b.energy < cost) { expeditionNotify('能量不足', 'warning'); return; }
+    b.energy -= cost;
+    const remove = [pendingIndex, discardIndex].sort((a, c) => c - a);
+    remove.forEach(i => { b.hand.splice(i, 1); if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(i, 1); });
+    b.pendingCard = null;
+    if (Array.isArray(b.discard)) b.discard.push(discarded.id);
+    expeditionLog('🎲 ' + card.name + '：丢弃【' + discarded.name + '】（' + discardCost + ' 费）');
+    const alive = expeditionAllMonsters(b).filter(m => m && m.alive);
+    let hits = 0;
+    let damage = 0;
+    if (discardCost === 1) { hits = 1; damage = 30; }
+    else if (discardCost === 2) { hits = 2; damage = 15; }
+    else if (discardCost === 3) { hits = 3; damage = 10; }
+    for (let i = 0; i < hits && alive.length; i++) {
+        const target = alive[Math.floor(Math.random() * alive.length)];
+        if (!target || !target.alive) continue;
+        expeditionLog('🎲 舍身一掷：对 ' + target.name + ' 造成 ' + damage + ' 伤害');
+        expeditionDamageAnyMonster(target, damage);
+    }
+    returnExpeditionCardToRandomDeck(card.id);
+    if (!expeditionCheckBattleEnd()) renderExpedition();
 }
 
 function resolveExpeditionCopyArmor(recipientIndex) {
@@ -25760,12 +25811,16 @@ function renderExpeditionBattle() {
         const freePending = b.pendingFree && b.pendingCard === i;
         const pendingDefinition = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
         const copyTarget = !!(pendingDefinition && pendingDefinition.target === 'handMythic' && b.pendingCard !== i && c.rarity === 'mythic');
+        const tyrPending = !!(pendingDefinition && pendingDefinition.effect && pendingDefinition.effect.type === 'tyrSacrifice' && b.pendingCard !== i);
+        const discardInvalid = tyrPending && (c.cost || 0) <= 0;
+        const discardTarget = tyrPending && (c.cost || 0) > 0;
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
-        const disabled = !copyTarget && ((!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c)) ? 'disabled' : '';
+        let disabled = !copyTarget && ((!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c) || discardInvalid) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
         const autoEdge = b.autoEdgePending && c.id === 'ullr_edge_arrows' ? 'exp-auto-edge' : '';
+        if (autoEdge) disabled = '';
         const killReady = ragnarokKillable && c.effect && c.effect.type === 'ragnarokExecute' ? 'exp-kill-ready' : '';
-        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count && !(b.returnFx && b.returnFx.id === c.id) ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected} ${killReady} ${autoEdge}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
+        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count && !(b.returnFx && b.returnFx.id === c.id) ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected} ${killReady} ${autoEdge} ${discardInvalid ? 'exp-discard-invalid' : ''} ${discardTarget ? 'exp-discard-target' : ''}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
@@ -25851,7 +25906,7 @@ function renderExpeditionBattle() {
     if (pendingCard && pendingCard.target === 'heroMonster' && pendingCard.effect && pendingCard.effect.type === 'utgardIllusion') targetedClass = 'targeting-heroMonster targeting-heroMonster-nonboss';
     if (pendingCard && pendingCard.target === 'heroMonster' && pendingCard.effect && pendingCard.effect.type === 'copyArmor' && b.copyArmorSource) targetedClass = 'targeting-hero';
     const prompt = b.pendingCard != null
-        ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (pendingCard.effect && pendingCard.effect.type === 'copyArmor' ? (b.copyArmorSource ? '选择获得护甲的一名英雄' : '选择护甲来源（英雄或怪物）') : pendingCard.effect && pendingCard.effect.type === 'utgardIllusion' ? (b.lokiHero != null ? '选择一名非首领敌人' : b.lokiMonster != null ? '选择一名英雄' : '选择一名英雄或非首领敌人') : (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置')) : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : pendingCard && pendingCard.target === 'enemy' && pendingCard.effect && pendingCard.effect.type === 'balanceHpArmor' ? '选择一名非首领怪物' : '选择卡牌目标（可取消）')
+        ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.effect && pendingCard.effect.type === 'tyrSacrifice' && b.pendingCard != null ? '选择一张能量≥1的手牌丢弃' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (pendingCard.effect && pendingCard.effect.type === 'copyArmor' ? (b.copyArmorSource ? '选择获得护甲的一名英雄' : '选择护甲来源（英雄或怪物）') : pendingCard.effect && pendingCard.effect.type === 'utgardIllusion' ? (b.lokiHero != null ? '选择一名非首领敌人' : b.lokiMonster != null ? '选择一名英雄' : '选择一名英雄或非首领敌人') : (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置')) : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : pendingCard && pendingCard.target === 'enemy' && pendingCard.effect && pendingCard.effect.type === 'balanceHpArmor' ? '选择一名非首领怪物' : '选择卡牌目标（可取消）')
         : (b.selectedSummoned != null || b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
     const deckCards = b.deck.map(id => expeditionCardById(id)).filter(Boolean);
     const deckPeek = ex.showBattleDeck ? `<div class="exp-deck-peek" onclick="toggleBattleDeckPeek()">
