@@ -2521,6 +2521,8 @@ const EXPEDITION_CARDS = [
     {"id":"nidavellir_armory","name":"尼达维勒兵器库","icon":"🛠️","cost":3,"target":"none","effect":{"type":"armoryPassive"},"text":"无法打出；位于手牌时，每回合产出 1 张【矮人锻铁盾】或【矮人锻铁斧】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","手牌"]},
 {"id":"dwarf_shield","name":"矮人锻铁盾","icon":"🛡️","cost":0,"target":"hero","effect":{"type":"armor","amount":6},"text":"使一名友方英雄获得 6 点护甲","rarity":"rare","token":true,"tags":["护盾","衍生"]},
 {"id":"dwarf_axe","name":"矮人锻铁斧","icon":"🪓","cost":0,"target":"enemy","effect":{"type":"damage","amount":6},"text":"对 1 名目标造成 6 点伤害","rarity":"rare","token":true,"tags":["攻击","衍生"]},
+{"id":"forseti_balance","name":"凡赛堤的衡平裁决","icon":"⚖️","cost":2,"target":"enemy","effect":{"type":"balanceHpArmor"},"text":"将一名非首领怪物的当前生命值与护甲值重新平均分配","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","控制"]},
+{"id":"ullr_edge_arrows","name":"乌勒尔的边缘双箭","icon":"🏹","cost":2,"target":"none","effect":{"type":"edgeDoubleArrow","amount":15,"count":2},"text":"对随机 2 名目标造成 15 伤害（位于手牌最左端或最右端时自动免费打出）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
 {"id":"valhalla_shieldwall","name":"瓦尔哈拉盾墙","icon":"🛡️","cost":2,"target":"none","effect":{"type":"tempArmorAll","amount":20},"text":"本回合所有英雄获得 20 点临时护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
 {"id":"valdi_shield","name":"瓦尔迪的精工复盾","icon":"🛡️","cost":2,"target":"heroMonster","effect":{"type":"copyArmor"},"text":"复制一名目标的护甲值，使一名英雄获得等量护甲（目标可以是怪物或英雄）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
 {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机目标造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
@@ -21353,6 +21355,7 @@ function drawExpeditionCards(count, discount = 0, animateDraw = true) {
         else { b.deck.push(id); break; }
     }
     if (animateDraw) expeditionMarkDrawFx(drawn.length);
+    if (typeof expeditionMaybeAutoPlayEdgeCard === 'function') expeditionMaybeAutoPlayEdgeCard();
     return drawn;
 }
 
@@ -21377,6 +21380,7 @@ function drawExpeditionCardsOverflowEnergy(count = 1, gainEnergy = true) {
         }
     }
     expeditionMarkDrawFx(added);
+    if (typeof expeditionMaybeAutoPlayEdgeCard === 'function') expeditionMaybeAutoPlayEdgeCard();
     if (overflow > 0) expeditionLog(gainEnergy ? ('🪢 手牌已满，溢出 ' + overflow + ' 张牌，能量 +' + overflow) : ('🪢 手牌已满，' + overflow + ' 张牌回到牌库'));
 }
 
@@ -22932,6 +22936,12 @@ function expeditionCardPlayable(b, card) {
     if (card.effect && card.effect.type === 'summonSkeletonGuard') {
         return b.monsters.some(m => m && !m.alive && (m.isSkeletonGuard || !m.isHero));
     }
+    if (card.effect && card.effect.type === 'balanceHpArmor') {
+        return b.monsters.some(m => m && m.alive && !m.isHero && !m.isBoss);
+    }
+    if (card.effect && card.effect.type === 'edgeDoubleArrow') {
+        return expeditionAllMonsters(b).some(m => m && m.alive);
+    }
     if (card.effect && card.effect.type === 'summonReserve') {
         if (b.valkyrieDescentUsed) return false;
         const emptySlot = b.monsters.some(m => !m.alive && !m.isHero);
@@ -23058,6 +23068,24 @@ function renderExpeditionCardDetail(card, cost) {
             ${base ? `<div class="exp-detail-extra">替换：${base.icon} ${base.name}</div>` : ''}
         </div>
     </div>`;
+}
+
+function expeditionMaybeAutoPlayEdgeCard() {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice || b.autoEdgePlaying) return;
+    const idx = b.hand.indexOf('ullr_edge_arrows');
+    if (idx < 0 || (idx !== 0 && idx !== b.hand.length - 1)) return;
+    const card = expeditionCardById('ullr_edge_arrows');
+    if (!card) return;
+    b.autoEdgePlaying = true;
+    b.hand.splice(idx, 1);
+    if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(idx, 1);
+    expeditionLog('🏹 乌勒尔的边缘双箭位于手牌边缘，自动免费打出');
+    applyExpeditionCardEffect(card);
+    if (!card.token && !b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
+    b.autoEdgePlaying = false;
+    if (!expeditionCheckBattleEnd()) renderExpedition();
 }
 
 function playExpeditionCard(handIndex) {
@@ -23262,7 +23290,7 @@ function resolveExpeditionCard(targetIndex, targetType) {
     if (targetType === 'summonedHero' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].isHero || !b.monsters[targetIndex].alive)) return;
     if (targetType === 'summonedDeadHero' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].isHero || b.monsters[targetIndex].alive)) return;
     if (targetType === 'enemy' && (!b.monsters[targetIndex] || !b.monsters[targetIndex].alive || b.monsters[targetIndex].isHero)) return;
-    if (targetType === 'enemy' && card.effect && card.effect.type === 'trickDecoy' && b.monsters[targetIndex].isBoss) return;
+    if (targetType === 'enemy' && card.effect && (card.effect.type === 'trickDecoy' || card.effect.type === 'balanceHpArmor') && b.monsters[targetIndex].isBoss) return;
     if (targetType === 'heroMonster' && card.effect && card.effect.type === 'utgardIllusion') {
         const h = b.heroes[b.lokiHero];
         const m = b.monsters[targetIndex];
@@ -24011,6 +24039,26 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             expeditionGainArmor(h, e.armor || 0);
             h.thornsTurns = Math.max(h.thornsTurns || 0, e.turns || 1);
             h.thornsAmount = Math.max(h.thornsAmount || 0, e.thorns || 0);
+        }
+    } else if (e.type === 'balanceHpArmor') {
+        const m = b.monsters[targetIndex];
+        if (m && m.alive && !m.isHero && !m.isBoss) {
+            const total = Math.max(0, m.hp) + Math.max(0, m.armor || 0);
+            const hp = Math.min(m.maxHp, Math.ceil(total / 2));
+            const armor = Math.max(0, total - hp);
+            m.hp = hp;
+            m.armor = armor;
+            expeditionLog('⚖️ ' + card.name + '：' + m.name + ' 生命与护甲重置为 ' + hp + ' / ' + armor);
+        }
+    } else if (e.type === 'edgeDoubleArrow') {
+        const alive = expeditionAllMonsters(b).filter(m => m && m.alive);
+        if (alive.length) {
+            const picks = shuffleExpedition(alive.slice()).slice(0, e.count || 2);
+            picks.forEach(m => {
+                if (!m.alive) return;
+                expeditionLog('🏹 ' + card.name + '：对 ' + m.name + ' 造成 ' + (e.amount || 15) + ' 伤害');
+                expeditionDamageAnyMonster(m, e.amount || 15);
+            });
         }
     } else if (e.type === 'valkyrieVerdict') {
         let remaining = e.hits || 5;
@@ -25777,11 +25825,11 @@ function renderExpeditionBattle() {
     const deckChoiceHtml = b.deckChoice ? `<div class="exp-deck-choice"><div class="exp-deck-choice-title">从牌库选择 ${2 - b.deckChoice.selected.length} 张牌</div><div class="exp-deck-choice-list">${b.deck.length ? b.deck.map((id, idx) => { const c = expeditionCardById(id); return `<button class="exp-deck-choice-card" onclick="chooseExpeditionDeckCard(${idx})">${c ? c.icon + ' ' + c.name + ' · ' + c.cost : id}</button>`; }).join('') : '<span class="exp-meta">牌库已空</span>'}</div><div class="exp-actions"><button class="exp-btn" onclick="cancelExpeditionDeckChoice()">取消</button><button class="exp-btn primary" onclick="finishExpeditionDeckChoice()">完成选择</button></div></div>` : '';
     const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
     let targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
-    if (pendingCard && pendingCard.target === 'enemy' && pendingCard.effect && pendingCard.effect.type === 'trickDecoy') targetedClass = 'targeting-enemy-nonboss';
+    if (pendingCard && pendingCard.target === 'enemy' && pendingCard.effect && (pendingCard.effect.type === 'trickDecoy' || pendingCard.effect.type === 'balanceHpArmor')) targetedClass = 'targeting-enemy-nonboss';
     if (pendingCard && pendingCard.target === 'heroMonster' && pendingCard.effect && pendingCard.effect.type === 'utgardIllusion') targetedClass = 'targeting-heroMonster targeting-heroMonster-nonboss';
     if (pendingCard && pendingCard.target === 'heroMonster' && pendingCard.effect && pendingCard.effect.type === 'copyArmor' && b.copyArmorSource) targetedClass = 'targeting-hero';
     const prompt = b.pendingCard != null
-        ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (pendingCard.effect && pendingCard.effect.type === 'copyArmor' ? (b.copyArmorSource ? '选择获得护甲的一名英雄' : '选择护甲来源（英雄或怪物）') : pendingCard.effect && pendingCard.effect.type === 'utgardIllusion' ? (b.lokiHero != null ? '选择一名非首领敌人' : b.lokiMonster != null ? '选择一名英雄' : '选择一名英雄或非首领敌人') : (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置')) : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : '选择卡牌目标（可取消）')
+        ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (pendingCard.effect && pendingCard.effect.type === 'copyArmor' ? (b.copyArmorSource ? '选择获得护甲的一名英雄' : '选择护甲来源（英雄或怪物）') : pendingCard.effect && pendingCard.effect.type === 'utgardIllusion' ? (b.lokiHero != null ? '选择一名非首领敌人' : b.lokiMonster != null ? '选择一名英雄' : '选择一名英雄或非首领敌人') : (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置')) : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : pendingCard && pendingCard.target === 'enemy' && pendingCard.effect && pendingCard.effect.type === 'balanceHpArmor' ? '选择一名非首领怪物' : '选择卡牌目标（可取消）')
         : (b.selectedSummoned != null || b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
     const deckCards = b.deck.map(id => expeditionCardById(id)).filter(Boolean);
     const deckPeek = ex.showBattleDeck ? `<div class="exp-deck-peek" onclick="toggleBattleDeckPeek()">
