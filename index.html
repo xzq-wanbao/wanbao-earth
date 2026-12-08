@@ -2473,7 +2473,7 @@ const EXPEDITION_CARDS = [
     {"id":"shield","name":"木盾列阵","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armor","amount":5},"text":"一名英雄护甲 +5","rarity":"rare","tags":["护盾"]},
     {"id":"war_cry","name":"船首战号","icon":"📣","cost":1,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一名英雄攻击 +4","rarity":"rare","tags":["强化"]},
 {"id":"surtr_horn","name":"苏尔特尔的焚世号角","icon":"📯","cost":1,"target":"none","effect":{"type":"surtrHorn","melee":3,"ranged":2,"turns":2},"text":"本回合所有近战英雄攻击或反击时，附加灼烧3（2回合）；远程英雄攻击时，附加灼烧2（2回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化","灼烧"]},
-    {"id":"weaken","name":"严寒冻伤","icon":"🌀","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":2},"text":"本回合一名目标攻击 -2","rarity":"rare","tags":["削弱"]},
+    {"id":"weaken","name":"严寒冻伤","icon":"❄️","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":2},"text":"本回合一名目标攻击 -2","rarity":"rare","tags":["削弱"]},
     {"id":"draw","name":"渡鸦引航","icon":"🐦‍⬛","cost":1,"target":"none","effect":{"type":"draw","amount":2},"text":"抽 2 张牌","rarity":"rare","tags":["抽牌"]},
     {"id":"lightning","name":"雷击","icon":"⚡","cost":1,"target":"none","effect":{"type":"damageAllBoss","amount":2,"bossAmount":3},"text":"对所有敌人造成 2 伤害（对首领 3 伤害）","rarity":"rare","mythic":true,"tags":["攻击"]},
     {"id":"pierce","name":"穿刺矛击","icon":"🎯","cost":1,"target":"enemy","effect":{"type":"damage","amount":4,"ignoreArmor":true},"text":"对一名目标造成 4 伤害（无视护甲）","rarity":"rare","tags":["攻击"]},
@@ -2533,7 +2533,8 @@ const EXPEDITION_CARDS = [
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
+    {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，移除全场所有单位的灼烧，并将总层数集中至 1 名随机目标身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
+{"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"tyr_sacrifice","name":"提尔的舍身一掷","icon":"🎲","cost":1,"target":"handDiscard","effect":{"type":"tyrSacrifice"},"text":"丢弃 1 张手牌。若其能量为 1，对 1 名随机敌人造成 30 点伤害；为 2，对随机敌人造成 15 点伤害并重复 2 次；为 3，对随机敌人造成 10 点伤害并重复 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","弃牌"]},
 {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
     {"id":"niflheim_pact","name":"尼福尔海姆的霜封契约","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"freezePact","turns":1},"text":"对一名目标施加冻结（1 回合）；若为首领，改为施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
@@ -23771,6 +23772,40 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                 b.cardCostMods[card.id] = (b.cardCostMods[card.id] || 0) + 1;
                 expeditionReturnCardToHand(card.id);
                 expeditionLog('⚡ 索尔的碎岳雷霆击杀目标，返回手牌并降低 1 点能量');
+            }
+        }
+    } else if (e.type === 'logiFeast') {
+        if (!b.logiFeastUsed) {
+            b.logiFeastUsed = true;
+            const pool = EXPEDITION_CARDS.filter(c => c.trueMythic && c.replaceId === 'fireball' && c.id !== 'logi_feast');
+            if (pool.length) {
+                const gained = pool[Math.floor(Math.random() * pool.length)];
+                if (b.hand.length < EXPEDITION_MAX_HAND) {
+                    b.hand.push(gained.id);
+                    b.handDiscounts.push(0);
+                    expeditionLog('🍽️ ' + card.name + '：首次打出，获得【' + gained.name + '】');
+                } else {
+                    b.deck.push(gained.id);
+                    expeditionLog('🍽️ ' + card.name + '：手牌已满，【' + gained.name + '】进入牌库');
+                }
+            }
+        } else {
+            const units = expeditionAllMonsters(b).concat(expeditionAllHeroes(b)).filter((u, i, arr) => u && arr.indexOf(u) === i);
+            let total = 0;
+            let turns = 1;
+            units.forEach(u => {
+                if (Array.isArray(u.burnStacks)) {
+                    u.burnStacks.forEach(s => { total += Math.max(0, s.amount || 0); turns = Math.max(turns, s.turns || 1); });
+                    u.burnStacks = [];
+                }
+            });
+            const targets = b.monsters.filter(m => m && m.alive && !m.isHero);
+            if (targets.length && total > 0) {
+                const target = targets[Math.floor(Math.random() * targets.length)];
+                expeditionAddBurnStack(target, total, turns);
+                expeditionLog('🍽️ ' + card.name + '：移除全场灼烧，将 ' + total + ' 层集中到 ' + target.name + '（' + turns + ' 回合）');
+            } else {
+                expeditionLog('🍽️ ' + card.name + '：全场没有可集中的灼烧');
             }
         }
     } else if (e.type === 'ragnarokExecute') {
