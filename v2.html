@@ -2522,7 +2522,7 @@ const EXPEDITION_CARDS = [
 {"id":"dwarf_shield","name":"矮人锻铁盾","icon":"🛡️","cost":0,"target":"hero","effect":{"type":"armor","amount":6},"text":"使一名友方英雄获得 6 点护甲","rarity":"rare","token":true,"tags":["护盾","衍生"]},
 {"id":"dwarf_axe","name":"矮人锻铁斧","icon":"🪓","cost":0,"target":"enemy","effect":{"type":"damage","amount":6},"text":"对 1 名目标造成 6 点伤害","rarity":"rare","token":true,"tags":["攻击","衍生"]},
 {"id":"forseti_balance","name":"凡赛堤的衡平裁决","icon":"⚖️","cost":2,"target":"enemy","effect":{"type":"balanceHpArmor"},"text":"将一名非首领怪物的当前生命值与护甲值重新平均分配","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","控制"]},
-{"id":"ullr_edge_arrows","name":"乌勒尔的边缘双箭","icon":"🏹","cost":2,"target":"none","effect":{"type":"edgeDoubleArrow","amount":15,"count":2},"text":"对随机 2 名目标造成 15 伤害（位于手牌最左端或最右端时自动免费打出）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
+{"id":"ullr_edge_arrows","name":"乌勒尔的边缘双箭","icon":"🏹","cost":1,"target":"none","effect":{"type":"edgeDoubleArrow","amount":8,"count":2},"text":"对随机 2 名目标造成 8 伤害（位于手牌最左端或最右端时自动免费打出）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
 {"id":"valhalla_shieldwall","name":"瓦尔哈拉盾墙","icon":"🛡️","cost":2,"target":"none","effect":{"type":"tempArmorAll","amount":20},"text":"本回合所有英雄获得 20 点临时护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
 {"id":"valdi_shield","name":"瓦尔迪的精工复盾","icon":"🛡️","cost":2,"target":"heroMonster","effect":{"type":"copyArmor"},"text":"复制一名目标的护甲值，使一名英雄获得等量护甲（目标可以是怪物或英雄）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
 {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机目标造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
@@ -2531,7 +2531,7 @@ const EXPEDITION_CARDS = [
     {"id":"valkyrie_descent","name":"女武神降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄（神话级英雄优先）入场并占据该空位（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["召唤","强化"]},
     {"id":"norn_draw","name":"诺伦三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
-    {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
+    {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","discardEffect":{"type":"damageReturnHand","amount":16},"effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，移除全场所有单位的灼烧，并将总层数集中至 1 名随机目标身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
 {"id":"samsara_source","name":"辛玛拉的轮回之火","icon":"♻️","cost":3,"target":"none","effect":{"type":"samsaraSource"},"text":"往牌库里置入 1 张【轮回之火】（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","抽牌"]},
@@ -20667,6 +20667,8 @@ function ensureExpeditionStyle() {
         .exp-hand-card.exp-samsara-auto, .exp-hand-card.exp-auto-edge, .exp-hand-card.exp-kill-ready, .exp-hand-card.exp-discard-target, .exp-hand-card.exp-copy-target, .exp-hand-card.selected, .exp-hand-card.exp-return-glow { transform: none !important; }
         .exp-hand-card.exp-auto-edge { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56,189,248,.5), 0 0 28px rgba(56,189,248,.4) !important; transform: translateY(-10px) scale(1.04); z-index: 3; animation: exp-auto-edge-pulse .65s ease-in-out infinite alternate; }
         @keyframes exp-auto-edge-pulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+        .exp-attack-target { position: absolute; top: .28rem; right: .32rem; z-index: 6; max-width: 68%; padding: .12rem .3rem; border: 1px solid rgba(34,211,238,.55); border-radius: .3rem; background: rgba(8,47,73,.92); color: #bae6fd; font-size: .48rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+        .exp-attack-target.skip { border-color: #64748b; color: #94a3b8; background: rgba(15,23,42,.92); }
         .exp-monster-card.exp-killable { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.4), 0 0 20px rgba(249,115,22,.25) !important; }
         .exp-hand-card.disabled { opacity: .42; filter: grayscale(1); border-color: #475569 !important; box-shadow: none !important; }
         .exp-hand-card.disabled .exp-art { filter: grayscale(1); opacity: .55; }
@@ -20891,6 +20893,16 @@ function ensureExpeditionStyle() {
         .exp-enemy-preview .exp-monster-card { min-height: 0; }
         .exp-enemy-preview .exp-random-monster { min-height: 0; height: 100%; }
         .exp-enemy-preview .exp-monster-card .exp-info-box { min-height: 0; }
+        .exp-hand-card.mythic.exp-discard-target, .exp-hand-card.mythic.exp-copy-target, .exp-hand-card.mythic.selected { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.5), 0 0 22px rgba(250,204,21,.3) !important; }
+        .exp-hand-card.mythic.exp-kill-ready { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.55), 0 0 24px rgba(249,115,22,.35) !important; }
+        .exp-hand-card.mythic.exp-auto-edge { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56,189,248,.55), 0 0 28px rgba(56,189,248,.4) !important; }
+        .exp-hand-card.mythic.exp-samsara-auto { border-color: #fb923c !important; box-shadow: 0 0 0 3px rgba(251,146,60,.6), 0 0 30px rgba(251,146,60,.45) !important; }
+        .exp-hand-card.mythic.exp-return-glow { border-color: #fbbf24 !important; box-shadow: 0 0 0 2px rgba(251,191,36,.5), 0 0 22px rgba(251,191,36,.3) !important; }
+        .exp-hand-card.exp-discard-target, .exp-hand-card.exp-copy-target, .exp-hand-card.selected { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.5), 0 0 22px rgba(250,204,21,.3) !important; }
+        .exp-hand-card.exp-kill-ready { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.55), 0 0 24px rgba(249,115,22,.35) !important; }
+        .exp-hand-card.exp-auto-edge { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56,189,248,.55), 0 0 28px rgba(56,189,248,.4) !important; }
+        .exp-hand-card.exp-samsara-auto { border-color: #fb923c !important; box-shadow: 0 0 0 3px rgba(251,146,60,.6), 0 0 30px rgba(251,146,60,.45) !important; }
+        .exp-hand-card.exp-return-glow { border-color: #fbbf24 !important; box-shadow: 0 0 0 2px rgba(251,191,36,.5), 0 0 22px rgba(251,191,36,.3) !important; }
     `;
     document.head.appendChild(style);
 }
@@ -21587,6 +21599,18 @@ function expeditionHeroAtkValue(h) {
     if (h.atkDownTurns > 0 && h.atkDownAmount > 0) atk = Math.max(0, atk - h.atkDownAmount);
     if (h.flatAtkDown) atk = Math.max(0, atk - h.flatAtkDown);
     return Math.max(0, atk);
+}
+
+function expeditionPlannedMonsterTarget(b, monster, monsterIndex) {
+    if (!b || !monster || !monster.alive) return null;
+    if ((monster.stunTurns || 0) > 0 || (monster.fearTurns || 0) > 0) return { name: '跳过', skip: true };
+    const tauntIndex = b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
+    if (tauntIndex >= 0) return b.heroes[tauntIndex];
+    const summoned = b.monsters.find(x => x && x.isHero && x.alive && !expeditionIsSwappedHero(x));
+    if (summoned) return summoned;
+    let ti = monsterIndex;
+    if (!b.heroes[ti] || !b.heroes[ti].alive) ti = b.heroes[1] && b.heroes[1].alive ? 1 : b.heroes.findIndex(h => h && h.alive);
+    return ti >= 0 ? b.heroes[ti] : null;
 }
 
 function expeditionMonsterTargetIndex(heroes, monsterIndex) {
@@ -23316,6 +23340,24 @@ function cancelExpeditionCard() {
     renderExpedition();
 }
 
+function expeditionApplyDiscardEffect(discarded, b) {
+    if (!discarded || !discarded.discardEffect || !b) return false;
+    const de = discarded.discardEffect;
+    if (de.type === 'damageReturnHand') {
+        const targets = b.monsters.filter(m => m && m.alive && !m.isHero);
+        if (targets.length) {
+            const target = targets[Math.floor(Math.random() * targets.length)];
+            expeditionLog('🪓 ' + discarded.name + ' 被丢弃：随机对 ' + target.name + ' 造成 ' + (de.amount || 16) + ' 伤害');
+            expeditionDamageAnyMonster(target, de.amount || 16);
+        }
+        b.hand.push(discarded.id);
+        b.handDiscounts.push(0);
+        expeditionLog('🪓 ' + discarded.name + ' 回到手牌');
+        return true;
+    }
+    return false;
+}
+
 function resolveExpeditionTyrSacrifice(discardIndex) {
     const ex = getExpeditionState();
     const b = ex.battle;
@@ -23332,7 +23374,8 @@ function resolveExpeditionTyrSacrifice(discardIndex) {
     const remove = [pendingIndex, discardIndex].sort((a, c) => c - a);
     remove.forEach(i => { b.hand.splice(i, 1); if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(i, 1); });
     b.pendingCard = null;
-    if (Array.isArray(b.discard)) b.discard.push(discarded.id);
+    const specialDiscard = expeditionApplyDiscardEffect(discarded, b);
+    if (!specialDiscard) returnExpeditionCardToRandomDeck(discarded.id);
     expeditionLog('🎲 ' + card.name + '：丢弃【' + discarded.name + '】（' + discardCost + ' 费）');
     const alive = expeditionAllMonsters(b).filter(m => m && m.alive);
     let hits = 0;
@@ -25932,10 +25975,13 @@ function renderExpeditionBattle() {
                 <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(m)}">${expeditionClassDesc(m)}</div><div><b>${m.title || '英雄'}</b>：${m.trait}</div></div>
             </div>`;
         }
+        const plannedTarget = expeditionPlannedMonsterTarget(b, m, i);
+        const attackHint = m.alive ? (plannedTarget && plannedTarget.skip ? '跳过攻击' : plannedTarget ? '攻击：' + plannedTarget.name : '无目标') : '';
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
         const hitClassM = hitM ? (hitM.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
         const attackM = b.hitFx && Array.isArray(b.hitFx.attackers) && b.hitFx.attackers.includes(i);
         return `<div class="exp-card exp-monster-card ${b.lokiMonster === i ? 'loki-selected' : ''} ${m.isBoss ? 'exp-boss' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${m.traitKey === 'charm' && m.alive ? 'charm-target' : ''} ${m.burnFx ? 'burn-fx' : ''} ${m.alive ? 'targetable' : 'dead'} ${ragnarokKillable && m.alive && !m.isBoss && m.hp < m.maxHp * 0.3 ? 'exp-killable' : ''} ${m.attacked ? 'attacked' : ''} ${m.alive && ((m.stunTurns || 0) > 0 || (m.fearTurns || 0) > 0) ? 'exp-no-action' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
+        ${attackHint ? `<div class="exp-attack-target ${plannedTarget && plannedTarget.skip ? 'skip' : ''}">${attackHint}</div>` : ''}
         ${hitM ? `<span class="exp-damage-pop ${hitM.amount > 0 ? 'hp' : 'armor'}">${hitM.amount > 0 ? '-' + hitM.amount : '护甲 -' + (hitM.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
