@@ -20853,6 +20853,8 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-heroMonster.guard-high-taunt .exp-monster-card:not(.guard-target),
         .exp-battlefield.attacking.guard-taunt .exp-monster-card:not(.guard-target),
         .exp-battlefield.attacking.guard-high-taunt .exp-monster-card:not(.guard-target),
+        .exp-battlefield.targeting-heroMonster-nonboss .exp-monster-card.exp-boss { border-color: #64748b !important; box-shadow: none !important; opacity: .55; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
+        .exp-battlefield.targeting-heroMonster-nonboss .exp-monsters .exp-monster-card.exp-boss { border-color: #64748b !important; box-shadow: none !important; opacity: .55; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
         .exp-battlefield.targeting-enemy-nonboss .exp-monster-card.exp-boss { border-color: #64748b !important; box-shadow: none !important; }
         .exp-battlefield.heal-targeting .exp-hero-card.heal-target-invalid { border-color: #64748b !important; box-shadow: none !important; opacity: .38; filter: grayscale(1); pointer-events: none; cursor: not-allowed; }
         /* 敌方阵容预览压扁高度 */
@@ -22004,12 +22006,18 @@ function expeditionBeowulfBloodOathArmor(h, atk, source = 'attack') {
 // 博德瓦尔首次阵亡：原地化身战熊比亚基（优先于希格德自动登场）
 function expeditionTransformBodvar(h, index) {
     const b = getExpeditionState().battle;
-    if (!b || !Array.isArray(b.heroes) || !h || h.isMonster || h.id !== 'bodvar') return false;
-    if (b.heroes[index] !== h) return false;
+    if (!b || !h || h.isMonster || h.id !== 'bodvar') return false;
+    const inHeroes = Array.isArray(b.heroes) && b.heroes[index] === h;
+    const inMonsters = Array.isArray(b.monsters) && b.monsters[index] === h;
+    if (!inHeroes && !inMonsters) return false;
     const bear = createExpeditionHero('bjarki', !!h.mythic);
     bear.isCommander = !!h.isCommander;
     bear.firstWave = false;
-    b.heroes[index] = bear;
+    if (inHeroes) b.heroes[index] = bear;
+    else {
+        b.monsters[index] = bear;
+        if (b.lokiSwap && b.lokiSwap.hero === h) b.lokiSwap.hero = bear;
+    }
     expeditionLog('☠️ ' + h.name + ' 首次阵亡');
     expeditionLog('🐻 誓守生效：' + h.name + ' 化身战熊 ' + bear.name + ' 复活（' + bear.hp + '/' + bear.maxHp + '）');
     return true;
@@ -22673,6 +22681,7 @@ function expeditionDamageSummonedHero(h, amount, index, options = {}) {
         if (h.hp <= 0) {
             h.hp = 0;
             h.alive = false;
+            if (expeditionTransformBodvar(h, index)) return;
             expeditionLog('☠️ ' + h.name + ' 倒下了');
         }
     } else if (absorbed > 0) {
@@ -23472,6 +23481,7 @@ function expeditionHealHero(h, amount) {
     const actual = h.hp - before;
     if (actual > 0) expeditionShowUnitEmojiFx(h, '💚');
     if (actual > 0) expeditionLog('❤️ ' + h.name + ' 恢复 ' + actual + ' 生命（' + h.hp + '/' + h.maxHp + '）');
+    else if (h.hp >= h.maxHp) expeditionLog('❤️ ' + h.name + ' 生命已满，未恢复生命');
     return actual;
 }
 
@@ -23499,7 +23509,13 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
     const previousCardId = b.activeCardId;
     b.activeCardId = card.id;
     b.hitFx = { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
-    expeditionLog(`<span class="exp-log-card">✨ 使用 ${card.name}</span>`);
+    let targetUnit = null;
+    if (targetIndex >= 0) {
+        if (targetType === 'summonedHero' || targetType === 'summonedDeadHero' || targetType === 'enemy') targetUnit = b.monsters[targetIndex];
+        else if (targetType === 'hero' || targetType === 'deadHero') targetUnit = b.heroes[targetIndex];
+    }
+    const targetSuffix = targetUnit && targetUnit.name ? ' → ' + targetUnit.name : '';
+    expeditionLog(`<span class="exp-log-card">✨ 使用 ${card.name}${targetSuffix}</span>`);
     const e = card.effect || {};
     if (e.type === 'skadiEcho') {
         const boss = expeditionBossUnit() || expeditionAllMonsters(b).find(m => m.alive && m.isBoss);
@@ -23574,6 +23590,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
         if (h && h.alive) {
             h.tauntTurns = Math.max(h.tauntTurns || 0, e.turns || 1);
+            expeditionLog('🛡️ ' + card.name + '：' + h.name + ' 嘲讽 ' + (e.turns || 1) + ' 回合');
             h.drawOnAttackedThisTurn = true;
         }
     } else if (e.type === 'valkyrieAxe') {
@@ -24031,10 +24048,10 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (hero) expeditionHealHero(hero, e.heal || 0);
     } else if (e.type === 'weak') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive && !expeditionIsStatusImmune(m, 'weak')) m.weakTurns = Math.max(m.weakTurns || 0, e.turns);
+        if (m && m.alive && !expeditionIsStatusImmune(m, 'weak')) { m.weakTurns = Math.max(m.weakTurns || 0, e.turns); expeditionLog('⚔️ ' + card.name + '：' + m.name + ' 虚弱 ' + e.turns + ' 回合'); }
     } else if (e.type === 'vulnerable') {
         const m = b.monsters[targetIndex];
-        if (m && m.alive && !expeditionIsStatusImmune(m, 'vulnerable')) m.vulnerableTurns = Math.max(m.vulnerableTurns || 0, e.turns);
+        if (m && m.alive && !expeditionIsStatusImmune(m, 'vulnerable')) { m.vulnerableTurns = Math.max(m.vulnerableTurns || 0, e.turns); expeditionLog('⚔️ ' + card.name + '：' + m.name + ' 易伤 ' + e.turns + ' 回合'); }
     } else if (e.type === 'stun') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) expeditionApplyFreeze(m, e.turns);
@@ -24057,8 +24074,10 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) expeditionGainArmor(h, h === b.heroes[1] ? e.middle : e.side); });
     } else if (e.type === 'atkAll') {
         expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) { h.atk += e.amount; h.tempAtk = (h.tempAtk || 0) + e.amount; } });
+        expeditionLog('⚔️ ' + card.name + '：全体英雄攻击 +' + e.amount + '（本回合）');
     } else if (e.type === 'regenAll') {
         expeditionFriendlyHeroes(b).forEach(h => { if (h.alive && !expeditionIsHealBlocked(h)) { h.regenTurns = e.turns; h.regenAmount = e.amount; } });
+        expeditionLog('💚 ' + card.name + '：全体英雄获得 ' + e.amount + ' 点/回合再生，持续 ' + e.turns + ' 回合');
     } else if (e.type === 'drawFree') {
         const drawn = drawExpeditionCards(1);
         const id = drawn[0];
@@ -24093,14 +24112,15 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         if (h && h.alive) {
             h.atk += e.amount;
             h.tempAtk = (h.tempAtk || 0) + e.amount;
+            expeditionLog('⚔️ ' + card.name + '：' + h.name + ' 攻击 +' + e.amount + '（本回合）');
             if (e.armorGain) expeditionGainArmor(h, e.armorGain);
             if (e.drawCount) drawExpeditionCards(e.drawCount);
         }
     } else if (e.type === 'atkDown') {
         const m = b.monsters[targetIndex];
         if (m && m.alive) {
-            if (!expeditionIsStatusImmune(m, 'atkdown')) m.flatAtkDown = (m.flatAtkDown || 0) + e.amount;
-            if (e.fearTurns && !expeditionIsStatusImmune(m, 'fear')) m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns);
+            if (!expeditionIsStatusImmune(m, 'atkdown')) { m.flatAtkDown = (m.flatAtkDown || 0) + e.amount; expeditionLog('⚔️ ' + card.name + '：' + m.name + ' 攻击 -' + e.amount); }
+            if (e.fearTurns && !expeditionIsStatusImmune(m, 'fear')) { m.fearTurns = Math.max(m.fearTurns || 0, e.fearTurns); expeditionLog('⚔️ ' + card.name + '：' + m.name + ' 恐惧 ' + e.fearTurns + ' 回合'); }
         }
     } else if (e.type === 'draw') {
         drawExpeditionCards(e.amount, e.drawDiscount || 0);
@@ -24119,25 +24139,34 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         });
     } else if (e.type === 'teamHeal') {
         let remaining = e.amount || 0;
+        const teamHealed = new Map();
         while (remaining > 0) {
             const candidates = expeditionFriendlyHeroes(b).filter(h => h.alive && h.hp < h.maxHp);
             if (!candidates.length) break;
             const h = candidates[Math.floor(Math.random() * candidates.length)];
             h.hp++;
             remaining--;
+            teamHealed.set(h, (teamHealed.get(h) || 0) + 1);
         }
+        teamHealed.forEach((amount, h) => expeditionLog('💚 ' + card.name + '：' + h.name + ' 恢复 ' + amount + ' 生命（' + h.hp + '/' + h.maxHp + '）'));
     } else if (e.type === 'honeyMead') {
         let remaining = e.amount || 30;
         const healedByHero = new Map();
         while (remaining > 0) {
-            const candidates = expeditionFriendlyHeroes(b).filter(h => h.alive && h.hp < h.maxHp && !expeditionIsHealBlocked(h));
+            const candidates = expeditionFriendlyHeroes(b).filter(h => h && h.alive && h.hp < h.maxHp && !expeditionIsHealBlocked(h));
             if (!candidates.length) break;
-            const h = candidates[Math.floor(Math.random() * candidates.length)];
-            const amount = Math.min(remaining, h.maxHp - h.hp);
-            if (amount <= 0) break;
-            h.hp += amount;
-            remaining -= amount;
-            healedByHero.set(h, (healedByHero.get(h) || 0) + amount);
+            const order = shuffleExpedition(candidates.slice());
+            for (const h of order) {
+                if (remaining <= 0) break;
+                if (!h.alive || h.hp >= h.maxHp || expeditionIsHealBlocked(h)) continue;
+                const missing = h.maxHp - h.hp;
+                const fair = Math.max(1, Math.ceil(remaining / order.length));
+                const chunk = Math.min(remaining, missing, 1 + Math.floor(Math.random() * fair));
+                if (chunk <= 0) continue;
+                h.hp += chunk;
+                remaining -= chunk;
+                healedByHero.set(h, (healedByHero.get(h) || 0) + chunk);
+            }
         }
         healedByHero.forEach((amount, h) => {
             expeditionShowUnitEmojiFx(h, '💚');
