@@ -2534,6 +2534,8 @@ const EXPEDITION_CARDS = [
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，移除全场所有单位的灼烧，并将总层数集中至 1 名随机目标身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
+{"id":"samsara_source","name":"辛玛拉的轮回之火","icon":"♻️","cost":3,"target":"none","effect":{"type":"samsaraSource"},"text":"往牌库里置入 1 张【轮回之火】（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","抽牌"]},
+{"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名敌人施加灼烧 5（2 回合），并抽 1 张牌","rarity":"rare","token":true,"tags":["灼烧","衍生"]},
 {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"tyr_sacrifice","name":"提尔的舍身一掷","icon":"🎲","cost":1,"target":"handDiscard","effect":{"type":"tyrSacrifice"},"text":"丢弃 1 张手牌。若其能量为 1，对 1 名随机敌人造成 30 点伤害；为 2，对随机敌人造成 15 点伤害并重复 2 次；为 3，对随机敌人造成 10 点伤害并重复 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","弃牌"]},
 {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
@@ -21304,6 +21306,19 @@ function shuffleExpedition(array) {
 }
 
 function expeditionHandleDrawTrigger(cardId) {
+    const b0 = getExpeditionState().battle;
+    if (b0 && cardId === 'samsara_flame') {
+        const idx0 = b0.hand.lastIndexOf('samsara_flame');
+        if (idx0 >= 0) {
+            b0.hand.splice(idx0, 1);
+            if (Array.isArray(b0.handDiscounts)) b0.handDiscounts.splice(idx0, 1);
+            expeditionLog('♻️ 抽到【轮回之火】，自动打出');
+            applyExpeditionCardEffect(expeditionCardById('samsara_flame'));
+            if (!expeditionCheckBattleEnd()) renderExpedition();
+        }
+        return;
+    }
+
     const b = getExpeditionState().battle;
     if (!b || cardId !== 'skadi_frost') return;
     const idx = b.hand.lastIndexOf('skadi_frost');
@@ -22953,6 +22968,8 @@ function expeditionCardPlayable(b, card) {
     if (card.effect && card.effect.type === 'balanceHpArmor') {
         return b.monsters.some(m => m && m.alive && !m.isHero && !m.isBoss);
     }
+    if (card.effect && card.effect.type === 'samsaraSource') return !b.samsaraSourceUsed;
+    if (card.effect && card.effect.type === 'samsaraFlame') return false;
     if (card.effect && card.effect.type === 'tyrSacrifice') {
         return b.hand.some((id, i) => i !== b.hand.indexOf('tyr_sacrifice') && (expeditionCardById(id) || {}).cost > 0);
     }
@@ -23137,7 +23154,7 @@ function playExpeditionCard(handIndex) {
     }
     const isCopyTarget = !!(pendingDef && pendingDef.target === 'handMythic' && b.pendingCard !== handIndex && card.rarity === 'mythic');
     if (!isCopyTarget && !expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出', 'warning'); return; }
-    if (!isCopyTarget && card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive' || card.effect.type === 'armoryPassive')) { expeditionNotify('这张牌无法打出', 'warning'); return; }
+    if (!isCopyTarget && card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive' || card.effect.type === 'armoryPassive' || card.effect.type === 'samsaraFlame')) { expeditionNotify('这张牌无法打出', 'warning'); return; }
     if (card.effect && card.effect.type === 'copyMythicHand') {
         if (b.nornRewriteUsed) { expeditionNotify('命定复写每场战斗只能使用一次', 'warning'); return; }
         const mythicCount = b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length;
@@ -23198,7 +23215,7 @@ function playExpeditionCard(handIndex) {
         b.hand.splice(handIndex, 1);
         if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
         applyExpeditionCardEffect(card);
-        if (!card.token && card.effect && card.effect.type !== 'summonReserve' && !b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
+        if (!card.token && card.effect && card.effect.type !== 'summonReserve' && card.effect.type !== 'samsaraSource' && !b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
         if (expeditionCheckBattleEnd()) {
             renderExpedition();
             return;
@@ -23774,6 +23791,20 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                 expeditionLog('⚡ 索尔的碎岳雷霆击杀目标，返回手牌并降低 1 点能量');
             }
         }
+    } else if (e.type === 'samsaraSource') {
+        b.samsaraSourceUsed = true;
+        b.deck.push('samsara_flame');
+        expeditionLog('♻️ 辛玛拉的轮回之火：将【轮回之火】置入牌库（本场限用一次）');
+    } else if (e.type === 'samsaraFlame') {
+        const targets = b.monsters.filter(m => m && m.alive && !m.isHero);
+        if (targets.length) {
+            const target = targets[Math.floor(Math.random() * targets.length)];
+            expeditionAddBurnStack(target, 5, 2);
+            expeditionLog('🔥 轮回之火：对 ' + target.name + ' 施加灼烧 5（2 回合）');
+        }
+        drawExpeditionCards(1, 0, false);
+        returnExpeditionCardToRandomDeck('samsara_flame');
+        expeditionLog('♻️ 轮回之火回到牌库');
     } else if (e.type === 'logiFeast') {
         if (!b.logiFeastUsed) {
             b.logiFeastUsed = true;
