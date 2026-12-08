@@ -2534,7 +2534,7 @@ const EXPEDITION_CARDS = [
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
-    {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 50% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
+    {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
     {"id":"niflheim_pact","name":"尼福尔海姆的霜封契约","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"freezePact","turns":1},"text":"对一名目标施加冻结（1 回合）；若为首领，改为施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
     {"id":"hela_pact","name":"海拉的逆命血契","icon":"🩸","cost":2,"target":"hero","effect":{"type":"helaPact","ratio":0.8},"text":"使一名英雄将 80% 当前生命值转化为护甲；本回合其进行攻击时，恢复等额生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["护盾","治疗"]},
     {"id":"norn_balance","name":"诺伦三女神的权衡之局","icon":"⚖️","cost":2,"target":"heroSwap","effect":{"type":"nornBalance","armorGain":10,"draw":3,"energy":3},"text":"使两名英雄交换位置，各自护甲 +10；若本回合手牌数少于 3 张，抽 3 张牌；否则能量 +3","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","抽牌","强化"]},
@@ -20648,6 +20648,8 @@ function ensureExpeditionStyle() {
         .exp-hand-card.exp-rarity-rare { border-color: #3b82f6 !important; }
         .exp-hand-card.exp-rarity-epic { border-color: #a855f7 !important; }
         .exp-hand-card.exp-rarity-legendary { border-color: #f59e0b !important; }
+        .exp-hand-card.exp-kill-ready { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.45), 0 0 24px rgba(249,115,22,.3) !important; }
+        .exp-monster-card.exp-killable { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.4), 0 0 20px rgba(249,115,22,.25) !important; }
         .exp-hand-card.disabled { opacity: .42; filter: grayscale(1); border-color: #475569 !important; box-shadow: none !important; }
         .exp-hand-card.disabled .exp-art { filter: grayscale(1); opacity: .55; }
         .exp-deck-card.exp-rarity-mythic, .exp-hand-card.mythic, .exp-mythic-shop-card { border-color: #ef4444 !important; box-shadow: 0 0 0 2px rgba(239,68,68,.35), 0 0 18px rgba(239,68,68,.22) !important; }
@@ -23706,8 +23708,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             }
         }
     } else if (e.type === 'ragnarokExecute') {
-        const nonBoss = expeditionAllMonsters(b).filter(m => m.alive && !m.isBoss).map(m => ({ m }));
-        const executeTargets = nonBoss.filter(x => x.m.hp < x.m.maxHp / 2);
+        const nonBoss = expeditionAllMonsters(b).filter(m => m.alive && !m.isBoss && !m.isHero).map(m => ({ m }));
+        const executeTargets = nonBoss.filter(x => x.m.hp < x.m.maxHp * 0.3);
         if (executeTargets.length) {
             const pick = executeTargets.sort((a, c) => a.m.hp - c.m.hp)[0];
             expeditionDamageAnyMonster(pick.m, 9999, { ignoreArmor: true });
@@ -25734,6 +25736,8 @@ function renderExpeditionBattle() {
     const b = ex.battle;
     if (!b) return renderExpeditionSetup();
     const target = expeditionTargetById(ex.targetId);
+    const ragnarokInHand = b.hand.some(id => { const c = expeditionCardById(id); return c && c.effect && c.effect.type === 'ragnarokExecute'; });
+    const ragnarokKillable = ragnarokInHand && b.monsters.some(m => m && m.alive && !m.isBoss && m.hp < m.maxHp * 0.3);
     const cards = b.hand.map((id, i) => {
         const c = expeditionCardById(id);
         if (!c) return '';
@@ -25743,7 +25747,8 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const disabled = !copyTarget && ((!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c)) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
-        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count && !(b.returnFx && b.returnFx.id === c.id) ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
+        const killReady = ragnarokKillable && c.effect && c.effect.type === 'ragnarokExecute' ? 'exp-kill-ready' : '';
+        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count && !(b.returnFx && b.returnFx.id === c.id) ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected} ${killReady}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
@@ -25773,7 +25778,7 @@ function renderExpeditionBattle() {
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
         const hitClassM = hitM ? (hitM.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
         const attackM = b.hitFx && Array.isArray(b.hitFx.attackers) && b.hitFx.attackers.includes(i);
-        return `<div class="exp-card exp-monster-card ${b.lokiMonster === i ? 'loki-selected' : ''} ${m.isBoss ? 'exp-boss' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${m.traitKey === 'charm' && m.alive ? 'charm-target' : ''} ${m.burnFx ? 'burn-fx' : ''} ${m.alive ? 'targetable' : 'dead'} ${m.attacked ? 'attacked' : ''} ${m.alive && ((m.stunTurns || 0) > 0 || (m.fearTurns || 0) > 0) ? 'exp-no-action' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
+        return `<div class="exp-card exp-monster-card ${b.lokiMonster === i ? 'loki-selected' : ''} ${m.isBoss ? 'exp-boss' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${m.traitKey === 'charm' && m.alive ? 'charm-target' : ''} ${m.burnFx ? 'burn-fx' : ''} ${m.alive ? 'targetable' : 'dead'} ${ragnarokKillable && m.alive && !m.isBoss && m.hp < m.maxHp * 0.3 ? 'exp-killable' : ''} ${m.attacked ? 'attacked' : ''} ${m.alive && ((m.stunTurns || 0) > 0 || (m.fearTurns || 0) > 0) ? 'exp-no-action' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
         ${hitM ? `<span class="exp-damage-pop ${hitM.amount > 0 ? 'hp' : 'armor'}">${hitM.amount > 0 ? '-' + hitM.amount : '护甲 -' + (hitM.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
