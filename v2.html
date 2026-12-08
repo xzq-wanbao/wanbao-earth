@@ -2519,8 +2519,8 @@ const EXPEDITION_CARDS = [
     {"id":"baldr_light","name":"巴德尔的光明庇佑","icon":"✨","cost":1,"target":"hero","effect":{"type":"cleanseHealDraw","heal":15,"draw":1},"text":"清除一名英雄所有负面状态，恢复 15 点生命，并抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","抽牌"]},
     {"id":"asgard_wall","name":"阿斯加德的城墙","icon":"🏰","cost":2,"target":"none","effect":{"type":"armorAllTaunt","base":10,"taunt":20},"text":"所有英雄获得 10 点护甲；拥有嘲讽的英雄获得 20 点护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"nidavellir_armory","name":"尼达维勒兵器库","icon":"🛠️","cost":3,"target":"none","effect":{"type":"armoryPassive"},"text":"无法打出；位于手牌时，每回合产出 1 张【矮人锻铁盾】或【矮人锻铁斧】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","手牌"]},
-{"id":"dwarf_shield","name":"矮人锻铁盾","icon":"🛡️","cost":0,"target":"hero","effect":{"type":"armor","amount":6},"text":"使一名友方英雄获得 6 点护甲","rarity":"rare","token":true,"tokenSource":"尼达维勒兵器库","tags":["护盾","衍生"]},
-{"id":"dwarf_axe","name":"矮人锻铁斧","icon":"🪓","cost":0,"target":"enemy","effect":{"type":"damage","amount":6},"text":"对 1 名目标造成 6 点伤害","rarity":"rare","token":true,"tokenSource":"尼达维勒兵器库","tags":["攻击","衍生"]},
+{"id":"dwarf_shield","name":"矮人锻铁盾","icon":"🛡️","cost":0,"target":"hero","effect":{"type":"armor","amount":6},"text":"使一名友方英雄获得 6 点护甲","rarity":"rare","token":true,"sourceName":"尼达维勒兵器库","tags":["护盾","衍生"]},
+{"id":"dwarf_axe","name":"矮人锻铁斧","icon":"🪓","cost":0,"target":"enemy","effect":{"type":"damage","amount":6},"text":"对 1 名目标造成 6 点伤害","rarity":"rare","token":true,"sourceName":"尼达维勒兵器库","tags":["攻击","衍生"]},
 {"id":"forseti_balance","name":"凡赛堤的衡平裁决","icon":"⚖️","cost":2,"target":"enemy","effect":{"type":"balanceHpArmor"},"text":"将一名非首领怪物的当前生命值与护甲值重新平均分配","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","控制"]},
 {"id":"ullr_edge_arrows","name":"乌勒尔的边缘双箭","icon":"🏹","cost":1,"target":"none","effect":{"type":"edgeDoubleArrow","amount":8,"count":2},"text":"对随机 2 名目标造成 8 伤害（位于手牌最左端或最右端时自动免费打出）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
 {"id":"valhalla_shieldwall","name":"瓦尔哈拉盾墙","icon":"🛡️","cost":2,"target":"none","effect":{"type":"tempArmorAll","amount":20},"text":"本回合所有英雄获得 20 点临时护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
@@ -2535,7 +2535,7 @@ const EXPEDITION_CARDS = [
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，移除全场所有单位的灼烧，并将总层数集中至 1 名随机目标身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
 {"id":"samsara_source","name":"辛玛拉的轮回之火","icon":"♻️","cost":3,"target":"none","effect":{"type":"samsaraSource"},"text":"往牌库里置入 1 张【轮回之火】（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","抽牌"]},
-{"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名敌人施加灼烧 5（2 回合），并抽 1 张牌","rarity":"rare","token":true,"tokenSource":"辛玛拉的轮回之火","tags":["灼烧","衍生"]},
+{"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名敌人施加灼烧 5（2 回合），并抽 1 张牌","rarity":"rare","token":true,"sourceName":"辛玛拉的轮回之火","tags":["灼烧","衍生"]},
 {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"tyr_sacrifice","name":"提尔的舍身一掷","icon":"🎲","cost":1,"target":"handDiscard","effect":{"type":"tyrSacrifice"},"text":"丢弃 1 张手牌。若其能量为 1，对 1 名随机敌人造成 30 点伤害；为 2，对随机敌人造成 15 点伤害并重复 2 次；为 3，对随机敌人造成 10 点伤害并重复 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","弃牌"]},
 {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
@@ -2553,7 +2553,7 @@ const EXPEDITION_CARDS = [
     {"id":"loki_decoy","name":"洛基的诡计替身","icon":"🎭","cost":3,"target":"enemy","effect":{"type":"trickDecoy","turns":1,"reduction":0},"text":"使一名非首领怪物获得嘲讽（1 回合），其他怪物本回合的攻击以它为目标","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","控制"]},
     {"id":"fenrir_mark","name":"芬里尔的撕裂标记","icon":"🐺","cost":1,"target":"enemy","effect":{"type":"fenrirMark","amount":10},"text":"对一名目标造成 10 点伤害（无视护甲）；本回合内，你对该目标造成的伤害皆无视护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
     {"id":"skadi_frost","name":"斯卡蒂的瞬息寒封","icon":"❄️","cost":0,"target":"none","effect":{"type":"skadiFrost"},"text":"抽到此牌时自动打出：随机使一名非首领怪物冻结（1 回合）；若场上无非首领怪物，此牌转变为【斯卡蒂的雪峰回响】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
-    {"id":"skadi_echo","name":"斯卡蒂的雪峰回响","icon":"🏔️","cost":1,"target":"none","effect":{"type":"skadiEcho"},"text":"对首领施加恐惧（1 回合），并抽 1 张牌","rarity":"mythic","mythic":true,"derived":true,"tags":["冻结","抽牌"]}
+    {"id":"skadi_echo","name":"斯卡蒂的雪峰回响","icon":"🏔️","cost":1,"target":"none","effect":{"type":"skadiEcho"},"text":"对首领施加恐惧（1 回合），并抽 1 张牌","rarity":"rare","token":true,"derived":true,"sourceName":"斯卡蒂的瞬息寒封","tags":["冻结","抽牌"]}
 ]
 
 const EXPEDITION_MONSTERS = [
@@ -20632,6 +20632,8 @@ function ensureExpeditionStyle() {
         .exp-subsection-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
         .exp-subsection-title { color: #67e8f9; font-weight: 800; font-size: .8rem; letter-spacing: .05em; }
         .exp-subsection-head .exp-meta { flex: 1 1 auto; }
+        .exp-token-grid .exp-deck-card.exp-rarity-mythic { display: block; }
+        .exp-token-grid .exp-deck-card.exp-rarity-mythic .exp-info-box { flex: 0 0 auto; min-height: 1.45rem; }
         .exp-deck-card { cursor: default; transition: border-color .12s ease; }
         .exp-upgrade-box { border: 1px solid #164e63; background: rgba(8,47,73,.45); border-radius: .35rem; padding: .3rem; margin-top: .3rem; cursor: default; }
         .exp-upgrade-title { font-size: .62rem; font-weight: 800; color: #67e8f9; margin-bottom: .2rem; }
@@ -20671,7 +20673,7 @@ function ensureExpeditionStyle() {
         .exp-hand-card.exp-samsara-auto, .exp-hand-card.exp-auto-edge, .exp-hand-card.exp-kill-ready, .exp-hand-card.exp-discard-target, .exp-hand-card.exp-copy-target, .exp-hand-card.selected, .exp-hand-card.exp-return-glow { transform: none !important; }
         .exp-hand-card.exp-auto-edge { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56,189,248,.5), 0 0 28px rgba(56,189,248,.4) !important; transform: translateY(-10px) scale(1.04); z-index: 3; animation: exp-auto-edge-pulse .65s ease-in-out infinite alternate; }
         @keyframes exp-auto-edge-pulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
-        .exp-attack-target { position: absolute; top: .28rem; right: .32rem; z-index: 6; max-width: 68%; padding: .12rem .3rem; border: 1px solid rgba(34,211,238,.55); border-radius: .3rem; background: rgba(8,47,73,.92); color: #bae6fd; font-size: .48rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+        .exp-attack-target { position: absolute; top: .3rem; right: .34rem; z-index: 6; max-width: 68%; padding: .16rem .4rem; border: 1px solid rgba(34,211,238,.55); border-radius: .34rem; background: rgba(8,47,73,.92); color: #bae6fd; font-size: .56rem; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
         .exp-attack-target.skip { border-color: #64748b; color: #94a3b8; background: rgba(15,23,42,.92); }
         .exp-monster-card.exp-killable { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.4), 0 0 20px rgba(249,115,22,.25) !important; }
         .exp-hand-card.disabled { opacity: .42; filter: grayscale(1); border-color: #475569 !important; box-shadow: none !important; }
@@ -20732,6 +20734,7 @@ function ensureExpeditionStyle() {
             .exp-battlefield .exp-portrait { flex: 0 0 3.3rem; }
             .exp-battlefield .exp-art { width: 3.3rem; height: 3.3rem; font-size: 2.4rem; border-radius: .4rem; }
             .exp-battlefield .exp-unit-name { font-size: .58rem; line-height: 1; margin-top: 0; white-space: normal; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+            .exp-battlefield .exp-attack-target { top: .16rem; right: .2rem; font-size: .46rem; padding: .06rem .2rem; max-width: 58%; }
             .exp-battlefield .exp-commander-tag, .exp-battlefield .exp-boss-tag { font-size: .42rem; padding: 0 .1rem; margin-right: .08rem; }
             .exp-battlefield .exp-compact-stats { width: auto; min-width: 0; flex: 0 0 auto; justify-content: space-between; gap: .18rem; padding-top: 0; }
             .exp-battlefield .exp-compact-stat { font-size: .52rem; grid-template-columns: 1rem auto; gap: .1rem; }
@@ -21608,6 +21611,29 @@ function expeditionHeroAtkValue(h) {
 function expeditionPlannedMonsterTarget(b, monster, monsterIndex) {
     if (!b || !monster || !monster.alive) return null;
     if ((monster.stunTurns || 0) > 0 || (monster.fearTurns || 0) > 0) return { name: '跳过', skip: true };
+    // 与真实攻击流程保持一致：特殊目标模式 > 替身/换位嘲讽 > 嘲讽/召唤 > 对位
+    if (monster.traitKey === 'dragDeep') {
+        const victims = expeditionAllHeroes(b).filter(h => h && h.alive && h.hp < h.maxHp * 0.25);
+        if (victims.length) return victims.reduce((a, c) => (c.hp / c.maxHp < a.hp / a.maxHp ? c : a));
+    }
+    const skeletonGuard = b.monsters.find(x => x && x.alive && x.isSkeletonGuard);
+    if (skeletonGuard) return skeletonGuard;
+    const targetMode = expeditionTraitTargetMode(monster);
+    if (targetMode === 'boss') {
+        const boss = expeditionBossUnit();
+        if (boss && boss.alive && boss !== monster) return boss;
+    }
+    if (targetMode === 'randomHeroes') return { name: '随机英雄', random: true };
+    const decoy = expeditionAllMonsters(b).find(x => x !== monster && x && x.alive && (x.decoyTurns || 0) > 0);
+    if (decoy) return decoy;
+    const swappedTaunt = b.monsters.find(x => x && x.alive && x.isHero && expeditionIsSwappedHero(x) && (x.tauntTurns || 0) > 0);
+    if (swappedTaunt) return swappedTaunt;
+    if (targetMode === 'lowestHero') {
+        const lowest = b.heroes.map((h, idx) => ({ h, idx }))
+            .filter(x => x.h && x.h.alive && !x.h.isMonster)
+            .sort((a, c) => a.h.hp - c.h.hp || a.idx - c.idx)[0];
+        if (lowest) return lowest.h;
+    }
     const tauntIndex = b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
     if (tauntIndex >= 0) return b.heroes[tauntIndex];
     const summoned = b.monsters.find(x => x && x.isHero && x.alive && !expeditionIsSwappedHero(x));
@@ -25588,7 +25614,7 @@ function renderExpeditionDeck() {
             ${routesHtml}
         </div>`;
     }).join('');
-    const tokenCardsHtml = EXPEDITION_CARDS.filter(base => base.token === true).map(base => {
+    const tokenCardsHtml = EXPEDITION_CARDS.filter(base => base.token === true || base.derived === true).map(base => {
         const card = expeditionCardById(base.id);
         return `<div class="exp-card exp-deck-card exp-rarity-${card.rarity}">
             <div class="flex items-center gap-2">
@@ -25598,7 +25624,7 @@ function renderExpeditionDeck() {
             </div>
             <div class="exp-card-tags"><span class="exp-rarity-badge ${card.rarity}">${rarityLabels[card.rarity] || '精良'}</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
             <div class="exp-info-box">${card.text}</div>
-            <div class="exp-meta">来源：${base.tokenSource || '卡牌效果'}</div>
+            <div class="exp-meta">来源：${base.sourceName || '卡牌效果'}</div>
         </div>`;
     }).join('');
     return `<div class="exp-section-title">牌库管理</div>
@@ -25627,7 +25653,7 @@ function renderExpeditionDeck() {
         <div class="exp-deck-divider"></div>
         <div class="exp-subsection-head">
             <span class="exp-subsection-title">衍生牌</span>
-            <span class="exp-meta">战斗中被卡牌效果生成，不进入牌库，永不升级</span>
+            <span class="exp-meta">战斗中被特定卡牌生成的衍生牌效果预览</span>
         </div>
         <div class="exp-deck-grid exp-token-grid">${tokenCardsHtml || '<div class="exp-meta">暂无衍生牌</div>'}</div>
 `;
@@ -25707,8 +25733,7 @@ function renderExpeditionShop() {
     const filtersHtml = baseFilters.map(([label, value]) => `<button class="exp-filter-btn ${filter === value ? 'active' : ''}" onclick="setExpeditionShopBase('${value}')">${label}</button>`).join('');
     return `<div class="exp-section-title">奥丁的密室 <span class="text-amber-300">💰 ${expeditionGetMainGold()}</span></div>
         <div class="exp-shop-base-filter">${filtersHtml}</div>
-        ${groupsHtml}
-        <div class="exp-prompt mt-2">击败首领还会随机掉落一张尚未拥有的神话卡</div>`;
+        ${groupsHtml}`;
 }
 
 // 神话卡统一售价：首次购买与购买同系列（同替换底牌）的神话卡均为 💰1500
