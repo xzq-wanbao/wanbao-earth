@@ -2511,25 +2511,26 @@ const EXPEDITION_CARDS = [
     {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":1,"target":"none","effect":{"type":"jormungandr","amount":10,"extra":1},"text":"对所有目标造成 10 点伤害；若击杀一名目标，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击"]},
     {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁目标所有护甲；若目标无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
     {"id":"muspelheim_flame","name":"穆斯贝尔之焰","icon":"🔥","cost":2,"target":"none","effect":{"type":"muspelheim","amount":5,"turns":3},"text":"对所有目标施加灼烧 5（3 回合）；目标死亡时，将剩余灼烧转移给一名随机目标","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧"]},
-    {"id":"loki_embers","name":"洛基的暗火余烬","icon":"🔥","cost":3,"target":"none","effect":{"type":"lokiEmbersPassive"},"text":"无法打出;位于手牌时，每回合结束时随机对 1 名敌人施加灼烧 3（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","手牌"]},
+    {"id":"loki_embers","name":"洛基的暗火余烬","icon":"🔥","cost":3,"target":"none","effect":{"type":"lokiEmbersPassive"},"text":"无法打出；位于手牌时，每回合结束时随机对 1 名敌人施加灼烧 3（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","手牌"]},
     {"id":"hervard_embers","name":"赫瓦尔德的余烬","icon":"🔥","cost":1,"target":"none","effect":{"type":"hervardEmbers"},"text":"使牌组里所有伤害牌附加灼烧1（1 回合），可叠加","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"vidar_boots","name":"维达尔的复仇铁靴","icon":"🥾","cost":1,"target":"enemy","effect":{"type":"vidar","amount":15,"boosted":25},"text":"对一名目标造成 15 点伤害；若本回合其已受到其他卡牌伤害，则造成 25 点伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"earl_spring","name":"厄尔的治愈泉水","icon":"⛲","cost":2,"target":"none","effect":{"type":"healAllOverflow","amount":15},"text":"为所有友方英雄恢复 15 点生命，超出生命上限的部分转化为等量护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","护盾"]},
+    {"id":"frigg_herb_basket","name":"沃达尔治愈之泉","icon":"💚","cost":3,"target":"none","effect":{"type":"herbBasketPassive","amount":6},"text":"无法打出；位于手牌时，每回合结束随机为 1 名友方英雄恢复 6 点生命","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","手牌"]},
+{"id":"earl_spring","name":"厄尔的治愈泉水","icon":"⛲","cost":2,"target":"none","effect":{"type":"healAllOverflow","amount":15},"text":"为所有友方英雄恢复 15 点生命，超出生命上限的部分转化为等量护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","护盾"]},
     {"id":"baldr_light","name":"巴德尔的光明庇佑","icon":"✨","cost":1,"target":"hero","effect":{"type":"cleanseHealDraw","heal":15,"draw":1},"text":"清除一名英雄所有负面状态，恢复 15 点生命，并抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","抽牌"]},
     {"id":"asgard_wall","name":"阿斯加德的城墙","icon":"🏰","cost":2,"target":"none","effect":{"type":"armorAllTaunt","base":10,"taunt":20},"text":"所有英雄获得 10 点护甲；拥有嘲讽的英雄获得 20 点护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机目标造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
-    {"id":"norn_rewrite","name":"诺恩三女神的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["抽牌","强化"]},
+    {"id":"norn_rewrite","name":"诺伦三女神的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["抽牌","强化"]},
     {"id":"tyr_spear","name":"提尔的破阵长矛","icon":"🔱","cost":1,"target":"enemy","effect":{"type":"tyrSpear","amount":18,"lowHpAmount":23,"ignoreArmor":true},"text":"对一名目标造成 18 点伤害（无视护甲）；若其半血以下则造成 23 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击"]},
     {"id":"valkyrie_descent","name":"瓦尔基里降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄（神话级英雄优先）入场并占据该空位（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["召唤","强化"]},
-    {"id":"norn_draw","name":"诺恩三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
+    {"id":"norn_draw","name":"诺伦三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
+    {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 50% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
     {"id":"niflheim_pact","name":"尼福尔海姆的霜封契约","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"freezePact","turns":1},"text":"对一名目标施加冻结（1 回合）；若为首领，改为施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
     {"id":"hela_pact","name":"海拉的逆命血契","icon":"🩸","cost":2,"target":"hero","effect":{"type":"helaPact","ratio":0.8},"text":"使一名英雄将 80% 当前生命值转化为护甲；本回合其进行攻击时，恢复等额生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["护盾","治疗"]},
-    {"id":"norn_balance","name":"诺恩三女神的权衡之局","icon":"⚖️","cost":2,"target":"heroSwap","effect":{"type":"nornBalance","armorGain":10,"draw":3,"energy":3},"text":"使两名英雄交换位置，各自护甲 +10；若本回合手牌数少于 3 张，抽 3 张牌；否则能量 +3","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","抽牌","强化"]},
+    {"id":"norn_balance","name":"诺伦三女神的权衡之局","icon":"⚖️","cost":2,"target":"heroSwap","effect":{"type":"nornBalance","armorGain":10,"draw":3,"energy":3},"text":"使两名英雄交换位置，各自护甲 +10；若本回合手牌数少于 3 张，抽 3 张牌；否则能量 +3","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","抽牌","强化"]},
     {"id":"heimdall_horn","name":"海姆达尔的绝响号角","icon":"📯","cost":2,"target":"none","effect":{"type":"heimdallHorn"},"text":"随机从牌库中抽取 1 张 3 能量的牌，使其本回合能量变为 0","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量"]},
     {"id":"tyr_balance_draw","name":"提尔的权衡之抽","icon":"⚖️","cost":0,"target":"none","effect":{"type":"tyrBalanceDraw"},"text":"抽 1 张牌：若其费用为 0 或 1，再抽 3 张牌；若其费用为 2 或 3，使能量 +2","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量"]},
     {"id":"hel_soul_offering","name":"赫尔海姆的灵魂献祭","icon":"🕯️","cost":3,"target":"none","effect":{"type":"discardDrawEnergy","draw":6,"energyPerDiscard":1},"text":"丢弃所有手牌并抽 6 张牌；每因此丢弃 1 张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量","弃牌"]},
@@ -22921,7 +22922,7 @@ function expeditionCardPlayable(b, card) {
         return emptySlot && ex.roster.some(id => !deployed.has(id));
     }
     if (card.effect && card.effect.type === 'drawDeckChoice' && !b.deck.length) return false;
-    if (card.effect && card.effect.type === 'unplayableTorch') return false;
+    if (card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive')) return false;
     if (card.effect && card.effect.type === 'lokiEmbersPassive') return false;
     if (card.effect && card.effect.type === 'copyMythicHand') {
         if (b.nornRewriteUsed) return false;
@@ -23054,7 +23055,7 @@ function playExpeditionCard(handIndex) {
     const pendingDef = pendingId ? expeditionCardById(pendingId) : null;
     const isCopyTarget = !!(pendingDef && pendingDef.target === 'handMythic' && b.pendingCard !== handIndex && card.rarity === 'mythic');
     if (!isCopyTarget && !expeditionCardPlayable(b, card)) { expeditionNotify('这张牌当前无法打出', 'warning'); return; }
-    if (!isCopyTarget && card.effect && card.effect.type === 'unplayableTorch') { expeditionNotify('这张牌无法打出', 'warning'); return; }
+    if (!isCopyTarget && card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive')) { expeditionNotify('这张牌无法打出', 'warning'); return; }
     if (card.effect && card.effect.type === 'copyMythicHand') {
         if (b.nornRewriteUsed) { expeditionNotify('命定复写每场战斗只能使用一次', 'warning'); return; }
         const mythicCount = b.hand.filter(id => { const c = expeditionCardById(id); return c && c.rarity === 'mythic'; }).length;
@@ -23086,7 +23087,7 @@ function playExpeditionCard(handIndex) {
         b.nornRewriteUsed = true;
         b.hand.push(card.id);
         b.handDiscounts.push(0);
-        expeditionNotify('诺恩复写了 ' + card.name, 'success');
+        expeditionNotify('诺伦三女神复写了 ' + card.name, 'success');
         renderExpedition();
         return;
     }
@@ -23181,7 +23182,7 @@ function finishExpeditionDeckChoice() {
     expeditionMarkDrawFx(added);
     returnExpeditionCardToRandomDeck(card.id);
     b.deckChoice = null;
-    expeditionLog('🧵 诺恩三女神的命定之抽：挑选了 ' + choice.selected.length + ' 张牌');
+    expeditionLog('🧵 诺伦三女神的命定之抽：挑选了 ' + choice.selected.length + ' 张牌');
     renderExpedition();
 }
 
@@ -23744,7 +23745,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             picked++;
         }
         expeditionMarkDrawFx(picked);
-        if (picked > 0) expeditionLog('🧵 诺恩三女神挑选了 ' + picked + ' 张牌');
+        if (picked > 0) expeditionLog('🧵 诺伦三女神挑选了 ' + picked + ' 张牌');
     } else if (e.type === 'summonReserve') {
         const slot = b.monsters.findIndex(m => !m.alive && !m.isHero);
         if (slot >= 0) {
@@ -23852,7 +23853,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             const copyId = candidates[Math.floor(Math.random() * candidates.length)];
             b.hand.push(copyId);
             b.handDiscounts.push(0);
-            expeditionLog(`🧵 诺恩复制了 ${expeditionCardById(copyId).name}`);
+            expeditionLog(`🧵 诺伦三女神复制了 ${expeditionCardById(copyId).name}`);
         }
     } else if (e.type === 'immunity') {
         const h = expeditionEffectHero(b, targetIndex, targetType);
@@ -24617,6 +24618,15 @@ function expeditionApplyHeroDots(b) {
     });
 }
 
+function expeditionApplyHerbBasketEndTurn(b) {
+    if (!b || !Array.isArray(b.hand) || !b.hand.includes('frigg_herb_basket')) return;
+    const heroes = typeof expeditionFriendlyHeroes === 'function' ? expeditionFriendlyHeroes(b).filter(h => h && h.alive) : [];
+    if (!heroes.length) return;
+    const target = heroes[Math.floor(Math.random() * heroes.length)];
+    const healed = expeditionHealHero(target, 6);
+    if (healed > 0) expeditionLog('💚 沃达尔治愈之泉：回合结束，' + target.name + ' 恢复 ' + healed + ' 点生命');
+}
+
 function expeditionApplyLokiEmbersEndTurn(b) {
     if (!b || !Array.isArray(b.hand) || !b.hand.includes('loki_embers')) return;
     const targets = b.monsters.filter(m => m && m.alive && !m.isHero);
@@ -24718,6 +24728,7 @@ function finishExpeditionTurn(b) {
         }
     });
     expeditionApplyLokiEmbersEndTurn(b);
+    expeditionApplyHerbBasketEndTurn(b);
     expeditionAllMonsters(b).forEach(m => { m.damagedThisRound = false; m.flatAtkDown = 0; if (m.tempAtk) { m.atk = Math.max(0, m.atk - m.tempAtk); m.tempAtk = 0; } if (m.atkDownTurns > 0) { m.atkDownTurns--; if (m.atkDownTurns <= 0) m.atkDownAmount = 0; } if (m.decoyTurns > 0) m.decoyTurns--; if (m.healBlockTurns > 0) { if (m.healBlockFresh) m.healBlockFresh = false; else m.healBlockTurns--; } });
     b.monsters.forEach(h => {
         if (h.isHero && h.tauntTurns > 0 && !h.permanentTaunt) h.tauntTurns--;
