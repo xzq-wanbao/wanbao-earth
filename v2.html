@@ -20649,6 +20649,8 @@ function ensureExpeditionStyle() {
         .exp-hand-card.exp-rarity-epic { border-color: #a855f7 !important; }
         .exp-hand-card.exp-rarity-legendary { border-color: #f59e0b !important; }
         .exp-hand-card.exp-kill-ready { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.45), 0 0 24px rgba(249,115,22,.3) !important; }
+        .exp-hand-card.exp-auto-edge { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56,189,248,.5), 0 0 28px rgba(56,189,248,.4) !important; transform: translateY(-10px) scale(1.04); z-index: 3; animation: exp-auto-edge-pulse .65s ease-in-out infinite alternate; }
+        @keyframes exp-auto-edge-pulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
         .exp-monster-card.exp-killable { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.4), 0 0 20px rgba(249,115,22,.25) !important; }
         .exp-hand-card.disabled { opacity: .42; filter: grayscale(1); border-color: #475569 !important; box-shadow: none !important; }
         .exp-hand-card.disabled .exp-art { filter: grayscale(1); opacity: .55; }
@@ -23072,22 +23074,35 @@ function renderExpeditionCardDetail(card, cost) {
     </div>`;
 }
 
+let expeditionAutoEdgeTimer = null;
+
 function expeditionMaybeAutoPlayEdgeCard() {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice || b.autoEdgePlaying) return;
+    if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice || b.autoEdgePlaying || b.autoEdgePending || expeditionAutoEdgeTimer) return;
     const idx = b.hand.indexOf('ullr_edge_arrows');
     if (idx < 0 || (idx !== 0 && idx !== b.hand.length - 1)) return;
     const card = expeditionCardById('ullr_edge_arrows');
     if (!card) return;
-    b.autoEdgePlaying = true;
-    b.hand.splice(idx, 1);
-    if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(idx, 1);
-    expeditionLog('🏹 乌勒尔的边缘双箭位于手牌边缘，自动免费打出');
-    applyExpeditionCardEffect(card);
-    if (!card.token && !b.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
-    b.autoEdgePlaying = false;
-    if (!expeditionCheckBattleEnd()) renderExpedition();
+    b.autoEdgePending = true;
+    renderExpedition();
+    expeditionAutoEdgeTimer = setTimeout(() => {
+        expeditionAutoEdgeTimer = null;
+        const ex2 = getExpeditionState();
+        const b2 = ex2.battle;
+        if (!b2 || ex2.phase !== 'battle') return;
+        b2.autoEdgePending = false;
+        const idx2 = b2.hand.indexOf('ullr_edge_arrows');
+        if (idx2 < 0 || (idx2 !== 0 && idx2 !== b2.hand.length - 1)) { renderExpedition(); return; }
+        b2.autoEdgePlaying = true;
+        b2.hand.splice(idx2, 1);
+        if (Array.isArray(b2.handDiscounts)) b2.handDiscounts.splice(idx2, 1);
+        expeditionLog('🏹 乌勒尔的边缘双箭位于手牌边缘，自动免费打出');
+        applyExpeditionCardEffect(card);
+        if (!card.token && !b2.hand.includes(card.id)) returnExpeditionCardToRandomDeck(card.id);
+        b2.autoEdgePlaying = false;
+        if (!expeditionCheckBattleEnd()) renderExpedition();
+    }, 650);
 }
 
 function playExpeditionCard(handIndex) {
@@ -25122,6 +25137,7 @@ function renderExpedition() {
     const nextPicker = canQueryExpedition ? expeditionModalEl.querySelector('.exp-picker') : null;
     if (nextPicker) nextPicker.scrollTop = prevPickerScroll;
     refreshExpeditionStatusBars();
+    if (typeof expeditionMaybeAutoPlayEdgeCard === 'function') expeditionMaybeAutoPlayEdgeCard();
     syncExpeditionBattleCardWidths();
     syncExpeditionBattleCardHeights();
     const hitFx = ex.battle && ex.battle.hitFx;
@@ -25747,8 +25763,9 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const disabled = !copyTarget && ((!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c)) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
+        const autoEdge = b.autoEdgePending && c.id === 'ullr_edge_arrows' ? 'exp-auto-edge' : '';
         const killReady = ragnarokKillable && c.effect && c.effect.type === 'ragnarokExecute' ? 'exp-kill-ready' : '';
-        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count && !(b.returnFx && b.returnFx.id === c.id) ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected} ${killReady}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
+        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count && !(b.returnFx && b.returnFx.id === c.id) ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected} ${killReady} ${autoEdge}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
