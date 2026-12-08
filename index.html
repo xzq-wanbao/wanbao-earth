@@ -2519,8 +2519,8 @@ const EXPEDITION_CARDS = [
     {"id":"baldr_light","name":"巴德尔的光明庇佑","icon":"✨","cost":1,"target":"hero","effect":{"type":"cleanseHealDraw","heal":15,"draw":1},"text":"清除一名英雄所有负面状态，恢复 15 点生命，并抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","抽牌"]},
     {"id":"asgard_wall","name":"阿斯加德的城墙","icon":"🏰","cost":2,"target":"none","effect":{"type":"armorAllTaunt","base":10,"taunt":20},"text":"所有英雄获得 10 点护甲；拥有嘲讽的英雄获得 20 点护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"nidavellir_armory","name":"尼达维勒兵器库","icon":"🛠️","cost":3,"target":"none","effect":{"type":"armoryPassive"},"text":"无法打出；位于手牌时，每回合产出 1 张【矮人锻铁盾】或【矮人锻铁斧】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","手牌"]},
-{"id":"dwarf_shield","name":"矮人锻铁盾","icon":"🛡️","cost":0,"target":"hero","effect":{"type":"armor","amount":6},"text":"使一名友方英雄获得 6 点护甲","rarity":"token","token":true,"tags":["护盾","衍生"]},
-{"id":"dwarf_axe","name":"矮人锻铁斧","icon":"🪓","cost":0,"target":"enemy","effect":{"type":"damage","amount":6},"text":"对 1 名目标造成 6 点伤害","rarity":"token","token":true,"tags":["攻击","衍生"]},
+{"id":"dwarf_shield","name":"矮人锻铁盾","icon":"🛡️","cost":0,"target":"hero","effect":{"type":"armor","amount":6},"text":"使一名友方英雄获得 6 点护甲","rarity":"rare","token":true,"tags":["护盾","衍生"]},
+{"id":"dwarf_axe","name":"矮人锻铁斧","icon":"🪓","cost":0,"target":"enemy","effect":{"type":"damage","amount":6},"text":"对 1 名目标造成 6 点伤害","rarity":"rare","token":true,"tags":["攻击","衍生"]},
 {"id":"valhalla_shieldwall","name":"瓦尔哈拉盾墙","icon":"🛡️","cost":2,"target":"none","effect":{"type":"tempArmorAll","amount":20},"text":"本回合所有英雄获得 20 点临时护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
 {"id":"valdi_shield","name":"瓦尔迪的精工复盾","icon":"🛡️","cost":2,"target":"heroMonster","effect":{"type":"copyArmor"},"text":"复制一名目标的护甲值，使一名英雄获得等量护甲（目标可以是怪物或英雄）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
 {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机目标造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
@@ -19901,7 +19901,7 @@ function expeditionApplyLegendaryTags(card) {
 function expeditionApplyDefaultLegendaryChoices(ex) {
     if (!ex || !ex.legendaryChoiceUnlocked) return false;
     let changed = false;
-    EXPEDITION_CARDS.filter(card => !card.trueMythic).forEach(card => {
+    EXPEDITION_CARDS.filter(card => !card.trueMythic && !card.token).forEach(card => {
         const choices = ex.cardUpgrades[card.id] || {};
         if (!choices[1]) { choices[1] = 'epic'; changed = true; }
         if (!choices[2]) { choices[2] = 'power'; changed = true; }
@@ -19913,7 +19913,7 @@ function expeditionApplyDefaultLegendaryChoices(ex) {
 function expeditionUnlockEpicCards(ex) {
     if (!ex) return false;
     ex.epicCardsUnlocked = true;
-    EXPEDITION_CARDS.filter(card => !card.trueMythic).forEach(card => {
+    EXPEDITION_CARDS.filter(card => !card.trueMythic && !card.token).forEach(card => {
         const choices = ex.cardUpgrades[card.id] || {};
         choices[1] = 'epic';
         ex.cardUpgrades[card.id] = choices;
@@ -19924,6 +19924,7 @@ function expeditionUnlockEpicCards(ex) {
 function expeditionCardById(id) {
     const base = expeditionBaseCardById(id);
     if (!base) return null;
+    if (base.token) return JSON.parse(JSON.stringify(base));
     const ex = getExpeditionState();
     const choices = ex.cardUpgrades[id] || {};
     const card = JSON.parse(JSON.stringify(base));
