@@ -20661,6 +20661,9 @@ function ensureExpeditionStyle() {
         .exp-hand-card.exp-kill-ready { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.45), 0 0 24px rgba(249,115,22,.3) !important; }
         .exp-hand-card.exp-discard-invalid { opacity: .38; filter: grayscale(1); cursor: not-allowed; }
         .exp-hand-card.exp-discard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.45), 0 0 18px rgba(250,204,21,.25) !important; cursor: pointer; }
+        .exp-hand-card.exp-samsara-auto { border-color: #fb923c !important; box-shadow: 0 0 0 3px rgba(251,146,60,.55), 0 0 30px rgba(251,146,60,.45) !important; transform: translateY(-10px) scale(1.05); z-index: 3; animation: exp-samsara-pulse .65s ease-in-out infinite alternate; }
+        @keyframes exp-samsara-pulse { from { filter: brightness(1); } to { filter: brightness(1.45); } }
+        .exp-hand-card.exp-samsara-auto, .exp-hand-card.exp-auto-edge, .exp-hand-card.exp-kill-ready, .exp-hand-card.exp-discard-target, .exp-hand-card.exp-copy-target, .exp-hand-card.selected, .exp-hand-card.exp-return-glow { z-index: 80 !important; position: relative !important; }
         .exp-hand-card.exp-auto-edge { border-color: #38bdf8 !important; box-shadow: 0 0 0 3px rgba(56,189,248,.5), 0 0 28px rgba(56,189,248,.4) !important; transform: translateY(-10px) scale(1.04); z-index: 3; animation: exp-auto-edge-pulse .65s ease-in-out infinite alternate; }
         @keyframes exp-auto-edge-pulse { from { filter: brightness(1); } to { filter: brightness(1.35); } }
         .exp-monster-card.exp-killable { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.4), 0 0 20px rgba(249,115,22,.25) !important; }
@@ -21305,16 +21308,30 @@ function shuffleExpedition(array) {
     return a;
 }
 
+let expeditionSamsaraTimer = null;
+
 function expeditionHandleDrawTrigger(cardId) {
     const b0 = getExpeditionState().battle;
     if (b0 && cardId === 'samsara_flame') {
         const idx0 = b0.hand.lastIndexOf('samsara_flame');
-        if (idx0 >= 0) {
-            b0.hand.splice(idx0, 1);
-            if (Array.isArray(b0.handDiscounts)) b0.handDiscounts.splice(idx0, 1);
-            expeditionLog('♻️ 抽到【轮回之火】，自动打出');
-            applyExpeditionCardEffect(expeditionCardById('samsara_flame'));
-            if (!expeditionCheckBattleEnd()) renderExpedition();
+        if (idx0 >= 0 && !b0.samsaraAutoPending) {
+            b0.samsaraAutoPending = true;
+            renderExpedition();
+            if (expeditionSamsaraTimer) clearTimeout(expeditionSamsaraTimer);
+            expeditionSamsaraTimer = setTimeout(() => {
+                expeditionSamsaraTimer = null;
+                const ex2 = getExpeditionState();
+                const b2 = ex2.battle;
+                if (!b2 || ex2.phase !== 'battle') return;
+                b2.samsaraAutoPending = false;
+                const idx2 = b2.hand.lastIndexOf('samsara_flame');
+                if (idx2 < 0) { renderExpedition(); return; }
+                b2.hand.splice(idx2, 1);
+                if (Array.isArray(b2.handDiscounts)) b2.handDiscounts.splice(idx2, 1);
+                expeditionLog('♻️ 抽到【轮回之火】，高亮后自动打出');
+                applyExpeditionCardEffect(expeditionCardById('samsara_flame'));
+                if (!expeditionCheckBattleEnd()) renderExpedition();
+            }, 650);
         }
         return;
     }
@@ -25884,9 +25901,10 @@ function renderExpeditionBattle() {
         let disabled = !copyTarget && ((!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c) || discardInvalid) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
         const autoEdge = b.autoEdgePending && c.id === 'ullr_edge_arrows' ? 'exp-auto-edge' : '';
-        if (autoEdge) disabled = '';
+        const samsaraAuto = b.samsaraAutoPending && c.id === 'samsara_flame' ? 'exp-samsara-auto' : '';
+        if (autoEdge || samsaraAuto) disabled = '';
         const killReady = ragnarokKillable && c.effect && c.effect.type === 'ragnarokExecute' ? 'exp-kill-ready' : '';
-        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count && !(b.returnFx && b.returnFx.id === c.id) ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected} ${killReady} ${autoEdge} ${discardInvalid ? 'exp-discard-invalid' : ''} ${discardTarget ? 'exp-discard-target' : ''}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
+        return `<div class="exp-card exp-hand-card exp-rarity-${c.rarity} ${c.rarity === 'mythic' ? 'mythic' : ''} ${copyTarget ? 'exp-copy-target' : ''} ${b.drawFx && i >= b.hand.length - b.drawFx.count && !(b.returnFx && b.returnFx.id === c.id) ? 'exp-draw-in' : ''} ${b.returnFx && b.returnFx.id === c.id ? 'exp-return-glow' : ''} ${disabled} ${selected} ${killReady} ${autoEdge} ${samsaraAuto} ${discardInvalid ? 'exp-discard-invalid' : ''} ${discardTarget ? 'exp-discard-target' : ''}" onclick="playExpeditionCard(${i})" onpointerdown="expeditionHandPressStart(event, ${i})" onpointerup="expeditionHandPressEnd(event, ${i})" onpointercancel="expeditionHandPressEnd()" onpointermove="expeditionHandPressMove(event)" oncontextmenu="return false">
             <span class="exp-cost">${handCost}</span>
             <div class="flex items-center gap-1">${expeditionArt(c, 'text-3xl')}<div class="exp-name">${c.name}</div></div>
             <div class="exp-meta mt-1">${c.text}</div>
