@@ -2533,7 +2533,7 @@ const EXPEDITION_CARDS = [
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","discardEffect":{"type":"damageReturnHand","amount":16},"effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，移除全场所有单位的灼烧，并将总层数集中至 1 名随机目标身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
+    {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，吞噬全场所有单位的灼烧，并将总层数集中释放至 1 名随机目标身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
 {"id":"samsara_source","name":"辛玛拉的轮回之火","icon":"♻️","cost":3,"target":"none","effect":{"type":"samsaraSource"},"text":"往牌库里置入 1 张【轮回之火】（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","抽牌"]},
 {"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名敌人施加灼烧 5（2 回合），并抽 1 张牌","rarity":"rare","token":true,"sourceName":"辛玛拉的轮回之火","tags":["灼烧","衍生"]},
 {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
@@ -21608,6 +21608,15 @@ function expeditionHeroAtkValue(h) {
     return Math.max(0, atk);
 }
 
+function expeditionPlannedLokiMonsterTarget(b, monster) {
+    if (!b || !monster || !monster.alive) return null;
+    if ((monster.stunTurns || 0) > 0 || (monster.fearTurns || 0) > 0) return { name: '跳过', skip: true };
+    // 换位到英雄位置的怪物只会与敌方首领单挑；自身就是首领时没有可攻击目标
+    const boss = expeditionBossUnit();
+    if (boss && boss.alive && boss !== monster && !boss.isHero) return boss;
+    return { name: '跳过', skip: true };
+}
+
 function expeditionPlannedMonsterTarget(b, monster, monsterIndex) {
     if (!b || !monster || !monster.alive) return null;
     if ((monster.stunTurns || 0) > 0 || (monster.fearTurns || 0) > 0) return { name: '跳过', skip: true };
@@ -26046,7 +26055,10 @@ function renderExpeditionBattle() {
         if (h.isMonster) {
             const crossHit = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
+            const swappedPlanned = b.lokiSwap && b.lokiSwap.monster === h ? expeditionPlannedLokiMonsterTarget(b, h) : null;
+            const swappedHint = h.alive && swappedPlanned ? (swappedPlanned.skip ? '跳过攻击' : '攻击：' + swappedPlanned.name) : '';
             return `<div class="exp-card exp-monster-card ${h.isBoss ? 'exp-boss' : ''} ${(h.traitKey === 'guard' || h.traitKey === 'highGuard') && h.alive ? 'guard-target' : ''} ${expeditionIsHealTargetBlocked(h) ? 'heal-target-invalid' : ''} ${h.alive && b.selectedAttacker != null ? 'swap-targetable' : ''} ${h.alive ? '' : 'dead'} ${h.attacked ? 'attacked' : ''} ${h.alive && h.atk <= 0 && h.classKey !== 'blesser' ? 'exp-no-action' : ''} ${b.selectedSummoned != null && b.lokiSwap && b.monsters[b.selectedSummoned] === b.lokiSwap.hero && b.lokiSwap.monster === h ? 'loki-target' : ''} ${crossHitClass}" onclick="expeditionHeroClick(${i})">
+                ${swappedHint ? `<div class="exp-attack-target ${swappedPlanned.skip ? 'skip' : ''}">${swappedHint}</div>` : ''}
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
                 <div class="exp-unit-main">
                     <div class="exp-portrait">${expeditionArt(h)}</div>
