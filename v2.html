@@ -2499,7 +2499,7 @@ const EXPEDITION_CARDS = [
     {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名目标造成 3 伤害","rarity":"rare","tags":["攻击"]},
     {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"使一名英雄与一名怪物交换位置；怪物会互相攻击；下回合开始时换回","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制"]},
     {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽（1 回合）、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘"]},
-    {"id":"valkyrie_verdict","name":"瓦尔基里的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机目标造成 8 点伤害，重复 5 次；若击杀一名目标，则再次释放 2 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
+    {"id":"valkyrie_verdict","name":"女武神的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机目标造成 8 点伤害，重复 5 次；若击杀一名目标，则再次释放 2 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
     {"id":"fimbulwinter","name":"芬布尔之冬绝望","icon":"❄️","cost":3,"target":"none","effect":{"type":"fimbulwinter","amount":30,"fearTurns":1},"text":"对所有目标随机分配 30 点伤害，并施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["攻击","冻结"]},
     {"id":"odin_ravens","name":"奥丁的双鸦之眼","icon":"🐦‍⬛","cost":0,"target":"none","effect":{"type":"drawMythicPriority","amount":2,"discount":1},"text":"抽 2 张牌（神话牌优先），抽到的牌能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"heimdall_shield","name":"海姆达尔的圣盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"immunity","charges":1},"text":"使一名英雄获得 1 层圣盾（抵挡 1 次伤害）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
@@ -2518,10 +2518,12 @@ const EXPEDITION_CARDS = [
 {"id":"earl_spring","name":"厄尔的治愈泉水","icon":"⛲","cost":2,"target":"none","effect":{"type":"healAllOverflow","amount":15},"text":"为所有友方英雄恢复 15 点生命，超出生命上限的部分转化为等量护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","护盾"]},
     {"id":"baldr_light","name":"巴德尔的光明庇佑","icon":"✨","cost":1,"target":"hero","effect":{"type":"cleanseHealDraw","heal":15,"draw":1},"text":"清除一名英雄所有负面状态，恢复 15 点生命，并抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","抽牌"]},
     {"id":"asgard_wall","name":"阿斯加德的城墙","icon":"🏰","cost":2,"target":"none","effect":{"type":"armorAllTaunt","base":10,"taunt":20},"text":"所有英雄获得 10 点护甲；拥有嘲讽的英雄获得 20 点护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
-    {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机目标造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
+    {"id":"valhalla_shieldwall","name":"瓦尔哈拉盾墙","icon":"🛡️","cost":2,"target":"none","effect":{"type":"tempArmorAll","amount":20},"text":"本回合所有英雄获得 20 点临时护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
+{"id":"valdi_shield","name":"瓦尔迪的精工复盾","icon":"🛡️","cost":2,"target":"heroMonster","effect":{"type":"copyArmor"},"text":"复制一名目标的护甲值，使一名英雄获得等量护甲（目标可以是怪物或英雄）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
+{"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机目标造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
     {"id":"norn_rewrite","name":"诺伦三女神的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["抽牌","强化"]},
     {"id":"tyr_spear","name":"提尔的破阵长矛","icon":"🔱","cost":1,"target":"enemy","effect":{"type":"tyrSpear","amount":18,"lowHpAmount":23,"ignoreArmor":true},"text":"对一名目标造成 18 点伤害（无视护甲）；若其半血以下则造成 23 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击"]},
-    {"id":"valkyrie_descent","name":"瓦尔基里降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄（神话级英雄优先）入场并占据该空位（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["召唤","强化"]},
+    {"id":"valkyrie_descent","name":"女武神降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄（神话级英雄优先）入场并占据该空位（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["召唤","强化"]},
     {"id":"norn_draw","name":"诺伦三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名目标造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名目标造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
@@ -21816,6 +21818,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
         if (options.pierce) armor = Math.max(0, armor - options.pierce);
         armorAbsorbed = Math.min(armor, remaining);
         m.armor = Math.max(0, m.armor - armorAbsorbed);
+        if (armorAbsorbed > 0 && m.tempArmor) m.tempArmor = Math.max(0, m.tempArmor - Math.min(m.tempArmor, armorAbsorbed));
         remaining -= armorAbsorbed;
     }
     if (armorAbsorbed > 0) expeditionLog(`🛡️ ${m.name} 护甲 -${armorAbsorbed}（剩余 ${m.armor}）`);
@@ -22054,6 +22057,7 @@ function expeditionDamageHero(index, amount, options = {}) {
     }
     const absorbed = options.ignoreArmor ? 0 : Math.min(h.armor, remaining);
     h.armor -= absorbed;
+    if (absorbed > 0 && h.tempArmor) h.tempArmor = Math.max(0, h.tempArmor - Math.min(h.tempArmor, absorbed));
     remaining -= absorbed;
     if (absorbed > 0) expeditionLog(`🛡️ ${h.name} 护甲 -${absorbed}（剩余 ${h.armor}）`);
     b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], attackers: [] };
@@ -22481,6 +22485,11 @@ function expeditionHeroClick(index) {
         if (card && card.target === 'heroMonster') {
             const h = b.heroes[index];
             if (h && h.alive && !h.isMonster) {
+                if (card.effect && card.effect.type === 'copyArmor') {
+                    if (!b.copyArmorSource) { b.copyArmorSource = { type: 'hero', index }; renderExpedition(); return; }
+                    resolveExpeditionCopyArmor(index);
+                    return;
+                }
                 if (card.effect && card.effect.type === 'utgardIllusion') {
                     b.lokiHero = index;
                     if (b.lokiMonster != null) resolveExpeditionCard(b.lokiMonster, 'heroMonster');
@@ -22607,6 +22616,11 @@ function expeditionEnemyClick(index) {
         if (card && card.target === 'heroMonster') {
             const guard = expeditionGuardInfo(b);
             if (guard.tier === 'high' && clicked && !clicked.isHero && !expeditionGuardCardAllows(guard, 'monsters', index)) { expeditionNotify('高阶嘲讽：手牌只能指定沉没守卫', 'warning'); return; }
+            if (card.effect && card.effect.type === 'copyArmor') {
+                if (!b.copyArmorSource) { b.copyArmorSource = { type: 'monster', index }; renderExpedition(); }
+                else expeditionNotify('请选择一名友方英雄获得护甲', 'warning');
+                return;
+            }
             if (card.effect && card.effect.type === 'utgardIllusion') {
                 if (!clicked || !clicked.alive || clicked.isHero || clicked.isBoss) { expeditionNotify('需要选择一名非首领敌人', 'warning'); return; }
                 if (b.lokiHero != null) resolveExpeditionCard(index, 'heroMonster');
@@ -22936,6 +22950,7 @@ function expeditionCardPlayable(b, card) {
     if (card.effect && card.effect.type === 'banishHero' && friendlyHeroes.length < 2) return false;
     if (card.target === 'heroSwap' && battleHeroes.length < 2) return false;
     if (card.target === 'heroMonster') {
+        if (card.effect && card.effect.type === 'copyArmor') return friendlyHeroes.length > 0 && (friendlyHeroes.length + enemyUnits.length) > 0;
         if (b.lokiSwap) return false;
         if (!battleHeroes.length) return false;
         if (!b.monsters.some(m => m && m.alive && !m.isHero)) return false;
@@ -23092,11 +23107,11 @@ function playExpeditionCard(handIndex) {
         return;
     }
     if (card.effect && card.effect.type === 'summonReserve') {
-        if (b.valkyrieDescentUsed) { expeditionNotify('瓦尔基里降临每场限用一次', 'warning'); return; }
+        if (b.valkyrieDescentUsed) { expeditionNotify('女武神降临每场限用一次', 'warning'); return; }
         const emptySlot = b.monsters.some(m => !m.alive && !m.isHero);
         const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
         const reserveId = ex.roster.find(id => !deployed.has(id));
-        if (!emptySlot) { expeditionNotify('敌方场上没有空位，无法释放瓦尔基里降临', 'warning'); return; }
+        if (!emptySlot) { expeditionNotify('敌方场上没有空位，无法释放女武神降临', 'warning'); return; }
         if (!reserveId) { expeditionNotify('没有可出场的友方英雄', 'warning'); return; }
     }
     const freePending = b.pendingFree && b.pendingCard === handIndex;
@@ -23128,6 +23143,7 @@ function playExpeditionCard(handIndex) {
     b.swapFirst = null;
     b.lokiHero = null;
     b.lokiMonster = null;
+    b.copyArmorSource = null;
     renderExpedition();
 }
 
@@ -23194,6 +23210,40 @@ function cancelExpeditionCard() {
     b.pendingFree = false;
     b.swapFirst = null;
     b.selectedAttacker = null;
+    b.copyArmorSource = null;
+    renderExpedition();
+}
+
+function resolveExpeditionCopyArmor(recipientIndex) {
+    const ex = getExpeditionState();
+    const b = ex.battle;
+    if (!b || b.pendingCard == null || !b.copyArmorSource) return;
+    const handIndex = b.pendingCard;
+    const card = expeditionCardById(b.hand[handIndex]);
+    const recipient = b.heroes[recipientIndex];
+    const source = b.copyArmorSource;
+    const sourceUnit = source.type === 'monster' ? b.monsters[source.index] : b.heroes[source.index];
+    if (!card || !card.effect || card.effect.type !== 'copyArmor' || !recipient || !recipient.alive || recipient.isMonster || !sourceUnit || !sourceUnit.alive) {
+        expeditionNotify('护甲来源或目标已失效', 'warning');
+        b.copyArmorSource = null;
+        renderExpedition();
+        return;
+    }
+    const cost = b.pendingFree ? 0 : expeditionHandCardCost(b, handIndex, card);
+    if (b.energy < cost) { expeditionNotify('能量不足', 'warning'); return; }
+    b.energy -= cost;
+    b.pendingFree = false;
+    b.hand.splice(handIndex, 1);
+    if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(handIndex, 1);
+    b.pendingCard = null;
+    b.copyArmorSource = null;
+    b.lokiHero = null;
+    b.lokiMonster = null;
+    b.selectedAttacker = null;
+    const armor = Math.max(0, Math.floor(sourceUnit.armor || 0));
+    expeditionGainArmor(recipient, armor);
+    expeditionLog('🛡️ ' + card.name + '：复制 ' + sourceUnit.name + ' 的 ' + armor + ' 点护甲，赋予 ' + recipient.name);
+    returnExpeditionCardToRandomDeck(card.id);
     renderExpedition();
 }
 
@@ -23486,6 +23536,15 @@ function expeditionHealHero(h, amount) {
     return actual;
 }
 
+function expeditionGainTempArmor(h, amount) {
+    if (!h || !h.alive || amount <= 0) return 0;
+    h.armor += amount;
+    h.tempArmor = (h.tempArmor || 0) + amount;
+    expeditionShowUnitEmojiFx(h, '🛡️');
+    expeditionLog('🛡️ ' + h.name + ' 获得 ' + amount + ' 点临时护甲（当前 ' + h.armor + '，本回合结束消失）');
+    return amount;
+}
+
 function expeditionGainArmor(h, amount) {
     if (!h || !h.alive || amount <= 0) return 0;
     h.armor += amount;
@@ -23585,6 +23644,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                 expeditionGainArmor(h, amount);
                 h.bloodPactHeal = (h.bloodPactHeal || 0) + amount;
                 expeditionLog('🩸 ' + h.name + ' 将 ' + amount + ' 生命转化为护甲，攻击时恢复等量生命');
+                if (typeof expeditionCheckSigurdFirstWave === 'function') expeditionCheckSigurdFirstWave(h);
             }
         }
     } else if (e.type === 'gallows') {
@@ -23762,7 +23822,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
                 summoned.lastSummonedRound = -1;
                 b.monsters[slot] = summoned;
                 b.valkyrieDescentUsed = true;
-                expeditionLog('🕊️ 瓦尔基里降临：' + summoned.name + ' 占据空位');
+                expeditionLog('🕊️ 女武神降临：' + summoned.name + ' 占据空位');
             }
         }
     } else if (e.type === 'summonSkeletonGuard') {
@@ -23959,7 +24019,7 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
             expeditionDamageAnyMonster(pick, e.amount || 8);
             if (!pick.alive) {
                 remaining += e.extraHits || 2;
-                expeditionLog('⚔️ 瓦尔基里的裁决击杀目标，追加 2 次攻击');
+                expeditionLog('⚔️ 女武神的裁决击杀目标，追加 2 次攻击');
             }
             remaining--;
             total++;
@@ -24201,6 +24261,8 @@ function applyExpeditionCardEffect(card, targetIndex = -1, targetType = '') {
         expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) expeditionHealHero(h, e.amount); });
     } else if (e.type === 'pierceNext') {
         b.pierceNext = true;
+    } else if (e.type === 'tempArmorAll') {
+        expeditionFriendlyHeroes(b).forEach(h => { if (h && h.alive) expeditionGainTempArmor(h, e.amount || 20); });
     } else if (e.type === 'armorAll') {
         expeditionFriendlyHeroes(b).forEach(h => { if (h.alive) expeditionGainArmor(h, e.amount); });
     } else if (e.type === 'thornsBuff') {
@@ -24712,6 +24774,7 @@ function finishExpeditionTurn(b) {
         if (h.alive && h.armorRegenTurns > 0) { expeditionGainArmor(h, h.armorRegenAmount || 0); h.armorRegenTurns--; }
     });
     friendlyHeroes.forEach(h => { if (h.tempAtk) { h.atk = Math.max(0, h.atk - h.tempAtk); h.tempAtk = 0; } });
+    friendlyHeroes.forEach(h => { if (h && h.tempArmor > 0) { h.armor = Math.max(0, h.armor - h.tempArmor); h.tempArmor = 0; } });
     expeditionAllMonsters(b).forEach(m => {
         if (!m.alive) return;
         if (m.traitKey === 'prayer') {
@@ -25701,8 +25764,9 @@ function renderExpeditionBattle() {
     let targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
     if (pendingCard && pendingCard.target === 'enemy' && pendingCard.effect && pendingCard.effect.type === 'trickDecoy') targetedClass = 'targeting-enemy-nonboss';
     if (pendingCard && pendingCard.target === 'heroMonster' && pendingCard.effect && pendingCard.effect.type === 'utgardIllusion') targetedClass = 'targeting-heroMonster targeting-heroMonster-nonboss';
+    if (pendingCard && pendingCard.target === 'heroMonster' && pendingCard.effect && pendingCard.effect.type === 'copyArmor' && b.copyArmorSource) targetedClass = 'targeting-hero';
     const prompt = b.pendingCard != null
-        ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (pendingCard.effect && pendingCard.effect.type === 'utgardIllusion' ? (b.lokiHero != null ? '选择一名非首领敌人' : b.lokiMonster != null ? '选择一名英雄' : '选择一名英雄或非首领敌人') : (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置')) : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : '选择卡牌目标（可取消）')
+        ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (pendingCard.effect && pendingCard.effect.type === 'copyArmor' ? (b.copyArmorSource ? '选择获得护甲的一名英雄' : '选择护甲来源（英雄或怪物）') : pendingCard.effect && pendingCard.effect.type === 'utgardIllusion' ? (b.lokiHero != null ? '选择一名非首领敌人' : b.lokiMonster != null ? '选择一名英雄' : '选择一名英雄或非首领敌人') : (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置')) : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : '选择卡牌目标（可取消）')
         : (b.selectedSummoned != null || b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
     const deckCards = b.deck.map(id => expeditionCardById(id)).filter(Boolean);
     const deckPeek = ex.showBattleDeck ? `<div class="exp-deck-peek" onclick="toggleBattleDeckPeek()">
