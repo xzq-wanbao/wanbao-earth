@@ -2519,8 +2519,8 @@ const EXPEDITION_CARDS = [
     {"id":"baldr_light","name":"巴德尔的光明庇佑","icon":"✨","cost":1,"target":"hero","effect":{"type":"cleanseHealDraw","heal":15,"draw":1},"text":"清除一名英雄所有负面状态，恢复 15 点生命，并抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","抽牌"]},
     {"id":"asgard_wall","name":"阿斯加德的城墙","icon":"🏰","cost":2,"target":"none","effect":{"type":"armorAllTaunt","base":10,"taunt":20},"text":"所有英雄获得 10 点护甲；拥有嘲讽的英雄获得 20 点护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
     {"id":"nidavellir_armory","name":"尼达维勒兵器库","icon":"🛠️","cost":3,"target":"none","effect":{"type":"armoryPassive"},"text":"无法打出；位于手牌时，每回合产出 1 张【矮人锻铁盾】或【矮人锻铁斧】","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","手牌"]},
-{"id":"dwarf_shield","name":"矮人锻铁盾","icon":"🛡️","cost":0,"target":"hero","effect":{"type":"armor","amount":6},"text":"使一名友方英雄获得 6 点护甲","rarity":"rare","token":true,"tags":["护盾","衍生"]},
-{"id":"dwarf_axe","name":"矮人锻铁斧","icon":"🪓","cost":0,"target":"enemy","effect":{"type":"damage","amount":6},"text":"对 1 名目标造成 6 点伤害","rarity":"rare","token":true,"tags":["攻击","衍生"]},
+{"id":"dwarf_shield","name":"矮人锻铁盾","icon":"🛡️","cost":0,"target":"hero","effect":{"type":"armor","amount":6},"text":"使一名友方英雄获得 6 点护甲","rarity":"rare","token":true,"tokenSource":"尼达维勒兵器库","tags":["护盾","衍生"]},
+{"id":"dwarf_axe","name":"矮人锻铁斧","icon":"🪓","cost":0,"target":"enemy","effect":{"type":"damage","amount":6},"text":"对 1 名目标造成 6 点伤害","rarity":"rare","token":true,"tokenSource":"尼达维勒兵器库","tags":["攻击","衍生"]},
 {"id":"forseti_balance","name":"凡赛堤的衡平裁决","icon":"⚖️","cost":2,"target":"enemy","effect":{"type":"balanceHpArmor"},"text":"将一名非首领怪物的当前生命值与护甲值重新平均分配","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","控制"]},
 {"id":"ullr_edge_arrows","name":"乌勒尔的边缘双箭","icon":"🏹","cost":1,"target":"none","effect":{"type":"edgeDoubleArrow","amount":8,"count":2},"text":"对随机 2 名目标造成 8 伤害（位于手牌最左端或最右端时自动免费打出）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
 {"id":"valhalla_shieldwall","name":"瓦尔哈拉盾墙","icon":"🛡️","cost":2,"target":"none","effect":{"type":"tempArmorAll","amount":20},"text":"本回合所有英雄获得 20 点临时护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
@@ -2535,7 +2535,7 @@ const EXPEDITION_CARDS = [
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，移除全场所有单位的灼烧，并将总层数集中至 1 名随机目标身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
 {"id":"samsara_source","name":"辛玛拉的轮回之火","icon":"♻️","cost":3,"target":"none","effect":{"type":"samsaraSource"},"text":"往牌库里置入 1 张【轮回之火】（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","抽牌"]},
-{"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名敌人施加灼烧 5（2 回合），并抽 1 张牌","rarity":"rare","token":true,"tags":["灼烧","衍生"]},
+{"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名敌人施加灼烧 5（2 回合），并抽 1 张牌","rarity":"rare","token":true,"tokenSource":"辛玛拉的轮回之火","tags":["灼烧","衍生"]},
 {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"tyr_sacrifice","name":"提尔的舍身一掷","icon":"🎲","cost":1,"target":"handDiscard","effect":{"type":"tyrSacrifice"},"text":"丢弃 1 张手牌。若其能量为 1，对 1 名随机敌人造成 30 点伤害；为 2，对随机敌人造成 15 点伤害并重复 2 次；为 3，对随机敌人造成 10 点伤害并重复 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","弃牌"]},
 {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
@@ -20628,6 +20628,10 @@ function ensureExpeditionStyle() {
         .exp-bestiary-meta { margin-top: .35rem; font-size: .6rem; line-height: 1.3; color: #94a3b8; }
         .exp-bestiary-power { color: #fbbf24; font-weight: 800; }
         .exp-deck-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
+        .exp-deck-divider { height: 1px; margin: 1.1rem 0 .75rem; background: linear-gradient(90deg, transparent, #164e63 10%, #164e63 90%, transparent); }
+        .exp-subsection-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: .5rem; margin-bottom: .5rem; }
+        .exp-subsection-title { color: #67e8f9; font-weight: 800; font-size: .8rem; letter-spacing: .05em; }
+        .exp-subsection-head .exp-meta { flex: 1 1 auto; }
         .exp-deck-card { cursor: default; transition: border-color .12s ease; }
         .exp-upgrade-box { border: 1px solid #164e63; background: rgba(8,47,73,.45); border-radius: .35rem; padding: .3rem; margin-top: .3rem; cursor: default; }
         .exp-upgrade-title { font-size: .62rem; font-weight: 800; color: #67e8f9; margin-bottom: .2rem; }
@@ -25584,6 +25588,19 @@ function renderExpeditionDeck() {
             ${routesHtml}
         </div>`;
     }).join('');
+    const tokenCardsHtml = EXPEDITION_CARDS.filter(base => base.token === true).map(base => {
+        const card = expeditionCardById(base.id);
+        return `<div class="exp-card exp-deck-card exp-rarity-${card.rarity}">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl">${card.icon}</span>
+                <span class="font-bold">${card.name}</span>
+                <span class="exp-deck-cost">${card.cost}</span>
+            </div>
+            <div class="exp-card-tags"><span class="exp-rarity-badge ${card.rarity}">${rarityLabels[card.rarity] || '精良'}</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
+            <div class="exp-info-box">${card.text}</div>
+            <div class="exp-meta">来源：${base.tokenSource || '卡牌效果'}</div>
+        </div>`;
+    }).join('');
     return `<div class="exp-section-title">牌库管理</div>
         <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
             <div><b>灼烧</b>：每回合损失等同层数的生命，受护甲减免，期间无法回血</div>
@@ -25607,6 +25624,12 @@ function renderExpeditionDeck() {
         <div class="exp-filter-row"><span class="exp-filter-label">费用</span>${costFilters.map(([label, value]) => filterBtn('cost', value, label, ex.deckFilterCost === value)).join('')}</div>
         <div class="exp-filter-row"><span class="exp-filter-label">类型</span>${typeFilters.map(value => filterBtn('type', value, value === 'all' ? '全部' : value, ex.deckFilterType === value)).join('')}</div>
         <div class="exp-deck-grid">${cards || '<div class="exp-meta">没有符合筛选条件的卡牌</div>'}</div>
+        <div class="exp-deck-divider"></div>
+        <div class="exp-subsection-head">
+            <span class="exp-subsection-title">衍生牌</span>
+            <span class="exp-meta">战斗中被卡牌效果生成，不进入牌库，永不升级</span>
+        </div>
+        <div class="exp-deck-grid exp-token-grid">${tokenCardsHtml || '<div class="exp-meta">暂无衍生牌</div>'}</div>
 `;
 }
 
