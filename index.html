@@ -23620,7 +23620,13 @@ function expeditionHandCardCost(b, handIndex, card) {
 
 function expeditionReturnCardToHand(cardId) {
     const b = getExpeditionState().battle;
-    if (!b) return;
+    if (!b) return false;
+    if (b.hand.length >= EXPEDITION_MAX_HAND) {
+        b.deck.push(cardId);
+        const card = expeditionCardById(cardId);
+        expeditionLog('🖐️ 手牌已满，' + (card ? card.name : '卡牌') + ' 回到牌库');
+        return false;
+    }
     b.hand.push(cardId);
     b.handDiscounts.push(0);
     const token = Date.now() + Math.random();
@@ -23632,12 +23638,14 @@ function expeditionReturnCardToHand(cardId) {
             renderExpedition();
         }
     }, 700);
+    return true;
 }
 
 function expeditionReturnValkyrieAxe(card) {
-    if (!card) return;
-    expeditionReturnCardToHand(card.id);
-    expeditionLog('🪓 女武神的回旋飞斧返回手牌');
+    if (!card) return false;
+    const returned = expeditionReturnCardToHand(card.id);
+    expeditionLog(returned ? '🪓 女武神的回旋飞斧返回手牌' : '🪓 女武神的回旋飞斧手牌已满，回到牌库');
+    return returned;
 }
 
 function expeditionCardNeedsUniqueCopy(card) {
@@ -24159,9 +24167,8 @@ function expeditionApplyDiscardEffect(discarded, b) {
         } else {
             expeditionRegisterDiscardedAsPlayed(discarded);
         }
-        b.hand.push(discarded.id);
-        b.handDiscounts.push(0);
-        expeditionLog('🪓 ' + discarded.name + ' 回到手牌');
+        const returned = expeditionReturnCardToHand(discarded.id);
+        if (returned) expeditionLog('🪓 ' + discarded.name + ' 回到手牌');
         return true;
     }
     return false;
@@ -24904,8 +24911,8 @@ EXPEDITION_CARD_EFFECT_HANDLERS["thorStrike"] = function(b, card, e, targetIndex
             if (expeditionMonsterWasKilled(m)) {
                 b.cardCostMods = b.cardCostMods || {};
                 b.cardCostMods[card.id] = (b.cardCostMods[card.id] || 0) + 1;
-                expeditionReturnCardToHand(card.id);
-                expeditionLog('⚡ 索尔的碎岳雷霆击杀目标，返回手牌并降低 1 点能量');
+                const returned = expeditionReturnCardToHand(card.id);
+                expeditionLog(returned ? '⚡ 索尔的碎岳雷霆击杀目标，返回手牌并降低 1 点能量' : '⚡ 索尔的碎岳雷霆击杀目标，手牌已满回到牌库并降低 1 点能量');
             }
         }
     
@@ -25027,6 +25034,11 @@ EXPEDITION_CARD_EFFECT_HANDLERS["heimdallHorn"] = function(b, card, e, targetInd
         if (candidates.length) {
             const picked = candidates[Math.floor(Math.random() * candidates.length)];
             b.deck.splice(picked.deckIndex, 1);
+            if (b.hand.length >= EXPEDITION_MAX_HAND) {
+                b.deck.push(picked.id);
+                expeditionLog('📯 海姆达尔的绝响号角：手牌已满，' + picked.card.name + ' 留在牌库');
+                return;
+            }
             b.hand.push(picked.id);
             b.handDiscounts.push(0);
             b.turnZeroCostIds = b.turnZeroCostIds || {};
@@ -25098,9 +25110,9 @@ EXPEDITION_CARD_EFFECT_HANDLERS["discardDrawEnergy"] = function(b, card, e, targ
             expeditionHandleDrawTrigger(id);
             drawn++;
         }
-        returnedCards.forEach(returned => expeditionReturnCardToHand(returned.id));
+        const allAxesReturned = returnedCards.every(returned => expeditionReturnCardToHand(returned.id));
         expeditionMarkDrawFx(drawn);
-        expeditionLog('🕯️ 赫尔海姆的灵魂献祭：丢弃 ' + discardedCount + ' 张，能量 +' + (discardedCount * (e.energyPerDiscard || 1)) + '，抽 ' + drawn + ' 张' + (returnedByDiscard.length ? '，飞斧回到原手牌末尾' : ''));
+        expeditionLog('🕯️ 赫尔海姆的灵魂献祭：丢弃 ' + discardedCount + ' 张，能量 +' + (discardedCount * (e.energyPerDiscard || 1)) + '，抽 ' + drawn + ' 张' + (returnedByDiscard.length ? (allAxesReturned ? '，飞斧回到原手牌末尾' : '，部分飞斧因手牌已满回到牌库') : ''));
     
 };
 
@@ -25579,9 +25591,9 @@ EXPEDITION_CARD_EFFECT_HANDLERS["mjolnir"] = function(b, card, e, targetIndex, t
             if (!target.alive) {
                 const di = b.discard.lastIndexOf(card.id);
                 if (di >= 0) b.discard.splice(di, 1);
-                expeditionReturnCardToHand(card.id);
+                const returned = expeditionReturnCardToHand(card.id);
                 b.mjolnirFreeRound = b.round;
-                expeditionLog(`🔨 米约尔尼尔击杀目标，返回手牌；本回合能量消耗为 0`);
+                expeditionLog(returned ? `🔨 米约尔尼尔击杀目标，返回手牌；本回合能量消耗为 0` : `🔨 米约尔尼尔击杀目标，手牌已满回到牌库；本回合能量消耗为 0`);
             }
         }
     
