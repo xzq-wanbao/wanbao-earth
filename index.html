@@ -19767,6 +19767,19 @@ function expeditionMonsterById(id) {
     return EXPEDITION_MONSTERS.find(m => m.id === id) || EXPEDITION_MONSTERS[0];
 }
 
+// 博德瓦尔阵亡后化身的战熊比亚基与他视为同一名英雄，避免女武神降临重复召唤
+function expeditionHeroIdentityId(id) {
+    const key = String(id || '');
+    return key === EXPEDITION_BEAR_FORM.id ? 'bodvar' : key;
+}
+
+function expeditionDeployedHeroIds(b) {
+    if (!b) return new Set();
+    const ids = (Array.isArray(b.heroes) ? b.heroes : []).map(h => expeditionHeroIdentityId(h && h.id))
+        .concat((Array.isArray(b.monsters) ? b.monsters : []).filter(m => m && m.isHero).map(m => expeditionHeroIdentityId(m.id)));
+    return new Set(ids);
+}
+
 function expeditionCardCloneBaseId(id) {
     return String(id || '').replace(/__norn_\d+$/, '');
 }
@@ -23645,8 +23658,8 @@ function expeditionCardPlayable(b, card) {
         if (expeditionCardOnceUsed(b, card)) return false;
         const emptySlot = b.monsters.some(m => !m.alive && !m.isHero);
         const ex = getExpeditionState();
-        const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
-        return emptySlot && ex.roster.some(id => !deployed.has(id));
+        const deployed = expeditionDeployedHeroIds(b);
+        return emptySlot && ex.roster.some(id => !deployed.has(expeditionHeroIdentityId(id)));
     }
     if (card.effect && card.effect.type === 'drawDeckChoice' && !b.deck.length) return false;
     if (card.effect && (card.effect.type === 'unplayableTorch' || card.effect.type === 'herbBasketPassive' || card.effect.type === 'armoryPassive')) return false;
@@ -23898,8 +23911,8 @@ function playExpeditionCard(handIndex) {
     if (card.effect && card.effect.type === 'summonReserve') {
         if (expeditionCardOnceUsed(b, card)) { expeditionNotify('女武神降临每场限用一次', 'warning'); return; }
         const emptySlot = b.monsters.some(m => !m.alive && !m.isHero);
-        const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
-        const reserveId = ex.roster.find(id => !deployed.has(id));
+        const deployed = expeditionDeployedHeroIds(b);
+        const reserveId = ex.roster.find(id => !deployed.has(expeditionHeroIdentityId(id)));
         if (!emptySlot) { expeditionNotify('敌方场上没有空位，无法释放女武神降临', 'warning'); return; }
         if (!reserveId) { expeditionNotify('没有可出场的友方英雄', 'warning'); return; }
     }
@@ -24976,8 +24989,8 @@ EXPEDITION_CARD_EFFECT_HANDLERS["summonReserve"] = function(b, card, e, targetIn
         const slot = b.monsters.findIndex(m => !m.alive && !m.isHero);
         if (slot >= 0) {
             const ex = getExpeditionState();
-            const deployed = new Set(b.heroes.map(h => h.id).concat(b.monsters.filter(m => m.isHero).map(m => m.id)));
-            const reserves = ex.roster.filter(id => !deployed.has(id)).map(expeditionHeroById);
+            const deployed = expeditionDeployedHeroIds(b);
+            const reserves = ex.roster.filter(id => !deployed.has(expeditionHeroIdentityId(id))).map(expeditionHeroById);
             const mythicReserves = reserves.filter(hero => ex.heroMythic && ex.heroMythic[hero.id]);
             const pool = mythicReserves.length ? mythicReserves : reserves;
             const reserve = pool[Math.floor(Math.random() * pool.length)];
