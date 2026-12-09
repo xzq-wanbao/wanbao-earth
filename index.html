@@ -22244,11 +22244,11 @@ function expeditionMonsterWasKilled(unit) {
     return !!(unit && !unit.alive && !unit.burrowed && !unit.retreatUsed);
 }
 
-function expeditionApplyMonsterDeathEffects(dead, index) {
+function expeditionApplyMonsterDeathEffects(dead, index, options = {}) {
     const b = getExpeditionState().battle;
     if (!b || !dead) return;
     expeditionTransferBurnOnDeath(dead, index);
-    expeditionLog(`☠️ ${dead.name} 被击倒`);
+    if (!options.skipLog) expeditionLog(`☠️ ${dead.name} 被击倒`);
     expeditionApplyDeathBurst(dead);
     if (dead.traitKey === 'deathAll') {
         expeditionFriendlyHeroes(b).forEach(hero => {
@@ -26453,9 +26453,12 @@ function expeditionApplyMonsterOnHitTraits(m, target, damageDealt = 0) {
         expeditionAddPoison(target, 3, m);
     }
     if (m.traitKey === 'dragDeep' && target.alive && target.hp < target.maxHp * 0.25) {
+        const b = getExpeditionState().battle;
+        const monsterIndex = b ? b.monsters.indexOf(m) : -1;
         m.alive = false;
         target.alive = false;
         expeditionLogMonster('🌊 ' + m.name + ' 拖入深海：' + target.name + ' 与 ' + m.name + ' 同时退场');
+        if (b) expeditionApplyMonsterDeathEffects(m, monsterIndex, { skipLog: true });
     }
 }
 
