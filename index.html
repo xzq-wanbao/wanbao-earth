@@ -2485,7 +2485,7 @@ const EXPEDITION_CARDS = [
     {"id":"cleave","name":"长船扫荡","icon":"🌀","cost":1,"target":"none","effect":{"type":"damageAll","amount":2},"text":"对所有目标造成 2 伤害","rarity":"rare","tags":["攻击"]},
     {"id":"taunt","name":"前锋死守","icon":"📢","cost":1,"target":"hero","effect":{"type":"taunt","turns":1},"text":"给一名友方英雄附加嘲讽 1 回合","rarity":"rare","tags":["嘲讽"]},
     {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名目标造成 3 伤害","rarity":"rare","tags":["攻击"]},
-    {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"本回合使一名英雄与一名怪物交换位置；怪物会互相攻击","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制"]},
+    {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"本回合使一名英雄与一名怪物交换位置；对位的怪物会互相攻击","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制"]},
     {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽（1 回合）、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘"]},
     {"id":"valkyrie_verdict","name":"女武神的裁决","icon":"⚔️","cost":3,"target":"none","effect":{"type":"valkyrieVerdict","amount":8,"hits":5,"extraHits":2},"text":"对随机目标造成 8 点伤害，重复 5 次；若击杀一名目标，则再次释放 2 次（最多合计结算 30 次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
     {"id":"fimbulwinter","name":"芬布尔之冬绝望","icon":"❄️","cost":3,"target":"none","effect":{"type":"fimbulwinter","amount":30,"fearTurns":1},"text":"对所有目标随机分配 30 点伤害，并施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["攻击","冻结"]},
@@ -20690,7 +20690,6 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-banish .exp-monster-card.exp-banish-target:hover { border-color: #fde68a !important; box-shadow: 0 0 0 2px rgba(253,230,138,.6), 0 0 30px rgba(250,204,21,.35) !important; }
         .exp-battlefield.targeting-berserk .exp-hero-card.exp-berserk-invalid { opacity: .35; filter: grayscale(1); pointer-events: none; border-color: #475569 !important; box-shadow: none !important; cursor: not-allowed; }
         .exp-battlefield.targeting-berserk .exp-hero-card.exp-berserk-target { border-color: #facc15 !important; box-shadow: 0 0 0 3px rgba(250,204,21,.55), 0 0 24px rgba(250,204,21,.35) !important; cursor: var(--exp-card-cursor, pointer); }
-        .exp-hero-card.exp-berserk-locked::after { content: '狂暴'; position: absolute; top: .3rem; right: .35rem; font-size: .58rem; font-weight: 900; color: #fb7185; background: rgba(76,5,25,.9); border: 1px solid rgba(251,113,133,.5); border-radius: .3rem; padding: 0 .25rem; }
         .exp-battlefield.targeting-banish .exp-monsters .exp-hero-card.exp-skeleton-guard { border-color: #475569 !important; box-shadow: none !important; opacity: .5; filter: grayscale(1); cursor: not-allowed; pointer-events: none; }
         .exp-battlefield .exp-hero-card.swap-first { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.5); }
         .exp-battlefield:not(.targeting-hero):not(.targeting-heroSwap):not(.targeting-heroMonster):not(.targeting-deadHero) .exp-hero-card.clickable:not(.attacker):not(.swap-first):not(.attacked) { border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,.28), 0 0 14px rgba(34,197,94,.12); }
@@ -20913,6 +20912,7 @@ function ensureExpeditionStyle() {
             .exp-battlefield .exp-art { width: 3.3rem; height: 3.3rem; font-size: 2.4rem; border-radius: .4rem; }
             .exp-battlefield .exp-unit-name { font-size: .58rem; line-height: 1; margin-top: 0; white-space: normal; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
             .exp-battlefield .exp-attack-target { top: .2rem; right: .16rem; font-size: .44rem; line-height: 1.05; padding: .1rem .12rem; max-width: 1.1rem; max-height: 4.2rem; white-space: normal; word-break: break-all; writing-mode: vertical-rl; text-orientation: upright; text-align: center; overflow: hidden; }
+            .exp-battlefield .exp-berserk-targets { flex-direction: row; align-items: flex-start; justify-content: flex-end; gap: .14rem; max-width: 2.4rem; top: .2rem; right: .16rem; }
             .exp-battlefield .exp-commander-tag, .exp-battlefield .exp-boss-tag { font-size: .42rem; padding: 0 .1rem; margin-right: .08rem; }
             .exp-battlefield .exp-compact-stats { width: auto; min-width: 0; flex: 0 0 auto; justify-content: space-between; gap: .18rem; padding-top: 0; }
             .exp-battlefield .exp-compact-stat { font-size: .52rem; grid-template-columns: 1rem auto; gap: .1rem; }
