@@ -20912,7 +20912,7 @@ function ensureExpeditionStyle() {
             .exp-battlefield .exp-portrait { flex: 0 0 3.3rem; }
             .exp-battlefield .exp-art { width: 3.3rem; height: 3.3rem; font-size: 2.4rem; border-radius: .4rem; }
             .exp-battlefield .exp-unit-name { font-size: .58rem; line-height: 1; margin-top: 0; white-space: normal; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-            .exp-battlefield .exp-attack-target { top: .16rem; right: .2rem; font-size: .46rem; padding: .06rem .2rem; max-width: 58%; }
+            .exp-battlefield .exp-attack-target { top: .2rem; right: .16rem; font-size: .44rem; line-height: 1.05; padding: .1rem .12rem; max-width: 1.1rem; max-height: 4.2rem; white-space: normal; word-break: break-all; writing-mode: vertical-rl; text-orientation: upright; text-align: center; overflow: hidden; }
             .exp-battlefield .exp-commander-tag, .exp-battlefield .exp-boss-tag { font-size: .42rem; padding: 0 .1rem; margin-right: .08rem; }
             .exp-battlefield .exp-compact-stats { width: auto; min-width: 0; flex: 0 0 auto; justify-content: space-between; gap: .18rem; padding-top: 0; }
             .exp-battlefield .exp-compact-stat { font-size: .52rem; grid-template-columns: 1rem auto; gap: .1rem; }
@@ -21920,7 +21920,11 @@ function expeditionHeroAtkValue(h) {
 function expeditionPlannedLokiMonsterTarget(b, monster) {
     if (!b || !monster || !monster.alive) return null;
     if ((monster.stunTurns || 0) > 0 || (monster.fearTurns || 0) > 0) return { name: '跳过', skip: true };
-    // 换位到英雄位置的怪物只会与敌方首领单挑；自身就是首领时没有可攻击目标
+    // 换位到英雄位置的怪物优先攻击正对面的英雄；没有英雄时才与首领单挑
+    if (b.lokiSwap && b.lokiSwap.monster === monster) {
+        const frontHero = b.monsters[b.lokiSwap.monsterIndex];
+        if (frontHero && frontHero.alive && frontHero.isHero) return frontHero;
+    }
     const boss = expeditionBossUnit();
     if (boss && boss.alive && boss !== monster && !boss.isHero) return boss;
     return { name: '跳过', skip: true };
@@ -22751,6 +22755,22 @@ function expeditionResolveLokiMonsterDuel() {
     const heroIndex = b.heroes.indexOf(swapped);
     if (!swapped || !swapped.alive || heroIndex < 0) return false;
     if ((swapped.stunTurns || 0) > 0 || (swapped.fearTurns || 0) > 0) return false;
+    // 换位到英雄栏的怪物，优先攻击它正对面的英雄（洛基换过去的英雄）
+    const frontHero = b.monsters[swap.monsterIndex];
+    if (frontHero && frontHero.alive && frontHero.isHero && frontHero !== swapped) {
+        const frontHpBefore = frontHero.hp;
+        const frontDamage = expeditionMonsterAtkValue(swapped);
+        expeditionLog('🎭 洛基的命运戏法：' + swapped.name + ' 攻击面前的 ' + frontHero.name);
+        expeditionDamageSummonedHero(frontHero, frontDamage, swap.monsterIndex);
+        if (swapped.alive && frontHero.alive) expeditionApplyMonsterOnHitTraits(swapped, frontHero, Math.max(0, frontHpBefore - (frontHero.hp || 0)));
+        if (frontHero.alive && swapped.alive && !frontHero.ranged && !swapped.ranged && (frontHero.stunTurns || 0) <= 0 && !(frontHero.ignoreCounterTurns > 0)) {
+            const counter = expeditionHeroAtkValue(frontHero);
+            expeditionDamageHero(heroIndex, counter);
+            expeditionLog('⚔️ ' + frontHero.name + ' 反击 ' + swapped.name + '，造成 ' + counter + ' 伤害');
+        }
+        expeditionMonsterAfterAttack(swapped, { target: frontHero });
+        return true;
+    }
     const boss = expeditionBossUnit();
     if (!boss || boss === swapped || !boss.alive || boss.isHero) return false;
     const swappedAtk = expeditionMonsterAtkValue(swapped);
