@@ -21920,12 +21920,10 @@ function expeditionHeroAtkValue(h) {
 function expeditionPlannedLokiMonsterTarget(b, monster) {
     if (!b || !monster || !monster.alive) return null;
     if ((monster.stunTurns || 0) > 0 || (monster.fearTurns || 0) > 0) return { name: '跳过', skip: true };
-    // 换位到英雄栏的怪物按“当前所在行”找正对面：对位怪物互打，对位英雄则优先嘲讽
+    // 换位到英雄栏的怪物按“当前所在行”找对位：怪物互打、英雄、或换位伙伴
     if (b.lokiSwap && b.lokiSwap.monster === monster) {
-        const frontUnit = b.monsters[b.lokiSwap.heroIndex];
-        if (frontUnit && frontUnit.alive) return frontUnit;
-        const partner = b.lokiSwap.hero;
-        if (partner && partner.alive) return partner;
+        const plan = expeditionLokiMonsterTargetPlan(b, monster, b.heroes.indexOf(monster));
+        if (plan.unit) return plan.unit;
     }
     const boss = expeditionBossUnit();
     if (boss && boss.alive && boss !== monster && !boss.isHero) return boss;
@@ -21953,33 +21951,73 @@ function expeditionPlannedMonsterTarget(b, monster, monsterIndex) {
     if (targetMode === 'randomHeroes') return { name: '随机英雄', random: true };
     const decoy = expeditionAllMonsters(b).find(x => x !== monster && x && x.alive && (x.decoyTurns || 0) > 0);
     if (decoy) return decoy;
-    const swappedTaunt = b.monsters.find(x => x && x.alive && x.isHero && expeditionIsSwappedHero(x) && (x.tauntTurns || 0) > 0);
-    if (swappedTaunt) return swappedTaunt;
     if (targetMode === 'lowestHero') {
         const lowest = b.heroes.map((h, idx) => ({ h, idx }))
             .filter(x => x.h && x.h.alive && !x.h.isMonster)
             .sort((a, c) => a.h.hp - c.h.hp || a.idx - c.idx)[0];
         if (lowest) return lowest.h;
     }
-    const tauntIndex = b.heroes.findIndex(h => h && h.alive && (h.tauntTurns || 0) > 0);
-    if (tauntIndex >= 0) return b.heroes[tauntIndex];
-    const summoned = b.monsters.find(x => x && x.isHero && x.alive && (!expeditionIsSwappedHero(x) || !b.heroes.some(h => h && h.alive && !h.isMonster)));
-    if (summoned) return summoned;
-    let ti = monsterIndex;
-    if (!b.heroes[ti] || !b.heroes[ti].alive) ti = b.heroes[1] && b.heroes[1].alive ? 1 : b.heroes.findIndex(h => h && h.alive);
-    return ti >= 0 ? b.heroes[ti] : null;
+    const plan = expeditionNormalMonsterTargetPlan(b, monster, monsterIndex);
+    return plan.unit || null;
+}
+
+function expeditionUnitSide(b, unit) {
+    if (!b || !unit) return '';
+    if (b.heroes.includes(unit)) return 'heroes';
+    if (b.monsters.includes(unit)) return 'monsters';
+    return '';
+}
+
+function expeditionNormalMonsterTargetPlan(b, attacker, row) {
+    const opposite = b.heroes[row];
+    if (opposite && opposite.alive && opposite.isMonster) {
+        return { type: 'mutual', unit: opposite, side: 'heroes', index: row };
+    }
+    const taunt = b.monsters.find(x => x && x.alive && x.isHero && (x.tauntTurns || 0) > 0)
+        || b.heroes.find(x => x && x.alive && !x.isMonster && (x.tauntTurns || 0) > 0);
+    if (taunt) {
+        return { type: 'taunt', unit: taunt, side: expeditionUnitSide(b, taunt), index: (b.heroes.includes(taunt) ? b.heroes.indexOf(taunt) : b.monsters.indexOf(taunt)) };
+    }
+    if (opposite && opposite.alive && !opposite.isMonster) {
+        return { type: 'opposite', unit: opposite, side: 'heroes', index: row };
+    }
+    const heroIndex = b.heroes.findIndex(h => h && h.alive && !h.isMonster);
+    if (heroIndex >= 0) return { type: 'fallback', unit: b.heroes[heroIndex], side: 'heroes', index: heroIndex };
+    const swappedHero = b.monsters.find(x => x && x.alive && x.isHero);
+    if (swappedHero) return { type: 'swappedHero', unit: swappedHero, side: 'monsters', index: b.monsters.indexOf(swappedHero) };
+    return { type: 'none', unit: null, side: '', index: -1 };
+}
+
+function expeditionLokiMonsterTargetPlan(b, monster, row) {
+    const opposite = b.monsters[row];
+    if (opposite && opposite.alive && opposite.isMonster) {
+        return { type: 'mutual', unit: opposite, side: 'monsters', index: row };
+    }
+    if (opposite && opposite.alive && opposite.isHero) {
+        return { type: 'hero', unit: opposite, side: 'monsters', index: row };
+    }
+    const partner = b.lokiSwap && b.lokiSwap.hero;
+    const partnerIndex = partner ? b.monsters.indexOf(partner) : -1;
+    if (partner && partner.alive && partnerIndex >= 0) {
+        return { type: 'partner', unit: partner, side: 'monsters', index: partnerIndex };
+    }
+    return { type: 'none', unit: null, side: '', index: -1 };
 }
 
 function expeditionMonsterTargetIndex(heroes, monsterIndex) {
-    const opposite = heroes[monsterIndex];
-    if (opposite && opposite.alive && opposite.isMonster) return monsterIndex;
-    const tauntIndex = heroes.findIndex(h => h && h.alive && !h.isMonster && (h.tauntTurns || 0) > 0);
-    if (tauntIndex >= 0) return tauntIndex;
-    if (heroes[monsterIndex] && heroes[monsterIndex].alive && !heroes[monsterIndex].isMonster) return monsterIndex;
-    // 对位死亡后优先打中路；中路也死了再打上路，最后才轮到下路
-    if (heroes[1] && heroes[1].alive && !heroes[1].isMonster) return 1;
-    if (heroes[0] && heroes[0].alive && !heroes[0].isMonster) return 0;
-    return heroes.findIndex(h => h && h.alive && !h.isMonster);
+    const b = getExpeditionState().battle;
+    if (!b || !Array.isArray(b.heroes) || b.heroes !== heroes) {
+        const opposite = heroes[monsterIndex];
+        if (opposite && opposite.alive && opposite.isMonster) return monsterIndex;
+        const tauntIndex = heroes.findIndex(h => h && h.alive && !h.isMonster && (h.tauntTurns || 0) > 0);
+        if (tauntIndex >= 0) return tauntIndex;
+        if (heroes[monsterIndex] && heroes[monsterIndex].alive && !heroes[monsterIndex].isMonster) return monsterIndex;
+        if (heroes[1] && heroes[1].alive && !heroes[1].isMonster) return 1;
+        if (heroes[0] && heroes[0].alive && !heroes[0].isMonster) return 0;
+        return heroes.findIndex(h => h && h.alive && !h.isMonster);
+    }
+    const plan = expeditionNormalMonsterTargetPlan(b, b.monsters[monsterIndex], monsterIndex);
+    return plan.side === 'heroes' ? plan.index : -1;
 }
 
 function expeditionTransferBurnOnDeath(monster, index) {
@@ -22778,53 +22816,33 @@ function expeditionResolveLokiMonsterDuel() {
     const heroIndex = b.heroes.indexOf(swapped);
     if (!swapped || !swapped.alive || heroIndex < 0) return false;
     if ((swapped.stunTurns || 0) > 0 || (swapped.fearTurns || 0) > 0) return false;
-    // 换位到英雄栏的怪物按“当前所在行”结算对位，而不是按换位伙伴原来的位置
-    const frontIndex = heroIndex;
-    const frontUnit = b.monsters[frontIndex];
-    if (frontUnit && frontUnit.alive && frontUnit !== swapped) {
-        if (frontUnit.isMonster) {
-            const frontDamage = expeditionMonsterAtkValue(swapped);
-            expeditionLog('🎭 洛基的命运戏法：' + swapped.name + ' 与对位的 ' + frontUnit.name + ' 互相攻击');
-            expeditionDamageMonster(frontIndex, frontDamage);
-            if (frontUnit.alive && swapped.alive && frontUnit.combatType !== 'ranged' && swapped.combatType !== 'ranged' && (frontUnit.stunTurns || 0) <= 0) {
-                const counter = expeditionMonsterAtkValue(frontUnit);
+    // 统一按当前行计划：对位怪物互打 / 对位英雄 / 无对位打换位英雄
+    const plan = expeditionLokiMonsterTargetPlan(b, swapped, heroIndex);
+    if (plan.unit && plan.unit.alive) {
+        if (plan.unit.isMonster) {
+            const hitDamage = expeditionMonsterAtkValue(swapped);
+            expeditionLog('🎭 洛基的命运戏法：' + swapped.name + ' 与对位的 ' + plan.unit.name + ' 互相攻击');
+            expeditionDamageMonster(plan.index, hitDamage);
+            if (plan.unit.alive && swapped.alive && plan.unit.combatType !== 'ranged' && swapped.combatType !== 'ranged' && (plan.unit.stunTurns || 0) <= 0) {
+                const counter = expeditionMonsterAtkValue(plan.unit);
                 expeditionDamageHero(heroIndex, counter);
-                expeditionMonsterAfterCounter(frontUnit, { target: swapped });
-                expeditionLog('⚔️ ' + frontUnit.name + ' 反击 ' + swapped.name + '，造成 ' + counter + ' 伤害');
+                expeditionMonsterAfterCounter(plan.unit, { target: swapped });
+                expeditionLog('⚔️ ' + plan.unit.name + ' 反击 ' + swapped.name + '，造成 ' + counter + ' 伤害');
             }
-            expeditionMonsterAfterAttack(swapped, { target: frontUnit });
+            expeditionMonsterAfterAttack(swapped, { target: plan.unit });
             return true;
         }
-        if (frontUnit.isHero) {
-            const frontHpBefore = frontUnit.hp;
-            const frontDamage = expeditionMonsterAtkValue(swapped);
-            expeditionLog('🎭 洛基的命运戏法：' + swapped.name + ' 攻击面前的 ' + frontUnit.name);
-            expeditionDamageSummonedHero(frontUnit, frontDamage, frontIndex);
-            if (swapped.alive && frontUnit.alive) expeditionApplyMonsterOnHitTraits(swapped, frontUnit, Math.max(0, frontHpBefore - (frontUnit.hp || 0)));
-            if (frontUnit.alive && swapped.alive && !frontUnit.ranged && !swapped.ranged && (frontUnit.stunTurns || 0) <= 0 && !(frontUnit.ignoreCounterTurns > 0)) {
-                const counter = expeditionHeroAtkValue(frontUnit);
-                expeditionDamageHero(heroIndex, counter);
-                expeditionLog('⚔️ ' + frontUnit.name + ' 反击 ' + swapped.name + '，造成 ' + counter + ' 伤害');
-            }
-            expeditionMonsterAfterAttack(swapped, { target: frontUnit });
-            return true;
-        }
-    }
-    // 对面没有怪物/英雄时，优先攻击被换过去的英雄
-    const partner = swap.hero;
-    const partnerIndex = partner ? b.monsters.indexOf(partner) : -1;
-    if (partner && partner.alive && partnerIndex >= 0 && partner !== swapped) {
-        const partnerHpBefore = partner.hp;
-        const partnerDamage = expeditionMonsterAtkValue(swapped);
-        expeditionLog('🎭 洛基的命运戏法：' + swapped.name + ' 攻击被换过去的 ' + partner.name);
-        expeditionDamageSummonedHero(partner, partnerDamage, partnerIndex);
-        if (swapped.alive && partner.alive) expeditionApplyMonsterOnHitTraits(swapped, partner, Math.max(0, partnerHpBefore - (partner.hp || 0)));
-        if (partner.alive && swapped.alive && !partner.ranged && !swapped.ranged && (partner.stunTurns || 0) <= 0 && !(partner.ignoreCounterTurns > 0)) {
-            const counter = expeditionHeroAtkValue(partner);
+        const targetHpBefore = plan.unit.hp;
+        const hitDamage = expeditionMonsterAtkValue(swapped);
+        expeditionLog('🎭 洛基的命运戏法：' + swapped.name + ' 攻击 ' + plan.unit.name);
+        expeditionDamageSummonedHero(plan.unit, hitDamage, plan.index);
+        if (swapped.alive && plan.unit.alive) expeditionApplyMonsterOnHitTraits(swapped, plan.unit, Math.max(0, targetHpBefore - (plan.unit.hp || 0)));
+        if (plan.unit.alive && swapped.alive && !plan.unit.ranged && !swapped.ranged && (plan.unit.stunTurns || 0) <= 0 && !(plan.unit.ignoreCounterTurns > 0)) {
+            const counter = expeditionHeroAtkValue(plan.unit);
             expeditionDamageHero(heroIndex, counter);
-            expeditionLog('⚔️ ' + partner.name + ' 反击 ' + swapped.name + '，造成 ' + counter + ' 伤害');
+            expeditionLog('⚔️ ' + plan.unit.name + ' 反击 ' + swapped.name + '，造成 ' + counter + ' 伤害');
         }
-        expeditionMonsterAfterAttack(swapped, { target: partner });
+        expeditionMonsterAfterAttack(swapped, { target: plan.unit });
         return true;
     }
     const boss = expeditionBossUnit();
