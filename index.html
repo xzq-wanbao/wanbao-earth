@@ -23644,13 +23644,8 @@ function expeditionCardNeedsUniqueCopy(card) {
 function expeditionCardOnceUsed(b, card) {
     if (!b || !card) return false;
     const map = b.cardOnceUsed || {};
+    // 克隆副本各自独立；同 id 的普通副本按“每张一次”处理，不写全局标记
     if (card.cloneOf) return !!map[card.id];
-    const type = card.effect && card.effect.type;
-    // 辛玛拉的轮回之火：每张牌各自一次，打出后该张即消失，不影响其他同名牌
-    if (type === 'samsaraSource') return false;
-    if (type === 'copyMythicHand' && b.nornRewriteUsed) return true;
-    if (type === 'summonReserve' && b.valkyrieDescentUsed) return true;
-    if (type === 'logiFeast' && b.logiFeastUsed) return true;
     return !!map[card.id];
 }
 
@@ -23664,6 +23659,21 @@ function expeditionMarkCardOnceUsed(b, card) {
     if (type === 'copyMythicHand') b.nornRewriteUsed = true;
     if (type === 'summonReserve') b.valkyrieDescentUsed = true;
     if (type === 'logiFeast') b.logiFeastUsed = true;
+    // 这些“每场限用一次”的牌改为每张各自一次：不把同 id 的其他副本一起锁掉
+    if (type === 'copyMythicHand' || type === 'summonReserve' || type === 'logiFeast') delete b.cardOnceUsed[card.id];
+}
+
+// 罗吉的吞火之宴会回到牌库，需要区分“同一张再次打出”和“另一张同名副本”
+function expeditionLogiFeastFirstAvailable(b, card) {
+    if (!b || !card) return false;
+    if (card.cloneOf) return !expeditionCardOnceUsed(b, card);
+    const handCount = b.hand.filter(id => expeditionCardCloneBaseId(id) === 'logi_feast').length;
+    const known = Math.max(b.logiFeastKnownCopies || 0, handCount + 1);
+    b.logiFeastKnownCopies = known;
+    const grants = b.logiFeastGrants || 0;
+    if (!b.logiFeastUsed) return true;
+    if (!grants) return false;
+    return grants < known;
 }
 
 function expeditionBrokkBonus(b, card) {
@@ -24855,7 +24865,9 @@ EXPEDITION_CARD_EFFECT_HANDLERS["samsaraFlame"] = function(b, card, e, targetInd
 
 EXPEDITION_CARD_EFFECT_HANDLERS["logiFeast"] = function(b, card, e, targetIndex, targetType) {
 
-        if (!expeditionCardOnceUsed(b, card)) {
+        const isClone = !!card.cloneOf;
+        if (expeditionLogiFeastFirstAvailable(b, card)) {
+            if (!isClone) b.logiFeastGrants = (b.logiFeastGrants || 0) + 1;
             expeditionMarkCardOnceUsed(b, card);
             const pool = EXPEDITION_CARDS.filter(c => c.trueMythic && c.replaceId === 'fireball' && c.id !== 'logi_feast');
             if (pool.length) {
