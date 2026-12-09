@@ -2550,8 +2550,8 @@ const EXPEDITION_CARDS = [
     {"id":"brokk_quenched_axe","name":"布罗克的淬火重斧","icon":"🪓","cost":3,"target":"enemy","effect":{"type":"brokkAxe","amount":30,"cap":70},"text":"对 1 名敌人造成 30 点伤害。此牌每在手牌中停留 1 个回合，伤害 +5（上限 70）；打出后重置","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名目标造成 30 点伤害；若击杀目标，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，吞噬全场所有单位的灼烧，并将总层数集中释放至 1 名随机目标身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
-{"id":"samsara_source","name":"辛玛拉的轮回之火","icon":"♻️","cost":3,"target":"none","effect":{"type":"samsaraSource"},"text":"往牌库里置入 1 张【轮回之火】（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","抽牌"]},
-{"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名敌人施加灼烧 5（2 回合），并抽 1 张牌","rarity":"rare","token":true,"sourceName":"辛玛拉的轮回之火","tags":["灼烧","衍生"]},
+{"id":"samsara_source","name":"辛玛拉的轮回之火","icon":"♻️","cost":2,"target":"none","effect":{"type":"samsaraSource"},"text":"往牌库里置入 1 张【轮回之火】（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","抽牌"]},
+{"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名敌人施加灼烧 3（3 回合），并抽 1 张牌","rarity":"rare","token":true,"sourceName":"辛玛拉的轮回之火","tags":["灼烧","衍生"]},
 {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对目标施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"tyr_sacrifice","name":"提尔的舍身一掷","icon":"🎲","cost":1,"target":"handDiscard","effect":{"type":"tyrSacrifice"},"text":"丢弃 1 张手牌。若其能量为 1，对 1 名随机敌人造成 25 点伤害；为 2，对随机敌人造成 15 点伤害并重复 2 次；为 3，对随机敌人造成 12 点伤害并重复 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","弃牌"]},
 {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领目标；若无此类目标，则对随机一名目标（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
@@ -22233,6 +22233,19 @@ function expeditionMitigateMonsterDamage(monster, incoming, options = {}) {
     return Math.max(0, incoming);
 }
 
+function expeditionRecordHitFx(b, side, index, amount, armorAbsorbed) {
+    if (!b) return;
+    b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
+    if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
+    if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
+    const arr = side === 'hero' ? b.hitFx.heroes : b.hitFx.monsters;
+    let fx = arr.find(x => x.index === index);
+    if (!fx) { fx = { index, amount: 0, armorAbsorbed: 0 }; arr.push(fx); }
+    fx.amount += Math.max(0, amount || 0);
+    fx.armorAbsorbed += Math.max(0, armorAbsorbed || 0);
+    if (side === 'hero') b.hitFx.hero = fx; else b.hitFx.monster = fx;
+}
+
 function expeditionDamageMonster(index, amount, options = {}) {
     const b = getExpeditionState().battle;
     if (!b) return;
@@ -22270,12 +22283,7 @@ function expeditionDamageMonster(index, amount, options = {}) {
     if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
     if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
     if (remaining <= 0) {
-        if (armorAbsorbed > 0) {
-            const fx = { index, amount: 0, armorAbsorbed };
-            b.hitFx.monster = fx;
-            const existing = b.hitFx.monsters.find(x => x.index === index);
-            if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
-        }
+        if (armorAbsorbed > 0) expeditionRecordHitFx(b, 'monster', index, 0, armorAbsorbed);
         if (m.alive && !options.statusDamage) {
             const torchCount = b.hand.filter(id => id === 'surtur_torch').length;
             if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 1);
@@ -22284,9 +22292,9 @@ function expeditionDamageMonster(index, amount, options = {}) {
         return;
     }
     const fx = { index, amount: remaining, armorAbsorbed };
-    b.hitFx.monster = fx;
     const existing = b.hitFx.monsters.find(x => x.index === index);
-    if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
+    if (existing) { existing.amount += remaining; existing.armorAbsorbed += armorAbsorbed; b.hitFx.monster = existing; }
+    else { b.hitFx.monster = fx; b.hitFx.monsters.push(fx); }
     m.hp -= remaining;
     expeditionLog(`🗡️ ${m.name} 受到 ${remaining} 伤害`);
         if (expeditionTryMonsterRetreat(m, index)) return;
@@ -22351,12 +22359,7 @@ function expeditionDamageSwappedMonster(m, amount, options = {}) {
     if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
     if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
     if (remaining <= 0) {
-        if (armorAbsorbed > 0) {
-            const fx = { index: heroIndex, amount: 0, armorAbsorbed };
-            b.hitFx.hero = fx;
-            const existing = b.hitFx.heroes.find(x => x.index === heroIndex);
-            if (existing) Object.assign(existing, fx); else b.hitFx.heroes.push(fx);
-        }
+        if (armorAbsorbed > 0) expeditionRecordHitFx(b, 'hero', heroIndex, 0, armorAbsorbed);
         if (m.alive && !options.statusDamage) {
             const torchCount = b.hand.filter(id => id === 'surtur_torch').length;
             if (torchCount > 0) expeditionAddBurnStack(m, torchCount, 1);
@@ -22364,10 +22367,7 @@ function expeditionDamageSwappedMonster(m, amount, options = {}) {
         expeditionApplyActiveCardHit(m, options);
         return;
     }
-    const fx = { index: heroIndex, amount: remaining, armorAbsorbed };
-    b.hitFx.hero = fx;
-    const existing = b.hitFx.heroes.find(x => x.index === heroIndex);
-    if (existing) Object.assign(existing, fx); else b.hitFx.heroes.push(fx);
+    expeditionRecordHitFx(b, 'hero', heroIndex, remaining, armorAbsorbed);
     m.hp -= remaining;
     expeditionLog('🗡️ ' + m.name + ' 受到 ' + remaining + ' 伤害');
     if (m.hp <= 0) {
@@ -22511,18 +22511,10 @@ function expeditionDamageHero(index, amount, options = {}) {
     b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], attackers: [] };
     if (!Array.isArray(b.hitFx.heroes)) b.hitFx.heroes = [];
     if (remaining <= 0) {
-        if (absorbed > 0) {
-            const fx = { index, amount: 0, armorAbsorbed: absorbed };
-            b.hitFx.hero = fx;
-            const existing = b.hitFx.heroes.find(x => x.index === index);
-            if (existing) Object.assign(existing, fx); else b.hitFx.heroes.push(fx);
-        }
+        if (absorbed > 0) expeditionRecordHitFx(b, 'hero', index, 0, absorbed);
         return;
     }
-    const fx = { index, amount: remaining, armorAbsorbed: absorbed };
-    b.hitFx.hero = fx;
-    const existing = b.hitFx.heroes.find(x => x.index === index);
-    if (existing) Object.assign(existing, fx); else b.hitFx.heroes.push(fx);
+    expeditionRecordHitFx(b, 'hero', index, remaining, absorbed);
     h.hp -= remaining;
     expeditionLog(`💥 ${h.name} 受到 ${remaining} 伤害`);
     if (h.hp <= 0) {
@@ -23218,10 +23210,7 @@ function expeditionDamageSummonedHero(h, amount, index, options = {}) {
     if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
     if (remaining > 0) {
         h.hp -= remaining;
-        const fx = { index, amount: remaining, armorAbsorbed: absorbed };
-        b.hitFx.monster = fx;
-        const existing = b.hitFx.monsters.find(x => x.index === index);
-        if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
+        expeditionRecordHitFx(b, 'monster', index, remaining, absorbed);
         expeditionLog('💥 ' + h.name + ' 受到 ' + remaining + ' 伤害');
         if (h.hp <= 0) {
             h.hp = 0;
@@ -23230,10 +23219,7 @@ function expeditionDamageSummonedHero(h, amount, index, options = {}) {
             expeditionLog('☠️ ' + h.name + ' 倒下了');
         }
     } else if (absorbed > 0) {
-        const fx = { index, amount: 0, armorAbsorbed: absorbed };
-        b.hitFx.monster = fx;
-        const existing = b.hitFx.monsters.find(x => x.index === index);
-        if (existing) Object.assign(existing, fx); else b.hitFx.monsters.push(fx);
+        expeditionRecordHitFx(b, 'monster', index, 0, absorbed);
     }
 }
 
@@ -24103,15 +24089,32 @@ function cancelExpeditionCard() {
     renderExpedition();
 }
 
+function expeditionRegisterDiscardedAsPlayed(card) {
+    const b = getExpeditionState().battle;
+    if (!b || !card) return;
+    expeditionTrackOtherCardPlayed(card);
+    expeditionFriendlyHeroes(b).forEach(h => {
+        if (h.alive && h.classKey === 'runecarver') {
+            h.atk += 1;
+            h.tempAtk = (h.tempAtk || 0) + 1;
+            expeditionLog(`🔮 ${h.name} 的符文共鸣：本回合攻击 +1`);
+        }
+    });
+}
+
 function expeditionApplyDiscardEffect(discarded, b) {
     if (!discarded || !discarded.discardEffect || !b) return false;
     const de = discarded.discardEffect;
     if (de.type === 'damageReturnHand') {
-        const targets = b.monsters.filter(m => m && m.alive && !m.isHero);
+        const targets = expeditionAllMonsters(b).filter(m => m && m.alive);
         if (targets.length) {
             const target = targets[Math.floor(Math.random() * targets.length)];
-            expeditionLog('🪓 ' + discarded.name + ' 被丢弃：随机对 ' + target.name + ' 造成 ' + (de.amount || 16) + ' 伤害');
+            expeditionRegisterDiscardedAsPlayed(discarded);
+            expeditionLog('🪓 ' + discarded.name + ' 被丢弃（视为打出一次）：随机对 ' + target.name + ' 造成 ' + (de.amount || 16) + ' 伤害');
+            expeditionShowUnitEmojiFx(target, '🪓');
             expeditionDamageAnyMonster(target, de.amount || 16);
+        } else {
+            expeditionRegisterDiscardedAsPlayed(discarded);
         }
         b.hand.push(discarded.id);
         b.handDiscounts.push(0);
@@ -24854,8 +24857,8 @@ EXPEDITION_CARD_EFFECT_HANDLERS["samsaraFlame"] = function(b, card, e, targetInd
         const targets = expeditionAllMonsters(b).filter(m => m && m.alive);
         if (targets.length) {
             const target = targets[Math.floor(Math.random() * targets.length)];
-            expeditionAddBurnStack(target, 5, 2);
-            expeditionLog('🔥 轮回之火：对 ' + target.name + ' 施加灼烧 5（2 回合）');
+            expeditionAddBurnStack(target, 3, 3);
+            expeditionLog('🔥 轮回之火：对 ' + target.name + ' 施加灼烧 3（3 回合）');
         }
         drawExpeditionCards(1, 0, false);
         returnExpeditionCardToRandomDeck('samsara_flame');
@@ -27571,6 +27574,7 @@ function renderExpeditionBattle() {
         const attackForecast = b.selectedAttacker != null && m.alive && !m.isHero && m.traitKey !== 'charm' ? expeditionEstimateHeroAttack(b.selectedAttacker, i) : null;
         return `<div class="exp-card exp-monster-card ${b.lokiMonster === i ? 'loki-selected' : ''} ${b.selectedTarget === i ? 'exp-target-selected' : ''} ${m.isBoss ? 'exp-boss' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${m.traitKey === 'charm' && m.alive ? 'charm-target' : ''} ${m.burnFx ? 'burn-fx' : ''} ${m.alive ? 'targetable' : 'dead'} ${ragnarokKillable && m.alive && !m.isBoss && m.hp < m.maxHp * 0.3 ? 'exp-killable' : ''} ${m.attacked ? 'attacked' : ''} ${m.alive && ((m.stunTurns || 0) > 0 || (m.fearTurns || 0) > 0) ? 'exp-no-action' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
         ${attackHint ? `<div class="exp-attack-target ${plannedTarget && plannedTarget.skip ? 'skip' : ''}">${attackHint}</div>` : ''}
+        ${m.emojiFx ? `<span class="exp-emoji-fx">${m.emojiFx.emoji}</span>` : ''}
         ${hitM ? `<span class="exp-damage-pop ${hitM.amount > 0 ? 'hp' : 'armor'}">${hitM.amount > 0 ? '-' + hitM.amount : '护甲 -' + (hitM.armorAbsorbed || 0)}</span>` : ''}
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
