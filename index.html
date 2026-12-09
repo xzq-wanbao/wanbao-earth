@@ -20859,7 +20859,7 @@ function ensureExpeditionStyle() {
         .exp-hand-card.exp-rarity-legendary { border-color: #f59e0b !important; }
         .exp-hand-card.exp-kill-ready { border-color: #f97316 !important; box-shadow: 0 0 0 2px rgba(249,115,22,.45), 0 0 24px rgba(249,115,22,.3) !important; }
         .exp-hand-card.exp-discard-invalid { opacity: .38; filter: grayscale(1); cursor: not-allowed; }
-        .exp-hand-card.exp-discard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.45), 0 0 18px rgba(250,204,21,.25) !important; cursor: pointer; }
+        .exp-hand-card.exp-discard-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.45), 0 0 18px rgba(250,204,21,.25) !important; cursor: pointer; opacity: 1; filter: none; }
         .exp-hand-card.exp-samsara-auto { border-color: #fb923c !important; box-shadow: 0 0 0 3px rgba(251,146,60,.55), 0 0 30px rgba(251,146,60,.45) !important; transform: translateY(-10px) scale(1.05); z-index: 3; animation: exp-samsara-pulse .65s ease-in-out infinite alternate; }
         @keyframes exp-samsara-pulse { from { filter: brightness(1); } to { filter: brightness(1.45); } }
         .exp-hand-card.exp-samsara-auto, .exp-hand-card.exp-auto-edge, .exp-hand-card.exp-kill-ready, .exp-hand-card.exp-discard-target, .exp-hand-card.exp-copy-target, .exp-hand-card.selected, .exp-hand-card.exp-return-glow { z-index: 80 !important; position: relative !important; }
@@ -21560,6 +21560,20 @@ function shuffleExpedition(array) {
 
 let expeditionSamsaraTimer = null;
 
+// 自动打出会 splice 手牌；同步修正 pendingCard 索引，避免指向别的牌
+function expeditionShiftPendingAfterSplice(b, index) {
+    if (!b || b.pendingCard == null || index < 0) return;
+    if (b.pendingCard === index) {
+        b.pendingCard = null;
+        b.pendingFree = false;
+        b.swapFirst = null;
+        b.lokiHero = null;
+        b.lokiMonster = null;
+        return;
+    }
+    if (b.pendingCard > index) b.pendingCard--;
+}
+
 function expeditionHandleDrawTrigger(cardId) {
     const b0 = getExpeditionState().battle;
     if (b0 && cardId === 'samsara_flame') {
@@ -21578,9 +21592,19 @@ function expeditionHandleDrawTrigger(cardId) {
                 if (idx2 < 0) { renderExpedition(); return; }
                 b2.hand.splice(idx2, 1);
                 if (Array.isArray(b2.handDiscounts)) b2.handDiscounts.splice(idx2, 1);
+                expeditionShiftPendingAfterSplice(b2, idx2);
                 expeditionLog('♻️ 抽到【轮回之火】，高亮后自动打出');
-                applyExpeditionCardEffect(expeditionCardById('samsara_flame'));
-                if (!expeditionCheckBattleEnd()) renderExpedition();
+                b2.samsaraPlaying = true;
+                try {
+                    applyExpeditionCardEffect(expeditionCardById('samsara_flame'));
+                } finally {
+                    b2.samsaraPlaying = false;
+                }
+                if (!expeditionCheckBattleEnd()) {
+                    renderExpedition();
+                    // 同批抽到多张时，逐张排队自动打出，避免剩下的卡死在手牌
+                    if (b2.hand.includes('samsara_flame')) expeditionHandleDrawTrigger('samsara_flame');
+                }
             }, 650);
         }
         return;
@@ -21647,6 +21671,8 @@ function drawExpeditionCards(count, discount = 0, animateDraw = true) {
         }
         if (!b.deck.length) break;
         const id = b.deck.pop();
+        // 轮回之火自己的抽牌不能再抽到另一张轮回之火，否则两张会无限互相触发
+        if (id === 'samsara_flame' && b.samsaraPlaying) { b.deck.unshift(id); continue; }
         if (b.hand.length < EXPEDITION_MAX_HAND) { b.hand.push(id); b.handDiscounts.push(discount); drawn.push(id); expeditionHandleDrawTrigger(id); }
         else { b.deck.push(id); break; }
     }
@@ -21664,6 +21690,7 @@ function drawExpeditionCardsOverflowEnergy(count = 1, gainEnergy = true) {
         if (!b.deck.length) b.deck = shuffleExpedition(b.discard.splice(0));
         if (!b.deck.length) break;
         const id = b.deck.pop();
+        if (id === 'samsara_flame' && b.samsaraPlaying) { b.deck.unshift(id); continue; }
         if (b.hand.length < EXPEDITION_MAX_HAND) {
             b.hand.push(id);
             b.handDiscounts.push(0);
@@ -22547,7 +22574,7 @@ function expeditionTryAutoDeploySigurd() {
     const b = ex.battle;
     if (!b || b.autoSigurdUsed) return false;
     if (!ex.roster.includes('sigurd')) return false;
-    if (b.heroes.some(h => h.id === 'sigurd')) return false;
+    if (expeditionAllHeroes(b).some(h => h && h.id === 'sigurd')) return false;
     if (!expeditionAllHeroesDead()) return false;
     const slot = (b.heroes[1] && !b.heroes[1].isMonster && !b.heroes[1].alive) ? 1 : b.heroes.findIndex(h => !h.alive && !h.isMonster);
     if (slot < 0) return false;
@@ -22915,7 +22942,7 @@ function expeditionHeroClick(index) {
             return;
         }
         if (card && card.target === 'heroSwap') { selectExpeditionSwapHero(index); return; }
-        if (card && card.target === 'deadHero') { const h = b.heroes[index]; if (h && !h.alive) resolveExpeditionCard(index, 'deadHero'); return; }
+        if (card && card.target === 'deadHero') { const h = b.heroes[index]; if (h && !h.alive && !h.banished) resolveExpeditionCard(index, 'deadHero'); return; }
         if (card && card.target === 'heroMonster') {
             const h = b.heroes[index];
             if (h && h.alive && !h.isMonster) {
@@ -22951,11 +22978,11 @@ function expeditionHeroClick(index) {
     }
     if (expeditionTrySupportTarget(b.heroes[index])) return;
     const h = b.heroes[index];
-    if (h && h.alive && (h.stunTurns || 0) > 0) { expeditionNotify('该英雄处于冻结状态，无法行动', 'warning'); return; }
     if (expeditionIsSwappedMonster(h) && h && h.alive && b.selectedAttacker != null) {
         expeditionHeroAttack(b.selectedAttacker, index, 'heroes');
         return;
     }
+    if (h && h.alive && (h.stunTurns || 0) > 0) { expeditionNotify('该英雄处于冻结状态，无法行动', 'warning'); return; }
     if (!h || !h.alive || h.isMonster) return;
     if (b.selectedAttacker != null && b.selectedAttacker !== index) {
         const healer = b.heroes[b.selectedAttacker];
@@ -23153,9 +23180,30 @@ function expeditionDamageSummonedHero(h, amount, index, options = {}) {
         drawExpeditionCardsOverflowEnergy(1, false);
         expeditionLog('🪢 ' + h.name + ' 受到攻击，抽 1 张牌');
     }
+    // 被洛基换到怪物栏的英雄仍按英雄规则承伤：圣盾、首次减伤、临时护甲
+    if (b.lokiSwap && b.lokiSwap.hero === h) {
+        if (h.immuneCharges > 0) {
+            h.immuneCharges--;
+            expeditionLog('🛡️ ' + h.name + ' 的圣盾抵挡了这次伤害');
+            return;
+        }
+        let remain = amount;
+        if (h.firstDamageReducePct > 0 && !h.firstDamageReduceUsed) {
+            h.firstDamageReduceUsed = true;
+            remain = Math.max(0, Math.ceil(remain * (1 - h.firstDamageReducePct)));
+            expeditionLog('🛡️ ' + h.name + ' 的减伤生效：本次伤害降低 ' + Math.round(h.firstDamageReducePct * 100) + '%');
+        }
+        if (h.firstHitReduce && !h.firstHitUsed) {
+            h.firstHitUsed = true;
+            remain = Math.max(0, remain - h.firstHitReduce);
+        }
+        amount = remain;
+        if (amount <= 0) return;
+    }
     const absorbed = options.ignoreArmor ? 0 : Math.min(h.armor || 0, amount);
     const remaining = amount - absorbed;
     h.armor = Math.max(0, (h.armor || 0) - absorbed);
+    if (absorbed > 0 && h.tempArmor) h.tempArmor = Math.max(0, h.tempArmor - Math.min(h.tempArmor, absorbed));
     if (absorbed > 0) expeditionLog('🛡️ ' + h.name + ' 护甲 -' + absorbed + '（剩余 ' + h.armor + '）');
     b.hitFx = b.hitFx || { hero: null, monster: null, heroes: [], monsters: [], attackers: [] };
     if (!Array.isArray(b.hitFx.monsters)) b.hitFx.monsters = [];
@@ -23693,7 +23741,7 @@ function expeditionCardPlayable(b, card) {
         if (!b.monsters.some(m => m && m.alive && !m.isHero)) return false;
         if (card.effect && card.effect.type === 'utgardIllusion' && !b.monsters.some(m => m && m.alive && !m.isHero && !m.isBoss)) return false;
     }
-    if (card.target === 'deadHero' && !expeditionAllHeroes(b).some(h => h && !h.alive)) return false;
+    if (card.target === 'deadHero' && !expeditionAllHeroes(b).some(h => h && !h.alive && !h.banished)) return false;
     if (card.target === 'enemy') {
         if (!enemyUnits.length) return false;
         if (card.effect && card.effect.type === 'trickDecoy' && !enemyUnits.some(m => !m.isBoss)) return false;
@@ -23795,12 +23843,18 @@ function renderExpeditionCardDetail(card, cost) {
 
 let expeditionAutoEdgeTimer = null;
 
+function expeditionEdgeCardIndex(hand, id) {
+    if (!Array.isArray(hand) || !hand.length) return -1;
+    if (hand[hand.length - 1] === id) return hand.length - 1;
+    return hand[0] === id ? 0 : -1;
+}
+
 function expeditionMaybeAutoPlayEdgeCard() {
     const ex = getExpeditionState();
     const b = ex.battle;
     if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice || b.autoEdgePlaying || b.autoEdgePending || expeditionAutoEdgeTimer) return;
-    const idx = b.hand.indexOf('ullr_edge_arrows');
-    if (idx < 0 || (idx !== 0 && idx !== b.hand.length - 1)) return;
+    const idx = expeditionEdgeCardIndex(b.hand, 'ullr_edge_arrows');
+    if (idx < 0) return;
     const card = expeditionCardById('ullr_edge_arrows');
     if (!card) return;
     b.autoEdgePending = true;
@@ -23811,12 +23865,13 @@ function expeditionMaybeAutoPlayEdgeCard() {
         const b2 = ex2.battle;
         if (!b2 || ex2.phase !== 'battle') return;
         b2.autoEdgePending = false;
-        const idx2 = b2.hand.indexOf('ullr_edge_arrows');
-        if (idx2 < 0 || (idx2 !== 0 && idx2 !== b2.hand.length - 1)) { renderExpedition(); return; }
+        const idx2 = expeditionEdgeCardIndex(b2.hand, 'ullr_edge_arrows');
+        if (idx2 < 0) { renderExpedition(); return; }
         b2.autoEdgePlaying = true;
         const handCountBefore = b2.hand.filter(id => id === card.id).length;
         b2.hand.splice(idx2, 1);
         if (Array.isArray(b2.handDiscounts)) b2.handDiscounts.splice(idx2, 1);
+        expeditionShiftPendingAfterSplice(b2, idx2);
         expeditionLog('🏹 乌勒尔的边缘双箭位于手牌边缘，自动免费打出');
         applyExpeditionCardEffect(card);
         const handCountAfter = b2.hand.filter(id => id === card.id).length;
@@ -24023,6 +24078,8 @@ function cancelExpeditionCard() {
     b.copyArmorSource = null;
     b.attackSwapHero = null;
     b.attackSwapMonster = null;
+    b.lokiHero = null;
+    b.lokiMonster = null;
     renderExpedition();
 }
 
@@ -24047,8 +24104,9 @@ function expeditionApplyDiscardEffect(discarded, b) {
 function expeditionRestoreAttackSwap(b) {
     const swapState = b && b.attackSwapState;
     if (!swapState) return;
-    if (swapState.hero) swapState.hero.atk = swapState.heroAtk;
-    if (swapState.monster) swapState.monster.atk = swapState.monsterAtk;
+    // 用差值还原，避免把本回合的临时攻击力永久化，也保留本回合新增的永久攻击
+    if (swapState.hero) swapState.hero.atk = Math.max(0, (swapState.hero.atk || 0) + (swapState.heroAtk - swapState.monsterAtk));
+    if (swapState.monster) swapState.monster.atk = Math.max(0, (swapState.monster.atk || 0) + (swapState.monsterAtk - swapState.heroAtk));
     b.attackSwapState = null;
 }
 
@@ -25191,7 +25249,7 @@ EXPEDITION_CARD_EFFECT_HANDLERS["warSong"] = function(b, card, e, targetIndex, t
 EXPEDITION_CARD_EFFECT_HANDLERS["revive"] = function(b, card, e, targetIndex, targetType) {
 
         const h = expeditionEffectHero(b, targetIndex, targetType);
-        if (h && !h.alive) {
+        if (h && !h.alive && !h.banished) {
             h.alive = true;
             h.hp = Math.max(1, Math.ceil(h.maxHp * (e.percent || 0.5)));
             h.attacked = false;
@@ -25452,6 +25510,8 @@ EXPEDITION_CARD_EFFECT_HANDLERS["utgardIllusion"] = function(b, card, e, targetI
 EXPEDITION_CARD_EFFECT_HANDLERS["banishHero"] = function(b, card, e, targetIndex, targetType) {
 
         const h = expeditionEffectHero(b, targetIndex, targetType);
+        const swap = b.lokiSwap;
+        const swappedHero = !!(swap && swap.hero === h);
         const summonedSide = targetType === 'summonedHero' || (h && b.monsters.includes(h));
         const others = expeditionFriendlyHeroes(b).filter(x => expeditionUnitIsBanishable(b, x) && x !== h);
         if (!expeditionUnitIsBanishable(b, h) || !others.length) {
@@ -25462,7 +25522,10 @@ EXPEDITION_CARD_EFFECT_HANDLERS["banishHero"] = function(b, card, e, targetIndex
         h.hp = 0;
         h.banished = true;
         b.banished = b.banished || [];
-        b.banished.push({ heroId: h.id, mythic: !!h.mythic, slot: targetIndex, side: summonedSide ? 'monsters' : 'heroes', roundsLeft: Math.max(1, Number(e.turns) || 2) });
+        // 被洛基换到怪物栏的英雄，要回原英雄位，而不是在怪物栏回归
+        const side = swappedHero ? 'heroes' : (summonedSide ? 'monsters' : 'heroes');
+        const slot = swappedHero ? swap.heroIndex : targetIndex;
+        b.banished.push({ heroId: h.id, mythic: !!h.mythic, slot, side, roundsLeft: Math.max(1, Number(e.turns) || 2) });
         expeditionLog('🏛️ 英灵归殿：' + h.name + ' 退场，' + (Math.max(1, Number(e.turns) || 2)) + ' 回合后回归');
     
 };
@@ -25924,6 +25987,7 @@ function endExpeditionTurn() {
     if (!b || ex.phase !== 'battle' || b.animating || b.finishing || b.deckChoice) return;
     b.selectedAttacker = null;
     b.selectedTarget = null;
+    b.selectedSummoned = null;
     b.attackSwapHero = null;
     b.attackSwapMonster = null;
     b.pendingCard = null;
@@ -26419,9 +26483,6 @@ function finishExpeditionTurn(b) {
     expeditionApplyHerbBasketEndTurn(b);
     expeditionApplyArmoryEndTurn(b);
     expeditionAllMonsters(b).forEach(m => { m.damagedThisRound = false; m.flatAtkDown = 0; if (m.tempAtk) { m.atk = Math.max(0, m.atk - m.tempAtk); m.tempAtk = 0; } if (m.atkDownTurns > 0) { m.atkDownTurns--; if (m.atkDownTurns <= 0) m.atkDownAmount = 0; } if (m.decoyTurns > 0) m.decoyTurns--; if (m.healBlockTurns > 0) { if (m.healBlockFresh) m.healBlockFresh = false; else m.healBlockTurns--; } });
-    b.monsters.forEach(h => {
-        if (h.isHero && h.tauntTurns > 0 && !h.permanentTaunt) h.tauntTurns--;
-    });
     friendlyHeroes.forEach(h => {
         if (h.atkDownTurns > 0) { h.atkDownTurns--; if (h.atkDownTurns <= 0) h.atkDownAmount = 0; }
         h.flatAtkDown = 0;
@@ -26431,6 +26492,12 @@ function finishExpeditionTurn(b) {
         if (h.ignoreCounterTurns > 0) h.ignoreCounterTurns--;
         if (h.berserkTurns > 0) h.berserkTurns--;
         if (h.healBlockTurns > 0) { if (h.healBlockFresh) h.healBlockFresh = false; else h.healBlockTurns--; }
+    });
+    // 被洛基换到英雄栏的怪物不在 b.monsters 的行动循环里，冻结/恐惧需要在这里递减一次
+    b.heroes.forEach(h => {
+        if (!h || !h.isMonster) return;
+        if ((h.stunTurns || 0) > 0) { h.stunTurns--; if (h.stunTurns <= 0) h.stunAppliedRound = null; }
+        if ((h.fearTurns || 0) > 0) h.fearTurns--;
     });
     friendlyHeroes.forEach(h => {
         h.attacked = false;
@@ -27416,9 +27483,9 @@ function renderExpeditionBattle() {
         const handCost = freePending ? 0 : expeditionHandCardCost(b, i, c);
         const discardInvalid = tyrPending && handCost <= 0;
         const discardTarget = tyrPending && handCost > 0;
-        let disabled = !copyTarget && ((!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c) || discardInvalid) ? 'disabled' : '';
+        let disabled = !copyTarget && (discardTarget ? false : ((!freePending && b.energy < handCost) || !expeditionCardPlayable(b, c) || discardInvalid)) ? 'disabled' : '';
         const selected = b.pendingCard === i ? 'selected' : '';
-        const autoEdge = b.autoEdgePending && c.id === 'ullr_edge_arrows' ? 'exp-auto-edge' : '';
+        const autoEdge = b.autoEdgePending && c.id === 'ullr_edge_arrows' && (i === 0 || i === b.hand.length - 1) ? 'exp-auto-edge' : '';
         const samsaraAuto = b.samsaraAutoPending && c.id === 'samsara_flame' ? 'exp-samsara-auto' : '';
         if (autoEdge || samsaraAuto) disabled = '';
         const killReady = ragnarokKillable && c.effect && c.effect.type === 'ragnarokExecute' ? 'exp-kill-ready' : '';
@@ -27499,7 +27566,7 @@ function renderExpeditionBattle() {
         }
         const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
         const hitClassH = hitH ? (hitH.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-        return `<div class="exp-card exp-hero-card ${b.lokiHero === i ? 'loki-selected' : ''} ${banishTargetClass(h)} ${pendingHandCard && pendingHandCard.effect && pendingHandCard.effect.type === 'berserk' ? (expeditionBerserkTargetValid(h) ? 'exp-berserk-target' : 'exp-berserk-invalid') : ''} ${h.berserkTurns > 0 ? 'exp-berserk-locked' : ''} ${expeditionIsHealTargetBlocked(h) ? 'heal-target-invalid' : ''} ${h.alive && !h.berserkTurns ? ((h.stunTurns || 0) <= 0 ? 'clickable' : '') : (h.alive ? '' : 'dead')} ${h.banished ? 'exp-banished' : ''} ${h.attacked ? 'attacked' : ''} ${h.alive && ((h.atk <= 0 && h.classKey !== 'blesser') || (h.stunTurns || 0) > 0) ? 'exp-no-action' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${b.pendingCard != null && expeditionCardById(b.hand[b.pendingCard]) && expeditionCardById(b.hand[b.pendingCard]).target === 'deadHero' && !h.alive ? 'revive-target' : ''} ${b.selectedAttacker != null && b.selectedAttacker !== i && !(b.heroes[b.selectedAttacker] && expeditionHeroSupportMode(b.heroes[b.selectedAttacker])) ? 'exp-hero-dim' : ''} ${h.mythic ? 'exp-hero-mythic' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
+        return `<div class="exp-card exp-hero-card ${b.lokiHero === i ? 'loki-selected' : ''} ${banishTargetClass(h)} ${pendingHandCard && pendingHandCard.effect && pendingHandCard.effect.type === 'berserk' ? (expeditionBerserkTargetValid(h) ? 'exp-berserk-target' : 'exp-berserk-invalid') : ''} ${h.berserkTurns > 0 ? 'exp-berserk-locked' : ''} ${expeditionIsHealTargetBlocked(h) ? 'heal-target-invalid' : ''} ${h.alive && !h.berserkTurns ? ((h.stunTurns || 0) <= 0 ? 'clickable' : '') : (h.alive ? '' : 'dead')} ${h.banished ? 'exp-banished' : ''} ${h.attacked ? 'attacked' : ''} ${h.alive && ((h.atk <= 0 && h.classKey !== 'blesser') || (h.stunTurns || 0) > 0) ? 'exp-no-action' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${b.pendingCard != null && expeditionCardById(b.hand[b.pendingCard]) && expeditionCardById(b.hand[b.pendingCard]).target === 'deadHero' && !h.alive && !h.banished ? 'revive-target' : ''} ${b.selectedAttacker != null && b.selectedAttacker !== i && !(b.heroes[b.selectedAttacker] && expeditionHeroSupportMode(b.heroes[b.selectedAttacker])) ? 'exp-hero-dim' : ''} ${h.mythic ? 'exp-hero-mythic' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
         ${expeditionBerserkTargetLabels(b, h)}
         ${h.banished ? `<div class="exp-banished-label">🏛️ 英灵殿 · ${((b.banished || []).find(e => e.heroId === h.id) || {}).roundsLeft || 2} 回合后回归</div>` : ''}
         ${h.emojiFx ? `<span class="exp-emoji-fx">${h.emojiFx.emoji}</span>` : ''}
