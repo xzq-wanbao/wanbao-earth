@@ -2480,27 +2480,10 @@ const EXPEDITION_CARDS = [
 {"id":"surtr_horn","name":"苏尔特尔的焚世号角","icon":"📯","cost":1,"target":"none","effect":{"type":"surtrHorn","melee":3,"ranged":2,"turns":2},"text":"本回合所有近战英雄攻击或反击时，附加灼烧3（2回合）；远程英雄攻击时，附加灼烧2（2回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化","灼烧"]},
     {"id":"weaken","name":"严寒冻伤","icon":"❄️","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":2},"text":"本回合一名目标攻击 -2","rarity":"rare","tags":["削弱"]},
     {"id":"draw","name":"渡鸦引航","icon":"🐦‍⬛","cost":1,"target":"none","effect":{"type":"draw","amount":2},"text":"抽 2 张牌","rarity":"rare","tags":["抽牌"]},
-    {"id":"lightning","name":"雷击","icon":"⚡","cost":1,"target":"none","effect":{"type":"damageAllBoss","amount":2,"bossAmount":3},"text":"对所有敌人造成 2 伤害（对首领 3 伤害）","rarity":"rare","mythic":true,"tags":["攻击"]},
     {"id":"pierce","name":"穿刺矛击","icon":"🎯","cost":1,"target":"enemy","effect":{"type":"damage","amount":4,"ignoreArmor":true},"text":"对一名目标造成 4 伤害（无视护甲）","rarity":"rare","tags":["攻击"]},
-    {"id":"rune_blast","name":"符文爆发","icon":"🔮","cost":2,"target":"enemy","effect":{"type":"damage","amount":6,"ignoreArmor":true},"text":"对一名目标造成 6 伤害，无视护甲","rarity":"rare","mythic":true,"tags":["攻击"]},
-    {"id":"flame_storm","name":"烈焰风暴","icon":"🌋","cost":2,"target":"none","effect":{"type":"burnAll","amount":3,"turns":2},"text":"所有目标灼烧 3（持续 2 回合）","rarity":"rare","mythic":true,"tags":["灼烧"]},
     {"id":"sunder","name":"盾阵轮换","icon":"🔄","cost":1,"target":"heroSwap","effect":{"type":"swapHeroes"},"text":"使两名英雄交换位置","rarity":"rare","tags":["护盾","换位"]},
-    {"id":"healing_rain","name":"治疗之雨","icon":"💧","cost":2,"target":"none","effect":{"type":"regenAll","amount":1,"turns":3},"text":"所有英雄每回合恢复 1 生命，持续 3 回合","rarity":"rare","mythic":true,"tags":["治疗"]},
-    {"id":"insight","name":"战术洞察","icon":"📜","cost":1,"target":"none","effect":{"type":"drawFree","amount":1},"text":"抽 1 张牌并免费打出","rarity":"rare","mythic":true,"tags":["抽牌"]},
-    {"id":"frost_nova","name":"冰霜新星","icon":"❄️","cost":2,"target":"none","effect":{"type":"stunAll","turns":1},"text":"所有目标冻结 1 回合","rarity":"rare","mythic":true,"tags":["冻结"]},
-    {"id":"execute","name":"处决","icon":"⚔️","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false,"requireLowHp":true},"text":"对一名半血以下目标造成 15 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
-    {"id":"shield_bash","name":"盾牌打击","icon":"🛡️","cost":1,"target":"enemy","effect":{"type":"damageByArmor"},"text":"造成自身最高护甲等额伤害","rarity":"rare","mythic":true,"tags":["护盾","攻击"]},
     {"id":"cleave","name":"长船扫荡","icon":"🌀","cost":1,"target":"none","effect":{"type":"damageAll","amount":2},"text":"对所有目标造成 2 伤害","rarity":"rare","tags":["攻击"]},
-    {"id":"freeze","name":"冰封","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"stun","turns":2},"text":"目标冻结 2 回合","rarity":"rare","mythic":true,"tags":["冻结"]},
-    {"id":"fire_wall","name":"火墙","icon":"🔥","cost":2,"target":"none","effect":{"type":"burnAll","amount":3,"turns":2},"text":"所有敌人灼烧 3（持续 2 回合）","rarity":"rare","mythic":true,"tags":["灼烧"]},
-    {"id":"bless_strength","name":"力量祝福","icon":"📣","cost":2,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一名英雄攻击 +4","rarity":"rare","mythic":true,"tags":["强化"]},
-    {"id":"gale_slash","name":"疾风斩","icon":"🌀","cost":1,"target":"none","effect":{"type":"bleedAll","amount":2,"turns":2},"text":"所有目标流血 2（持续 2 回合）","rarity":"rare","mythic":true,"tags":["流血"]},
     {"id":"taunt","name":"前锋死守","icon":"📢","cost":1,"target":"hero","effect":{"type":"taunt","turns":1},"text":"给一名友方英雄附加嘲讽 1 回合","rarity":"rare","tags":["嘲讽"]},
-    {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":8,"heal":7},"text":"对一名目标造成 8 伤害，并为生命比例最低的友方英雄恢复 7 生命","rarity":"rare","mythic":true,"tags":["攻击","治疗"]},
-    {"id":"thunder","name":"雷霆一击","icon":"⚡","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false},"text":"对一名目标造成 15 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
-    {"id":"meteor","name":"陨石","icon":"🌋","cost":3,"target":"none","effect":{"type":"damageAll","amount":5},"text":"对所有目标造成 5 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
-    {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":3},"text":"本回合所有英雄攻击 +3","rarity":"rare","mythic":true,"tags":["强化"]},
-    {"id":"spirit_heal","name":"灵魂治愈","icon":"💚","cost":1,"target":"none","effect":{"type":"healLowHpAll","amount":8},"text":"所有半血英雄恢复 8 生命","rarity":"rare","mythic":true,"tags":["治疗"]},
     {"id":"double_strike","name":"双斧掠袭","icon":"⚔️","cost":1,"target":"none","effect":{"type":"damageMulti","amount":3,"count":2},"text":"对随机 2 名目标造成 3 伤害","rarity":"rare","tags":["攻击"]},
     {"id":"loki_trick","name":"洛基的命运戏法","icon":"🎭","cost":2,"target":"heroMonster","effect":{"type":"lokiSwap"},"text":"本回合使一名英雄与一名怪物交换位置；怪物会互相攻击","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","控制"]},
     {"id":"tyr_oath","name":"提尔的断臂之誓","icon":"🩸","cost":2,"target":"hero","effect":{"type":"tyrOath","turns":1,"armor":20,"thorns":10},"text":"使一名友方英雄获得嘲讽（1 回合）、+20 护甲、荆棘 10（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["护盾","嘲讽","荆棘"]},
@@ -23979,11 +23962,15 @@ function playExpeditionCard(handIndex) {
             b.energy -= cost;
             expeditionRegisterCardPlayed(pendingCard);
             const insertAt = bragiIndex < targetIndex ? targetIndex - 1 : targetIndex;
+            // 同 id 的状态牌（布罗克/法夫纳）各张独立结算：重复时生成独立副本 id
+            const duplicate = b.hand.some((id, idx) => idx !== bragiIndex && idx !== targetIndex && expeditionCardCloneBaseId(id) === replacement.id)
+                || b.deck.some(id => expeditionCardCloneBaseId(id) === replacement.id);
+            const insertId = duplicate && expeditionCardNeedsUniqueCopy(replacement) ? expeditionNewCardCopyId(replacement) : replacement.id;
             [bragiIndex, targetIndex].sort((a, c) => c - a).forEach(i => {
                 b.hand.splice(i, 1);
                 if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(i, 1);
             });
-            b.hand.splice(insertAt, 0, replacement.id);
+            b.hand.splice(insertAt, 0, insertId);
             if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(insertAt, 0, 0);
             b.pendingCard = null;
             expeditionLog('📜 布拉吉的改韵诗篇：' + card.name + ' → ' + replacement.name);
@@ -24842,8 +24829,10 @@ EXPEDITION_CARD_EFFECT_HANDLERS["frostfireDoom"] = function(b, card, e, targetIn
         expeditionAllMonsters(b).forEach(m => {
             if (!m.alive) return;
             expeditionDamageAnyMonster(m, e.amount || 20);
-            if (m.alive && m.hp < m.maxHp / 2) expeditionApplyFreeze(m, 1);
-            if (m.alive) expeditionAddBurnStack(m, e.burn || 3, e.burnTurns || 3);
+            if (m.alive && m.hp < m.maxHp / 2) {
+                expeditionApplyFreeze(m, 1);
+                expeditionAddBurnStack(m, e.burn || 3, e.burnTurns || 3);
+            }
         });
     
 };
