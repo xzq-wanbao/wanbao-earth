@@ -2496,7 +2496,7 @@ const EXPEDITION_CARDS = [
     {"id":"bless_strength","name":"力量祝福","icon":"📣","cost":2,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一名英雄攻击 +4","rarity":"rare","mythic":true,"tags":["强化"]},
     {"id":"gale_slash","name":"疾风斩","icon":"🌀","cost":1,"target":"none","effect":{"type":"bleedAll","amount":2,"turns":2},"text":"所有目标流血 2（持续 2 回合）","rarity":"rare","mythic":true,"tags":["流血"]},
     {"id":"taunt","name":"前锋死守","icon":"📢","cost":1,"target":"hero","effect":{"type":"taunt","turns":1},"text":"给一名友方英雄附加嘲讽 1 回合","rarity":"rare","tags":["嘲讽"]},
-    {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":8,"heal":7},"text":"对一名目标造成 8 伤害，并为一名英雄恢复 7 生命","rarity":"rare","mythic":true,"tags":["攻击","治疗"]},
+    {"id":"soul_drain","name":"灵魂汲取","icon":"💀","cost":3,"target":"enemy","effect":{"type":"damageHeal","amount":8,"heal":7},"text":"对一名目标造成 8 伤害，并为生命比例最低的友方英雄恢复 7 生命","rarity":"rare","mythic":true,"tags":["攻击","治疗"]},
     {"id":"thunder","name":"雷霆一击","icon":"⚡","cost":3,"target":"enemy","effect":{"type":"damage","amount":15,"ignoreArmor":false},"text":"对一名目标造成 15 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
     {"id":"meteor","name":"陨石","icon":"🌋","cost":3,"target":"none","effect":{"type":"damageAll","amount":5},"text":"对所有目标造成 5 伤害","rarity":"rare","mythic":true,"tags":["攻击"]},
     {"id":"battle_banner","name":"战旗","icon":"📣","cost":2,"target":"none","effect":{"type":"atkAll","amount":3},"text":"本回合所有英雄攻击 +3","rarity":"rare","mythic":true,"tags":["强化"]},
@@ -21624,7 +21624,7 @@ function expeditionHandleDrawTrigger(cardId) {
     if (!b || cardId !== 'skadi_frost') return;
     const idx = b.hand.lastIndexOf('skadi_frost');
     if (idx < 0) return;
-    const nonBoss = b.monsters.filter(m => m.alive && !m.isHero && !m.isBoss);
+    const nonBoss = expeditionAllMonsters(b).filter(m => m.alive && !m.isBoss);
     if (!nonBoss.length) {
         b.hand[idx] = 'skadi_echo';
         expeditionLog('❄️ 斯卡蒂的瞬息寒封转变成了雪峰回响');
@@ -21633,9 +21633,9 @@ function expeditionHandleDrawTrigger(cardId) {
     b.hand.splice(idx, 1);
     if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(idx, 1);
     const target = nonBoss[Math.floor(Math.random() * nonBoss.length)];
-    expeditionApplyFreeze(target, 1);
+    const frozen = expeditionApplyFreeze(target, 1);
     returnExpeditionCardToRandomDeck('skadi_frost');
-    expeditionLog('❄️ 斯卡蒂的瞬息寒封自动打出：' + target.name + ' 被冻结 1 回合，卡牌回到牌库');
+    if (frozen) expeditionLog('❄️ 斯卡蒂的瞬息寒封自动打出：' + target.name + ' 被冻结 1 回合，卡牌回到牌库');
 }
 
 function expeditionMarkDrawFx(count = 1) {
@@ -22499,6 +22499,7 @@ function expeditionDamageHero(index, amount, options = {}) {
         return;
     }
     let remaining = amount;
+    if (!options.statusDamage && (h.vulnerableTurns || 0) > 0) remaining = Math.ceil(remaining * 1.5);
     if (h.firstDamageReducePct > 0 && !h.firstDamageReduceUsed) {
         h.firstDamageReduceUsed = true;
         remaining = Math.max(0, Math.ceil(remaining * (1 - h.firstDamageReducePct)));
@@ -22893,8 +22894,12 @@ function resolveLokiSwap(monsterIndex, heroIndexArg = null) {
 
 function expeditionTrySupportTarget(target) {
     const b = getExpeditionState().battle;
-    if (!b || b.selectedAttacker == null) return false;
-    const healer = b.heroes[b.selectedAttacker];
+    if (!b) return false;
+    let healer = null;
+    let summonedHealer = false;
+    if (b.selectedAttacker != null) healer = b.heroes[b.selectedAttacker];
+    else if (b.selectedSummoned != null) { healer = b.monsters[b.selectedSummoned]; summonedHealer = true; }
+    if (!healer) return false;
     const mode = expeditionHeroSupportMode(healer);
     if (!mode) return false;
     if ((healer.stunTurns || 0) > 0) { expeditionNotify('该英雄处于冻结状态，无法行动', 'warning'); return true; }
@@ -22910,7 +22915,8 @@ function expeditionTrySupportTarget(target) {
         expeditionGainArmor(target, armor);
         expeditionLog(`🔨 ${healer.name} 为 ${target.name} 增加 ${armor} 护甲（不受嘲讽限制）`);
     }
-    b.selectedAttacker = null;
+    if (summonedHealer) b.selectedSummoned = null;
+    else b.selectedAttacker = null;
     renderExpedition();
     return true;
 }
@@ -22932,6 +22938,10 @@ function expeditionHeroClick(index) {
         }
     }
     if (b.selectedSummoned != null) {
+        const summonedHealer = b.monsters[b.selectedSummoned];
+        if (summonedHealer && summonedHealer.isHero && expeditionHeroSupportMode(summonedHealer) && b.heroes[index] && b.heroes[index].alive && !b.heroes[index].isMonster) {
+            if (expeditionTrySupportTarget(b.heroes[index])) return;
+        }
         const swappedHero = b.monsters[b.selectedSummoned];
         if (b.lokiSwap && swappedHero === b.lokiSwap.hero && b.heroes[index] === b.lokiSwap.monster) {
             expeditionLokiSwappedAttack(b.selectedSummoned, index);
@@ -23211,6 +23221,7 @@ function expeditionDamageSummonedHero(h, amount, index, options = {}) {
         amount = remain;
         if (amount <= 0) return;
     }
+    if (!options.statusDamage && (h.vulnerableTurns || 0) > 0) amount = Math.ceil(amount * 1.5);
     const absorbed = options.ignoreArmor ? 0 : Math.min(h.armor || 0, amount);
     const remaining = amount - absorbed;
     h.armor = Math.max(0, (h.armor || 0) - absorbed);
@@ -23240,6 +23251,7 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     const h = b.monsters[heroMonsterIndex];
     const m = b.heroes[targetHeroIndex];
     if (!h || !h.isHero || !h.alive || !expeditionHeroCanAct(h)) return;
+    if ((h.fearTurns || 0) > 0) { expeditionNotify('该英雄处于恐惧状态，无法攻击', 'warning'); return; }
     if (!expeditionIsSwappedHero(h) || !expeditionIsSwappedMonster(m) || !m || !m.alive) return;
     const guard = expeditionGuardInfo(b);
     if (!expeditionGuardAttackAllows(guard, 'heroes', targetHeroIndex)) return;
@@ -23251,9 +23263,7 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     expeditionBeowulfBloodOathArmor(h, atk);
     expeditionDamageHero(targetHeroIndex, atk, { ignoreArmor: expeditionHeroIgnoresArmor(h) });
     if (h.bloodPactHeal > 0) {
-        const pactHeal = h.bloodPactHeal;
-        h.bloodPactHeal = 0;
-        expeditionHealHero(h, pactHeal);
+        expeditionHealHero(h, h.bloodPactHeal);
     }
     expeditionApplyHildrMythicBleed(h, m);
     expeditionApplySurtrHornBurn(h, m);
@@ -23335,6 +23345,7 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex, options = {}) {
     const h = b.monsters[heroIndex];
     let m = b.monsters[targetIndex];
     if (!h || !h.isHero || !h.alive) return;
+    if ((h.fearTurns || 0) > 0) { expeditionNotify('该英雄处于恐惧状态，无法攻击', 'warning'); return; }
     if (!m || m.isHero || !m.alive) { expeditionNotify('该目标无法攻击', 'warning'); return; }
     if (!expeditionHeroCanAct(h)) { expeditionNotify('该召唤英雄本回合已经行动', 'warning'); return; }
     if ((h.stunTurns || 0) > 0) { expeditionNotify('该英雄处于冻结状态，无法行动', 'warning'); return; }
@@ -23356,11 +23367,6 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex, options = {}) {
     if (h.traitKey === 'dragonslayer' && m.isBoss) atk += expeditionHeroTraitValue(h, 3, 5);
     const summonedDeadeye = expeditionDeadeyeBonus(h, m);
     if (summonedDeadeye) { atk += summonedDeadeye; expeditionLog(`🎯 ${h.name} 的神射穿心生效`); }
-    if (h.bloodPactHeal > 0) {
-        const heal = h.bloodPactHeal;
-        h.bloodPactHeal = 0;
-        expeditionHealHero(h, heal);
-    }
     expeditionBeowulfBloodOathArmor(h, atk);
     const summonedHpBefore = m.hp || 0;
     expeditionDamageMonster(targetIndex, atk, { ignoreArmor: expeditionHeroIgnoresArmor(h), heroDamage: true });
@@ -23384,9 +23390,7 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex, options = {}) {
     expeditionBjarkiOnAggression(h);
     expeditionLog('🕊️ ' + h.name + ' 攻击 ' + m.name + '，造成 ' + atk + ' 伤害');
     if (h.bloodPactHeal > 0) {
-        const heal = h.bloodPactHeal;
-        h.bloodPactHeal = 0;
-        expeditionHealHero(h, heal);
+        expeditionHealHero(h, h.bloodPactHeal);
     }
     if (m.alive && h.alive && (m.thornsTurns || 0) > 0 && (m.thornsAmount || 0) > 0) {
         expeditionLog('🧿 ' + m.name + ' 的荆棘反伤 ' + m.thornsAmount + ' 点');
@@ -23497,6 +23501,7 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters', 
     let m = targetSide === 'heroes' ? b.heroes[monsterIndex] : b.monsters[monsterIndex];
     if (!h || !h.alive || h.isMonster || !m || !m.alive || !expeditionHeroCanAct(h)) return;
     if ((h.stunTurns || 0) > 0) { expeditionNotify('该英雄处于冻结状态，无法行动', 'warning'); return; }
+    if ((h.fearTurns || 0) > 0) { expeditionNotify('该英雄处于恐惧状态，无法攻击', 'warning'); return; }
     const guard = expeditionGuardInfo(b);
     if (h.berserkTurns > 0 && targetSide === 'monsters' && !options.forcedTarget) {
         const candidates = b.monsters.map((unit, i) => ({ unit, i })).filter(({ unit, i }) => unit && unit.alive && !unit.isHero && unit.traitKey !== 'charm' && expeditionGuardAttackAllows(guard, 'monsters', i));
@@ -23554,10 +23559,8 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters', 
     if (targetSide === 'heroes') expeditionDamageHero(monsterIndex, atk, { ignoreArmor: ignoreArmor || expeditionHeroIgnoresArmor(h) });
     else expeditionDamageMonster(monsterIndex, atk, { pierce, heroDamage: true });
     if (h.bloodPactHeal > 0) {
-        const pactHeal = h.bloodPactHeal;
-        h.bloodPactHeal = 0;
-        expeditionHealHero(h, pactHeal);
-        expeditionLog('🩸 ' + h.name + ' 的海拉血契：攻击后恢复 ' + pactHeal + ' 生命');
+        expeditionHealHero(h, h.bloodPactHeal);
+        expeditionLog('🩸 ' + h.name + ' 的海拉血契：攻击后恢复 ' + h.bloodPactHeal + ' 生命');
     }
     if (h.berserkTurns > 0) {
         const dealt = Math.max(0, hpBeforeHit - (m.hp || 0));
@@ -23951,6 +23954,9 @@ function playExpeditionCard(handIndex) {
         b.swapFirst = null;
         b.lokiHero = null;
         b.lokiMonster = null;
+        b.copyArmorSource = null;
+        b.attackSwapHero = null;
+        b.attackSwapMonster = null;
         renderExpedition();
         return;
     }
@@ -24535,6 +24541,10 @@ function expeditionIsHealTargeting() {
     if (b.selectedAttacker != null) {
         const healer = b.heroes[b.selectedAttacker];
         return !!(healer && healer.alive && healer.classKey === 'blesser' && !healer.attacked);
+    }
+    if (b.selectedSummoned != null) {
+        const healer = b.monsters[b.selectedSummoned];
+        return !!(healer && healer.isHero && healer.alive && healer.classKey === 'blesser' && !healer.attacked);
     }
     return false;
 }
@@ -26632,6 +26642,8 @@ function finishExpeditionTurn(b) {
         if (h.tauntTurns > 0 && !h.permanentTaunt) h.tauntTurns--;
         if (h.ignoreCounterTurns > 0) h.ignoreCounterTurns--;
         if (h.berserkTurns > 0) h.berserkTurns--;
+        if (h.fearTurns > 0) h.fearTurns--;
+        if (h.vulnerableTurns > 0) h.vulnerableTurns--;
         if (h.healBlockTurns > 0) { if (h.healBlockFresh) h.healBlockFresh = false; else h.healBlockTurns--; }
     });
     // 被洛基换到英雄栏的怪物不在 b.monsters 的行动循环里，冻结/恐惧需要在这里递减一次
@@ -27498,7 +27510,7 @@ function expeditionMonsterStatusChips(m) {
     if (m.decoyTurns > 0) chips.push(expeditionStatusChip('taunt', '替身', '替身：其他怪物本回合优先攻击它'));
     if (m.healBlockTurns > 0) { const status = expeditionGetStatusDefinition('healblock'); chips.push(expeditionStatusChip(status.chipClass, status.label + m.healBlockTurns, status.description + '，剩余' + m.healBlockTurns + '回合')); }
     if (b && m.fenrirMarkRound === b.round) chips.push(expeditionStatusChip('bleed', '裂甲', '裂甲：本回合对其造成的伤害无视护甲'));
-    if (expeditionIsWeak(m)) chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -2'));
+    if (expeditionIsWeak(m) && m.traitKey !== 'abyssFury') chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -2'));
     if (m.atkDownTurns > 0 && m.atkDownAmount > 0) chips.push(expeditionStatusChip('atkdown', '攻击-' + m.atkDownAmount, '攻击力 -' + m.atkDownAmount + '，剩余' + m.atkDownTurns + '回合'));
     if (m.flatAtkDown > 0) chips.push(expeditionStatusChip('atkdown', '攻击-' + m.flatAtkDown, '本回合攻击力 -' + m.flatAtkDown));
     const burnGroups = {};
@@ -27529,6 +27541,8 @@ function expeditionHeroStatusChips(h) {
     const chips = [];
     if (expeditionIsWeak(h) && h.classKey !== 'berserker') chips.push(expeditionStatusChip('weak', '虚弱', '虚弱：攻击力 -2'));
     if ((h.stunTurns || 0) > 0) chips.push(expeditionStatusChip('stun', '冻结' + h.stunTurns, '冻结：暂时无法行动'));
+    if ((h.fearTurns || 0) > 0) chips.push(expeditionStatusChip('fear', '恐惧' + h.fearTurns, '恐惧：无法主动攻击'));
+    if ((h.vulnerableTurns || 0) > 0) chips.push(expeditionStatusChip('vulnerable', '易伤' + h.vulnerableTurns, '易伤：受到的伤害 +50%'));
     if (h.berserkTurns > 0) { const status = expeditionGetStatusDefinition('berserk'); chips.push(expeditionStatusChip(status.chipClass, status.label + h.berserkTurns, status.description)); }
     if (h.regenTurns > 0) { const status = expeditionGetStatusDefinition('regen'); chips.push(expeditionStatusChip(status.chipClass, status.label + h.regenTurns, status.description)); }
     if (h.armorRegenTurns > 0) chips.push(expeditionStatusChip('armor-regen', '铁甲' + h.armorRegenTurns, '铁甲：每回合获得护甲'));
@@ -27671,7 +27685,7 @@ function renderExpeditionBattle() {
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
         const hitClassM = hitM ? (hitM.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
         const attackM = b.hitFx && Array.isArray(b.hitFx.attackers) && b.hitFx.attackers.includes(i);
-        const attackForecast = b.selectedAttacker != null && m.alive && !m.isHero && m.traitKey !== 'charm' ? expeditionEstimateHeroAttack(b.selectedAttacker, i) : null;
+        const attackForecast = b.selectedAttacker != null && m.alive && !m.isHero && m.traitKey !== 'charm' && expeditionGuardAttackAllows(expeditionGuardInfo(b), 'monsters', i) ? expeditionEstimateHeroAttack(b.selectedAttacker, i) : null;
         return `<div class="exp-card exp-monster-card ${b.lokiMonster === i ? 'loki-selected' : ''} ${b.selectedTarget === i ? 'exp-target-selected' : ''} ${m.isBoss ? 'exp-boss' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${m.traitKey === 'charm' && m.alive ? 'charm-target' : ''} ${m.burnFx ? 'burn-fx' : ''} ${m.alive ? 'targetable' : 'dead'} ${ragnarokKillable && m.alive && !m.isBoss && m.hp < m.maxHp * 0.3 ? 'exp-killable' : ''} ${m.attacked ? 'attacked' : ''} ${m.alive && ((m.stunTurns || 0) > 0 || (m.fearTurns || 0) > 0) ? 'exp-no-action' : ''} ${hitClassM} ${attackM ? 'exp-hit' : ''}" onclick="expeditionEnemyClick(${i})">
         ${attackHint ? `<div class="exp-attack-target ${plannedTarget && plannedTarget.skip ? 'skip' : ''}">${attackHint}</div>` : ''}
         ${m.emojiFx ? `<span class="exp-emoji-fx">${m.emojiFx.emoji}</span>` : ''}
