@@ -26245,8 +26245,10 @@ function endExpeditionTurn() {
             let sdmg = expeditionMonsterAtkValue(m);
             if (m.traitKey === 'deepConstrict' && (swappedTaunt.armor || 0) <= 0) sdmg += 5;
             if (m.traitKey === 'fireHeavy' && expeditionIsBurning(swappedTaunt)) sdmg += 5;
+            const tauntHpBefore = swappedTaunt.hp;
             expeditionLog('🎯 ' + m.name + ' 被 ' + swappedTaunt.name + ' 的嘲讽吸引，攻击怪物位置的嘲讽英雄');
             expeditionDamageSummonedHero(swappedTaunt, sdmg, sti);
+            if (m.alive && swappedTaunt.alive) expeditionApplyMonsterOnHitTraits(m, swappedTaunt, Math.max(0, tauntHpBefore - (swappedTaunt.hp || 0)));
             if (swappedTaunt.alive && (swappedTaunt.thornsTurns || 0) > 0 && (swappedTaunt.thornsAmount || 0) > 0) {
                 expeditionLog('🧿 ' + swappedTaunt.name + ' 的荆棘反伤 ' + swappedTaunt.thornsAmount + ' 点');
                 expeditionDamageMonster(i, swappedTaunt.thornsAmount, { statusDamage: true });
@@ -26266,10 +26268,12 @@ function endExpeditionTurn() {
         if (tauntIndex < 0 && forestTi < 0) {
             const summonedTarget = b.monsters.find(x => x.isHero && x.alive && !expeditionIsSwappedHero(x));
             if (summonedTarget) {
-                const sdmg = expeditionMonsterAtkValue(m);
+                const sdmg = expeditionMonsterAtkValue(m) + (m.traitKey === 'deepConstrict' && (summonedTarget.armor || 0) <= 0 ? 5 : 0) + (m.traitKey === 'fireHeavy' && expeditionIsBurning(summonedTarget) ? 5 : 0);
                 const si = b.monsters.indexOf(summonedTarget);
+                const summonedHpBefore = summonedTarget.hp;
                 expeditionLog('👹 ' + m.name + ' 攻击怪物位置的 ' + summonedTarget.name);
                 expeditionDamageSummonedHero(summonedTarget, sdmg, si);
+                if (m.alive && summonedTarget.alive) expeditionApplyMonsterOnHitTraits(m, summonedTarget, Math.max(0, summonedHpBefore - (summonedTarget.hp || 0)));
                 if (summonedTarget.alive && (summonedTarget.thornsTurns || 0) > 0 && (summonedTarget.thornsAmount || 0) > 0) {
                     expeditionLog('🧿 ' + summonedTarget.name + ' 的荆棘反伤 ' + summonedTarget.thornsAmount + ' 点');
                     expeditionDamageMonster(i, summonedTarget.thornsAmount, { statusDamage: true });
@@ -26311,29 +26315,8 @@ function endExpeditionTurn() {
             expeditionMonsterAfterCounter(targetUnit, { target: m });
         }
         const hero = b.heroes[ti];
-        if (m.alive && m.traitKey === 'decree' && hero && !hero.isMonster && hero.alive) {
-            hero.atkDownTurns = 2;
-            hero.atkDownAmount = 2;
-            expeditionLogMonster('📜 ' + m.name + ' 的圣言：' + hero.name + ' 下回合攻击 -2');
-        }
         if (m.alive && hero && !hero.isMonster) {
-            if (m.traitKey === 'devourLife') {
-                const actualDamage = Math.max(0, targetHpBefore - (hero.hp || 0));
-                const heal = Math.min(actualDamage, m.maxHp - m.hp);
-                if (heal > 0) { m.hp += heal; expeditionLog('🩸 ' + m.name + ' 啃噬恢复 ' + heal + ' 生命'); }
-                if (hero.alive) expeditionAddHeroBleed(hero, 1, 2);
-            }
-            if ((m.traitKey === 'poisonAttack' || m.traitKey === 'poisonLeech') && hero.alive) {
-                expeditionAddPoison(hero, m.poisonAmount || 1, m);
-            }
-            if (m.traitKey === 'midgardPoison' && hero.alive) {
-                expeditionAddPoison(hero, 3, m);
-            }
-            if (m.traitKey === 'dragDeep' && hero.alive && hero.hp < hero.maxHp * 0.25) {
-                m.alive = false;
-                hero.alive = false;
-                expeditionLogMonster('🌊 ' + m.name + ' 拖入深海：' + hero.name + ' 与 ' + m.name + ' 同时退场');
-            }
+            expeditionApplyMonsterOnHitTraits(m, hero, Math.max(0, targetHpBefore - (hero.hp || 0)));
         }
         if (hero && hero.alive && hero.thornsTurns > 0 && (hero.thornsAmount || 0) > 0) {
             expeditionDamageMonster(i, hero.thornsAmount, { ignoreArmor: true, statusDamage: true, heroDamage: true });
@@ -26447,6 +26430,32 @@ function expeditionApplyHerbBasketEndTurn(b) {
         const target = heroes[Math.floor(Math.random() * heroes.length)];
         const healed = expeditionHealHero(target, 6);
         if (healed > 0) expeditionLog('💚 沃达尔治愈之泉：回合结束，' + target.name + ' 恢复 ' + healed + ' 点生命');
+    }
+}
+
+function expeditionApplyMonsterOnHitTraits(m, target, damageDealt = 0) {
+    if (!m || !m.alive || !target || !target.alive || target.isMonster) return;
+    if (m.traitKey === 'decree') {
+        target.atkDownTurns = 2;
+        target.atkDownAmount = 2;
+        expeditionLogMonster('📜 ' + m.name + ' 的圣言：' + target.name + ' 下回合攻击 -2');
+    }
+    if (m.traitKey === 'devourLife') {
+        const actualDamage = Math.max(0, damageDealt);
+        const heal = Math.min(actualDamage, m.maxHp - m.hp);
+        if (heal > 0) { m.hp += heal; expeditionLog('🩸 ' + m.name + ' 啃噬恢复 ' + heal + ' 生命'); }
+        if (target.alive) expeditionAddHeroBleed(target, 1, 2);
+    }
+    if ((m.traitKey === 'poisonAttack' || m.traitKey === 'poisonLeech') && target.alive) {
+        expeditionAddPoison(target, m.poisonAmount || 1, m);
+    }
+    if (m.traitKey === 'midgardPoison' && target.alive) {
+        expeditionAddPoison(target, 3, m);
+    }
+    if (m.traitKey === 'dragDeep' && target.alive && target.hp < target.maxHp * 0.25) {
+        m.alive = false;
+        target.alive = false;
+        expeditionLogMonster('🌊 ' + m.name + ' 拖入深海：' + target.name + ' 与 ' + m.name + ' 同时退场');
     }
 }
 
