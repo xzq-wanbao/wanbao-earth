@@ -26369,7 +26369,7 @@ function expeditionApplyPoisonAtRoundStart(b) {
         if (swapped) expeditionDamageSummonedHero(h, dmg, idx, { ignoreArmor: true, statusDamage: true });
         else expeditionDamageHero(idx, dmg, { ignoreArmor: true, statusDamage: true });
         const actualPoison = Math.max(0, hpBeforePoison - Math.max(0, h.hp));
-        if (poisonSource && poisonSource.alive && poisonSource.traitKey === 'poisonLeech' && actualPoison > 0 && poisonSource.hp < poisonSource.maxHp) {
+        if (poisonSource && poisonSource.alive && poisonSource.traitKey === 'poisonLeech' && actualPoison > 0 && poisonSource.hp < poisonSource.maxHp && !expeditionIsHealBlocked(poisonSource)) {
             const heal = Math.min(actualPoison, poisonSource.maxHp - poisonSource.hp);
             poisonSource.hp += heal;
             expeditionLog('☠️ ' + poisonSource.name + ' 吸收中毒伤害，恢复 ' + heal + ' 生命');
@@ -26443,7 +26443,7 @@ function expeditionApplyMonsterOnHitTraits(m, target, damageDealt = 0) {
     if (m.traitKey === 'devourLife') {
         const actualDamage = Math.max(0, damageDealt);
         const heal = Math.min(actualDamage, m.maxHp - m.hp);
-        if (heal > 0) { m.hp += heal; expeditionLog('🩸 ' + m.name + ' 啃噬恢复 ' + heal + ' 生命'); }
+        if (heal > 0 && !expeditionIsHealBlocked(m)) { m.hp += heal; expeditionLog('🩸 ' + m.name + ' 啃噬恢复 ' + heal + ' 生命'); }
         if (target.alive) expeditionAddHeroBleed(target, 1, 2);
     }
     if ((m.traitKey === 'poisonAttack' || m.traitKey === 'poisonLeech') && target.alive) {
@@ -26728,7 +26728,7 @@ function finishExpeditionTurn(b) {
             m.armor += 10;
             if (m.armor > 30) {
                 const heal = Math.min(10, m.maxHp - m.hp);
-                if (heal > 0) { m.hp += heal; expeditionLogMonster('🦀 ' + m.name + ' 的甲壳恢复 ' + heal + ' 生命'); }
+                if (heal > 0 && !expeditionIsHealBlocked(m)) { m.hp += heal; expeditionLogMonster('🦀 ' + m.name + ' 的甲壳恢复 ' + heal + ' 生命'); }
             }
         }
     });
