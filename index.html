@@ -22168,6 +22168,7 @@ function expeditionPlannedMonsterTarget(b, monster, monsterIndex) {
     if (targetMode === 'boss') {
         const boss = expeditionBossUnit();
         if (boss && boss.alive && boss !== monster) return boss;
+        return { name: '跳过', skip: true };
     }
     if (targetMode === 'randomHeroes') return { name: '随机英雄', random: true };
     const decoy = expeditionAllMonsters(b).find(x => x !== monster && x && x.alive && (x.decoyTurns || 0) > 0);
@@ -24050,6 +24051,7 @@ function expeditionSetFafnirStored(b, card, value) {
 
 function expeditionCardPlayable(b, card) {
     if (!b || !card) return false;
+    if (card.effect && card.effect.type === 'thorChainShock' && (b.thorChainShockCounts && b.thorChainShockCounts[card.id] || 0) >= 3) return false;
     if (card.effect && card.effect.type === 'heimdallHorn') {
         return b.deck.some(id => { const c = expeditionCardById(id); return c && (c.cost || 0) === 3; });
     }
@@ -26537,6 +26539,11 @@ function expeditionPreviewEndTurn() {
                 return;
             }
         }
+        if (expeditionTraitTargetMode(m) === 'boss') {
+            const boss = expeditionBossUnit();
+            if (boss && boss.alive && boss !== m) hit(boss, expeditionMonsterAtkValue(m));
+            return;
+        }
         const decoy = monsters.find((x, di) => di !== i && x.alive && !x.isHero && (x.decoyTurns || 0) > 0);
         if (decoy) {
             hit(decoy, Math.max(1, Math.floor(expeditionMonsterAtkValue(m) * (1 - (decoy.decoyReduction ?? 0)))));
@@ -26711,6 +26718,9 @@ function endExpeditionTurn() {
                 expeditionMonsterAfterAttack(m, { target: boss });
                 return;
             }
+            expeditionLogMonster('🏹 ' + m.name + ' 围猎：场上没有可协助的首领，跳过攻击');
+            m.attacked = true;
+            return;
         }
         if (targetMode === 'randomHeroes') {
             const targets = b.heroes.filter(h => h && h.alive && !h.isMonster);
@@ -26949,11 +26959,16 @@ function expeditionApplyThorChainShockEndTurn(b) {
     const counts = b.thorChainShockCounts || {};
     Object.keys(played).forEach(id => {
         const count = counts[id] || 0;
-        const index = b.hand.indexOf(id);
-        if (index < 0) return;
-        b.hand.splice(index, 1);
-        if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(index, 1);
-        b.deck.push(id);
+        if (count <= 0) return;
+        let removed = 0;
+        for (let i = b.hand.length - 1; i >= 0 && removed < count; i--) {
+            if (b.hand[i] !== id) continue;
+            b.hand.splice(i, 1);
+            if (Array.isArray(b.handDiscounts)) b.handDiscounts.splice(i, 1);
+            removed++;
+        }
+        if (removed === 0) return;
+        for (let n = 0; n < removed; n++) b.deck.push(id);
         expeditionLog('⚡ 索尔的连环震击在回合结束回到牌库（本回合打出 ' + count + ' 次）');
     });
     b.thorChainShockPlayed = {};
@@ -27097,12 +27112,13 @@ function expeditionApplyBrokkAxeEndTurn(b) {
 
 function expeditionApplyStartOfTurnHandEffects(b) {
     if (!b || !Array.isArray(b.hand)) return;
-    const index = b.hand.indexOf('tyr_vanguard_axe');
-    if (index <= 0) return;
-    const left = index - 1;
-    [b.hand[index], b.hand[left]] = [b.hand[left], b.hand[index]];
-    if (Array.isArray(b.handDiscounts)) [b.handDiscounts[index], b.handDiscounts[left]] = [b.handDiscounts[left], b.handDiscounts[index]];
-    expeditionLog('🪓 提尔的先登战斧与左侧卡牌交换位置');
+    for (let i = 1; i < b.hand.length; i++) {
+        if (expeditionCardCloneBaseId(b.hand[i]) !== 'tyr_vanguard_axe') continue;
+        const left = i - 1;
+        [b.hand[i], b.hand[left]] = [b.hand[left], b.hand[i]];
+        if (Array.isArray(b.handDiscounts)) [b.handDiscounts[i], b.handDiscounts[left]] = [b.handDiscounts[left], b.handDiscounts[i]];
+        expeditionLog('🪓 提尔的先登战斧与左侧卡牌交换位置');
+    }
 }
 
 function expeditionApplyHeroEndTurnStatuses(friendlyHeroes) {
@@ -28370,7 +28386,7 @@ function renderExpeditionBattle() {
     if (pendingCard && pendingCard.target === 'heroMonster' && pendingCard.effect && pendingCard.effect.type === 'utgardIllusion') targetedClass = 'targeting-heroMonster targeting-heroMonster-nonboss';
     if (pendingCard && pendingCard.target === 'heroMonster' && pendingCard.effect && pendingCard.effect.type === 'copyArmor' && b.copyArmorSource) targetedClass = 'targeting-heroMonster';
     const prompt = b.pendingCard != null
-        ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.effect && pendingCard.effect.type === 'tyrSacrifice' && b.pendingCard != null ? '选择一张能量≥1的手牌丢弃' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (pendingCard.effect && pendingCard.effect.type === 'copyArmor' ? (b.copyArmorSource ? '选择获得护甲的一名英雄' : '选择护甲来源（英雄或怪物）') : pendingCard.effect && pendingCard.effect.type === 'utgardIllusion' ? (b.lokiHero != null ? '选择一名非首领敌人' : b.lokiMonster != null ? '选择一名英雄' : '选择一名英雄或非首领敌人') : (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置')) : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : pendingCard && pendingCard.target === 'enemy' && pendingCard.effect && pendingCard.effect.type === 'balanceHpArmor' ? '选择一名非首领怪物' : pendingCard && pendingCard.effect && pendingCard.effect.type === 'ratatoskrProvoke' ? '选择一名首领（可取消）' : pendingCard && pendingCard.target === 'enemy' ? '选择一名怪物（可取消）' : '选择卡牌目标（可取消）')
+        ? (b.deckChoice ? '从牌库挑选 2 张牌' : pendingCard && pendingCard.effect && pendingCard.effect.type === 'tyrSacrifice' && b.pendingCard != null ? '选择一张能量≥1的手牌丢弃' : pendingCard && pendingCard.target === 'heroSwap' ? (b.swapFirst != null ? '选择第二名英雄交换位置' : '选择第一名英雄交换位置') : pendingCard && pendingCard.target === 'heroMonster' ? (pendingCard.effect && pendingCard.effect.type === 'copyArmor' ? (b.copyArmorSource ? '选择获得护甲的目标（英雄或怪物）' : '选择护甲来源（英雄或怪物）') : pendingCard.effect && pendingCard.effect.type === 'utgardIllusion' ? (b.lokiHero != null ? '选择一名非首领敌人' : b.lokiMonster != null ? '选择一名英雄' : '选择一名英雄或非首领敌人') : (b.lokiHero != null ? '选择一名怪物交换位置' : b.lokiMonster != null ? '选择一名英雄交换位置' : '选择一名英雄或怪物交换位置')) : pendingCard && pendingCard.target === 'handMythic' ? '选择一张手牌中的神话牌复制' : pendingCard && pendingCard.target === 'enemy' && pendingCard.effect && pendingCard.effect.type === 'balanceHpArmor' ? '选择一名非首领怪物' : pendingCard && pendingCard.effect && pendingCard.effect.type === 'ratatoskrProvoke' ? '选择一名首领（可取消）' : pendingCard && pendingCard.target === 'enemy' ? '选择一名怪物（可取消）' : '选择卡牌目标（可取消）')
         : b.selectedTarget != null ? '已选目标，请选择攻击英雄' : (b.selectedSummoned != null || b.selectedAttacker != null ? '选择攻击目标' : '选择行动');
     const deckCards = b.deck.map(id => expeditionCardById(id)).filter(Boolean);
     const deckPeek = ex.showBattleDeck ? `<div class="exp-deck-peek" onclick="toggleBattleDeckPeek()">
