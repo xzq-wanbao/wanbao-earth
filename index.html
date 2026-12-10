@@ -2780,8 +2780,8 @@ const EXPEDITION_MONSTERS = [
         "icon": "🌋",
         "image": "assets/expedition/fire_giant.png",
         "rarity": "orange",
-        "atk": 13,
-        "hp": 260,
+        "atk": 12,
+        "hp": 240,
         "armor": 30,
         "tags": [
             "giant",
@@ -2808,7 +2808,7 @@ const EXPEDITION_MONSTERS = [
         ],
         "traitKey": "fireSword",
         "skillName": "炎魔之剑",
-        "trait": "免疫灼烧；攻击时对所有英雄施加灼烧1（2回合）",
+        "trait": "免疫灼烧；攻击时对目标施加灼烧3（2回合）",
         "combatType": "melee"
     },
     {
@@ -2818,7 +2818,7 @@ const EXPEDITION_MONSTERS = [
         "image": "assets/expedition/muspel_hound.png",
         "rarity": "purple",
         "atk": 14,
-        "hp": 220,
+        "hp": 200,
         "armor": 15,
         "tags": [
             "beast",
@@ -3419,8 +3419,8 @@ const EXPEDITION_MONSTERS = [
         "id": "flame_wraith",
         "name": "火焰亡魂",
         "icon": "🔥",
-        "atk": 16,
-        "hp": 200,
+        "atk": 14,
+        "hp": 180,
         "armor": 20,
         "combatType": "melee",
         "traitKey": "fireDeath",
@@ -3436,7 +3436,7 @@ const EXPEDITION_MONSTERS = [
         "id": "lava_giant",
         "name": "熔岩巨人",
         "icon": "🌋",
-        "atk": 14,
+        "atk": 12,
         "hp": 280,
         "armor": 35,
         "combatType": "melee",
@@ -20342,8 +20342,8 @@ expeditionRegisterTrait('abyssPrayer', {});
 expeditionRegisterTrait('fireHeavy', { immunities: ['burn'] });
 expeditionRegisterTrait('fireSword', {
     immunities: ['burn'],
-    onAttack() {
-        expeditionAllHeroes().forEach(h => { if (h && h.alive) expeditionAddBurnStack(h, 1, 2); });
+    onAttack({ target }) {
+        if (target && target.alive) expeditionAddBurnStack(target, 3, 2);
     }
 });
 expeditionRegisterTrait('fireBite', {
@@ -21267,26 +21267,58 @@ const EXPEDITION_BGM_TRACKS = [
     'assets/expedition/bgm/track_05.mp3',
     'assets/expedition/bgm/track_06.mp3',
     'assets/expedition/bgm/track_07.mp3',
-    'assets/expedition/bgm/track_08.mp3'
+    'assets/expedition/bgm/track_08.mp3',
+    'assets/expedition/bgm/horn_1.mp3',
+    'assets/expedition/bgm/horn_2.mp3',
+    'assets/expedition/bgm/horn_3.mp3'
 ];
 let expeditionBgmEnabled = true;
 let expeditionBgmAudio = null;
-let expeditionBgmTrackIndex = 0;
+let expeditionBgmQueue = [];
+let expeditionBgmQueueIndex = 0;
+let expeditionBgmLastTrack = null;
 
 function expeditionBgmVisible() {
     return !!(expeditionModalEl && !expeditionModalEl.classList.contains('hidden'));
+}
+
+function expeditionShuffleBgmQueue() {
+    const list = EXPEDITION_BGM_TRACKS.slice();
+    for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+    }
+    // 跨轮不立刻重复上一轮最后一首
+    if (list.length > 1 && list[0] === expeditionBgmLastTrack) {
+        const swap = 1 + Math.floor(Math.random() * (list.length - 1));
+        [list[0], list[swap]] = [list[swap], list[0]];
+    }
+    expeditionBgmQueue = list;
+    expeditionBgmQueueIndex = 0;
+}
+
+function expeditionBgmPickCurrent() {
+    if (!expeditionBgmQueue.length) expeditionShuffleBgmQueue();
+    const track = expeditionBgmQueue[expeditionBgmQueueIndex];
+    expeditionBgmLastTrack = track;
+    return track;
+}
+
+function expeditionBgmAdvance() {
+    expeditionBgmQueueIndex++;
+    if (expeditionBgmQueueIndex >= expeditionBgmQueue.length) expeditionShuffleBgmQueue();
+    return expeditionBgmPickCurrent();
 }
 
 function expeditionBgmPlayCurrent() {
     if (!expeditionBgmEnabled || !expeditionBgmVisible()) return;
     if (typeof Audio === 'undefined') return;
     if (!expeditionBgmAudio) {
-        expeditionBgmAudio = new Audio(EXPEDITION_BGM_TRACKS[expeditionBgmTrackIndex]);
+        expeditionBgmAudio = new Audio(expeditionBgmPickCurrent());
         expeditionBgmAudio.volume = 0.32;
         expeditionBgmAudio.addEventListener('ended', () => {
             if (!expeditionBgmEnabled || !expeditionBgmVisible()) return;
-            expeditionBgmTrackIndex = (expeditionBgmTrackIndex + 1) % EXPEDITION_BGM_TRACKS.length;
-            expeditionBgmAudio.src = EXPEDITION_BGM_TRACKS[expeditionBgmTrackIndex];
+            expeditionBgmAudio.src = expeditionBgmAdvance();
             expeditionBgmAudio.play().catch(() => {});
         });
     }
@@ -23213,15 +23245,6 @@ function expeditionHeroClick(index) {
     const heroTarget = b.heroes[index];
     const supportSelected = b.selectedAttacker != null && expeditionHeroSupportMode(b.heroes[b.selectedAttacker]);
     if (heroTarget && heroTarget.berserkTurns > 0 && b.pendingCard == null && !supportSelected) { expeditionNotify('该英雄处于狂暴状态，无法手动操作', 'warning'); return; }
-    if (b.pendingCard == null && b.selectedSummoned == null && b.selectedTarget != null) {
-        const targetIndex = b.selectedTarget;
-        const h = b.heroes[index];
-        if (h && h.alive && !h.isMonster && expeditionHeroCanAct(h)) {
-            b.selectedTarget = null;
-            expeditionHeroAttack(index, targetIndex);
-            return;
-        }
-    }
     if (b.selectedSummoned != null) {
         const summonedHealer = b.monsters[b.selectedSummoned];
         if (summonedHealer && summonedHealer.isHero && expeditionHeroSupportMode(summonedHealer) && b.heroes[index] && b.heroes[index].alive && !b.heroes[index].isMonster) {
@@ -23434,13 +23457,6 @@ function expeditionEnemyClick(index) {
         if (!clicked.alive) return;
         const supportSelected = b.selectedAttacker != null && expeditionHeroSupportMode(b.heroes[b.selectedAttacker]);
         if (clicked.berserkTurns > 0 && b.pendingCard == null && !supportSelected) { expeditionNotify('该英雄处于狂暴状态，无法手动操作', 'warning'); return; }
-        if (b.selectedTarget != null && expeditionHeroCanAct(clicked)) {
-            const targetIndex = b.selectedTarget;
-            b.selectedTarget = null;
-            expeditionSummonedHeroAttack(index, targetIndex);
-            return;
-        }
-        if (clicked.isSkeletonGuard) { expeditionNotify('骸骨守卫只可反击，无法主动攻击。', 'warning'); return; }
         if (b.selectedAttacker != null) {
             const healer = b.heroes[b.selectedAttacker];
             if (healer && healer.alive && healer.classKey === 'blesser') {
@@ -23469,8 +23485,8 @@ function expeditionEnemyClick(index) {
     }
     if (b.selectedAttacker == null) {
         if (!clicked || !clicked.alive) return;
-        b.selectedTarget = b.selectedTarget === index ? null : index;
-        b.selectedSummoned = null;
+        b.selectedTarget = null;
+        expeditionNotify('请先选择攻击英雄', 'warning');
         renderExpedition();
         return;
     }
@@ -28383,7 +28399,7 @@ function renderExpeditionBattle() {
             <div class="exp-section-title">手牌</div>
             <span class="exp-hand-hint">长按卡牌可显示完整卡牌描述</span>
             <div class="exp-hand-buttons">
-                ${b.pendingCard != null ? '<button class="exp-btn" onclick="cancelExpeditionCard()">取消释放</button>' : ''}
+                ${b.pendingCard != null ? '<button class="exp-btn" onclick="cancelExpeditionCard()">取消释放</button>' : (b.selectedAttacker != null || b.selectedSummoned != null) ? '<button class="exp-btn" onclick="cancelExpeditionCard()">取消攻击</button>' : ''}
                 <button class="exp-btn danger" onclick="openBattleRetreatConfirm()">撤退</button>
                 <button class="exp-deck-rail exp-deck-rail-top" onclick="toggleBattleDeckPeek()"><span>牌库</span><b>${b.deck.length}</b></button>
             </div>
