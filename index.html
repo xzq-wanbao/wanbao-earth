@@ -20655,7 +20655,7 @@ function ensureExpeditionStyle() {
         .exp-enemy-preview .exp-monster-card.exp-rarity-mythic { border-color: #ef4444; box-shadow: 0 0 0 1px rgba(239,68,68,.3), 0 0 18px rgba(239,68,68,.14); }
         .exp-enemy-preview .exp-monster-card.exp-boss,
         .exp-bestiary-card { border-color: transparent !important; box-shadow: none !important; }
-        .exp-boss-tag { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-right: .2rem; vertical-align: middle; }
+        .exp-boss-tag { display: inline-block; background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444; border-radius: .25rem; padding: 0 .2rem; font-size: .52rem; margin-right: .18rem; vertical-align: middle; }
         .exp-combat-tag { display: inline-block; border-radius: .25rem; padding: 0 .25rem; font-size: .6rem; margin-left: .3rem; vertical-align: middle; border: 1px solid currentColor; }
         .exp-combat-tag.melee { color: #fca5a5; background: #450a0a; }
         .exp-combat-tag.ranged { color: #7dd3fc; background: #082f49; }
@@ -21045,9 +21045,15 @@ function ensureExpeditionStyle() {
             .exp-battlefield .exp-status-bar .exp-status-more { display: none; }
             .exp-battlefield .exp-status-bar:has(.exp-status-chips:empty) { display: none; }
             .exp-battlefield .exp-hero-card .exp-hp-bar, .exp-battlefield .exp-monster-card .exp-hp-bar { position: absolute; left: .28rem; right: .28rem; top: 3.78rem; bottom: auto; width: auto; height: .25rem; margin: 0; }
-            .exp-center { display: flex; flex-direction: column; gap: .15rem; padding: .1rem 0; overflow: hidden; height: 27.44rem; align-self: start; }
+            .exp-center { display: flex; flex-direction: column; gap: .15rem; padding: .1rem 0 2.35rem; overflow: hidden; height: 27.44rem; align-self: start; position: relative; }
             .exp-center .exp-stat-box { font-size: .55rem; padding: .18rem .25rem; }
             .exp-center .exp-prompt { font-size: .52rem; line-height: 1.15; }
+            .exp-center .exp-log-wrap { min-height: 0; max-height: none; }
+            .exp-center > .exp-battle-actions {
+                position: absolute; left: 0; right: 0; bottom: 0; z-index: 30;
+                margin: 0; padding: .2rem 0 0;
+                background: linear-gradient(180deg, rgba(2,6,23,0), rgba(2,6,23,.94) 42%);
+            }
             .exp-center .exp-log { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: scroll; font-size: .5rem; line-height: 1.18; padding: .2rem .3rem .2rem .2rem; scrollbar-width: thin; scrollbar-color: #22d3ee #0f172a; }
             .exp-center .exp-log::-webkit-scrollbar { width: 6px; height: 6px; }
         .exp-center .exp-log::-webkit-scrollbar-track { background: #0f172a; border-radius: 999px; }
@@ -21093,21 +21099,13 @@ function ensureExpeditionStyle() {
             .exp-hero-hall-card .exp-unit-side { min-height: 4.4rem; height: 4.4rem; }
             .exp-hero-hall-card .exp-unit-name { font-size: .78rem; }
             .exp-hero-hall-card .exp-compact-stat { font-size: .58rem; }
-            .exp-bestiary-stage-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .25rem; }
-            .exp-bestiary-stage-grid .exp-bestiary-card { min-height: 7.8rem; min-width: 0; overflow: hidden; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-main { min-width: 0; gap: .15rem; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-side { min-width: 0; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-compact-stats { width: 100%; min-width: 0; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-compact-stat { min-width: 0; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-compact-stat b { font-size: .38rem; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-hp-bar { width: 100%; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-info-box { overflow: hidden; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-art { width: 2.6rem; height: 2.6rem; font-size: 1.9rem; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-portrait { flex: 0 0 2.6rem; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-side { min-height: 2.8rem; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-info-box { min-height: 2rem; font-size: .38rem; line-height: 1.1; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-name { font-size: .46rem; }
-            .exp-bestiary-stage-grid .exp-bestiary-card .exp-compact-stats { font-size: .4rem; gap: .05rem; }
+            .exp-bestiary-stage-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .4rem; }
+            .exp-bestiary-stage-grid .exp-bestiary-card { min-height: 9.4rem; min-width: 0; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-unit-main { align-items: flex-start; gap: .4rem; }
+            .exp-bestiary-stage-grid .exp-bestiary-card .exp-compact-stats { width: 5.2rem; gap: .18rem; }
+            .exp-bestiary-card .exp-unit-name { font-size: .66rem; line-height: 1.15; }
+            .exp-bestiary-card .exp-compact-stat { font-size: .55rem; }
+            .exp-bestiary-card .exp-compact-stat b { font-size: .6rem; }
             .exp-random-monster { min-height: 9.4rem; }
             .exp-random-mark { font-size: 2.2rem; }
             .exp-bestiary-stage-title { font-size: .68rem; flex-wrap: wrap; }
@@ -21322,6 +21320,8 @@ function expeditionBgmPlayCurrent() {
     if (typeof Audio === 'undefined') return;
     if (!expeditionBgmAudio) {
         expeditionBgmAudio = new Audio(expeditionBgmPickCurrent());
+        expeditionBgmAudio.preload = 'auto';
+        expeditionBgmAudio.setAttribute('playsinline', '');
         expeditionBgmAudio.volume = 0.32;
         expeditionBgmAudio.addEventListener('ended', () => {
             if (!expeditionBgmEnabled || !expeditionBgmVisible()) return;
@@ -27593,7 +27593,6 @@ function setExpeditionDeckFilter(kind, value) {
                 ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.hp, '⚔️', null, false)}
             </div>
         </div>
-        <div class="exp-hp-bar"><span class="exp-hp-fill high" style="width:100%"></span></div>
         <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(m)}">${kind}</div><div><b>${m.skillName || '技能'}</b>：${expeditionTraitText(m.trait, m.skillName) || ''}</div></div>
     </div>`;
 }
