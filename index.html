@@ -2512,7 +2512,7 @@ const EXPEDITION_CARDS = [
     {"id":"valhalla_song","name":"瓦尔哈拉战歌","icon":"📣","cost":1,"target":"none","effect":{"type":"warSong","amount":3},"text":"本回合所有英雄攻击 +3，并无视反击","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化"]},
     {"id":"valhalla_return","name":"英灵归殿","icon":"🏛️","cost":2,"target":"hero","effect":{"type":"banishHero","turns":2},"text":"使一名英雄退场（场上至少需留有 1 名其他英雄），2 回合后回归并恢复初始状态","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["换位","防御"]},
     {"id":"honey_mead","name":"瓦尔哈拉的蜂蜜酒","icon":"🍯","cost":1,"target":"none","effect":{"type":"honeyMead","amount":30,"atk":3},"text":"为英雄随机分配 30 点生命恢复（溢出转移）；并使随机一名英雄本回合攻击 +3","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","强化"]},
-    {"id":"utgard_illusion","name":"乌特加德的冰幻","icon":"🧊","cost":2,"target":"heroMonster","effect":{"type":"utgardIllusion"},"text":"使一名英雄冻结后，与一名非首领敌人交换所有状态（除了虚弱、嘲讽、替身）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["控制","换位"]},
+    {"id":"utgard_illusion","name":"乌特加德的冰幻","icon":"🧊","cost":2,"target":"heroMonster","effect":{"type":"utgardIllusion"},"text":"使一名英雄冻结后，与一名非首领怪物交换所有状态（除了虚弱、嘲讽、替身）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["控制","换位"]},
     {"id":"idun_apple","name":"伊登的永生之果","icon":"🍎","cost":3,"target":"deadHero","effect":{"type":"revive","percent":0.5},"text":"复活一名阵亡英雄，使其恢复 50% 最大生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","复活"]},
     {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":1,"target":"none","effect":{"type":"jormungandr","amount":8,"extra":1},"text":"对所有怪物造成 8 点伤害；若击杀一名怪物或摧毁一名怪物所有护甲，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击"]},
 {"id":"huginn_muninn_peck","name":"福金与雾尼的尾随啄击","icon":"🦅","cost":3,"target":"none","effect":{"type":"huginnMuninnPeck"},"text":"无法打出；位于手牌时，每回合结束时对所有怪物造成 1～3 次 1 点伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","被动"]},
@@ -2521,7 +2521,7 @@ const EXPEDITION_CARDS = [
     {"id":"fafnir_treasure","name":"法夫纳的宝藏倾泻","icon":"🐉","cost":2,"target":"enemy","effect":{"type":"fafnirTreasure","steal":30,"ratio":0.5},"text":"若怪物拥有护甲，则偷取其至多 30 点护甲并存储；若怪物无护甲，则对其造成已存储护甲 50% 的伤害（已偷取护甲：0，可造成：0伤害）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
     {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁怪物所有护甲；若怪物无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
     {"id":"muspelheim_flame","name":"穆斯贝尔之焰","icon":"🔥","cost":2,"target":"none","effect":{"type":"muspelheim","amount":5,"turns":3},"text":"对所有怪物施加灼烧 5（3 回合）；怪物死亡时，将剩余灼烧转移给一名随机怪物","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧"]},
-    {"id":"loki_embers","name":"洛基的暗火余烬","icon":"🔥","cost":3,"target":"none","effect":{"type":"lokiEmbersPassive"},"text":"无法打出；位于手牌时，每回合结束时随机对 1 名敌人施加灼烧 3（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","手牌"]},
+    {"id":"loki_embers","name":"洛基的暗火余烬","icon":"🔥","cost":3,"target":"none","effect":{"type":"lokiEmbersPassive"},"text":"无法打出；位于手牌时，每回合结束时随机对 1 名怪物施加灼烧 3（2 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","手牌"]},
     {"id":"hervard_embers","name":"尼达维勒的熔炉火星","icon":"🔥","cost":2,"target":"none","effect":{"type":"hervardEmbers"},"text":"使牌库、手牌和弃牌堆里所有伤害牌附加灼烧1（1 回合），可叠加","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
     {"id":"vidar_boots","name":"维达尔的复仇铁靴","icon":"🥾","cost":1,"target":"enemy","effect":{"type":"vidar","amount":15,"boosted":25},"text":"对一名怪物造成 15 点伤害；若本回合其已受到其他卡牌伤害，则造成 25 点伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"frigg_herb_basket","name":"沃达尔治愈之泉","icon":"💚","cost":3,"target":"none","effect":{"type":"herbBasketPassive","amount":6},"text":"无法打出；位于手牌时，每回合结束为1名血量百分比最低的英雄恢复6点生命","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","手牌"]},
@@ -2542,7 +2542,7 @@ const EXPEDITION_CARDS = [
     {"id":"odin_berserker_soul","name":"奥丁的狂战士之魂","icon":"🔥","cost":2,"target":"hero","effect":{"type":"berserk","turns":2,"amount":6},"text":"选择一名本回合未攻击过的近战英雄，使其进入【狂暴】状态（2 回合）：攻击 +6，攻击时恢复等额生命值，但改为随机攻击一名怪物","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化"]},
     {"id":"ymir_cradle","name":"尤弥尔的冰原摇篮","icon":"🧊","cost":3,"target":"heroMonster","effect":{"type":"ymirCradle","armor":50,"turns":2},"text":"使一名英雄或非首领怪物获得 50 点护甲，并冻结 2 回合","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["护盾","冻结"]},
     {"id":"fimbulwinter_fall","name":"赫尔海姆的寒潮降临","icon":"🌨️","cost":2,"target":"none","effect":{"type":"fimbulwinterFall","percent":0.05},"text":"本回合所有英雄与怪物的攻击力 -50%，并 -5% 当前生命","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","削弱"]},
-    {"id":"utgard_attack_swap","name":"乌特加德的颠倒幻象","icon":"🔀","cost":3,"target":"heroMonster","effect":{"type":"attackSwap"},"text":"本回合使一名英雄与一名非首领敌人交换攻击力","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","削弱"]},
+    {"id":"utgard_attack_swap","name":"乌特加德的颠倒幻象","icon":"🔀","cost":3,"target":"heroMonster","effect":{"type":"attackSwap"},"text":"本回合使一名英雄与一名非首领怪物交换攻击力","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","削弱"]},
     {"id":"bragi_rewrite","name":"布拉吉的改韵诗篇","icon":"📜","cost":1,"target":"handMythic","effect":{"type":"bragiRewrite"},"text":"使一张神话牌替换成同系列随机一张卡牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","抽牌"]},
     {"id":"tyr_spear","name":"提尔的破阵长矛","icon":"🔱","cost":1,"target":"enemy","effect":{"type":"tyrSpear","amount":18,"lowHpAmount":23,"ignoreArmor":true},"text":"对一名怪物造成 18 点伤害（无视护甲）；若其半血以下则造成 23 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击"]},
     {"id":"valkyrie_descent","name":"女武神降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄（神话级英雄优先）入场并占据该空位，新英雄出场时获得嘲讽（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["召唤","强化"]},
@@ -2550,15 +2550,15 @@ const EXPEDITION_CARDS = [
     {"id":"norn_draw","name":"诺伦三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌（神话牌优先）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","discardEffect":{"type":"damageReturnHand","amount":16},"effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名怪物造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名怪物造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"tyr_vanguard_axe","name":"提尔的先登战斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"vanguardAxe","amount":20,"leftmostAmount":25},"text":"对 1 名敌人造成 20 点伤害；若此牌位于手牌最左侧，改为造成 25 点伤害。每回合开始时，与左侧相邻卡牌交换位置","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"ullr_tailwind_axe","name":"乌勒尔的顺风飞斧","icon":"🪓","cost":2,"target":"enemy","effect":{"type":"ullrAxe","amount":15},"text":"对 1 名敌人造成 15 点伤害。本回合每打出 1 张其他牌，此牌能量消耗 -1（最多 -2，仅限本回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"brokk_quenched_axe","name":"布罗克的淬火重斧","icon":"🪓","cost":3,"target":"enemy","effect":{"type":"brokkAxe","amount":30,"cap":70},"text":"对 1 名敌人造成 30 点伤害。此牌每在手牌中停留 1 个回合，伤害 +5（上限 70）；打出后重置","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
+    {"id":"tyr_vanguard_axe","name":"提尔的先登战斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"vanguardAxe","amount":20,"leftmostAmount":25},"text":"对 1 名怪物造成 20 点伤害；若此牌位于手牌最左侧，改为造成 25 点伤害。每回合开始时，与左侧相邻卡牌交换位置","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
+    {"id":"ullr_tailwind_axe","name":"乌勒尔的顺风飞斧","icon":"🪓","cost":2,"target":"enemy","effect":{"type":"ullrAxe","amount":15},"text":"对 1 名怪物造成 15 点伤害。本回合每打出 1 张其他牌，此牌能量消耗 -1（最多 -2，仅限本回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
+    {"id":"brokk_quenched_axe","name":"布罗克的淬火重斧","icon":"🪓","cost":3,"target":"enemy","effect":{"type":"brokkAxe","amount":30,"cap":70},"text":"对 1 名怪物造成 30 点伤害。此牌每在手牌中停留 1 个回合，伤害 +5（上限 70）；打出后重置","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"thor_strike","name":"索尔的碎岳雷霆","icon":"🔨","cost":2,"target":"enemy","effect":{"type":"thorStrike","amount":30},"text":"对一名怪物造成 30 点伤害；若击杀怪物，此牌返回手牌，且本场战斗其能量 -1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
-    {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，吞噬全场所有单位的灼烧，并将总层数集中释放至 1 名随机敌人身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
+    {"id":"logi_feast","name":"罗吉的吞火之宴","icon":"🔥","cost":2,"target":"none","effect":{"type":"logiFeast"},"text":"首次打出时，随机获得 1 张「焦油火把」系列神话牌；随后每次打出时，吞噬全场所有单位的灼烧，并将总层数集中释放至 1 名随机怪物身上","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
 {"id":"samsara_source","name":"辛玛拉的轮回之火","icon":"♻️","cost":2,"target":"none","effect":{"type":"samsaraSource"},"text":"往牌库里置入 1 张【轮回之火】（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","抽牌"]},
-{"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名敌人施加灼烧 3（3 回合），并抽 1 张牌","rarity":"rare","token":true,"sourceName":"辛玛拉的轮回之火","tags":["灼烧","衍生"]},
+{"id":"samsara_flame","name":"轮回之火","icon":"🔥","cost":0,"target":"none","effect":{"type":"samsaraFlame"},"text":"抽到此牌时自动打出，随机对 1 名怪物施加灼烧 3（3 回合），并抽 1 张牌","rarity":"rare","token":true,"sourceName":"辛玛拉的轮回之火","tags":["灼烧","衍生"]},
 {"id":"surtur_torch","name":"苏尔特尔的常燃火炬","icon":"🔥","cost":3,"target":"none","effect":{"type":"unplayableTorch"},"text":"无法打出；位于手牌时，你每造成伤害，便对受到伤害的怪物施加灼烧 1（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"fireball","tags":["灼烧","强化"]},
-    {"id":"tyr_sacrifice","name":"提尔的舍身一掷","icon":"🎲","cost":1,"target":"handDiscard","effect":{"type":"tyrSacrifice"},"text":"丢弃 1 张手牌。若其能量为 1，对 1 名随机敌人造成 25 点伤害；为 2，对随机敌人造成 15 点伤害并重复 2 次；为 3，对随机敌人造成 12 点伤害并重复 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","弃牌"]},
+    {"id":"tyr_sacrifice","name":"提尔的舍身一掷","icon":"🎲","cost":1,"target":"handDiscard","effect":{"type":"tyrSacrifice"},"text":"丢弃 1 张手牌。若其能量为 1，对 1 名随机怪物造成 25 点伤害；为 2，对随机怪物造成 15 点伤害并重复 2 次；为 3，对随机怪物造成 12 点伤害并重复 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","弃牌"]},
 {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领怪物；若无此类怪物，则对随机一名怪物（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
     {"id":"niflheim_pact","name":"尼福尔海姆的霜封契约","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"freezePact","turns":1},"text":"对一名怪物施加冻结（1 回合）；若为首领，改为施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
     {"id":"hela_pact","name":"海拉的逆命血契","icon":"🩸","cost":2,"target":"hero","effect":{"type":"helaPact","ratio":0.8},"text":"使一名英雄将 80% 当前生命值转化为护甲；本回合其进行攻击时，恢复等额生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["护盾","治疗"]},
@@ -2594,7 +2594,7 @@ const EXPEDITION_MONSTERS = [
         ],
         "traitKey": "deathBurst",
         "skillName": "死亡爆发",
-        "trait": "阵亡时对正对位怪物造成 12 伤害",
+        "trait": "阵亡时对正对位目标造成 12 伤害",
         "combatType": "melee",
         "deathBurstAmount": 12
     },
@@ -2789,7 +2789,7 @@ const EXPEDITION_MONSTERS = [
         ],
         "traitKey": "fireHeavy",
         "skillName": "烈焰重击",
-        "trait": "免疫灼烧；攻击时，若目标处于灼烧状态，本次伤害额外 +5；攻击时对目标施加灼烧3（2回合）",
+        "trait": "免疫灼烧；攻击时，若目标处于灼烧状态，本次伤害额外 +5；攻击时对目标施加灼烧1（2回合）",
         "combatType": "melee"
     },
     {
@@ -2997,7 +2997,7 @@ const EXPEDITION_MONSTERS = [
         "combatType": "ranged",
         "traitKey": "decree",
         "skillName": "圣言",
-        "trait": "攻击后，使怪物英雄下回合攻击力降低 2",
+        "trait": "攻击后，使目标下回合攻击力降低 2",
         "tags": [
             "凡人",
             "首领"
@@ -3117,7 +3117,7 @@ const EXPEDITION_MONSTERS = [
         "combatType": "melee",
         "traitKey": "dragDeep",
         "skillName": "拖入深海",
-        "trait": "若英雄血量低于 25% 则双方同时退场",
+        "trait": "若有一名英雄血量低于 25% 则双方同时退场",
         "tags": [
             "亡灵"
         ],
@@ -3288,7 +3288,7 @@ const EXPEDITION_MONSTERS = [
         "combatType": "melee",
         "traitKey": "wolfHunt",
         "skillName": "围猎",
-        "trait": "协助英雄攻击首领，不攻击对位英雄；会被反击",
+        "trait": "协助英雄攻击首领，不攻击对位英雄",
         "tags": [
             "狼"
         ],
@@ -20342,7 +20342,7 @@ expeditionRegisterTrait('abyssPrayer', {});
 expeditionRegisterTrait('fireHeavy', {
     immunities: ['burn'],
     onAttack({ target }) {
-        if (target && target.alive) expeditionAddBurnStack(target, 3, 2);
+        if (target && target.alive) expeditionAddBurnStack(target, 1, 2);
     }
 });
 expeditionRegisterTrait('fireSword', {
