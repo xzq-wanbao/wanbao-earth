@@ -20214,7 +20214,7 @@ const EXPEDITION_STATUS_REGISTRY = Object.freeze({
     healblock: { label: '禁疗', chipClass: 'healblock', field: 'healBlockTurns', description: '无法回血；单体恢复牌无法指定，群体恢复无效' },
     burn: { label: '灼烧', chipClass: 'burn', description: '每回合受到伤害，期间无法回血' },
     bleed: { label: '流血', chipClass: 'bleed', description: '每回合损失生命，无视护甲' },
-    poison: { label: '中毒', chipClass: 'poison', description: '每回合开始时损失最大生命的一定比例' },
+    poison: { label: '中毒', chipClass: 'poison', description: '每回合结束时损失最大生命的一定比例' },
     weak: { label: '虚弱', chipClass: 'weak', description: '攻击力 -2' },
     vulnerable: { label: '易伤', chipClass: 'vulnerable', description: '受到的伤害增加' },
     stun: { label: '冻结', chipClass: 'stun', description: '无法主动攻击或反击' },
@@ -23932,9 +23932,11 @@ function expeditionSmithCardDiscount(b, card) {
     if (!b || !card) return 0;
     const smith = expeditionFriendlyHeroes(b).find(h => h && h.alive && h.id === 'vollandr');
     if (!smith) return 0;
-    const tags = card.tags || [];
-    if (tags.includes('护盾')) return 1;
-    if (smith.mythic && tags.includes('嘲讽')) return 1;
+    // 只按卡牌系列判断：木盾列阵（shield）/ 前锋死守（taunt）。
+    // 不能按 tags 判断，索尔的失控雷暴等卡也有“护盾”标签，但不是盾阵系列。
+    const seriesId = card.replaceId || card.id;
+    if (seriesId === 'shield') return 1;
+    if (smith.mythic && seriesId === 'taunt') return 1;
     return 0;
 }
 
@@ -24201,6 +24203,8 @@ function closeExpeditionCardDetail() {
 
 function renderExpeditionCardDetail(card, cost) {
     const base = card.replaceId ? expeditionBaseCardById(card.replaceId) : null;
+    const rarityLabels = { rare: '精良', epic: '史诗', legendary: '传说', mythic: '神话' };
+    const typeName = base ? base.name : card.name;
     return `<div class="exp-card-detail-mask" onclick="closeExpeditionCardDetail()">
         <div class="exp-card-detail" onclick="event.stopPropagation()">
             <button class="exp-card-detail-close" onclick="closeExpeditionCardDetail()">×</button>
@@ -24211,9 +24215,8 @@ function renderExpeditionCardDetail(card, cost) {
                     <div class="exp-detail-cost">费用 ${cost}</div>
                 </div>
             </div>
-            <div class="exp-detail-tags"><span class="exp-rarity-badge ${card.rarity}">${card.rarity === 'mythic' ? '神话' : '基础'}</span>${(card.tags || []).map(tag => `<span class="exp-card-tag">${tag}</span>`).join('')}</div>
+            <div class="exp-detail-tags"><span class="exp-rarity-badge ${card.rarity}">${rarityLabels[card.rarity] || '精良'}</span><span class="exp-card-tag">${typeName}</span></div>
             <div class="exp-detail-text">${typeof expeditionCardBattleText === 'function' ? expeditionCardBattleText(card) : card.text}</div>
-            ${base ? `<div class="exp-detail-extra">替换：${base.icon} ${base.name}</div>` : ''}
         </div>
     </div>`;
 }
@@ -26611,6 +26614,7 @@ function endExpeditionTurn() {
             m.bleedStacks = m.bleedStacks.filter(stack => stack.turns > 0);
         }
     });
+    expeditionApplyPoison(b, 'monster');
     if (expeditionCheckBattleEnd()) {
         renderExpedition();
         return;
@@ -26839,6 +26843,7 @@ function endExpeditionTurn() {
         expeditionMonsterAfterAttack(m, { target: hero || null });
         m.attacked = true;
     });
+    expeditionApplyPoison(b, 'hero');
     if (expeditionCheckBattleEnd()) {
         renderExpedition();
         return;
@@ -26855,33 +26860,37 @@ function endExpeditionTurn() {
     finishExpeditionTurn(b);
 }
 
-function expeditionApplyPoisonAtRoundStart(b) {
+function expeditionApplyPoison(b, phase = 'all') {
     if (!b) return;
-    b.monsters.forEach((m, i) => {
-        if (!m || !m.alive || m.isHero || (m.poisonStacks || 0) <= 0) return;
-        const stacks = m.poisonStacks;
-        const dmg = Math.max(1, Math.ceil(m.maxHp * stacks / 100));
-        expeditionLog('☠️ ' + m.name + ' 中毒' + stacks + '，回合开始损失 ' + dmg + ' 生命');
-        expeditionDamageMonster(i, dmg, { ignoreArmor: true, statusDamage: true, pure: true });
-    });
-    expeditionFriendlyHeroes(b).forEach(h => {
-        if (!h || !h.alive || (h.poisonStacks || 0) <= 0) return;
-        const swapped = !b.heroes.includes(h);
-        const idx = swapped ? b.monsters.indexOf(h) : b.heroes.indexOf(h);
-        const stacks = h.poisonStacks;
-        const dmg = Math.max(1, Math.ceil(h.maxHp * stacks / 100));
-        expeditionLog('☠️ ' + h.name + ' 中毒' + stacks + '，回合开始损失 ' + dmg + ' 生命');
-        const poisonSource = h.poisonSource;
-        const hpBeforePoison = h.hp;
-        if (swapped) expeditionDamageSummonedHero(h, dmg, idx, { ignoreArmor: true, statusDamage: true });
-        else expeditionDamageHero(idx, dmg, { ignoreArmor: true, statusDamage: true });
-        const actualPoison = Math.max(0, hpBeforePoison - Math.max(0, h.hp));
-        if (poisonSource && poisonSource.alive && poisonSource.traitKey === 'poisonLeech' && actualPoison > 0 && poisonSource.hp < poisonSource.maxHp && !expeditionIsHealBlocked(poisonSource)) {
-            const heal = Math.min(actualPoison, poisonSource.maxHp - poisonSource.hp);
-            poisonSource.hp += heal;
-            expeditionLog('☠️ ' + poisonSource.name + ' 吸收中毒伤害，恢复 ' + heal + ' 生命');
-        }
-    });
+    if (phase !== 'hero') {
+        b.monsters.forEach((m, i) => {
+            if (!m || !m.alive || m.isHero || (m.poisonStacks || 0) <= 0) return;
+            const stacks = m.poisonStacks;
+            const dmg = Math.max(1, Math.ceil(m.maxHp * stacks / 100));
+            expeditionLog('☠️ ' + m.name + ' 中毒' + stacks + '，回合结束损失 ' + dmg + ' 生命');
+            expeditionDamageMonster(i, dmg, { ignoreArmor: true, statusDamage: true, pure: true });
+        });
+    }
+    if (phase !== 'monster') {
+        expeditionFriendlyHeroes(b).forEach(h => {
+            if (!h || !h.alive || (h.poisonStacks || 0) <= 0) return;
+            const swapped = !b.heroes.includes(h);
+            const idx = swapped ? b.monsters.indexOf(h) : b.heroes.indexOf(h);
+            const stacks = h.poisonStacks;
+            const dmg = Math.max(1, Math.ceil(h.maxHp * stacks / 100));
+            expeditionLog('☠️ ' + h.name + ' 中毒' + stacks + '，回合结束损失 ' + dmg + ' 生命');
+            const poisonSource = h.poisonSource;
+            const hpBeforePoison = h.hp;
+            if (swapped) expeditionDamageSummonedHero(h, dmg, idx, { ignoreArmor: true, statusDamage: true });
+            else expeditionDamageHero(idx, dmg, { ignoreArmor: true, statusDamage: true });
+            const actualPoison = Math.max(0, hpBeforePoison - Math.max(0, h.hp));
+            if (poisonSource && poisonSource.alive && poisonSource.traitKey === 'poisonLeech' && actualPoison > 0 && poisonSource.hp < poisonSource.maxHp && !expeditionIsHealBlocked(poisonSource)) {
+                const heal = Math.min(actualPoison, poisonSource.maxHp - poisonSource.hp);
+                poisonSource.hp += heal;
+                expeditionLog('☠️ ' + poisonSource.name + ' 吸收中毒伤害，恢复 ' + heal + ' 生命');
+            }
+        });
+    }
 }
 
 function expeditionApplyHeroDots(b) {
@@ -27288,7 +27297,6 @@ function finishExpeditionTurn(b) {
     b.prevRoundLog = b.log.slice();
     b.log = [`<span class="exp-log-round">⚔️ 第 ${b.round} 回合开始</span>`];
     b.selectedTarget = null;
-    expeditionApplyPoisonAtRoundStart(b);
     expeditionResolveBanishReturn(b);
     b.monsters.forEach(m => {
         if (m.burrowed) {
@@ -27832,7 +27840,7 @@ function renderExpeditionDeck() {
         <details class="exp-glossary"><summary>状态名词解释</summary><div class="exp-glossary-grid">
             <div><b>灼烧</b>：每回合损失等同层数的生命，受护甲减免，期间无法回血</div>
             <div><b>流血</b>：每回合损失等同层数的生命，无视护甲</div>
-            <div><b>中毒</b>：每层每回合损失最大生命的 1%，可叠加、永久，可被清除</div>
+            <div><b>中毒</b>：每层每回合结束损失最大生命的 1%，可叠加、永久，可被清除</div>
             <div><b>虚弱</b>：攻击力 -2</div>
             <div><b>冻结</b>：本回合无法主动攻击，也无法进行反击</div>
             <div><b>恐惧</b>：本回合无法主动攻击</div>
@@ -28159,7 +28167,7 @@ function expeditionMonsterStatusChips(m) {
         const total = bleedGroups[turns];
         chips.push(expeditionStatusChip('bleed', '流血' + total + '(' + turns + ')', '流血：每回合损失' + total + '生命（无视护甲），剩余' + turns + '回合'));
     });
-    if ((m.poisonStacks || 0) > 0) chips.push(expeditionStatusChip('poison', '中毒' + m.poisonStacks, '中毒：每回合开始时损失 ' + m.poisonStacks + '% 生命'));
+    if ((m.poisonStacks || 0) > 0) chips.push(expeditionStatusChip('poison', '中毒' + m.poisonStacks, '中毒：每回合结束时损失 ' + m.poisonStacks + '% 生命'));
     if (m.vulnerableTurns > 0) chips.push(expeditionStatusChip('vulnerable', '易伤' + m.vulnerableTurns, '易伤：受到伤害 +50%'));
     if (m.stunTurns > 0) chips.push(expeditionStatusChip('stun', '冻结' + m.stunTurns, '冻结：本回合无法主动攻击，也无法进行反击'));
     if (m.fearTurns > 0) chips.push(expeditionStatusChip('fear', '恐惧' + m.fearTurns, '恐惧：本回合无法主动攻击'));
@@ -28182,7 +28190,7 @@ function expeditionHeroStatusChips(h) {
     if (h.thornsTurns > 0) chips.push(expeditionStatusChip('thorns', '荆棘' + (h.thornsAmount || 0), '荆棘：被怪物攻击时反伤' + (h.thornsAmount || 0) + '点，剩余' + h.thornsTurns + '回合'));
     if (h.immuneCharges > 0) chips.push(expeditionStatusChip('shield', '圣盾' + h.immuneCharges, '圣盾：抵挡接下来 ' + h.immuneCharges + ' 次伤害'));
     if (h.firstDamageReducePct > 0) chips.push(expeditionStatusChip('shield', h.firstDamageReduceUsed ? '减伤(已用)' : '减伤', h.firstDamageReduceUsed ? '本回合的首次伤害减免已用' : '每回合受到的首次伤害降低 50%'));
-    if (h.poisonStacks > 0) chips.push(expeditionStatusChip('poison', '中毒' + h.poisonStacks, '中毒：每回合开始时损失 ' + h.poisonStacks + '% 生命，可叠加，可清除'));
+    if (h.poisonStacks > 0) chips.push(expeditionStatusChip('poison', '中毒' + h.poisonStacks, '中毒：每回合结束时损失 ' + h.poisonStacks + '% 生命，可叠加，可清除'));
     if (h.healBlockTurns > 0) { const status = expeditionGetStatusDefinition('healblock'); chips.push(expeditionStatusChip(status.chipClass, status.label + h.healBlockTurns, status.description + '，剩余' + h.healBlockTurns + '回合')); }
     if (Array.isArray(h.burnStacks) && h.burnStacks.length) {
         const burnGroups = {};
