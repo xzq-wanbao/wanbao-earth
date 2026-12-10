@@ -27592,14 +27592,17 @@ function setExpeditionDeckFilter(kind, value) {
     return (m.atk || 0) * 6 + (m.hp || 0) * 0.3 + (m.armor || 0) * 1.5 + (m.traitKey === 'devour' ? 20 : 0);
 }
 
-﻿﻿﻿function expeditionBestiaryMonsterCard(m, isBoss = false, isBackup = false) {
+﻿﻿﻿function expeditionBestiaryMonsterCard(m, isBoss = false, isBackup = false, stage = 0) {
     const kind = m.combatType === 'ranged' ? '远程单位，不可反击' : '近战单位，可反击';
+    let displayAtk = m.atk || 0;
+    if (!isBoss && stage === 8) displayAtk += 2;
+    if (!isBoss && stage === 9) displayAtk += 3;
     return `<div class="exp-card exp-monster-card exp-bestiary-card ${isBoss ? 'exp-boss exp-bestiary-boss-card' : ''}">
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
                 <div class="exp-unit-name">${isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
-                ${expeditionStatsHtml(m.atk, m.armor, m.hp, m.hp, '⚔️', null, false)}
+                ${expeditionStatsHtml(displayAtk, m.armor, m.hp, m.hp, '⚔️', null, false)}
             </div>
         </div>
         <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(m)}">${kind}</div><div><b>${m.skillName || '技能'}</b>：${expeditionTraitText(m.trait, m.skillName) || ''}</div></div>
@@ -27615,7 +27618,7 @@ function renderExpeditionBestiary() {
         const currentSmall = [t.encounters[0], t.encounters[2]].map(id => expeditionMonsterById(id)).filter(Boolean);
         const backups = (t.backupEncounters || []).map(id => expeditionMonsterById(id)).filter(Boolean);
         const ordered = [currentSmall[0], boss, currentSmall[1], ...backups].filter(Boolean);
-        const cards = ordered.map(m => expeditionBestiaryMonsterCard(m, m.id === bossId, backups.includes(m))).join('');
+        const cards = ordered.map(m => expeditionBestiaryMonsterCard(m, m.id === bossId, backups.includes(m), t.stage)).join('');
         return `<div class="exp-bestiary-stage">
             <div class="exp-bestiary-stage-title"><span>第 ${t.stage} 关 · ${t.name}</span><span class="exp-meta">首领固定 · 2 名小怪随机</span></div>
             <div class="exp-bestiary-stage-grid">${cards}</div>
