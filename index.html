@@ -3368,7 +3368,7 @@ const EXPEDITION_MONSTERS = [
         "name": "深渊祭司",
         "icon": "🧙",
         "atk": 16,
-        "hp": 200,
+        "hp": 230,
         "armor": 25,
         "combatType": "ranged",
         "traitKey": "abyssPrayer",
@@ -21715,7 +21715,8 @@ function createExpeditionHero(heroId, mythicOverride = null) {
 function createExpeditionMonster(monsterId, isBoss = false, points = null, atkCap = 10, stage = null) {
     const base = expeditionMonsterById(monsterId);
     let atk = Math.max(0, base.atk || 0);
-    if (stage >= 8 && !isBoss) atk += 2;
+    if (stage === 8 && !isBoss) atk += 2;
+    if (stage === 9 && !isBoss) atk += 3;
     let hp = Math.max(1, base.hp || 1);
     if (stage === 7) hp = Math.max(1, hp - 25);
     const armor = Math.max(0, base.armor || 0);
