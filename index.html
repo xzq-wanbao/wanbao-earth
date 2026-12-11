@@ -2546,7 +2546,7 @@ const EXPEDITION_CARDS = [
     {"id":"bragi_rewrite","name":"布拉吉的改韵诗篇","icon":"📜","cost":1,"target":"handMythic","effect":{"type":"bragiRewrite"},"text":"使一张神话牌替换成同系列随机一张卡牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","抽牌"]},
     {"id":"tyr_spear","name":"提尔的破阵长矛","icon":"🔱","cost":1,"target":"enemy","effect":{"type":"tyrSpear","amount":18,"lowHpAmount":23,"ignoreArmor":true},"text":"对一名怪物造成 18 点伤害（无视护甲）；若其半血以下则造成 23 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击"]},
     {"id":"valkyrie_descent","name":"女武神降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄（神话级英雄优先）入场并占据该空位，新英雄出场时获得嘲讽（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["召唤","强化"]},
-{"id":"valhalla_gate","name":"瓦尔哈拉的救赎之门","icon":"🚪","cost":2,"target":"hero","effect":{"type":"valhallaGate"},"text":"从英灵殿召唤一名未出场传说级英雄，永久替换一名英雄（召唤的英雄优先近战）新英雄出场时获得嘲讽（1 回合）（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["召唤","嘲讽","换人"]},
+{"id":"valhalla_gate","name":"瓦尔哈拉的救赎之门","icon":"🚪","cost":2,"target":"hero","effect":{"type":"valhallaGate"},"text":"从英灵殿召唤一名未出场传说级英雄，永久替换一名英雄或阵亡英雄（召唤的英雄优先近战）新英雄出场时获得嘲讽（1 回合）（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["召唤","嘲讽","换人"]},
     {"id":"norn_draw","name":"诺伦三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌（神话牌优先）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","discardEffect":{"type":"damageReturnHand","amount":16},"effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名怪物造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名怪物造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
@@ -20797,6 +20797,8 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-heroSwap .exp-hero-card.exp-berserk-locked, .exp-battlefield.targeting-heroMonster .exp-hero-card.exp-berserk-locked { border-color: #facc15; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2); }
         .exp-battlefield.targeting-hero .exp-hero-card.exp-berserk-locked { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; }
         .exp-battlefield.targeting-hero .exp-monsters .exp-hero-card:not(.dead) { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; cursor: var(--exp-card-cursor, crosshair); }
+        .exp-battlefield.targeting-hero .exp-hero-card.exp-gate-lowhp-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.5), 0 0 22px rgba(250,204,21,.28) !important; }
+        .exp-battlefield.targeting-hero .exp-hero-card.revive-target { opacity: 1 !important; filter: grayscale(.2) !important; border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.5), 0 0 22px rgba(250,204,21,.3) !important; pointer-events: auto !important; cursor: var(--exp-card-cursor, crosshair); }
         .exp-battlefield.targeting-banish .exp-hero-card.exp-banish-target,
         .exp-battlefield.targeting-banish .exp-monster-card.exp-banish-target { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.32), 0 0 22px rgba(250,204,21,.2) !important; cursor: var(--exp-card-cursor, crosshair); opacity: 1 !important; filter: none !important; }
         .exp-battlefield.targeting-banish .exp-hero-card.exp-banish-target:hover,
@@ -23331,6 +23333,7 @@ function expeditionHeroClick(index) {
         }
         if (card && card.target === 'hero') {
             const h = b.heroes[index];
+            if (card.effect && card.effect.type === 'valhallaGate' && h && !h.alive && !h.isMonster && !h.banished && !h.isSkeletonGuard) { resolveExpeditionCard(index, 'hero'); return; }
             if (card.effect && card.effect.type === 'berserk' && !expeditionBerserkTargetValid(h)) { expeditionNotify('只能选择本回合尚未攻击过的近战英雄', 'warning'); return; }
             if (h && h.alive && !h.isMonster) resolveExpeditionCard(index, 'hero');
         }
@@ -24683,7 +24686,10 @@ function resolveExpeditionCard(targetIndex, targetType) {
         const m = b.monsters[targetIndex];
         if (!h || !h.alive || h.isMonster || !m || !m.alive || m.isHero || m.isBoss) return;
     }
-    if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
+    if (targetType === 'hero' && (!b.heroes[targetIndex] || !b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) {
+        const deadHeroTarget = card.effect && card.effect.type === 'valhallaGate' && b.heroes[targetIndex] && !b.heroes[targetIndex].alive && !b.heroes[targetIndex].isMonster && !b.heroes[targetIndex].banished && !b.heroes[targetIndex].isSkeletonGuard;
+        if (!deadHeroTarget) return;
+    }
     const healTarget = targetType === 'summonedHero' ? b.monsters[targetIndex] : (targetType === 'hero' ? b.heroes[targetIndex] : null);
     if (healTarget && expeditionIsHealBlocked(healTarget) && card.effect && ['heal', 'healLowHp'].includes(card.effect.type)) { expeditionNotify('目标处于禁疗状态，无法被恢复', 'warning'); return; }
     if (targetType === 'deadHero' && (!b.heroes[targetIndex] || b.heroes[targetIndex].alive || b.heroes[targetIndex].isMonster)) return;
@@ -25348,16 +25354,20 @@ EXPEDITION_CARD_EFFECT_HANDLERS["logiFeast"] = function(b, card, e, targetIndex,
                     u.burnStacks.forEach(s => { total += Math.max(0, s.amount || 0); turns = Math.max(turns, s.turns || 1); });
                 }
             });
-            const targets = expeditionAllMonsters(b).filter(m => m && m.alive && !expeditionIsStatusImmune(m, 'burn'));
+            const targets = expeditionAllMonsters(b).filter(m => m && m.alive);
             if (total <= 0) {
                 expeditionLog('🍽️ ' + card.name + '：全场没有可集中的灼烧');
             } else if (!targets.length) {
-                expeditionLog('🍽️ ' + card.name + '：没有能承受灼烧的目标，灼烧保留在场上');
+                expeditionLog('🍽️ ' + card.name + '：没有可承接灼烧的怪物，灼烧保留在场上');
             } else {
                 units.forEach(u => { if (Array.isArray(u.burnStacks)) u.burnStacks = []; });
                 const target = targets[Math.floor(Math.random() * targets.length)];
-                expeditionAddBurnStack(target, total, turns);
-                expeditionLog('🍽️ ' + card.name + '：移除全场灼烧，将 ' + total + ' 层集中到 ' + target.name + '（' + turns + ' 回合）');
+                if (expeditionIsStatusImmune(target, 'burn')) {
+                    expeditionLog('🍽️ ' + card.name + '：移除全场灼烧，' + target.name + ' 免疫灼烧，灼烧被清除');
+                } else {
+                    expeditionAddBurnStack(target, total, turns);
+                    expeditionLog('🍽️ ' + card.name + '：移除全场灼烧，将 ' + total + ' 层集中到 ' + target.name + '（' + turns + ' 回合）');
+                }
             }
         }
     
@@ -25568,7 +25578,7 @@ EXPEDITION_CARD_EFFECT_HANDLERS["summonReserve"] = function(b, card, e, targetIn
 EXPEDITION_CARD_EFFECT_HANDLERS["valhallaGate"] = function(b, card, e, targetIndex, targetType) {
 
         const target = expeditionEffectHero(b, targetIndex, targetType);
-        if (!target || !target.alive) return { __abort: true };
+        if (!target) return { __abort: true };
         const ex = getExpeditionState();
         const deployed = expeditionDeployedHeroIds(b);
         const pool = EXPEDITION_HEROES.filter(hero => !deployed.has(expeditionHeroIdentityId(hero.id)) && !(ex.heroMythic && ex.heroMythic[hero.id]));
@@ -28390,7 +28400,10 @@ function renderExpeditionBattle() {
         }
         const hitH = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
         const hitClassH = hitH ? (hitH.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-        return `<div class="exp-card exp-hero-card ${b.lokiHero === i ? 'loki-selected' : ''} ${banishTargetClass(h)} ${pendingHandCard && pendingHandCard.effect && pendingHandCard.effect.type === 'berserk' ? (expeditionBerserkTargetValid(h) ? 'exp-berserk-target' : 'exp-berserk-invalid') : ''} ${h.berserkTurns > 0 ? 'exp-berserk-locked' : ''} ${expeditionIsHealTargetBlocked(h) ? 'heal-target-invalid' : ''} ${h.alive && !h.berserkTurns ? ((h.stunTurns || 0) <= 0 ? 'clickable' : '') : (h.alive ? '' : 'dead')} ${h.banished ? 'exp-banished' : ''} ${h.attacked ? 'attacked' : ''} ${h.alive && ((h.atk <= 0 && h.classKey !== 'blesser') || (h.stunTurns || 0) > 0) ? 'exp-no-action' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${b.pendingCard != null && expeditionCardById(b.hand[b.pendingCard]) && expeditionCardById(b.hand[b.pendingCard]).target === 'deadHero' && !h.alive && !h.banished ? 'revive-target' : ''} ${b.selectedAttacker != null && b.selectedAttacker !== i && !(b.heroes[b.selectedAttacker] && expeditionHeroSupportMode(b.heroes[b.selectedAttacker])) ? 'exp-hero-dim' : ''} ${h.mythic ? 'exp-hero-mythic' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
+        const gatePending = pendingHandCard && pendingHandCard.effect && pendingHandCard.effect.type === 'valhallaGate';
+        const gateDeadTarget = gatePending && !h.alive && !h.banished && !h.isMonster && !h.isSkeletonGuard;
+        const gateLowHpTarget = gatePending && h.alive && !h.isMonster && h.maxHp > 0 && h.hp / h.maxHp <= 0.35;
+        return `<div class="exp-card exp-hero-card ${b.lokiHero === i ? 'loki-selected' : ''} ${banishTargetClass(h)} ${gateDeadTarget ? 'revive-target' : ''} ${gateLowHpTarget ? 'exp-gate-lowhp-target' : ''} ${pendingHandCard && pendingHandCard.effect && pendingHandCard.effect.type === 'berserk' ? (expeditionBerserkTargetValid(h) ? 'exp-berserk-target' : 'exp-berserk-invalid') : ''} ${h.berserkTurns > 0 ? 'exp-berserk-locked' : ''} ${expeditionIsHealTargetBlocked(h) ? 'heal-target-invalid' : ''} ${h.alive && !h.berserkTurns ? ((h.stunTurns || 0) <= 0 ? 'clickable' : '') : (h.alive ? '' : 'dead')} ${h.banished ? 'exp-banished' : ''} ${h.attacked ? 'attacked' : ''} ${h.alive && ((h.atk <= 0 && h.classKey !== 'blesser') || (h.stunTurns || 0) > 0) ? 'exp-no-action' : ''} ${b.selectedAttacker === i ? 'attacker' : ''} ${b.swapFirst === i ? 'swap-first' : ''} ${b.pendingCard != null && expeditionCardById(b.hand[b.pendingCard]) && expeditionCardById(b.hand[b.pendingCard]).target === 'deadHero' && !h.alive && !h.banished ? 'revive-target' : ''} ${b.selectedAttacker != null && b.selectedAttacker !== i && !(b.heroes[b.selectedAttacker] && expeditionHeroSupportMode(b.heroes[b.selectedAttacker])) ? 'exp-hero-dim' : ''} ${h.mythic ? 'exp-hero-mythic' : ''} ${hitClassH}" onclick="expeditionHeroClick(${i})">
         ${expeditionBerserkTargetLabels(b, h)}
         ${h.banished ? `<div class="exp-banished-label">🏛️ 英灵殿 · ${((b.banished || []).find(e => e.heroId === h.id) || {}).roundsLeft || 2} 回合后回归</div>` : ''}
         ${h.emojiFx ? `<span class="exp-emoji-fx">${h.emojiFx.emoji}</span>` : ''}
