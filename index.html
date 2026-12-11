@@ -21089,6 +21089,12 @@ function ensureExpeditionStyle() {
             .exp-hand-buttons .exp-deck-rail-top span { writing-mode: horizontal-tb; text-orientation: mixed; letter-spacing: 0; white-space: nowrap; }
             .exp-hand-buttons .exp-deck-rail-top b { color: #fde68a; font-size: .62rem; margin-top: 0; }
             .exp-enemy-preview, .exp-hero-slots { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; align-items: stretch; }
+            .exp-reward-choices { align-items: stretch; }
+            .exp-reward-choice { height: auto; display: flex; flex-direction: column; }
+            .exp-reward-choice .exp-shop-card-name { white-space: normal; overflow: visible; text-overflow: clip; word-break: break-all; line-height: 1.16; }
+            .exp-reward-choice .exp-info-box { flex: 0 0 auto; min-height: 0; font-size: .54rem; line-height: 1.24; }
+            .exp-result { min-height: calc(100dvh - 8.5rem); display: flex; flex-direction: column; justify-content: flex-end; margin: 0 auto; padding-bottom: .8rem; }
+            .exp-battle-shell .exp-hand { align-items: flex-end; }
             .exp-picker-grid, .exp-loot-grid { grid-template-columns: 1fr; }
             .exp-enemy-preview > *, .exp-hero-slots > * { min-width: 0; }
             .exp-enemy-preview .exp-monster-card, .exp-hero-slots .exp-hero-card, .exp-hero-slot { min-height: 0; padding: .28rem; }
