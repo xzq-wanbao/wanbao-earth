@@ -21056,14 +21056,14 @@ function ensureExpeditionStyle() {
                 margin: 0; padding: .2rem 0 0;
                 background: linear-gradient(180deg, rgba(2,6,23,0), rgba(2,6,23,.94) 42%);
             }
-            .exp-center .exp-log { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: scroll; font-size: .5rem; line-height: 1.18; padding: .2rem .3rem .2rem .2rem; scrollbar-width: thin; scrollbar-color: #22d3ee #0f172a; }
-            .exp-center .exp-log::-webkit-scrollbar { width: 6px; height: 6px; }
+            .exp-center .exp-log { flex: 1 1 auto; min-height: 0; max-height: none; overflow-y: auto; font-size: .5rem; line-height: 1.18; padding: .2rem .3rem .2rem .2rem; scrollbar-width: none; }
+            .exp-center .exp-log::-webkit-scrollbar { width: 0; height: 0; }
         .exp-center .exp-log::-webkit-scrollbar-track { background: #0f172a; border-radius: 999px; }
         .exp-center .exp-log::-webkit-scrollbar-thumb { background: #22d3ee; border-radius: 999px; }
         .exp-center .exp-log::-webkit-scrollbar-thumb:hover { background: #67e8f9; }
             .exp-battle-actions { flex: 0 0 auto; gap: .18rem; flex-wrap: wrap; }
             .exp-battle-actions .exp-btn { flex: 1; padding: .3rem .1rem; font-size: .55rem; }
-            .exp-battle-actions .exp-end-turn { flex: 0 0 auto !important; min-width: 6.8rem; padding: .42rem .8rem; font-size: .68rem; }
+            .exp-battle-actions .exp-end-turn { flex: 0 0 auto !important; min-width: 5.6rem; padding: .3rem .6rem; font-size: .62rem; }
             .exp-hand-section { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: .2rem; }
             .exp-hand-top { gap: .25rem; }
             .exp-hand-hint { font-size: .48rem; }
@@ -22030,7 +22030,7 @@ function buildExpeditionBattle() {
         logHistory: [],
         logAutoScroll: true,
         prevRoundLog: [],
-        log: [`<span class="exp-log-round">⚔️ 第 1 回合开始</span>`, `⚔️ 单场遭遇：${target.name}`]
+        log: [`<span class="exp-log-round">⚔️ 第 1 回合</span>`, `⚔️ 单场遭遇：${target.name}`]
     };
     ex.battle = b;
     ex.phase = 'battle';
@@ -22083,7 +22083,7 @@ function startExpeditionTrial() {
         m.bleedStacks = [];
         return m;
     });
-    b.log = ['<span class="exp-log-round">⚔️ 第 1 回合开始</span>', '🧪 试炼场：3 名 300 生命、60 护甲民兵（攻击 1，近战，包扎）'];
+    b.log = ['<span class="exp-log-round">⚔️ 第 1 回合</span>', '🧪 试炼场：3 名 300 生命、60 护甲民兵（攻击 1，近战，包扎）'];
     b.logHistory = [];
     b.prevRoundLog = [];
     ex.phase = 'battle';
@@ -27314,7 +27314,7 @@ function finishExpeditionTurn(b) {
     });
     b.logHistory = (b.logHistory || []).concat(b.log);
     b.prevRoundLog = b.log.slice();
-    b.log = [`<span class="exp-log-round">⚔️ 第 ${b.round} 回合开始</span>`];
+    b.log = [`<span class="exp-log-round">⚔️ 第 ${b.round} 回合</span>`];
     b.selectedTarget = null;
     expeditionResolveBanishReturn(b);
     b.monsters.forEach(m => {
