@@ -20530,7 +20530,8 @@ function ensureExpeditionStyle() {
         .exp-difficulty-option { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; width: 100%; padding: .7rem .8rem; border: 1px solid #334155; border-radius: .55rem; background: #0f172a; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
         .exp-difficulty-option:hover { transform: translateY(-1px); background: #162033; border-color: #22d3ee; }
         .exp-difficulty-option.selected { border-color: #22d3ee !important; background: #164e63; box-shadow: 0 0 0 1px rgba(34,211,238,.35), 0 0 18px rgba(34,211,238,.14); }
-        .exp-difficulty-actions { margin-top: .85rem; display: flex; flex-direction: column; gap: .4rem; }
+        .exp-difficulty-actions { margin-top: .85rem; display: flex; flex-direction: row; gap: .5rem; }
+        .exp-difficulty-actions .exp-btn { flex: 1 1 0; min-width: 0; }
         .exp-difficulty-name { font-size: .86rem; font-weight: 900; color: #e2e8f0; }
         .exp-difficulty-desc { font-size: .7rem; color: #cbd5e1; line-height: 1.35; }
         .exp-difficulty-option.easy .exp-difficulty-name { color: #86efac; }
@@ -27936,7 +27937,7 @@ function renderExpeditionDifficultyPrompt() {
                 </button>
             </div>
             <div class="exp-difficulty-actions">
-                <button class="exp-btn primary w-full" onclick="confirmExpeditionDifficulty()">继续</button>
+                <button class="exp-btn primary w-full" onclick="confirmExpeditionDifficulty()">新的开局</button>
                 <button class="exp-btn w-full" onclick="openExpeditionSavePanel()">📂 读取</button>
             </div>
         </div>
