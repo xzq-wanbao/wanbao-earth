@@ -20429,6 +20429,7 @@ function ensureExpeditionStyle() {
         .exp-save-card { width: min(34rem, 94%); max-height: 86%; overflow: auto; padding: .9rem; border: 1px solid #0e7490; border-radius: .85rem; background: radial-gradient(circle at 50% 0%, #12324a, #0b1220 72%); box-shadow: 0 24px 70px rgba(0,0,0,.72); }
         .exp-save-title { font-size: 1rem; font-weight: 900; color: #f8fafc; text-align: center; }
         .exp-save-hint { margin: .25rem 0 .6rem; font-size: .64rem; color: #94a3b8; text-align: center; }
+        .exp-save-feedback { margin: -.25rem 0 .55rem; padding: .3rem .45rem; border: 1px solid rgba(34,197,94,.45); border-radius: .35rem; background: rgba(5,46,22,.55); color: #86efac; font-size: .64rem; font-weight: 800; text-align: center; }
         .exp-save-list { display: flex; flex-direction: column; gap: .4rem; }
         .exp-save-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .55rem; border: 1px solid #334155; border-radius: .5rem; background: rgba(15,23,42,.8); }
         .exp-save-info { min-width: 0; }
@@ -21488,7 +21489,12 @@ function expeditionSaveSlot(slot, silent = false) {
             expedition: JSON.parse(JSON.stringify(ex))
         };
         localStorage.setItem(expeditionSaveKey(slot), JSON.stringify(payload));
-        if (!silent) expeditionNotify(slot === 'auto' ? '💾 已更新自动存档' : '💾 已保存到手动存档 ' + slot, 'success');
+        if (!silent) {
+            const current = getExpeditionState();
+            current.savePanelFeedback = '已保存到手动存档 ' + slot;
+            current.savePanelFeedbackAt = Date.now();
+            renderExpedition();
+        }
         return true;
     } catch (e) {
         if (!silent) expeditionNotify('保存失败：浏览器存储不可用', 'warning');
@@ -21534,6 +21540,7 @@ function expeditionDeleteSlot(slot) {
 function openExpeditionSavePanel() {
     const ex = getExpeditionState();
     ex.savePanelOpen = true;
+    ex.savePanelFeedback = '';
     if (ex.phase !== 'battle') expeditionSaveSlot('auto', true);
     renderExpedition();
 }
@@ -21541,6 +21548,7 @@ function openExpeditionSavePanel() {
 function closeExpeditionSavePanel() {
     const ex = getExpeditionState();
     ex.savePanelOpen = false;
+    ex.savePanelFeedback = '';
     renderExpedition();
 }
 
@@ -21572,6 +21580,7 @@ function renderExpeditionSavePanel() {
         <div class="exp-save-card" onclick="event.stopPropagation()">
             <div class="exp-save-title">存档 / 读取</div>
             <div class="exp-save-hint">自动存档会在打开此窗口时更新；手动存档可随时读取。</div>
+            ${ex.savePanelFeedback ? '<div class="exp-save-feedback">✅ ' + ex.savePanelFeedback + '</div>' : ''}
             <div class="exp-save-list">${rows}</div>
             <div class="exp-save-footer"><button class="exp-btn" onclick="closeExpeditionSavePanel()">关闭</button></div>
         </div>
