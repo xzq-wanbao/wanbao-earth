@@ -20638,7 +20638,8 @@ function ensureExpeditionStyle() {
         .exp-status-chip.fear { color: #c4b5fd; }
         .exp-status-chip.attack { color: #fca5a5; }
         .exp-status-chip.berserk { color: #fb7185; font-weight: 900; }
-        .exp-damage-pop { position: absolute; top: -.45rem; right: .55rem; z-index: 8; color: #fca5a5; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.9); pointer-events: none; animation: exp-damage-pop .72s ease-out forwards; }
+        .exp-damage-pop { position: absolute; top: -.45rem; right: .55rem; z-index: 90; color: #fca5a5; font-size: 1rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.9); pointer-events: none; animation: exp-damage-pop .72s ease-out forwards; }
+        .exp-card.exp-hit, .exp-hero-card.exp-hit, .exp-monster-card.exp-hit { z-index: 60; overflow: visible; }
         .exp-damage-pop.armor { color: #93c5fd; font-size: .78rem; }
         .exp-card.exp-hit.armor-hit, .exp-hero-card.exp-hit.armor-hit, .exp-monster-card.exp-hit.armor-hit { animation: exp-armor-shake .2s ease; }
         .exp-card.exp-hit.hp-hit, .exp-hero-card.exp-hit.hp-hit, .exp-monster-card.exp-hit.hp-hit { animation: exp-hit-heavy .5s ease; }
@@ -21090,8 +21091,9 @@ function ensureExpeditionStyle() {
             .exp-enemy-preview .exp-portrait, .exp-hero-slots .exp-portrait { flex: 0 0 clamp(3rem, 11vw, 4.4rem); }
             .exp-enemy-preview .exp-art, .exp-hero-slots .exp-art { width: clamp(3rem, 11vw, 4.4rem); height: clamp(3rem, 11vw, 4.4rem); font-size: clamp(2.1rem, 7vw, 3rem); border-radius: .45rem; }
             .exp-enemy-preview .exp-monster-card .exp-unit-side, .exp-hero-slots .exp-hero-card .exp-unit-side { height: clamp(3rem, 11vw, 4.4rem); min-height: 0; padding-bottom: 0; gap: .1rem; justify-content: space-between; }
-            .exp-enemy-preview .exp-unit-name, .exp-hero-slots .exp-unit-name { font-size: clamp(.5rem, .9vw, .64rem); line-height: 1.12; }
-            .exp-enemy-preview .exp-compact-stat, .exp-hero-slots .exp-compact-stat { font-size: clamp(.44rem, .8vw, .52rem); grid-template-columns: .8rem auto; gap: .06rem; }
+            .exp-enemy-preview .exp-unit-name, .exp-hero-slots .exp-unit-name { font-size: clamp(.46rem, .78vw, .56rem); line-height: 1.1; white-space: nowrap; overflow: hidden; }
+            .exp-hero-slots .exp-commander-tag, .exp-enemy-preview .exp-boss-tag { font-size: .42rem; padding: 0 .12rem; margin-right: .08rem; }
+            .exp-enemy-preview .exp-compact-stat, .exp-hero-slots .exp-compact-stat { font-size: clamp(.44rem, .8vw, .52rem); grid-template-columns: .7rem auto; gap: .03rem; }
             .exp-enemy-preview .exp-stat-icon, .exp-hero-slots .exp-stat-icon { width: .8rem; min-width: .8rem; font-size: .55rem; line-height: 1; text-align: center; }
             .exp-enemy-preview .exp-compact-stat b, .exp-hero-slots .exp-compact-stat b { font-size: clamp(.48rem, .85vw, .56rem); }
             .exp-enemy-preview .exp-compact-stats, .exp-hero-slots .exp-compact-stats { width: 100%; max-width: 100%; align-self: stretch; }
