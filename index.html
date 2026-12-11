@@ -2565,7 +2565,7 @@ const EXPEDITION_CARDS = [
     {"id":"norn_balance","name":"诺伦三女神的权衡之局","icon":"⚖️","cost":2,"target":"heroSwap","effect":{"type":"nornBalance","armorGain":10,"draw":3,"energy":3},"text":"使两名英雄交换位置，各自护甲 +10；若本回合手牌数少于 3 张，抽 3 张牌；否则能量 +3","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","抽牌","强化"]},
     {"id":"heimdall_horn","name":"海姆达尔的绝响号角","icon":"📯","cost":2,"target":"none","effect":{"type":"heimdallHorn"},"text":"随机从牌库中抽取 1 张 3 能量的牌，使其本回合能量变为 0","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量"]},
     {"id":"tyr_balance_draw","name":"提尔的权衡之抽","icon":"⚖️","cost":0,"target":"none","effect":{"type":"tyrBalanceDraw"},"text":"抽 1 张牌：若其费用为 0 或 1，再抽 3 张牌；若其费用为 2 或 3，使能量 +2","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量"]},
-    {"id":"hel_soul_offering","name":"赫尔海姆的灵魂献祭","icon":"🕯️","cost":3,"target":"none","effect":{"type":"discardDrawEnergy","draw":6,"energyPerDiscard":1},"text":"丢弃所有手牌并抽 6 张牌（回手飞斧占手牌位）；每因此丢弃 1 张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量","弃牌"]},
+    {"id":"hel_soul_offering","name":"赫尔海姆的灵魂献祭","icon":"🕯️","cost":3,"target":"none","effect":{"type":"discardDrawEnergy","draw":4,"energyPerDiscard":1},"text":"丢弃所有手牌并抽 4 张牌（回手飞斧占手牌位）；每因此丢弃 1 张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量","弃牌"]},
     {"id":"hel_gatekeeper","name":"赫尔海姆的守门人","icon":"💀","cost":3,"target":"none","effect":{"type":"summonSkeletonGuard"},"text":"若敌方场上存在空位，召唤或复活 1 个具嘲讽的骸骨守卫（5 攻击 / 25 生命）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["召唤","嘲讽"]},
     {"id":"gallows_offering","name":"奥丁的绞刑架献祭","icon":"🪢","cost":1,"target":"hero","effect":{"type":"gallows","turns":1},"text":"使一名友方英雄获得嘲讽（1 回合）；该英雄本回合每受到一次攻击，抽 1 张牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["嘲讽","抽牌"]},
     {"id":"valkyrie_sacrifice","name":"女武神的终焉献祭","icon":"⚔️","cost":2,"target":"hero","effect":{"type":"valkyrieSacrifice","amount":30},"text":"牺牲 1 名英雄，对所有怪物造成 30 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","献祭"]},
@@ -3529,7 +3529,7 @@ const EXPEDITION_TARGETS = [
         "icon": "⛪",
         "risk": "极低",
         "reward": "全部卡牌升至史诗",
-        "desc": "长船靠岸的第一站，劫掠沿海修士与民兵晨雾笼罩钟楼，修道院的粮仓与圣物都静候奥丁的信徒",
+        "desc": "劫掠沿海修士，夺取圣物与粮仓；晨雾中钟楼仍在回响。",
         "monsterPoints": 50,
         "bossPoints": 100,
         "atkCap": 15,
@@ -3553,7 +3553,7 @@ const EXPEDITION_TARGETS = [
         "icon": "⚓",
         "risk": "低",
         "reward": "全部卡牌升至传说",
-        "desc": "迷雾礁石区，溺亡海盗与深海水鬼在残骸间游荡潮水退去时，沉船的黄金与旧日诅咒一同浮出水面",
+        "desc": "迷雾沉船间，溺亡水鬼守着黄金；潮水退去诅咒浮现。",
         "monsterPoints": 70,
         "bossPoints": 140,
         "atkCap": 17,
@@ -3577,7 +3577,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🪨",
         "risk": "中",
         "reward": "全部卡牌解锁传说抉择",
-        "desc": "深入冰川裂谷，讨伐穴居山巨魔，踏入神话生物领地冰层下传来远古心跳，巨魔号角在峡谷深处回荡",
+        "desc": "深入冰川裂谷，讨伐穴居巨魔；冰层下传来远古心跳。",
         "monsterPoints": 90,
         "bossPoints": 180,
         "atkCap": 18,
@@ -3601,7 +3601,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🐍",
         "risk": "中高",
         "reward": "随机一名英雄升至神话",
-        "desc": "北海毒雾群岛，巨蟒的后裔与剧毒海蛇盘踞于此毒雾遮住航道，只有最老练的船长敢靠近毒雾群岛祭坛",
+        "desc": "毒雾深处，巨蟒后裔盘踞祭坛；只有老船长敢靠近。",
         "monsterPoints": 120,
         "bossPoints": 240,
         "atkCap": 20,
@@ -3625,7 +3625,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🏔️",
         "risk": "高",
         "reward": "随机一名英雄升至神话",
-        "desc": "约顿海姆的极寒要塞，正面迎战冰霜巨人领主暴雪掩埋旧日战场，王座上的寒冰仍在等待挑战者",
+        "desc": "极寒要塞，挑战冰霜巨人领主；暴雪掩埋旧日战场。",
         "monsterPoints": 150,
         "bossPoints": 300,
         "atkCap": 21,
@@ -3649,7 +3649,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🌲",
         "risk": "高",
         "reward": "随机一名英雄升至神话",
-        "desc": "女巫与魔狼繁衍的黑暗森林，斯库尔与哈提在此狩猎铁枝缠绕月光，森林深处传来狼群与咒歌的回声",
+        "desc": "魔狼与女巫的黑暗猎场；铁枝缠绕月光，咒歌回荡。",
         "monsterPoints": 180,
         "bossPoints": 360,
         "atkCap": 23,
@@ -3673,7 +3673,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🔥",
         "risk": "极高",
         "reward": "💰1200",
-        "desc": "南方烈焰国度，苏尔特尔手持炎魔之剑镇守熔炉熔岩河贯穿大地，火焰巨人的战鼓在锻造炉深处轰鸣（本关全体怪物生命 -25）",
+        "desc": "烈焰国度，苏尔特尔镇守熔炉；熔岩河贯穿大地。",
         "monsterPoints": 220,
         "bossPoints": 440,
         "atkCap": 24,
@@ -3697,7 +3697,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🌊",
         "risk": "极高",
         "reward": "💰1300",
-        "desc": "世界尽头海底的远古祭坛，巨蟒耶梦加得盘绕中庭深渊潮声吞没祈祷，古老神祇的低语从海沟深处传来",
+        "desc": "海底祭坛，耶梦加得盘绕深渊；潮声吞没古老祈祷。",
         "monsterPoints": 260,
         "bossPoints": 520,
         "atkCap": 24,
@@ -3721,7 +3721,7 @@ const EXPEDITION_TARGETS = [
         "icon": "🐺",
         "risk": "绝境",
         "reward": "诸神黄昏：40回合内击败芬里尔",
-        "desc": "诸神以魔法锁链格莱普尼尔封印魔狼的永暗深渊；锁链已断，芬里尔苏醒永夜吞没天光，诸神黄昏的号角已经吹响",
+        "desc": "锁链已断，芬里尔苏醒；永夜吞没天光，诸神黄昏降临。",
         "monsterPoints": 320,
         "bossPoints": 640,
         "atkCap": 25,
@@ -21008,7 +21008,7 @@ function ensureExpeditionStyle() {
         .exp-owned-row span { flex: 0 0 7rem; }
         .exp-loot-card { text-align: center; }
         @media (max-width: 980px) {
-            .exp-shell { width: 100vw; height: auto; min-height: 0; max-height: 100dvh; border-radius: 0; }
+            .exp-shell { width: 100vw; height: 100dvh; min-height: 0; max-height: 100dvh; border-radius: 0; }
             .exp-header { flex-wrap: wrap; gap: .35rem; padding: .5rem .6rem; }
             .exp-title { font-size: .9rem; }
             .exp-sub { font-size: .56rem; }
@@ -21084,9 +21084,10 @@ function ensureExpeditionStyle() {
             .exp-enemy-preview, .exp-hero-slots, .exp-picker-grid, .exp-loot-grid { grid-template-columns: 1fr; }
             .exp-target-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: .25rem; }
             .exp-target-card { min-height: 4.5rem; padding: .2rem; }
-            .exp-target-card-body { gap: .25rem; }
-            .exp-target-card .exp-target-art { flex: 0 0 1.9rem; width: 1.9rem; height: auto; aspect-ratio: 118 / 248; font-size: 1.4rem; }
-            .exp-target-card .exp-target-copy { height: 4rem; }
+            .exp-target-card-body { gap: .25rem; align-items: stretch; }
+            .exp-target-card .exp-target-art { flex: 0 0 1.9rem; width: 1.9rem; height: 100%; min-height: 4rem; aspect-ratio: 118 / 248; font-size: 1.4rem; object-fit: cover; }
+            .exp-target-card .exp-target-copy { height: auto; min-height: 4rem; }
+            .exp-target-card .exp-target-desc { max-height: 2.4em; margin-top: .15rem; -webkit-line-clamp: 2; }
             .exp-target-card .exp-name { font-size: .5rem; line-height: 1.1; }
             .exp-target-card .exp-meta { font-size: .46rem; line-height: 1.1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
             .exp-target-card .exp-meta.mt-1 { -webkit-line-clamp: 4; }
@@ -21138,6 +21139,8 @@ function ensureExpeditionStyle() {
             .exp-shop-card .exp-shop-card-name { font-size: .82rem; }
             .exp-filter-row { gap: .25rem; }
             .exp-filter-btn { font-size: .6rem; padding: .22rem .38rem; }
+            .exp-shop-base-filter { justify-content: flex-start; gap: .28rem; }
+            .exp-shop-base-filter .exp-filter-btn { flex: 0 0 auto; max-width: 100%; padding: .28rem .46rem; font-size: .6rem; white-space: nowrap; overflow: visible; text-overflow: clip; }
         }
         @media (max-width: 980px) and (max-height: 700px) {
             .exp-battle-header { height: 2.6rem; padding: .2rem .5rem; }
@@ -23627,7 +23630,7 @@ function expeditionBerserkTargetLabels(b, hero) {
     if (!plan.length) return '';
     return `<div class="exp-berserk-targets">${plan.map(i => {
         const target = b.monsters[i];
-        return target ? `<div class="exp-attack-target exp-berserk-target-label">攻击：${target.name}</div>` : '';
+        return target ? `<div class="exp-attack-target exp-berserk-target-label">${target.name}</div>` : '';
     }).join('')}</div>`;
 }
 
@@ -25459,7 +25462,7 @@ EXPEDITION_CARD_EFFECT_HANDLERS["discardDrawEnergy"] = function(b, card, e, targ
         });
         if (recycledCards.length) b.deck = shuffleExpedition((b.deck || []).concat(recycledCards));
         b.energy += discardedCount * (e.energyPerDiscard || 1);
-        const drawTarget = Math.max(0, (e.draw || 6) - returnedCards.length);
+        const drawTarget = Math.max(0, (e.draw || 4) - returnedCards.length);
         let drawn = 0;
         for (let i = 0; i < drawTarget && b.hand.length < EXPEDITION_MAX_HAND; i++) {
             if (!b.deck.length) b.deck = shuffleExpedition(b.discard.splice(0));
@@ -28326,7 +28329,7 @@ function renderExpeditionBattle() {
             </div>`;
         }
         const plannedTarget = expeditionPlannedMonsterTarget(b, m, i);
-        const attackHint = m.alive ? (plannedTarget && plannedTarget.skip ? '跳过攻击' : plannedTarget ? '攻击：' + plannedTarget.name : '无目标') : '';
+        const attackHint = m.alive ? (plannedTarget && plannedTarget.skip ? '跳过' : plannedTarget ? plannedTarget.name : '无目标') : '';
         const hitM = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
         const hitClassM = hitM ? (hitM.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
         const attackM = b.hitFx && Array.isArray(b.hitFx.attackers) && b.hitFx.attackers.includes(i);
@@ -28351,7 +28354,7 @@ function renderExpeditionBattle() {
             const crossHit = b.hitFx && ((b.hitFx.heroes || []).find(x => x.index === i) || (b.hitFx.hero && b.hitFx.hero.index === i ? b.hitFx.hero : null));
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
             const swappedPlanned = b.lokiSwap && b.lokiSwap.monster === h ? expeditionPlannedLokiMonsterTarget(b, h) : null;
-            const swappedHint = h.alive && swappedPlanned ? (swappedPlanned.skip ? '跳过攻击' : '攻击：' + swappedPlanned.name) : '';
+            const swappedHint = h.alive && swappedPlanned ? (swappedPlanned.skip ? '跳过' : swappedPlanned.name) : '';
             return `<div class="exp-card exp-monster-card ${h.isBoss ? 'exp-boss' : ''} ${(h.traitKey === 'guard' || h.traitKey === 'highGuard') && h.alive ? 'guard-target' : ''} ${expeditionIsHealTargetBlocked(h) ? 'heal-target-invalid' : ''} ${h.alive && b.selectedAttacker != null ? 'swap-targetable' : ''} ${h.alive ? '' : 'dead'} ${h.attacked ? 'attacked' : ''} ${h.alive && h.atk <= 0 && h.classKey !== 'blesser' ? 'exp-no-action' : ''} ${b.selectedSummoned != null && b.lokiSwap && b.monsters[b.selectedSummoned] === b.lokiSwap.hero && b.lokiSwap.monster === h ? 'loki-target' : ''} ${crossHitClass}" onclick="expeditionHeroClick(${i})">
                 ${swappedHint ? `<div class="exp-attack-target ${swappedPlanned.skip ? 'skip' : ''}">${swappedHint}</div>` : ''}
                 ${crossHit ? `<span class="exp-damage-pop ${crossHit.amount > 0 ? 'hp' : 'armor'}">${crossHit.amount > 0 ? '-' + crossHit.amount : '护甲 -' + (crossHit.armorAbsorbed || 0)}</span>` : ''}
