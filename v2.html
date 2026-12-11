@@ -23592,8 +23592,9 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     const h = b.monsters[heroMonsterIndex];
     if (!h || !h.isHero || !h.alive || !expeditionHeroCanAct(h)) return;
     if ((h.fearTurns || 0) > 0) { expeditionNotify('该英雄处于恐惧状态，无法攻击', 'warning'); return; }
-    if (targetHeroIndex !== heroMonsterIndex) { expeditionNotify('只能攻击正对面的怪物', 'warning'); return; }
-    const m = b.heroes[heroMonsterIndex];
+    const swap = b.lokiSwap;
+    if (!swap || swap.hero !== h || targetHeroIndex !== swap.heroIndex) { expeditionNotify('只能攻击被换过来的怪物', 'warning'); return; }
+    const m = b.heroes[swap.heroIndex];
     if (!m || !m.alive || !m.isMonster) return;
     expeditionHeroConsumeAttack(h);
     let atk = expeditionHeroAtkValue(h);
@@ -23601,7 +23602,7 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     const swapDeadeye = expeditionDeadeyeBonus(h, m);
     if (swapDeadeye) { atk += swapDeadeye; expeditionLog(`🎯 ${h.name} 的神射穿心生效`); }
     expeditionBeowulfBloodOathArmor(h, atk);
-    expeditionDamageHero(targetHeroIndex, atk, { ignoreArmor: expeditionHeroIgnoresArmor(h) });
+    expeditionDamageHero(swap.heroIndex, atk, { ignoreArmor: expeditionHeroIgnoresArmor(h) });
     if (h.bloodPactHeal > 0) {
         expeditionHealHero(h, h.bloodPactHeal);
     }
