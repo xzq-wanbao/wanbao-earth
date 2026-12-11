@@ -21070,12 +21070,12 @@ function ensureExpeditionStyle() {
             .exp-hand-top .exp-section-title { font-size: .75rem; }
             .exp-hand-buttons .exp-btn { padding: .22rem .35rem; font-size: .58rem; }
             .exp-hand-buttons .exp-btn.danger { width: 2.1rem; flex: 0 0 2.1rem; font-size: .54rem; padding: .22rem .05rem; }
-            .exp-battle-shell .exp-hand { flex: 1 1 0; min-width: 0; min-height: 0; height: auto; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); grid-template-rows: repeat(2, minmax(0,1fr)); align-content: stretch; gap: .25rem; padding: .28rem 0 .15rem; overflow: hidden; }
+            .exp-battle-shell .exp-hand { flex: 1 1 auto; min-width: 0; min-height: 0; height: auto; display: flex; flex-wrap: nowrap; align-items: flex-start; gap: .1rem; padding: .28rem 0 .15rem; overflow: hidden; }
             .exp-hand-area { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: .2rem; }
-            .exp-hand-card, .exp-battle-shell .exp-hand-card { flex: none; width: 100%; min-width: 0; max-width: none; height: 100%; min-height: 0; padding: .25rem; box-sizing: border-box; border-radius: .4rem; overflow: hidden; position: relative; }
+            .exp-hand-card, .exp-battle-shell .exp-hand-card { flex: 0 0 calc((100% - .5rem) / 6); width: calc((100% - .5rem) / 6); min-width: 0; max-width: none; height: 10.2rem; min-height: 10.2rem; padding: .25rem; box-sizing: border-box; border-radius: .4rem; overflow: visible; position: relative; }
             .exp-hand-card .flex { flex-direction: column; align-items: center; gap: .08rem; padding-top: .02rem; }
             .exp-hand-card .exp-name { width: 100%; text-align: center; font-size: .55rem; line-height: 1.05; max-height: 2.2em; overflow: hidden; padding-right: 0; word-break: break-all; }
-            .exp-hand-card .exp-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; font-size: .5rem; line-height: 1.14; }
+            .exp-hand-card .exp-meta { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; font-size: .5rem; line-height: 1.14; }
             .exp-hand-card .exp-card-tags { display: none; }
             .exp-hand-card .exp-art { width: 2.7rem; height: 2.7rem; margin: 0 auto; font-size: 2rem; border-radius: .35rem; }
             .exp-hand-card .exp-cost { top: -.02rem; right: -.02rem; width: 1.15rem; height: .95rem; border: none; border-radius: 0 .35rem 0 .45rem; background: #1d4ed8; color: #fff; font-size: .48rem; font-weight: 900; line-height: 1; z-index: 10; box-shadow: none; }
