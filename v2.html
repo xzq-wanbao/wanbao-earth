@@ -2539,7 +2539,7 @@ const EXPEDITION_CARDS = [
 {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机一名怪物造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
     {"id":"norn_rewrite","name":"诺伦三女神的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["抽牌","强化"]},
     {"id":"urd_fate_advance","name":"兀尔德的命运预支","icon":"⏳","cost":2,"target":"none","effect":{"type":"urdFate","amount":3,"penalty":3},"text":"立刻获得 3 点能量；本回合所有英雄额外攻击一次；下回合开始时能量 -3（每回合限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化","能量"]},
-    {"id":"odin_berserker_soul","name":"奥丁的狂战士之魂","icon":"🔥","cost":2,"target":"hero","effect":{"type":"berserk","turns":2,"amount":6},"text":"选择一名本回合未攻击过的近战英雄，使其进入【狂暴】状态（2 回合）：攻击 +6，攻击时恢复等额生命值，但改为随机攻击一名怪物","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化"]},
+    {"id":"odin_berserker_soul","name":"奥丁的狂战士之魂","icon":"🔥","cost":2,"target":"hero","effect":{"type":"berserk","turns":2,"amount":6},"text":"选择一名本回合未攻击过的近战英雄，使其进入【狂暴】状态（2 回合）：攻击 +6，攻击时恢复等同于攻击力的生命值，但改为随机攻击一名怪物","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化"]},
     {"id":"ymir_cradle","name":"尤弥尔的冰原摇篮","icon":"🧊","cost":3,"target":"heroMonster","effect":{"type":"ymirCradle","armor":50,"turns":2},"text":"使一名英雄或非首领怪物获得 50 点护甲，并冻结 2 回合","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["护盾","冻结"]},
     {"id":"fimbulwinter_fall","name":"赫尔海姆的寒潮降临","icon":"🌨️","cost":2,"target":"none","effect":{"type":"fimbulwinterFall","percent":0.05},"text":"本回合所有英雄与怪物的攻击力 -50%，并 -5% 当前生命","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","削弱"]},
     {"id":"utgard_attack_swap","name":"乌特加德的颠倒幻象","icon":"🔀","cost":3,"target":"heroMonster","effect":{"type":"attackSwap"},"text":"本回合使一名英雄与一名非首领怪物交换攻击力","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["换位","削弱"]},
@@ -2547,7 +2547,7 @@ const EXPEDITION_CARDS = [
     {"id":"tyr_spear","name":"提尔的破阵长矛","icon":"🔱","cost":1,"target":"enemy","effect":{"type":"tyrSpear","amount":18,"lowHpAmount":23,"ignoreArmor":true},"text":"对一名怪物造成 18 点伤害（无视护甲）；若其半血以下则造成 23 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击"]},
     {"id":"valkyrie_descent","name":"女武神降临","icon":"🕊️","cost":3,"target":"none","effect":{"type":"summonReserve"},"text":"若敌方场上存在空位，使一名未出场的友方英雄（神话级英雄优先）入场并占据该空位，新英雄出场时获得嘲讽（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["召唤","强化"]},
 {"id":"valhalla_gate","name":"瓦尔哈拉的救赎之门","icon":"🚪","cost":2,"target":"hero","effect":{"type":"valhallaGate"},"text":"从英灵殿召唤一名未出场传说级英雄，永久替换一名英雄或阵亡英雄（召唤的英雄优先近战）新英雄出场时获得嘲讽（1 回合）（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"taunt","tags":["召唤","嘲讽","换人"]},
-    {"id":"norn_draw","name":"诺伦三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌（神话牌优先）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
+    {"id":"norn_draw","name":"诺伦三女神的命定之抽","icon":"🧵","cost":1,"target":"deckChoice","effect":{"type":"drawDeckChoice","amount":2},"text":"从牌库中挑选 2 张牌加入手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌"]},
     {"id":"mimir_echo","name":"密米尔的智慧回响","icon":"🕳️","cost":1,"target":"none","effect":{"type":"drawOverflowEnergy","amount":4},"text":"抽 4 张牌；超出手牌上限的每张牌，使能量 +1","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","强化"]},
     {"id":"valkyrie_axe","name":"女武神的回旋飞斧","icon":"🪓","cost":1,"target":"enemy","discardEffect":{"type":"damageReturnHand","amount":16},"effect":{"type":"valkyrieAxe","amount":16},"text":"对 1 名怪物造成 16 点伤害并回到手牌；若被丢弃，改为随机对 1 名怪物造成 16 点伤害并回到手牌","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
     {"id":"tyr_vanguard_axe","name":"提尔的先登战斧","icon":"🪓","cost":1,"target":"enemy","effect":{"type":"vanguardAxe","amount":20,"leftmostAmount":25},"text":"对 1 名怪物造成 20 点伤害；若此牌位于手牌最左侧，改为造成 25 点伤害。每回合开始时，与左侧相邻卡牌交换位置","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"axe_strike","tags":["攻击"]},
@@ -2561,7 +2561,7 @@ const EXPEDITION_CARDS = [
     {"id":"tyr_sacrifice","name":"提尔的舍身一掷","icon":"🎲","cost":1,"target":"handDiscard","effect":{"type":"tyrSacrifice"},"text":"丢弃 1 张手牌。若其能量为 1，对 1 名随机怪物造成 25 点伤害；为 2，对随机怪物造成 15 点伤害并重复 2 次；为 3，对随机怪物造成 12 点伤害并重复 3 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","弃牌"]},
 {"id":"ragnarok_strike","name":"诸神黄昏的终焉一击","icon":"🌋","cost":3,"target":"none","effect":{"type":"ragnarokExecute"},"text":"斩杀一名生命值低于 30% 的非首领怪物；若无此类怪物，则对随机一名怪物（优先非首领）造成 40 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击","斩杀"]},
     {"id":"niflheim_pact","name":"尼福尔海姆的霜封契约","icon":"❄️","cost":2,"target":"enemy","effect":{"type":"freezePact","turns":1},"text":"对一名怪物施加冻结（1 回合）；若为首领，改为施加恐惧（1 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"weaken","tags":["冻结","控制"]},
-    {"id":"hela_pact","name":"海拉的逆命血契","icon":"🩸","cost":2,"target":"hero","effect":{"type":"helaPact","ratio":0.8},"text":"使一名英雄将 80% 当前生命值转化为护甲；本回合其进行攻击时，恢复等额生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["护盾","治疗"]},
+    {"id":"hela_pact","name":"海拉的逆命血契","icon":"🩸","cost":2,"target":"hero","effect":{"type":"helaPact","ratio":0.8},"text":"使一名英雄将 80% 当前生命值转化为护甲；本回合其进行攻击时，恢复等同于攻击力的生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["护盾","治疗"]},
     {"id":"norn_balance","name":"诺伦三女神的权衡之局","icon":"⚖️","cost":2,"target":"heroSwap","effect":{"type":"nornBalance","armorGain":10,"draw":3,"energy":3},"text":"使两名英雄交换位置，各自护甲 +10；若本回合手牌数少于 3 张，抽 3 张牌；否则能量 +3","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["护盾","抽牌","强化"]},
     {"id":"heimdall_horn","name":"海姆达尔的绝响号角","icon":"📯","cost":2,"target":"none","effect":{"type":"heimdallHorn"},"text":"随机从牌库中抽取 1 张 3 能量的牌，使其本回合能量变为 0","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量"]},
     {"id":"tyr_balance_draw","name":"提尔的权衡之抽","icon":"⚖️","cost":0,"target":"none","effect":{"type":"tyrBalanceDraw"},"text":"抽 1 张牌：若其费用为 0 或 1，再抽 3 张牌；若其费用为 2 或 3，使能量 +2","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"draw","tags":["抽牌","能量"]},
@@ -23603,8 +23603,8 @@ function expeditionLokiSwappedAttack(heroMonsterIndex, targetHeroIndex) {
     if (swapDeadeye) { atk += swapDeadeye; expeditionLog(`🎯 ${h.name} 的神射穿心生效`); }
     expeditionBeowulfBloodOathArmor(h, atk);
     expeditionDamageHero(swap.heroIndex, atk, { ignoreArmor: expeditionHeroIgnoresArmor(h) });
-    if (h.bloodPactHeal > 0) {
-        expeditionHealHero(h, h.bloodPactHeal);
+    if (h.bloodPactActive) {
+        expeditionHealHero(h, Math.max(0, atk));
     }
     expeditionApplyHildrMythicBleed(h, m);
     expeditionApplySurtrHornBurn(h, m);
@@ -23730,8 +23730,8 @@ function expeditionSummonedHeroAttack(heroIndex, targetIndex, options = {}) {
     expeditionApplyStarkadMythicBurn(h, m);
     expeditionBjarkiOnAggression(h);
     expeditionLog('🕊️ ' + h.name + ' 攻击 ' + m.name + '，造成 ' + atk + ' 伤害');
-    if (h.bloodPactHeal > 0) {
-        expeditionHealHero(h, h.bloodPactHeal);
+    if (h.bloodPactActive) {
+        expeditionHealHero(h, Math.max(0, atk));
     }
     if (m.alive && h.alive && (m.thornsTurns || 0) > 0 && (m.thornsAmount || 0) > 0) {
         expeditionLog('🧿 ' + m.name + ' 的荆棘反伤 ' + m.thornsAmount + ' 点');
@@ -23899,9 +23899,9 @@ function expeditionHeroAttack(heroIndex, monsterIndex, targetSide = 'monsters', 
     const hpBeforeHit = m.hp || 0;
     if (targetSide === 'heroes') expeditionDamageHero(monsterIndex, atk, { ignoreArmor: ignoreArmor || expeditionHeroIgnoresArmor(h) });
     else expeditionDamageMonster(monsterIndex, atk, { pierce, heroDamage: true });
-    if (h.bloodPactHeal > 0) {
-        expeditionHealHero(h, h.bloodPactHeal);
-        expeditionLog('🩸 ' + h.name + ' 的海拉血契：攻击后恢复 ' + h.bloodPactHeal + ' 生命');
+    if (h.bloodPactActive) {
+        expeditionHealHero(h, Math.max(0, atk));
+        expeditionLog('🩸 ' + h.name + ' 的海拉血契：攻击后恢复等同于攻击力的 ' + Math.max(0, atk) + ' 生命');
     }
     if (h.berserkTurns > 0) {
         const dealt = Math.max(0, hpBeforeHit - (m.hp || 0));
@@ -25262,8 +25262,8 @@ EXPEDITION_CARD_EFFECT_HANDLERS["helaPact"] = function(b, card, e, targetIndex, 
             if (amount > 0) {
                 h.hp -= amount;
                 expeditionGainArmor(h, amount);
-                h.bloodPactHeal = (h.bloodPactHeal || 0) + amount;
-                expeditionLog('🩸 ' + h.name + ' 将 ' + amount + ' 生命转化为护甲，攻击时恢复等量生命');
+                h.bloodPactActive = true;
+                expeditionLog('🩸 ' + h.name + ' 将 ' + amount + ' 生命转化为护甲，攻击时恢复等同于攻击力的生命');
                 if (typeof expeditionCheckSigurdFirstWave === 'function') expeditionCheckSigurdFirstWave(h);
             }
         }
@@ -27016,7 +27016,7 @@ function expeditionApplyThorChainShockEndTurn(b) {
             removed++;
         }
         if (removed === 0) return;
-        for (let n = 0; n < removed; n++) b.deck.push(id);
+        for (let n = 0; n < removed; n++) returnExpeditionCardToRandomDeck(id);
         expeditionLog('⚡ 索尔的连环震击回到抽牌堆（本回合打出 ' + count + ' 次）');
     });
     b.thorChainShockPlayed = {};
@@ -27283,11 +27283,11 @@ function finishExpeditionTurn(b) {
         h.attacked = false;
         h.attacksUsed = 0;
         h.bonusAttacksThisTurn = 0;
-        h.bloodPactHeal = 0;
+        h.bloodPactActive = false; h.bloodPactHeal = 0;
         h.drawOnAttackedThisTurn = false;
         h.emojiFx = null;
     });
-    b.monsters.forEach(m => { if (m.isHero) { m.attacked = false; m.attacksUsed = 0; m.bonusAttacksThisTurn = 0; m.bloodPactHeal = 0; m.drawOnAttackedThisTurn = false; } });
+    b.monsters.forEach(m => { if (m.isHero) { m.attacked = false; m.attacksUsed = 0; m.bonusAttacksThisTurn = 0; m.bloodPactActive = false; m.bloodPactHeal = 0; m.drawOnAttackedThisTurn = false; } });
     if (b.lokiSwap) {
         const swap = b.lokiSwap;
         b.heroes[swap.heroIndex] = swap.hero;
@@ -28351,7 +28351,7 @@ function renderExpeditionBattle() {
         if (m.isHero) {
             const crossHit = b.hitFx && ((b.hitFx.monsters || []).find(x => x.index === i) || (b.hitFx.monster && b.hitFx.monster.index === i ? b.hitFx.monster : null));
             const crossHitClass = crossHit ? (crossHit.amount > 0 ? 'exp-hit hp-hit' : 'exp-hit armor-hit') : '';
-            return `<div class="exp-card exp-hero-card ${m.isSkeletonGuard ? 'exp-skeleton-guard' : ''} ${banishTargetClass(m)} ${expeditionHeroCanAct(m) && !m.isSkeletonGuard && !m.berserkTurns ? 'clickable' : ''} ${pendingHandCard && pendingHandCard.effect && pendingHandCard.effect.type === 'berserk' ? (expeditionBerserkTargetValid(m) ? 'exp-berserk-target' : 'exp-berserk-invalid') : ''} ${m.berserkTurns > 0 ? 'exp-berserk-locked' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${expeditionIsHealTargetBlocked(m) ? 'heal-target-invalid' : ''} ${m.alive ? '' : 'dead'} ${m.banished ? 'exp-banished' : ''} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
+            return `<div class="exp-card exp-hero-card ${m.isSkeletonGuard ? 'exp-skeleton-guard' : ''} ${banishTargetClass(m)} ${expeditionHeroCanAct(m) && !m.isSkeletonGuard && !m.berserkTurns ? 'clickable' : ''} ${m.alive && ((m.stunTurns || 0) > 0 || (m.fearTurns || 0) > 0) ? 'exp-no-action' : ''} ${pendingHandCard && pendingHandCard.effect && pendingHandCard.effect.type === 'berserk' ? (expeditionBerserkTargetValid(m) ? 'exp-berserk-target' : 'exp-berserk-invalid') : ''} ${m.berserkTurns > 0 ? 'exp-berserk-locked' : ''} ${(m.traitKey === 'guard' || m.traitKey === 'highGuard') && m.alive ? 'guard-target' : ''} ${expeditionIsHealTargetBlocked(m) ? 'heal-target-invalid' : ''} ${m.alive ? '' : 'dead'} ${m.banished ? 'exp-banished' : ''} ${m.attacked ? 'attacked' : ''} ${b.selectedSummoned === i ? 'attacker' : ''} ${crossHitClass}" onclick="expeditionEnemyClick(${i})">
                 ${expeditionBerserkTargetLabels(b, m)}
                 ${m.banished ? `<div class="exp-banished-label">🏛️ 英灵殿 · ${((b.banished || []).find(e => e.heroId === m.id) || {}).roundsLeft || 2} 回合后回归</div>` : ''}
                 ${m.emojiFx ? `<span class="exp-emoji-fx">${m.emojiFx.emoji}</span>` : ''}
