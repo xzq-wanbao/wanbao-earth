@@ -19592,6 +19592,11 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
     getGold() {
         return (state.resources && state.resources.gold) || 0;
     },
+    setGold(amount) {
+        if (!state.resources) state.resources = {};
+        state.resources.gold = Math.max(0, Math.floor(Number(amount) || 0));
+        return state.resources.gold;
+    },
     addGold(amount) {
         const value = Math.max(0, Number(amount) || 0);
         if (!state.resources) state.resources = {};
@@ -19607,6 +19612,11 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
     },
     getTurn() {
         return state.turn || 1;
+    },
+    setTurn(value) {
+        state.turn = Math.max(1, Math.floor(Number(value) || 1));
+        if (typeof updateUI === 'function') updateUI();
+        return state.turn;
     },
     getTurnLimit() {
         return (CONFIG.victory && CONFIG.victory.turnLimit) || 50;
@@ -19659,6 +19669,14 @@ function expeditionSpendMainGold(amount) {
 
 function expeditionGetMainTurn() {
     return EXPEDITION_MAIN_BRIDGE.getTurn();
+}
+
+function expeditionSetMainGold(amount) {
+    return EXPEDITION_MAIN_BRIDGE.setGold(amount);
+}
+
+function expeditionSetMainTurn(value) {
+    return EXPEDITION_MAIN_BRIDGE.setTurn(value);
 }
 
 function expeditionGetMainTurnLimit() {
@@ -19734,6 +19752,7 @@ function getExpeditionState() {
             difficulty: null,
             difficultyDraft: 'normal',
             difficultyPromptOpen: false,
+            savePanelOpen: false,
             trialBattle: false,
             selectedHeroIds: [],
             targetId: 'monastery',
@@ -19778,6 +19797,7 @@ function getExpeditionState() {
     if (!['easy', 'normal', 'hard'].includes(ex.difficulty)) ex.difficulty = null;
     if (!['easy', 'normal', 'hard'].includes(ex.difficultyDraft)) ex.difficultyDraft = 'normal';
     if (typeof ex.difficultyPromptOpen !== 'boolean') ex.difficultyPromptOpen = false;
+    if (typeof ex.savePanelOpen !== 'boolean') ex.savePanelOpen = false;
     if (typeof ex.trialBattle !== 'boolean') ex.trialBattle = false;
     if (ex.difficulty) ex.difficultyPromptOpen = false;
     if (!ex.cardUpgrades || typeof ex.cardUpgrades !== 'object') ex.cardUpgrades = {};
@@ -20405,7 +20425,21 @@ function ensureExpeditionStyle() {
         .exp-tab:hover { border-color: #67e8f9; color: #e0f2fe; }
         .exp-tab.active { background: #164e63; border-color: #22d3ee; color: #cffafe; }
         .exp-tab:disabled { opacity: .35; cursor: not-allowed; }
-        .exp-close { margin-left: .4rem !important; }
+        .exp-save-mask { position: absolute; inset: 0; z-index: 130; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.86); backdrop-filter: blur(5px); }
+        .exp-save-card { width: min(34rem, 94%); max-height: 86%; overflow: auto; padding: .9rem; border: 1px solid #0e7490; border-radius: .85rem; background: radial-gradient(circle at 50% 0%, #12324a, #0b1220 72%); box-shadow: 0 24px 70px rgba(0,0,0,.72); }
+        .exp-save-title { font-size: 1rem; font-weight: 900; color: #f8fafc; text-align: center; }
+        .exp-save-hint { margin: .25rem 0 .6rem; font-size: .64rem; color: #94a3b8; text-align: center; }
+        .exp-save-list { display: flex; flex-direction: column; gap: .4rem; }
+        .exp-save-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .45rem .55rem; border: 1px solid #334155; border-radius: .5rem; background: rgba(15,23,42,.8); }
+        .exp-save-info { min-width: 0; }
+        .exp-save-name { font-size: .76rem; font-weight: 900; color: #e2e8f0; }
+        .exp-save-auto-tag { display: inline-block; margin-left: .25rem; padding: 0 .2rem; border-radius: .2rem; background: rgba(34,211,238,.16); color: #67e8f9; font-size: .5rem; }
+        .exp-save-time { margin-top: .1rem; font-size: .56rem; color: #94a3b8; }
+        .exp-save-summary { margin-top: .08rem; font-size: .58rem; color: #cbd5e1; }
+        .exp-save-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .25rem; flex: 0 0 auto; }
+        .exp-save-actions .exp-btn { padding: .26rem .42rem; font-size: .6rem; }
+        .exp-save-actions .exp-save-delete { border-color: #7f1d1d; background: #450a0a; color: #fecaca; }
+        .exp-save-footer { display: flex; justify-content: center; margin-top: .7rem; }
         .exp-enemy-preview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; }
         .exp-sub { font-size: .72rem; color: #94a3b8; }
         .exp-close { margin-left: auto; color: #94a3b8; font-size: 1.5rem; line-height: 1; padding: .1rem .45rem; border-radius: .4rem; }
@@ -21015,14 +21049,16 @@ function ensureExpeditionStyle() {
         .exp-loot-card { text-align: center; }
         @media (max-width: 980px) {
             .exp-shell { width: 100vw; height: 100dvh; min-height: 0; max-height: 100dvh; border-radius: 1.1rem; }
+            #expedition-modal.exp-battle-open { align-items: flex-end; padding: 3rem .3rem 0; }
+            #expedition-modal.exp-battle-open .exp-battle-shell { width: 100%; }
             .exp-header { flex-wrap: wrap; gap: .35rem; padding: .5rem .6rem; }
             .exp-title { font-size: .9rem; }
             .exp-sub { font-size: .56rem; }
             .exp-tabs { order: 4; width: 100%; margin-left: 0; gap: .25rem; }
             .exp-tab { flex: 1; padding: .32rem .2rem; font-size: .62rem; white-space: nowrap; }
             .exp-body { padding: .55rem .55rem .8rem; overflow-y: auto; }
-            .exp-battle-shell { height: 100dvh; max-height: 100dvh; }
-            .exp-battle-shell .exp-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: .25rem .25rem .2rem; }
+            .exp-battle-shell { height: auto; max-height: calc(100dvh - 3rem); }
+            .exp-battle-shell .exp-body { flex: 0 0 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; padding: .25rem .25rem .2rem; }
             .exp-battle-header { height: 3.2rem; padding: .3rem .55rem; flex-wrap: nowrap; }
             .exp-battle-shell .exp-battlefield { flex: 0 0 auto; }
             .exp-battlefield { flex: 0 0 auto; display: flex !important; gap: .22rem; min-height: 0; overflow: hidden; padding: 0; }
@@ -21069,14 +21105,14 @@ function ensureExpeditionStyle() {
             .exp-battle-actions { flex: 0 0 auto; gap: .18rem; flex-wrap: wrap; }
             .exp-battle-actions .exp-btn { flex: 1; padding: .3rem .1rem; font-size: .55rem; }
             .exp-battle-actions .exp-end-turn { flex: 0 0 auto !important; min-width: 5.6rem; padding: .3rem .6rem; font-size: .62rem; }
-            .exp-hand-section { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; margin-top: .2rem; }
+            .exp-hand-section { flex: 0 0 auto; min-height: 0; display: flex; flex-direction: column; margin-top: .2rem; }
             .exp-hand-top { gap: .25rem; }
             .exp-hand-hint { font-size: .48rem; }
             .exp-hand-top .exp-section-title { font-size: .75rem; }
             .exp-hand-buttons .exp-btn { padding: .22rem .35rem; font-size: .58rem; }
             .exp-hand-buttons .exp-btn.danger { width: 2.1rem; flex: 0 0 2.1rem; font-size: .54rem; padding: .22rem .05rem; }
-            .exp-battle-shell .exp-hand { flex: 1 1 auto; min-width: 0; min-height: 0; height: auto; display: flex; flex-wrap: nowrap; align-items: flex-start; gap: .1rem; padding: .28rem 0 .15rem; overflow: hidden; }
-            .exp-hand-area { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: .2rem; }
+            .exp-battle-shell .exp-hand { flex: 0 0 auto; min-width: 0; min-height: 0; height: auto; display: flex; flex-wrap: nowrap; align-items: flex-start; gap: .1rem; padding: .28rem 0 .15rem; overflow: hidden; }
+            .exp-hand-area { flex: 0 0 auto; min-height: 0; display: flex; flex-direction: column; gap: .2rem; }
             .exp-hand-card, .exp-battle-shell .exp-hand-card { flex: 0 0 calc((100% - .5rem) / 6); width: calc((100% - .5rem) / 6); min-width: 0; max-width: none; height: 10.2rem; min-height: 10.2rem; padding: .25rem; box-sizing: border-box; border-radius: .4rem; overflow: visible; position: relative; }
             .exp-hand-card .flex { flex-direction: column; align-items: center; gap: .08rem; padding-top: .02rem; }
             .exp-hand-card .exp-name { width: 100%; text-align: center; font-size: .55rem; line-height: 1.05; max-height: 2.2em; overflow: hidden; padding-right: 0; word-break: break-all; }
@@ -21418,6 +21454,129 @@ function closeExpedition() {
     stopExpeditionBgm();
 }
 
+const EXPEDITION_SAVE_PREFIX = 'wanbao_expedition_save_v2_';
+const EXPEDITION_SAVE_SLOTS = ['auto', '1', '2', '3'];
+
+function expeditionSaveKey(slot) {
+    return EXPEDITION_SAVE_PREFIX + slot;
+}
+
+function expeditionReadSaveSlot(slot) {
+    try {
+        const raw = localStorage.getItem(expeditionSaveKey(slot));
+        if (!raw) return null;
+        const payload = JSON.parse(raw);
+        if (!payload || payload.version !== 1 || !payload.expedition) return null;
+        return payload;
+    } catch (e) {
+        return null;
+    }
+}
+
+function expeditionSaveSlot(slot, silent = false) {
+    const ex = getExpeditionState();
+    if (!ex || ex.phase === 'battle') {
+        if (!silent) expeditionNotify('战斗中不能保存，请先结束战斗', 'warning');
+        return false;
+    }
+    try {
+        const payload = {
+            version: 1,
+            savedAt: Date.now(),
+            gold: expeditionGetMainGold(),
+            turn: expeditionGetMainTurn(),
+            expedition: JSON.parse(JSON.stringify(ex))
+        };
+        localStorage.setItem(expeditionSaveKey(slot), JSON.stringify(payload));
+        if (!silent) expeditionNotify(slot === 'auto' ? '💾 已更新自动存档' : '💾 已保存到手动存档 ' + slot, 'success');
+        return true;
+    } catch (e) {
+        if (!silent) expeditionNotify('保存失败：浏览器存储不可用', 'warning');
+        return false;
+    }
+}
+
+function expeditionLoadSlot(slot) {
+    const payload = expeditionReadSaveSlot(slot);
+    if (!payload) {
+        expeditionNotify('📂 这个存档位还没有记录', 'warning');
+        return false;
+    }
+    if (payload.expedition.phase === 'battle') {
+        expeditionNotify('读取失败：不能读取战斗中的存档', 'warning');
+        return false;
+    }
+    const saved = JSON.parse(JSON.stringify(payload.expedition));
+    saved.panel = 'heroes';
+    saved.pickerSlot = null;
+    saved.retreatConfirmOpen = false;
+    saved.battleRetreatConfirmOpen = false;
+    saved.difficultyPromptOpen = false;
+    saved.savePanelOpen = false;
+    expeditionSetSavedExpedition(saved);
+    if (Number.isFinite(Number(payload.gold))) expeditionSetMainGold(payload.gold);
+    if (Number.isFinite(Number(payload.turn))) expeditionSetMainTurn(payload.turn);
+    renderExpedition();
+    expeditionNotify(slot === 'auto' ? '📂 已读取自动存档' : '📂 已读取手动存档 ' + slot, 'success');
+    return true;
+}
+
+function expeditionDeleteSlot(slot) {
+    try {
+        localStorage.removeItem(expeditionSaveKey(slot));
+        renderExpedition();
+        expeditionNotify('🗑 存档已删除', 'warning');
+    } catch (e) {
+        expeditionNotify('删除失败', 'warning');
+    }
+}
+
+function openExpeditionSavePanel() {
+    const ex = getExpeditionState();
+    ex.savePanelOpen = true;
+    if (ex.phase !== 'battle') expeditionSaveSlot('auto', true);
+    renderExpedition();
+}
+
+function closeExpeditionSavePanel() {
+    const ex = getExpeditionState();
+    ex.savePanelOpen = false;
+    renderExpedition();
+}
+
+function renderExpeditionSavePanel() {
+    const ex = getExpeditionState();
+    if (!ex.savePanelOpen) return '';
+    const rows = EXPEDITION_SAVE_SLOTS.map(slot => {
+        const payload = expeditionReadSaveSlot(slot);
+        const isAuto = slot === 'auto';
+        const label = isAuto ? '自动存档' : '手动存档 ' + slot;
+        const when = payload && payload.savedAt ? new Date(payload.savedAt).toLocaleString() : '暂无存档';
+        const summary = payload
+            ? ((payload.expedition.targetId && expeditionTargetById(payload.expedition.targetId) || {}).name || '远征') + ' · 💰' + (Number(payload.gold) || 0)
+            : '点击保存当前远征进度';
+        return `<div class="exp-save-row">
+            <div class="exp-save-info">
+                <div class="exp-save-name">${label}${isAuto ? '<span class="exp-save-auto-tag">自动</span>' : ''}</div>
+                <div class="exp-save-time">${when}</div>
+                <div class="exp-save-summary">${summary}</div>
+            </div>
+            <div class="exp-save-actions">
+                ${isAuto ? '' : `<button class="exp-btn" onclick="expeditionSaveSlot('${slot}')">保存</button>`}
+                <button class="exp-btn primary" onclick="expeditionLoadSlot('${slot}')" ${payload ? '' : 'disabled'}>读取</button>
+                ${isAuto ? '' : `<button class="exp-btn exp-save-delete" onclick="expeditionDeleteSlot('${slot}')" ${payload ? '' : 'disabled'}>删除</button>`}
+            </div>
+        </div>`;
+    }).join('');
+    return `<div class="exp-save-mask" onclick="closeExpeditionSavePanel()">
+        <div class="exp-save-card" onclick="event.stopPropagation()">
+            <div class="exp-save-title">存档 / 读取</div>
+            <div class="exp-save-hint">自动存档会在打开此窗口时更新；手动存档可随时读取。</div>
+            <div class="exp-save-list">${rows}</div>
+            <div class="exp-save-footer"><button class="exp-btn" onclick="closeExpeditionSavePanel()">关闭</button></div>
+        </div>
+    </div>`;
+}
 function setExpeditionPanel(panel) {
     const ex = getExpeditionState();
     ex.pickerSlot = null;
@@ -27535,8 +27694,9 @@ function renderExpedition() {
     else if (ex.phase === 'defeat') body = renderExpeditionDefeat();
     else body = renderExpeditionSetup();
     const battleMode = ex.phase === 'battle';
+    expeditionModalEl.classList.toggle('exp-battle-open', battleMode);
     const footer = battleMode ? '' : `<div class="exp-footer">所有关卡通关增加2回合（第九关通关不增加回合），撤退或失败增加1回合</div>`;
-    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionResetConfirm() : ''}${ex.battleRetreatConfirmOpen ? renderExpeditionBattleRetreatConfirm() : ''}${ex.difficultyPromptOpen ? renderExpeditionDifficultyPrompt() : ''}</div>`;
+    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionResetConfirm() : ''}${ex.battleRetreatConfirmOpen ? renderExpeditionBattleRetreatConfirm() : ''}${ex.difficultyPromptOpen ? renderExpeditionDifficultyPrompt() : ''}${ex.savePanelOpen ? renderExpeditionSavePanel() : ''}</div>`;
     const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
     const nextLog = canQueryExpedition ? expeditionModalEl.querySelector('.exp-log') : null;
@@ -27702,6 +27862,7 @@ function renderExpeditionBestiary() {
         <div class="exp-section-title exp-hall-title">
         <span>英灵殿 · 英雄管理 <span class="exp-hall-gold">💰${gold}</span></span>
         <span class="exp-hall-actions">
+            <button class="exp-btn" onclick="openExpeditionSavePanel()">💾 存档 / 读取</button>
             <button class="exp-btn exp-reset-btn" onclick="openExpeditionResetConfirm()">金币花费重置</button>
             <button class="exp-btn ${expeditionBgmEnabled ? 'exp-bgm-on' : ''}" onclick="toggleExpeditionBgm()">${expeditionBgmEnabled ? '🔊' : '🔇'} 号角战歌</button>
             <button class="exp-btn primary" onclick="startExpeditionTrial()">试炼场</button>
