@@ -2516,7 +2516,7 @@ const EXPEDITION_CARDS = [
     {"id":"idun_apple","name":"伊登的永生之果","icon":"🍎","cost":3,"target":"deadHero","effect":{"type":"revive","percent":0.5},"text":"复活一名阵亡英雄，使其恢复 50% 最大生命值","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"heal","tags":["治疗","复活"]},
     {"id":"jormungandr_surge","name":"耶梦加得的翻涌","icon":"🐍","cost":1,"target":"none","effect":{"type":"jormungandr","amount":8,"extra":1},"text":"对所有怪物造成 8 点伤害；若击杀一名怪物或摧毁一名怪物所有护甲，则再次释放 1 次","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击"]},
 {"id":"huginn_muninn_peck","name":"福金与雾尼的尾随啄击","icon":"🦅","cost":3,"target":"none","effect":{"type":"huginnMuninnPeck"},"text":"无法打出；位于手牌时，每回合结束时对所有怪物造成 1～3 次 1 点伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["攻击","被动"]},
-{"id":"thor_chain_shock","name":"索尔的连环震击","icon":"⚡","cost":1,"target":"none","effect":{"type":"thorChainShock","armor":3,"amount":3},"text":"所有英雄获得 3 点护甲，对所有怪物造成 3 点伤害，该牌本回合可连续打出 3 次（累计：0次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["护盾","攻击"]},
+{"id":"thor_chain_shock","name":"索尔的连环震击","icon":"⚡","cost":1,"target":"none","effect":{"type":"thorChainShock","armor":3,"amount":3},"text":"所有英雄获得 3 点护甲，对所有怪物造成 3 点伤害，该牌本回合可连续打出 3 次（若打出三次则保留）（累计：0次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"cleave","tags":["护盾","攻击"]},
     {"id":"vali_arrow_rain","name":"瓦利的穿心箭雨","icon":"🏹","cost":1,"target":"none","effect":{"type":"valiArrowRain","armor":8,"amount":8},"text":"摧毁所有怪物各 8 点护甲，并对所有怪物造成 8 点伤害（无视护甲）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
     {"id":"fafnir_treasure","name":"法夫纳的宝藏倾泻","icon":"🐉","cost":2,"target":"enemy","effect":{"type":"fafnirTreasure","steal":30,"ratio":0.5},"text":"若怪物拥有护甲，则偷取其至多 30 点护甲并存储；若怪物无护甲，则对其造成已存储护甲 50% 的伤害（已偷取护甲：0，可造成：0伤害）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
     {"id":"gungnir","name":"冈格尼尔的裁决","icon":"🔱","cost":2,"target":"enemy","effect":{"type":"gungnir","amount":20,"bleedAmount":5,"bleedTurns":3},"text":"摧毁怪物所有护甲；若怪物无护甲，则造成 20 点伤害并施加流血 5（3 回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"pierce","tags":["攻击","削弱"]},
@@ -27004,6 +27004,10 @@ function expeditionApplyThorChainShockEndTurn(b) {
     Object.keys(played).forEach(id => {
         const count = counts[id] || 0;
         if (count <= 0) return;
+        if (count >= 3) {
+            expeditionLog('⚡ 索尔的连环震击打满 3 次，保留在手牌');
+            return;
+        }
         let removed = 0;
         for (let i = b.hand.length - 1; i >= 0 && removed < count; i--) {
             if (b.hand[i] !== id) continue;
@@ -27013,7 +27017,7 @@ function expeditionApplyThorChainShockEndTurn(b) {
         }
         if (removed === 0) return;
         for (let n = 0; n < removed; n++) b.deck.push(id);
-        expeditionLog('⚡ 索尔的连环震击在回合结束回到牌库（本回合打出 ' + count + ' 次）');
+        expeditionLog('⚡ 索尔的连环震击回到抽牌堆（本回合打出 ' + count + ' 次）');
     });
     b.thorChainShockPlayed = {};
     b.thorChainShockCounts = {};
