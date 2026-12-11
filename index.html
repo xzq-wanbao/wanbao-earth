@@ -2535,7 +2535,7 @@ const EXPEDITION_CARDS = [
 {"id":"ratatoskr_provoke","name":"拉塔托斯克的挑拨传舌","icon":"🐿️","cost":2,"target":"enemy","effect":{"type":"ratatoskrProvoke"},"text":"使首领本回合随机攻击一名怪物（该攻击不触发反击）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"sunder","tags":["控制","挑拨"]},
 {"id":"ullr_edge_arrows","name":"乌勒尔的边缘双箭","icon":"🏹","cost":1,"target":"none","effect":{"type":"edgeDoubleArrow","amount":8,"count":2},"text":"对随机 2 名怪物造成 8 伤害（位于手牌最左端或最右端时自动免费打出）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"double_strike","tags":["攻击"]},
 {"id":"valhalla_shieldwall","name":"瓦尔哈拉盾墙","icon":"🛡️","cost":2,"target":"none","effect":{"type":"tempArmorAll","amount":20},"text":"本回合所有英雄获得 20 点临时护甲","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
-{"id":"valdi_shield","name":"瓦尔迪的精工复盾","icon":"🛡️","cost":2,"target":"heroMonster","effect":{"type":"copyArmor"},"text":"复制一名目标的护甲值，使另一名目标获得等量护甲（目标可以是怪物或英雄）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
+{"id":"valdi_shield","name":"瓦尔迪的精工复盾","icon":"🛡️","cost":2,"target":"heroMonster","effect":{"type":"copyArmor"},"text":"复制一名目标的护甲值，使另一名目标的护甲变为等量（不叠加；目标可以是怪物或英雄）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾"]},
 {"id":"hoder_shield","name":"霍德尔的盲目重盾","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armorDamageRandom","armor":10,"ratio":0.5},"text":"使一名友方英雄获得 10 点护甲，并对随机一名怪物造成该英雄当前护甲 50% 的伤害","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"shield","tags":["护盾","攻击"]},
     {"id":"norn_rewrite","name":"诺伦三女神的命定复写","icon":"🧵","cost":1,"target":"handMythic","effect":{"type":"copyMythicHand"},"text":"复制手牌中的一张神话牌并置入手牌（每场限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["抽牌","强化"]},
     {"id":"urd_fate_advance","name":"兀尔德的命运预支","icon":"⏳","cost":2,"target":"none","effect":{"type":"urdFate","amount":3,"penalty":3},"text":"立刻获得 3 点能量；本回合所有英雄额外攻击一次；下回合开始时能量 -3（每回合限用一次）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化","能量"]},
@@ -3288,7 +3288,7 @@ const EXPEDITION_MONSTERS = [
         "combatType": "melee",
         "traitKey": "wolfHunt",
         "skillName": "围猎",
-        "trait": "协助英雄攻击首领，不攻击对位英雄",
+        "trait": "协助英雄攻击首领，不攻击对位英雄；会被首领反击",
         "tags": [
             "狼"
         ],
@@ -27614,12 +27614,14 @@ function setExpeditionDeckFilter(kind, value) {
     let displayAtk = m.atk || 0;
     if (!isBoss && stage === 8) displayAtk += 2;
     if (!isBoss && stage === 9) displayAtk += 3;
+    let displayHp = m.hp || 1;
+    if (stage === 7) displayHp = Math.max(1, displayHp - 25);
     return `<div class="exp-card exp-monster-card exp-bestiary-card ${isBoss ? 'exp-boss exp-bestiary-boss-card' : ''}">
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
             <div class="exp-unit-side">
                 <div class="exp-unit-name">${isBoss ? '<span class="exp-boss-tag">首领</span>' : ''}${m.name}</div>
-                ${expeditionStatsHtml(displayAtk, m.armor, m.hp, m.hp, '⚔️', null, false)}
+                ${expeditionStatsHtml(displayAtk, m.armor, displayHp, displayHp, '⚔️', null, false)}
             </div>
         </div>
         <div class="exp-info-box"><div class="exp-class-desc ${expeditionClassDescClass(m)}">${kind}</div><div><b>${m.skillName || '技能'}</b>：${expeditionTraitText(m.trait, m.skillName) || ''}</div></div>
