@@ -21520,6 +21520,10 @@ function enterExpeditionMortalWorld() {
     document.body.classList.remove('exp-standalone');
     const cover = document.getElementById('exp-loading-cover');
     if (cover) cover.remove();
+    if (typeof state !== 'undefined' && state.resources) {
+        state.resources.industry = 200;
+        state.resources.culture = 100;
+    }
     if (typeof resizeCanvas === 'function') resizeCanvas();
     if (typeof updateUI === 'function') updateUI();
     if (typeof draw === 'function') draw();
