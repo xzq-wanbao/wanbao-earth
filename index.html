@@ -21143,7 +21143,9 @@ function ensureExpeditionStyle() {
             .exp-hand-buttons .exp-deck-rail-top span { writing-mode: horizontal-tb; text-orientation: mixed; letter-spacing: 0; white-space: nowrap; }
             .exp-hand-buttons .exp-deck-rail-top b { color: #fde68a; font-size: .62rem; margin-top: 0; }
             .exp-hall-actions { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .3rem; margin-left: 0; }
+            .exp-hall-actions-standalone { grid-template-columns: repeat(5, minmax(0,1fr)); }
             .exp-hall-actions .exp-btn { width: 100%; min-width: 0; white-space: nowrap; padding: .28rem .16rem; font-size: .52rem; line-height: 1.1; overflow: hidden; }
+            .exp-hall-actions .exp-mortal-btn { font-size: .46rem; }
             .exp-enemy-preview, .exp-hero-slots { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; align-items: stretch; }
             .exp-reward-choices { align-items: stretch; }
             .exp-reward-choice { height: auto; display: flex; flex-direction: column; }
@@ -21508,6 +21510,18 @@ function chooseExpeditionDifficulty(mode) {
     expeditionSaveSlot('auto', true);
     renderExpedition();
     expeditionNotify('远征难度：' + (mode === 'easy' ? '简单' : mode === 'hard' ? '困难' : '正常'), 'success');
+}
+
+function enterExpeditionMortalWorld() {
+    if (!document.body.classList.contains('exp-standalone')) return;
+    closeExpedition();
+    document.body.classList.remove('exp-standalone');
+    const cover = document.getElementById('exp-loading-cover');
+    if (cover) cover.remove();
+    if (typeof resizeCanvas === 'function') resizeCanvas();
+    if (typeof updateUI === 'function') updateUI();
+    if (typeof draw === 'function') draw();
+    if (typeof showMsg === 'function') showMsg('🌍 已进入尘世', 'success');
 }
 
 function closeExpedition() {
@@ -28002,6 +28016,7 @@ function renderExpeditionBestiary() {
 
 ﻿function renderExpeditionHeroHall() {
     const ex = getExpeditionState();
+    const standalone = typeof document !== 'undefined' && document.body.classList.contains('exp-standalone');
     const gold = expeditionGetMainGold();
     const price = 2000;
     const hallOrder = ['sigurd', 'brynhildr', 'bodvar', 'beowulf', 'eir', 'vollandr', 'sinfjotli', 'freyr', 'starkad', 'hildr'];
@@ -28027,11 +28042,12 @@ function renderExpeditionBestiary() {
     return `<img class="exp-hall-banner" src="assets/expedition/hero_hall_banner.png" alt="英灵殿">
         <div class="exp-section-title exp-hall-title">
         <span>英灵殿 · 英雄管理 <span class="exp-hall-gold">💰${gold}</span></span>
-        <span class="exp-hall-actions">
+        <span class="exp-hall-actions ${standalone ? 'exp-hall-actions-standalone' : ''}">
             <button class="exp-btn" onclick="openExpeditionSavePanel()">💾 存档 / 读取</button>
             <button class="exp-btn exp-reset-btn" onclick="openExpeditionResetConfirm()">金币花费重置</button>
             <button class="exp-btn ${expeditionBgmEnabled ? 'exp-bgm-on' : ''}" onclick="toggleExpeditionBgm()">${expeditionBgmEnabled ? '🔊' : '🔇'} 战歌</button>
             <button class="exp-btn primary" onclick="startExpeditionTrial()">试炼场</button>
+            ${standalone ? '<button class="exp-btn exp-mortal-btn" onclick="enterExpeditionMortalWorld()">🌍 进入尘世</button>' : ''}
         </span>
     </div>
         <div class="exp-prompt mb-2">升级神话消耗 💰2000，近战 +5 攻击 / +30 生命，远程 +3 攻击 / +20 生命</div>
