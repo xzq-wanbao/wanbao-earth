@@ -21324,8 +21324,49 @@ function ensureExpeditionModal() {
     expeditionModalEl = document.createElement('div');
     expeditionModalEl.id = 'expedition-modal';
     expeditionModalEl.className = 'hidden';
+    expeditionModalEl.addEventListener('touchstart', expeditionSwipeTouchStart, { passive: true });
+    expeditionModalEl.addEventListener('touchend', expeditionSwipeTouchEnd, { passive: true });
     document.body.appendChild(expeditionModalEl);
     return expeditionModalEl;
+}
+
+const EXPEDITION_PANEL_ORDER = ['expedition', 'heroes', 'shop', 'deck', 'bestiary'];
+let expeditionSwipeTouch = null;
+
+function expeditionCanSwipePanels() {
+    const ex = getExpeditionState();
+    if (!ex || ['battle', 'result', 'defeat'].includes(ex.phase)) return false;
+    if (ex.pickerSlot != null || ex.savePanelOpen || ex.quickRepeatConfirmOpen || ex.difficultyPromptOpen || ex.retreatConfirmOpen || ex.battleRetreatConfirmOpen) return false;
+    return true;
+}
+
+function expeditionSwipeTouchStart(event) {
+    if (event.touches.length !== 1 || !expeditionCanSwipePanels()) { expeditionSwipeTouch = null; return; }
+    const touch = event.touches[0];
+    expeditionSwipeTouch = { x: touch.clientX, y: touch.clientY };
+}
+
+function expeditionSwipeTouchEnd(event) {
+    if (!expeditionSwipeTouch || !expeditionCanSwipePanels()) { expeditionSwipeTouch = null; return; }
+    if (document.getElementById('expedition-card-detail')) { expeditionSwipeTouch = null; return; }
+    const touch = event.changedTouches && event.changedTouches[0];
+    if (!touch) { expeditionSwipeTouch = null; return; }
+    const dx = touch.clientX - expeditionSwipeTouch.x;
+    const dy = touch.clientY - expeditionSwipeTouch.y;
+    expeditionSwipeTouch = null;
+    if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    expeditionNavigatePanelBySwipe(dx < 0 ? 1 : -1);
+}
+
+function expeditionNavigatePanelBySwipe(direction) {
+    if (!expeditionCanSwipePanels()) return false;
+    const ex = getExpeditionState();
+    const current = EXPEDITION_PANEL_ORDER.includes(ex.panel) ? ex.panel : 'expedition';
+    const index = EXPEDITION_PANEL_ORDER.indexOf(current);
+    const next = Math.max(0, Math.min(EXPEDITION_PANEL_ORDER.length - 1, index + direction));
+    if (next === index) return false;
+    setExpeditionPanel(EXPEDITION_PANEL_ORDER[next]);
+    return true;
 }
 
 let expeditionLocalToastEl = null;
