@@ -170,6 +170,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
         @media (max-width: 767px) {
             #game-ui { padding: 30px 6px 6px !important; }
             #shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+            #faith-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
 
             /* 顶栏固定两行：5 项资源一行，人口/黄金时代/回合操作一行 */
             #top-bar {
@@ -19646,6 +19647,19 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
     refreshMainUI() {
         if (typeof updateUI === 'function') updateUI();
     },
+    enterMortalWorld() {
+        document.body.classList.remove('exp-standalone');
+        const cover = document.getElementById('exp-loading-cover');
+        if (cover) cover.remove();
+        if (state.resources) {
+            state.resources.industry = 200;
+            state.resources.culture = 100;
+        }
+        if (typeof resizeCanvas === 'function') resizeCanvas();
+        if (typeof updateUI === 'function') updateUI();
+        if (typeof draw === 'function') draw();
+        if (typeof showMsg === 'function') showMsg('🌍 已进入尘世', 'success');
+    },
     saveMainGame() {
         if (typeof autoSave === 'function') autoSave();
     },
@@ -21518,17 +21532,7 @@ function enterExpeditionMortalWorld() {
     if (!document.body.classList.contains('exp-standalone')) return;
     window.__expStandaloneMortalWorld = true;
     closeExpedition();
-    document.body.classList.remove('exp-standalone');
-    const cover = document.getElementById('exp-loading-cover');
-    if (cover) cover.remove();
-    if (typeof state !== 'undefined' && state.resources) {
-        state.resources.industry = 200;
-        state.resources.culture = 100;
-    }
-    if (typeof resizeCanvas === 'function') resizeCanvas();
-    if (typeof updateUI === 'function') updateUI();
-    if (typeof draw === 'function') draw();
-    if (typeof showMsg === 'function') showMsg('🌍 已进入尘世', 'success');
+    EXPEDITION_MAIN_BRIDGE.enterMortalWorld();
 }
 
 function closeExpedition() {
@@ -26834,7 +26838,11 @@ EXPEDITION_CARD_EFFECT_HANDLERS["fear"] = function(b, card, e, targetIndex, targ
 function expeditionPreviewEndTurn() {
     const b = getExpeditionState().battle;
     if (!b) return null;
-    const heroes = b.heroes.map(h => ({ ...h }));
+    const heroes = b.heroes.map(h => ({
+        ...h,
+        burnStacks: Array.isArray(h.burnStacks) ? h.burnStacks.map(x => ({ ...x })) : [],
+        bleedStacks: Array.isArray(h.bleedStacks) ? h.bleedStacks.map(x => ({ ...x })) : []
+    }));
     const monsters = b.monsters.map(m => ({
         ...m,
         burnStacks: Array.isArray(m.burnStacks) ? m.burnStacks.map(x => ({ ...x })) : [],
@@ -26930,6 +26938,16 @@ function expeditionPreviewEndTurn() {
     heroes.forEach(h => {
         if (!h.alive) return;
         if ((h.poisonStacks || 0) > 0) hit(h, Math.max(1, Math.ceil(h.maxHp * h.poisonStacks / 100)), true);
+        (h.burnStacks || []).forEach(stack => {
+            if (!h.alive || stack.turns <= 0) return;
+            hit(h, stack.amount || 1);
+            stack.turns--;
+        });
+        (h.bleedStacks || []).forEach(stack => {
+            if (!h.alive || stack.turns <= 0) return;
+            hit(h, stack.amount || 1, true);
+            stack.turns--;
+        });
         if (regrowthHero && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(regrowthHero, 2, 4));
         if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(h, 8, 12));
         if (h.regenTurns > 0 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
