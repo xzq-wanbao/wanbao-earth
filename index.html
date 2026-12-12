@@ -2494,7 +2494,7 @@ const EXPEDITION_CARDS = [
     {"id":"heal","name":"草药缝合","icon":"💚","cost":1,"target":"hero","effect":{"type":"heal","amount":6},"text":"恢复一名英雄 6 生命","rarity":"rare","tags":["治疗"]},
     {"id":"shield","name":"木盾列阵","icon":"🛡️","cost":1,"target":"hero","effect":{"type":"armor","amount":5},"text":"一名英雄护甲 +5","rarity":"rare","tags":["护盾"]},
     {"id":"war_cry","name":"船首战号","icon":"📣","cost":1,"target":"hero","effect":{"type":"atk","amount":4},"text":"本回合一名英雄攻击 +4","rarity":"rare","tags":["强化"]},
-{"id":"surtr_horn","name":"苏尔特尔的焚世号角","icon":"📯","cost":1,"target":"none","effect":{"type":"surtrHorn","melee":3,"ranged":2,"turns":2},"text":"本回合所有近战英雄攻击或反击时，附加灼烧3（2回合）；远程英雄攻击时，附加灼烧2（2回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化","灼烧"]},
+{"id":"surtr_horn","name":"苏尔特尔的焚世号角","icon":"📯","cost":1,"target":"none","effect":{"type":"surtrHorn","melee":3,"ranged":2,"turns":2},"text":"清除所有英雄的灼烧效果，本回合所有近战英雄攻击或反击时，附加灼烧3（2回合）；远程英雄攻击时，附加灼烧2（2回合）","rarity":"mythic","mythic":true,"trueMythic":true,"replaceId":"war_cry","tags":["强化","灼烧"]},
     {"id":"weaken","name":"严寒冻伤","icon":"❄️","cost":1,"target":"enemy","effect":{"type":"atkDown","amount":2},"text":"本回合一名怪物攻击 -2","rarity":"rare","tags":["削弱"]},
     {"id":"draw","name":"渡鸦引航","icon":"🐦‍⬛","cost":1,"target":"none","effect":{"type":"draw","amount":2},"text":"抽 2 张牌","rarity":"rare","tags":["抽牌"]},
     {"id":"pierce","name":"穿刺矛击","icon":"🎯","cost":1,"target":"enemy","effect":{"type":"damage","amount":4,"ignoreArmor":true},"text":"对一名怪物造成 4 伤害（无视护甲）","rarity":"rare","tags":["攻击"]},
@@ -20781,6 +20781,7 @@ function ensureExpeditionStyle() {
         .exp-damage-preview-row { display: flex; justify-content: space-between; gap: .5rem; font-size: .68rem; color: #cbd5e1; padding: .08rem 0; }
         .exp-damage-preview-row b { color: #fca5a5; }
         .exp-damage-preview-row.dead b, .exp-damage-preview-row.dead span { color: #ef4444; }
+        .exp-damage-preview-extra { margin-top: .25rem; padding-top: .24rem; border-top: 1px dashed #334155; color: #fbbf24; font-size: .58rem; line-height: 1.3; }
         .exp-deck-choice { border: 1px solid #38bdf8; border-radius: .5rem; background: rgba(8,47,73,.75); padding: .4rem; margin-bottom: .35rem; display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; max-height: 100%; overflow: hidden; }
         .exp-deck-choice-title { font-weight: 800; color: #bae6fd; font-size: .72rem; margin-bottom: .3rem; flex: 0 0 auto; }
         .exp-deck-choice-list { display: grid; grid-template-columns: 1fr; gap: .2rem; overflow-y: auto; min-height: 0; flex: 1 1 auto; padding-right: .15rem; }
@@ -21918,7 +21919,7 @@ function createExpeditionMonster(monsterId, isBoss = false, points = null, atkCa
     if (stage === 8 && !isBoss) atk += 2;
     if (stage === 9 && !isBoss) atk += 3;
     let hp = Math.max(1, base.hp || 1);
-    if (stage === 7) hp = Math.max(1, hp - 25);
+    if (stage === 7) hp = Math.max(1, hp - (isBoss ? 5 : 20));
     const armor = Math.max(0, base.armor || 0);
     return {
         id: base.id,
@@ -23451,7 +23452,7 @@ function expeditionTrySupportTarget(target) {
 function expeditionHeroClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice) return;
+    if (!b || ex.phase !== 'battle' || b.finishing || b.animating || b.deckChoice) return;
     const heroTarget = b.heroes[index];
     const supportSelected = b.selectedAttacker != null && expeditionHeroSupportMode(b.heroes[b.selectedAttacker]);
     if (heroTarget && heroTarget.berserkTurns > 0 && b.pendingCard == null && !supportSelected) { expeditionNotify('该英雄处于狂暴状态，无法手动操作', 'warning'); return; }
@@ -23610,7 +23611,7 @@ function expeditionGuardCardAllows(guard, side, index) {
 function expeditionEnemyClick(index) {
     const ex = getExpeditionState();
     const b = ex.battle;
-    if (!b || ex.phase !== 'battle' || b.finishing || b.deckChoice) return;
+    if (!b || ex.phase !== 'battle' || b.finishing || b.animating || b.deckChoice) return;
     const clicked = b.monsters[index];
     if (b.pendingCard != null) {
         const card = expeditionCardById(b.hand[b.pendingCard]);
@@ -25954,8 +25955,14 @@ EXPEDITION_CARD_EFFECT_HANDLERS["immunity"] = function(b, card, e, targetIndex, 
 
 EXPEDITION_CARD_EFFECT_HANDLERS["surtrHorn"] = function(b, card, e, targetIndex, targetType) {
 
+        let clearedBurn = 0;
+        expeditionFriendlyHeroes(b).forEach(h => {
+            if (!h || !Array.isArray(h.burnStacks)) return;
+            clearedBurn += h.burnStacks.reduce((sum, stack) => sum + Math.max(0, stack.amount || 0), 0);
+            h.burnStacks = [];
+        });
         b.surtrHorn = { round: b.round, melee: e.melee || 3, ranged: e.ranged || 2, turns: e.turns || 2 };
-        expeditionLog('📯 苏尔特尔的焚世号角：本回合近战攻击/反击附加灼烧3，远程攻击附加灼烧2');
+        expeditionLog('📯 苏尔特尔的焚世号角：清除所有英雄的灼烧' + (clearedBurn > 0 ? '（' + clearedBurn + ' 层）' : '') + '，本回合近战攻击/反击附加灼烧3，远程攻击附加灼烧2');
     
 };
 
@@ -26784,7 +26791,13 @@ function expeditionPreviewEndTurn() {
         if (h.traitKey === 'divineBlood' && h.hp < h.maxHp / 2 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + expeditionHeroTraitValue(h, 8, 12));
         if (h.regenTurns > 0 && !expeditionIsHealBlocked(h)) h.hp = Math.min(h.maxHp, h.hp + (h.regenAmount || 0));
     });
-    return { heroes, summoned: monsters.find(m => m.isHero && m.alive && !expeditionIsSwappedHero(m)) || null, monsters };
+    const effects = [];
+    const handBaseCount = id => (b.hand || []).filter(cardId => expeditionCardCloneBaseId(cardId) === id).length;
+    if (handBaseCount('huginn_muninn_peck') > 0) effects.push('🦅 福金与雾尼：对所有怪物造成 1～3 次 1 点伤害');
+    if (handBaseCount('loki_embers') > 0) effects.push('🔥 洛基的暗火余烬：随机怪物灼烧 3（2 回合）');
+    if (handBaseCount('frigg_herb_basket') > 0) effects.push('🌿 弗丽嘉的草药篮：为血量最低的英雄恢复 6 生命');
+    if (handBaseCount('nidavellir_armory') > 0) effects.push('🛠️ 尼达维勒兵器库：产出 1 张矮人锻铁牌');
+    return { heroes, summoned: monsters.find(m => m.isHero && m.alive && !expeditionIsSwappedHero(m)) || null, monsters, effects };
 }
 
 function endExpeditionTurn() {
@@ -27759,7 +27772,7 @@ function renderExpeditionSetup() {
     const target = expeditionTargetById(ex.targetId);
     const preview = [0, 1, 2].map(i => {
         if (i !== 1) return `<div class="exp-card exp-random-monster"><div class="exp-random-mark">?</div><div class="exp-random-label">随机小怪</div></div>`;
-        const m = createExpeditionMonster(target.encounters[1], true, target.bossPoints, target.atkCap);
+        const m = createExpeditionMonster(target.encounters[1], true, target.bossPoints, target.atkCap, target.stage);
         return `<div class="exp-card exp-monster-card ${m.isBoss ? 'exp-boss' : ''} ${m.rarity ? 'exp-rarity-' + m.rarity : ''}">
             <div class="exp-unit-main">
                 <div class="exp-portrait">${expeditionArt(m)}</div>
@@ -27811,7 +27824,7 @@ function setExpeditionDeckFilter(kind, value) {
     if (!isBoss && stage === 8) displayAtk += 2;
     if (!isBoss && stage === 9) displayAtk += 3;
     let displayHp = m.hp || 1;
-    if (stage === 7) displayHp = Math.max(1, displayHp - 25);
+    if (stage === 7) displayHp = Math.max(1, displayHp - (isBoss ? 5 : 20));
     return `<div class="exp-card exp-monster-card exp-bestiary-card ${isBoss ? 'exp-boss exp-bestiary-boss-card' : ''}">
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
@@ -28610,7 +28623,7 @@ function renderExpeditionBattle() {
     </div>`;
     }).join('');
     const preview = b.showDamagePreview ? expeditionPreviewEndTurn() : null;
-    const previewHtml = preview ? `<div class="exp-damage-preview"><div class="exp-damage-preview-title">预计结束回合后</div>${preview.heroes.map(h => `<div class="exp-damage-preview-row ${h.alive ? '' : 'dead'}"><span>${h.name}</span><b>${h.alive ? h.hp : 0}/${h.maxHp}</b></div>`).join('')}${preview.summoned ? `<div class="exp-damage-preview-row"><span>降临 · ${preview.summoned.name}</span><b>${preview.summoned.hp}/${preview.summoned.maxHp}</b></div>` : ''}</div>` : '';
+    const previewHtml = preview ? `<div class="exp-damage-preview"><div class="exp-damage-preview-title">预计结束回合后</div>${preview.heroes.map(h => `<div class="exp-damage-preview-row ${h.alive ? '' : 'dead'}"><span>${h.name}</span><b>${h.alive ? h.hp : 0}/${h.maxHp}</b></div>`).join('')}${preview.summoned ? `<div class="exp-damage-preview-row"><span>降临 · ${preview.summoned.name}</span><b>${preview.summoned.hp}/${preview.summoned.maxHp}</b></div>` : ''}${(preview.effects || []).length ? `<div class="exp-damage-preview-extra">${preview.effects.map(text => `<div>${text}</div>`).join('')}</div>` : ''}</div>` : '';
     const deckChoiceHtml = b.deckChoice ? `<div class="exp-deck-choice"><div class="exp-deck-choice-title">从牌库选择 ${2 - b.deckChoice.selected.length} 张牌</div><div class="exp-deck-choice-list">${b.deck.length ? b.deck.map((id, idx) => { const c = expeditionCardById(id); return `<button class="exp-deck-choice-card" onclick="chooseExpeditionDeckCard(${idx})">${c ? c.icon + ' ' + c.name + ' · ' + c.cost : id}</button>`; }).join('') : '<span class="exp-meta">牌库已空</span>'}</div><div class="exp-actions"><button class="exp-btn" onclick="cancelExpeditionDeckChoice()">取消</button><button class="exp-btn primary" onclick="finishExpeditionDeckChoice()">完成选择</button></div></div>` : '';
     const pendingCard = b.pendingCard != null ? expeditionCardById(b.hand[b.pendingCard]) : null;
     let targetedClass = pendingCard && pendingCard.target ? 'targeting-' + pendingCard.target : '';
