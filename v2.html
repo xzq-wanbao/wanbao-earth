@@ -21447,6 +21447,7 @@ function chooseExpeditionDifficulty(mode) {
     ex.difficultyDraft = mode;
     ex.difficultyPromptOpen = false;
     expeditionSaveMainGame();
+    expeditionSaveSlot('auto', true);
     renderExpedition();
     expeditionNotify('远征难度：' + (mode === 'easy' ? '简单' : mode === 'hard' ? '困难' : '正常'), 'success');
 }
@@ -21543,7 +21544,7 @@ function openExpeditionSavePanel() {
     const ex = getExpeditionState();
     ex.savePanelOpen = true;
     ex.savePanelFeedback = '';
-    if (ex.phase !== 'battle') expeditionSaveSlot('auto', true);
+    if (ex.phase !== 'battle' && !ex.difficultyPromptOpen) expeditionSaveSlot('auto', true);
     renderExpedition();
 }
 
@@ -21919,7 +21920,7 @@ function createExpeditionMonster(monsterId, isBoss = false, points = null, atkCa
     if (stage === 8 && !isBoss) atk += 2;
     if (stage === 9 && !isBoss) atk += 3;
     let hp = Math.max(1, base.hp || 1);
-    if (stage === 7) hp = Math.max(1, hp - (isBoss ? 5 : 20));
+    if (stage === 7) hp = Math.max(1, hp - (isBoss ? 25 : 40));
     const armor = Math.max(0, base.armor || 0);
     return {
         id: base.id,
@@ -26761,7 +26762,12 @@ function expeditionPreviewEndTurn() {
         }
         if (expeditionTraitTargetMode(m) === 'boss') {
             const boss = expeditionBossUnit();
-            if (boss && boss.alive && boss !== m) hit(boss, expeditionMonsterAtkValue(m));
+            let bossPreview = null;
+            const bossMonsterIndex = boss ? b.monsters.indexOf(boss) : -1;
+            const bossHeroIndex = boss ? b.heroes.indexOf(boss) : -1;
+            if (bossMonsterIndex >= 0) bossPreview = monsters[bossMonsterIndex];
+            else if (bossHeroIndex >= 0) bossPreview = heroes[bossHeroIndex];
+            if (bossPreview && bossPreview.alive && bossPreview !== m) hit(bossPreview, expeditionMonsterAtkValue(m));
             return;
         }
         const decoy = monsters.find((x, di) => di !== i && x.alive && !x.isHero && (x.decoyTurns || 0) > 0);
@@ -27824,7 +27830,7 @@ function setExpeditionDeckFilter(kind, value) {
     if (!isBoss && stage === 8) displayAtk += 2;
     if (!isBoss && stage === 9) displayAtk += 3;
     let displayHp = m.hp || 1;
-    if (stage === 7) displayHp = Math.max(1, displayHp - (isBoss ? 5 : 20));
+    if (stage === 7) displayHp = Math.max(1, displayHp - (isBoss ? 25 : 40));
     return `<div class="exp-card exp-monster-card exp-bestiary-card ${isBoss ? 'exp-boss exp-bestiary-boss-card' : ''}">
         <div class="exp-unit-main">
             <div class="exp-portrait">${expeditionArt(m)}</div>
