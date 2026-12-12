@@ -17461,7 +17461,6 @@ else if (lat < 0.72) {
     restoreSouthernTundraPatch();
     applySpecialIceTiles();
     createVillages();
-    spawnShipwreckTreasures();
     fillMysteryHoles();
     updateCoastAroundNewLand();
     isolateMysteryContinent();
@@ -17476,6 +17475,9 @@ else if (lat < 0.72) {
     applyVolcanicFertileSoilToMap();
     restoreSouthernTundraPatch();
     applySpecialIceTiles();
+
+    // 地形全部定型后再放沉船，确保沉船不会被后续海岸/大陆生成改成非深海格
+    spawnShipwreckTreasures();
 
     calculateIncome(); 
     draw(); 
