@@ -2476,7 +2476,7 @@ const EXPEDITION_HEROES = [
     {"id":"brynhildr","name":"布伦希尔德","title":"女武神庇佑","icon":"🛡️","rarity":"orange","classKey":"ironshield","className":"铁盾卫","attackIcon":"⚔️","atk":5,"hp":90,"armor":20,"cost":3,"traitKey":"shieldwall","trait":"回合开始时获得 5 点护甲","image":"assets/expedition/brynhildr.png"},
     {"id":"sinfjotli","name":"辛菲特利","title":"神血沸腾","icon":"🔥","rarity":"orange","classKey":"berserker","className":"狂战士","attackIcon":"🪓","atk":10,"hp":100,"armor":0,"cost":3,"traitKey":"divineBlood","trait":"生命低于 50% 时，每回合恢复 8 点生命","image":"assets/expedition/sinfjotli.png"},
     {"id":"freyr","name":"格萝亚","title":"女巫吟咏","icon":"🌿","rarity":"orange","classKey":"blesser","className":"草药师","attackIcon":"🌿","atk":5,"hp":60,"armor":15,"cost":3,"traitKey":"regrowth","trait":"每回合结束时恢复所有队友 2 生命","image":"assets/expedition/groa.png"},
-    {"id":"hildr","name":"赫尔薇尔","title":"收割者","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"咒斧手","attackIcon":"🪓","atk":5,"hp":60,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每有一名怪物阵亡，本场战斗攻击 +3","image":"assets/expedition/hervor.png"},
+    {"id":"hildr","name":"赫尔薇尔","title":"收割者","icon":"🦅","rarity":"orange","classKey":"axethrower","className":"咒斧手","attackIcon":"🪓","atk":5,"hp":60,"armor":10,"cost":3,"traitKey":"soulhunter","trait":"每有一名怪物阵亡，本场战斗攻击 +5","image":"assets/expedition/hervor.png"},
     {"id":"starkad","name":"斯塔卡德","title":"符文大师","icon":"🪄","rarity":"orange","classKey":"runecarver","className":"刻符师","attackIcon":"🔮","atk":3,"hp":60,"armor":20,"cost":5,"traitKey":"runeward","trait":"每打出一张卡牌，本回合自身攻击 +1","image":"assets/expedition/starkad.png"},
     {"id":"bodvar","name":"博德瓦尔","title":"誓守","icon":"🛡️","rarity":"orange","classKey":"oathguard","className":"誓守者","attackIcon":"⚔️","atk":5,"hp":60,"armor":10,"cost":3,"traitKey":"oathguard","trait":"嘲讽","taunt":true,"image":"assets/expedition/bodvar.png"},
     {"id":"beowulf","name":"贝奥武夫","title":"屠魔血誓","icon":"⚔️","rarity":"orange","classKey":"beastslayer","className":"屠魔者","attackIcon":"🗡️","atk":5,"hp":80,"armor":10,"cost":4,"traitKey":"bloodoath","trait":"每回合首次攻击时，获得等同于攻击力的护甲","attacksPerTurn":2,"image":"assets/expedition/beowulf.png"},
@@ -19755,6 +19755,7 @@ function getExpeditionState() {
             difficultyDraft: 'normal',
             difficultyPromptOpen: false,
             savePanelOpen: false,
+            quickRepeatConfirmOpen: false,
             trialBattle: false,
             selectedHeroIds: [],
             targetId: 'monastery',
@@ -19800,6 +19801,7 @@ function getExpeditionState() {
     if (!['easy', 'normal', 'hard'].includes(ex.difficultyDraft)) ex.difficultyDraft = 'normal';
     if (typeof ex.difficultyPromptOpen !== 'boolean') ex.difficultyPromptOpen = false;
     if (typeof ex.savePanelOpen !== 'boolean') ex.savePanelOpen = false;
+    if (typeof ex.quickRepeatConfirmOpen !== 'boolean') ex.quickRepeatConfirmOpen = false;
     if (typeof ex.trialBattle !== 'boolean') ex.trialBattle = false;
     if (ex.difficulty) ex.difficultyPromptOpen = false;
     if (!ex.cardUpgrades || typeof ex.cardUpgrades !== 'object') ex.cardUpgrades = {};
@@ -20892,6 +20894,14 @@ function ensureExpeditionStyle() {
         .exp-target-tips { display: flex; flex-direction: column; align-items: flex-end; gap: .08rem; }
         .exp-target-mythic-tip { color: #f8fafc; font-size: .64rem; line-height: 1.3; text-align: right; white-space: nowrap; }
                 .exp-target-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: .55rem; }
+        .exp-target-heading { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+        .exp-quick-repeat-btn { flex: 0 0 auto; padding: .24rem .5rem; font-size: .62rem; white-space: nowrap; }
+        .exp-quick-repeat-mask { position: absolute; inset: 0; z-index: 130; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.86); backdrop-filter: blur(5px); }
+        .exp-quick-repeat-card { width: min(24rem, 94%); padding: 1rem; border: 1px solid #0e7490; border-radius: .85rem; background: radial-gradient(circle at 50% 0%, #12324a, #0b1220 72%); box-shadow: 0 24px 70px rgba(0,0,0,.72); }
+        .exp-quick-repeat-title { font-size: 1rem; font-weight: 900; color: #f8fafc; text-align: center; }
+        .exp-quick-repeat-body { margin-top: .7rem; font-size: .7rem; line-height: 1.55; color: #cbd5e1; text-align: center; }
+        .exp-quick-repeat-cost { margin-top: .35rem; color: #fbbf24; font-weight: 800; }
+        .exp-quick-repeat-actions { margin-top: .8rem; display: flex; justify-content: center; gap: .5rem; }
         .exp-target-card { cursor: pointer; height: auto; min-height: 6.4rem; padding: .35rem; overflow: hidden; }
         .exp-target-card-body { display: flex; align-items: flex-start; gap: .4rem; height: 100%; min-height: 0; }
         .exp-target-card .exp-target-art { flex: 0 0 2.7rem; width: 2.7rem; height: auto; aspect-ratio: 118 / 248; border-radius: .4rem; font-size: 2.1rem; }
@@ -21129,6 +21139,8 @@ function ensureExpeditionStyle() {
             .exp-hand-buttons .exp-deck-rail-top { display: flex; flex: 0 0 4.4rem; width: 4.4rem; height: auto; min-height: 0; margin: 0; flex-direction: row; gap: .22rem; border-radius: .5rem; font-size: .6rem; padding: .22rem .35rem; align-items: center; justify-content: center; line-height: 1; }
             .exp-hand-buttons .exp-deck-rail-top span { writing-mode: horizontal-tb; text-orientation: mixed; letter-spacing: 0; white-space: nowrap; }
             .exp-hand-buttons .exp-deck-rail-top b { color: #fde68a; font-size: .62rem; margin-top: 0; }
+            .exp-hall-actions { flex: 1 1 100%; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: .3rem; margin-left: 0; }
+            .exp-hall-actions .exp-btn { width: 100%; min-width: 0; white-space: nowrap; padding: .28rem .16rem; font-size: .52rem; line-height: 1.1; overflow: hidden; }
             .exp-enemy-preview, .exp-hero-slots { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .3rem; align-items: stretch; }
             .exp-reward-choices { align-items: stretch; }
             .exp-reward-choice { height: auto; display: flex; flex-direction: column; }
@@ -21602,6 +21614,58 @@ function setExpeditionPanel(panel) {
     renderExpedition();
 }
 
+function expeditionRepeatGoldForStage(stage) {
+    if (stage === 7) return 1100;
+    if (stage === 8) return 1200;
+    return (stage + 4) * 100;
+}
+
+function expeditionQuickRepeatEligible() {
+    const ex = getExpeditionState();
+    return EXPEDITION_TARGETS.filter(target => target.stage < 9 && ex.stageMythicClaimed[target.id] && !ex.stageRepeatClaimed[target.id]);
+}
+
+function expeditionQuickRepeatInfo() {
+    const targets = expeditionQuickRepeatEligible();
+    return {
+        targets,
+        count: targets.length,
+        turnCost: targets.length > 0 ? targets.length * 2 + 1 : 0,
+        gold: targets.reduce((sum, target) => sum + expeditionRepeatGoldForStage(target.stage), 0)
+    };
+}
+
+function openExpeditionQuickRepeatConfirm() {
+    const ex = getExpeditionState();
+    if (ex.quickRepeatConfirmOpen) return;
+    ex.quickRepeatConfirmOpen = true;
+    renderExpedition();
+}
+
+function closeExpeditionQuickRepeatConfirm() {
+    const ex = getExpeditionState();
+    ex.quickRepeatConfirmOpen = false;
+    renderExpedition();
+}
+
+function confirmExpeditionQuickRepeat() {
+    const ex = getExpeditionState();
+    const info = expeditionQuickRepeatInfo();
+    ex.quickRepeatConfirmOpen = false;
+    if (!info.count) {
+        expeditionNotify('没有可快速领取的重复奖励', 'warning');
+        renderExpedition();
+        return;
+    }
+    info.targets.forEach(target => { ex.stageRepeatClaimed[target.id] = true; });
+    expeditionAdvanceMainTurns(info.turnCost);
+    expeditionAddMainGold(info.gold);
+    expeditionSaveMainGame();
+    expeditionRefreshMainUI();
+    renderExpedition();
+    expeditionNotify('⚡ 快速领取 ' + info.count + ' 个重复奖励：获得 💰' + info.gold + '，消耗 ' + info.turnCost + ' 回合', 'success');
+}
+
 function resetExpeditionSetup() {
     const ex = getExpeditionState();
     ex.phase = 'setup';
@@ -21785,7 +21849,7 @@ const EXPEDITION_MYTHIC_HERO_TRAITS = {
     brynhildr: '回合开始时获得 8 点护甲',
     sinfjotli: '生命低于 50% 时，每回合恢复 12 点生命',
     freyr: '每回合结束时恢复所有队友 4 生命',
-    hildr: '每有一名怪物阵亡，本场战斗攻击 +3，攻击怪物时施加流血 1（2 回合）',
+    hildr: '每有一名怪物阵亡，本场战斗攻击 +5，攻击怪物时施加流血 1（2 回合）',
     starkad: '每打出一张牌，本回合自身攻击 +1，攻击怪物时施加灼烧 1（2 回合）',
     bodvar: '嘲讽；每回合受到的首次伤害降低 50%',
     bjarki: '每次攻击或反击时恢复 8 点生命',
@@ -22611,7 +22675,7 @@ function expeditionOnMonsterDeath(deadMonster, index = -1) {
     if (!b || !deadMonster) return;
     const hildrs = b.heroes.concat(b.monsters.filter(m => m.isHero)).filter(h => h && h.alive && h.traitKey === 'soulhunter');
     hildrs.forEach(h => {
-        const gain = 3;
+        const gain = 5;
         h.atk += gain;
         expeditionLog('🦅 ' + h.name + ' 收割者：' + deadMonster.name + ' 阵亡，本场攻击 +' + gain);
     });
@@ -27727,7 +27791,7 @@ function renderExpedition() {
     const battleMode = ex.phase === 'battle';
     expeditionModalEl.classList.toggle('exp-battle-open', battleMode);
     const footer = battleMode ? '' : `<div class="exp-footer">所有关卡通关增加2回合（第九关通关不增加回合），撤退或失败增加1回合</div>`;
-    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionResetConfirm() : ''}${ex.battleRetreatConfirmOpen ? renderExpeditionBattleRetreatConfirm() : ''}${ex.difficultyPromptOpen ? renderExpeditionDifficultyPrompt() : ''}${ex.savePanelOpen ? renderExpeditionSavePanel() : ''}</div>`;
+    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionResetConfirm() : ''}${ex.battleRetreatConfirmOpen ? renderExpeditionBattleRetreatConfirm() : ''}${ex.difficultyPromptOpen ? renderExpeditionDifficultyPrompt() : ''}${ex.savePanelOpen ? renderExpeditionSavePanel() : ''}${ex.quickRepeatConfirmOpen ? renderExpeditionQuickRepeatConfirm() : ''}</div>`;
     const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
     const nextLog = canQueryExpedition ? expeditionModalEl.querySelector('.exp-log') : null;
@@ -27772,12 +27836,32 @@ function renderExpeditionHeroSlot(index) {
     </div>`;
 }
 
+function renderExpeditionQuickRepeatConfirm() {
+    const ex = getExpeditionState();
+    if (!ex.quickRepeatConfirmOpen) return '';
+    const info = typeof expeditionQuickRepeatInfo === 'function' ? expeditionQuickRepeatInfo() : { targets: [], count: 0, turnCost: 0, gold: 0 };
+    const stageText = info.targets.map(target => '第' + target.stage + '关').join('、');
+    return `<div class="exp-quick-repeat-mask" onclick="closeExpeditionQuickRepeatConfirm()">
+        <div class="exp-quick-repeat-card" onclick="event.stopPropagation()">
+            <div class="exp-quick-repeat-title">快速重复奖励</div>
+            <div class="exp-quick-repeat-body">
+                ${info.count ? `<div>可快速领取：${stageText}</div><div>重复奖励总数：${info.count} 个</div><div>获得金币：💰${info.gold}</div><div class="exp-quick-repeat-cost">消耗回合：${info.turnCost}（${info.count} × 2 + 1）</div>` : '<div>暂无可快速领取的重复奖励。</div><div class="exp-quick-repeat-cost">仅已首通且尚未领取重复奖励的关卡可用。</div>'}
+            </div>
+            <div class="exp-quick-repeat-actions">
+                <button class="exp-btn" onclick="closeExpeditionQuickRepeatConfirm()">取消</button>
+                ${info.count ? `<button class="exp-btn primary" onclick="confirmExpeditionQuickRepeat()">确认快速领取</button>` : ''}
+            </div>
+        </div>
+    </div>`;
+}
+
 function renderExpeditionSetup() {
     const ex = getExpeditionState();
     const targets = EXPEDITION_TARGETS.map(t => `<div class="exp-card exp-target-card ${t.stage <= 3 ? 'exp-target-blue' : t.stage >= 9 ? 'exp-target-red' : t.stage >= 7 ? 'exp-target-orange' : 'exp-target-purple'} ${ex.stageMythicClaimed[t.id] ? 'exp-target-cleared' : ''} ${ex.targetId === t.id ? 'selected' : ''}" onclick="selectExpeditionTarget('${t.id}')">
         <div class="exp-target-card-body">${expeditionArt(t, 'exp-target-art')}<div class="exp-target-copy"><div class="exp-name">第${t.stage || '?'}关 · ${t.name}</div><div class="exp-meta exp-risk">风险：${t.risk}</div><div class="exp-meta exp-target-reward exp-target-first-reward ${(ex.stageMythicClaimed[t.id] || (t.stage === 9 && expeditionGetMainTurn() >= 41)) ? 'exp-reward-claimed' : ''}">${t.stage === 9 ? (t.reward || '') : '首通奖励：' + (t.reward || '')}</div>${t.stage < 9 ? `<div class="exp-meta exp-target-reward exp-target-repeat-reward ${ex.stageRepeatClaimed[t.id] ? 'exp-reward-claimed' : ''}">重复奖励：获得 💰${t.goldReward}（仅一次）</div>` : ''}${t.stage === 9 ? '<div class="exp-meta exp-target-alt ' + (ex.expeditionBattleCount > 0 ? 'exp-target-alt-disabled' : '') + '">孤注一掷：未进行过远征战斗，第 50 回合击败芬里尔</div>' : ''}<div class="exp-meta exp-target-desc">${t.desc || ''}</div></div></div>
     </div>`).join('');
     const target = expeditionTargetById(ex.targetId);
+    const quickRepeat = expeditionQuickRepeatInfo();
     const preview = [0, 1, 2].map(i => {
         if (i !== 1) return `<div class="exp-card exp-random-monster"><div class="exp-random-mark">?</div><div class="exp-random-label">随机小怪</div></div>`;
         const m = createExpeditionMonster(target.encounters[1], true, target.bossPoints, target.atkCap, target.stage);
@@ -27794,7 +27878,7 @@ function renderExpeditionSetup() {
     }).join('');
     const slots = [0, 1, 2].map(renderExpeditionHeroSlot).join('');
     const placed = ex.heroSlots.filter(Boolean).length;
-    return `<div class="exp-section-title">选择劫掠目标</div><div class="exp-target-rule"><div>每关首次通关随机获得 1 张神话卡，同类型不重复</div></div>
+    return `<div class="exp-section-title exp-target-heading"><span>选择劫掠目标</span><button class="exp-btn exp-quick-repeat-btn" onclick="openExpeditionQuickRepeatConfirm()" ${quickRepeat.count ? '' : 'disabled'}>快速重复奖励</button></div><div class="exp-target-rule"><div>每关首次通关随机获得 1 张神话卡，同类型不重复</div></div>
         <div class="exp-target-grid">${targets}</div>
         <div class="exp-section-title">进入战斗 · 敌方阵容</div>
         <div class="exp-enemy-preview">${preview}</div>
@@ -27895,7 +27979,7 @@ function renderExpeditionBestiary() {
         <span class="exp-hall-actions">
             <button class="exp-btn" onclick="openExpeditionSavePanel()">💾 存档 / 读取</button>
             <button class="exp-btn exp-reset-btn" onclick="openExpeditionResetConfirm()">金币花费重置</button>
-            <button class="exp-btn ${expeditionBgmEnabled ? 'exp-bgm-on' : ''}" onclick="toggleExpeditionBgm()">${expeditionBgmEnabled ? '🔊' : '🔇'} 号角战歌</button>
+            <button class="exp-btn ${expeditionBgmEnabled ? 'exp-bgm-on' : ''}" onclick="toggleExpeditionBgm()">${expeditionBgmEnabled ? '🔊' : '🔇'} 战歌</button>
             <button class="exp-btn primary" onclick="startExpeditionTrial()">试炼场</button>
         </span>
     </div>
