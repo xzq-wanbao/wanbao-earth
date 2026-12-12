@@ -21557,6 +21557,12 @@ function expeditionDeleteSlot(slot) {
     }
 }
 
+function expeditionAutoSaveProgress() {
+    const ex = getExpeditionState();
+    if (!ex || ex.phase === 'battle' || ex.difficultyPromptOpen) return;
+    expeditionSaveSlot('auto', true);
+}
+
 function openExpeditionSavePanel() {
     const ex = getExpeditionState();
     ex.savePanelOpen = true;
@@ -27800,6 +27806,7 @@ function renderExpedition() {
     const nextLog = canQueryExpedition ? expeditionModalEl.querySelector('.exp-log') : null;
     if (nextLog) nextLog.scrollTop = autoLogScroll ? nextLog.scrollHeight : prevLogScroll;
     if (ex.battle && autoLogScroll) ex.battle.logAutoScroll = false;
+    if (typeof expeditionAutoSaveProgress === 'function') expeditionAutoSaveProgress();
     requestAnimationFrame(refreshExpeditionLogScrollbar);
     const nextPicker = canQueryExpedition ? expeditionModalEl.querySelector('.exp-picker') : null;
     if (nextPicker) nextPicker.scrollTop = prevPickerScroll;
