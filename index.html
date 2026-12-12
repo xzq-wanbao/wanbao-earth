@@ -20849,6 +20849,9 @@ function ensureExpeditionStyle() {
         .exp-battlefield.targeting-banish .exp-monsters .exp-hero-card.exp-skeleton-guard { border-color: #475569 !important; box-shadow: none !important; opacity: .5; filter: grayscale(1); cursor: not-allowed; pointer-events: none; }
         .exp-battlefield .exp-hero-card.swap-first { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.5); }
         .exp-battlefield:not(.targeting-hero):not(.targeting-heroSwap):not(.targeting-heroMonster):not(.targeting-deadHero) .exp-hero-card.clickable:not(.attacker):not(.swap-first):not(.attacked) { border-color: #22c55e; box-shadow: 0 0 0 1px rgba(34,197,94,.28), 0 0 14px rgba(34,197,94,.12); }
+        .exp-battlefield .exp-card.clickable:hover,
+        .exp-battlefield .exp-hero-card.clickable:hover,
+        .exp-battlefield .exp-monster-card.targetable:hover { transform: none; }
         .exp-battlefield .exp-hero-card.clickable:not(.attacked):hover { border-color: #facc15 !important; box-shadow: 0 0 0 2px rgba(250,204,21,.4), 0 0 24px rgba(250,204,21,.25) !important; }
         .exp-battlefield.targeting-deadHero .exp-heroes .exp-hero-card:not(.dead),
         .exp-battlefield.targeting-deadHero .exp-monsters .exp-hero-card:not(.dead) { opacity: .28 !important; filter: grayscale(1) !important; pointer-events: none; cursor: not-allowed; }
