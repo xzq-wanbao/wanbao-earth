@@ -21478,6 +21478,7 @@ function toggleExpeditionBgm() {
 }
 
 function openExpedition() {
+    if (window.__expStandaloneMortalWorld) document.body.classList.add('exp-standalone');
     ensureExpeditionModal();
     const ex = getExpeditionState();
     if (ex.phase === 'battle' && !ex.battle) ex.phase = 'setup';
@@ -21514,6 +21515,7 @@ function chooseExpeditionDifficulty(mode) {
 
 function enterExpeditionMortalWorld() {
     if (!document.body.classList.contains('exp-standalone')) return;
+    window.__expStandaloneMortalWorld = true;
     closeExpedition();
     document.body.classList.remove('exp-standalone');
     const cover = document.getElementById('exp-loading-cover');
