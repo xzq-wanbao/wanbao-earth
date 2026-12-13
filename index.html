@@ -218,7 +218,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-card-buy { flex: 1 1 auto; min-width: 0; margin-top: 0 !important; padding: 4px 2px !important; font-size: 10px !important; }
             .shop-card-name { display: block !important; height: 28px !important; min-height: 28px !important; max-height: 28px !important; text-align: center !important; }
             .shop-rarity-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; max-height: 58px; overflow: hidden; }
-            #shop-content-scroll { height: 66vh !important; flex: 0 0 66vh !important; min-height: 66vh !important; scrollbar-width: none; -ms-overflow-style: none; }
+            #shop-content-scroll { height: min(600px, calc(100vh - 280px)) !important; flex: 0 0 auto !important; min-height: 0 !important; scrollbar-width: none; -ms-overflow-style: none; }
             #shop-content-scroll::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
             #shop-crypt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; }
             #shop-crypt-grid .shop-crypt-card { padding: 5px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
