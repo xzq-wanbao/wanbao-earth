@@ -189,6 +189,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-card-price { height: 19px !important; margin-top: 0 !important; }
             .shop-card-price > div { line-height: 1; }
             .shop-card-buy { margin-top: 1px !important; padding: 4px 2px !important; font-size: 10px !important; }
+            .shop-card-name { height: 26px !important; min-height: 26px !important; max-height: 26px !important; }
+            .shop-rarity-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; max-height: 58px; overflow: hidden; }
+            #shop-content-scroll { height: 52vh !important; flex: 0 0 52vh !important; min-height: 52vh !important; }
+            #shop-inventory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 5px !important; }
+            #shop-inventory-grid .shop-inventory-card { padding: 6px !important; gap: 4px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
+            #shop-inventory-grid .shop-inventory-card img { width: 48px !important; height: 48px !important; }
+            #shop-inventory-grid .shop-inventory-card .min-w-0 { width: 100%; }
+            #shop-inventory-grid .shop-inventory-card .shrink-0.text-right { width: 100%; text-align: center !important; }
 
             /* 顶栏固定两行：5 项资源一行，人口/黄金时代/回合操作一行 */
             #top-bar {
@@ -637,7 +645,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 <div id="shop-fides-debt" class="hidden mt-1 text-[10px] text-rose-200 bg-rose-950/40 border border-rose-700/60 rounded-lg px-2 py-1.5"></div>
             </div>
             </div>
-            <div class="flex-1 overflow-y-auto min-h-0 -mx-5 px-5">
+            <div id="shop-content-scroll" class="flex-1 overflow-y-auto min-h-0 -mx-5 px-5">
             <div id="shop-tag-filter" class="hidden mb-2"></div>
             <div id="shop-store-pane">
                 <div id="shop-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2"></div>
@@ -10818,7 +10826,7 @@ function renderShopInventory() {
         <button onclick="buyInventoryItem('${item.id}')" class="mt-1 px-2 py-1 rounded text-[11px] font-bold border ${canAffordShopPrice(price) ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAffordShopPrice(price) ? '' : 'disabled'}>${canAffordShopPrice(price) ? '购买' : '不足'}</button>`;
     }
     const card = document.createElement('div');
-    card.className = 'bg-slate-800 border rounded-xl p-3 flex gap-3 items-center';
+    card.className = 'shop-inventory-card bg-slate-800 border rounded-xl p-3 flex gap-3 items-center';
     card.style.borderColor = rarity.border;
     const visual = item.image
       ? `<img src="assets/shop/${item.image}" alt="${item.name}" class="w-16 h-16 object-contain shrink-0">`
