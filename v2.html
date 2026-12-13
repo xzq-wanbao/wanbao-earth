@@ -206,13 +206,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-rarity-badge { position: static !important; margin: 0 !important; padding: 1px 3px !important; font-size: 8px !important; writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; }
             .shop-extra-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 0 !important; }
             .shop-card-name { height: 24px !important; font-size: 10px !important; line-height: 1.15 !important; }
-            .shop-card-tags { height: 22px !important; gap: 2px !important; margin-top: -2px !important; margin-bottom: 1px !important; }
+            .shop-card-tags { height: auto !important; gap: 2px !important; margin-top: 0 !important; margin-bottom: 1px !important; }
             .shop-card-tags > * { font-size: 8px !important; padding: 1px 3px !important; }
             .shop-card-desc { height: 26px !important; margin-top: 1px !important; font-size: 9px !important; line-height: 1.2 !important; }
             .shop-card-price { height: 15px !important; margin-top: 0 !important; }
             .shop-card-price > div { line-height: 1; }
             .shop-card-buy { margin-top: 1px !important; padding: 3px 2px !important; font-size: 10px !important; }
-            .shop-card-name { height: 28px !important; min-height: 28px !important; max-height: 28px !important; }
+            .shop-card-name { height: 24px !important; min-height: 24px !important; max-height: 24px !important; }
             .shop-rarity-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; max-height: 58px; overflow: hidden; }
             #shop-content-scroll { height: 66vh !important; flex: 0 0 66vh !important; min-height: 66vh !important; scrollbar-width: none; -ms-overflow-style: none; }
             #shop-content-scroll::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
@@ -222,18 +222,18 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #shop-crypt-grid .shop-crypt-card .min-w-0 { width: 100%; }
             #shop-crypt-grid .shop-crypt-rarity { position: absolute !important; top: 4px !important; right: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 8px !important; line-height: 1 !important; border-radius: 999px; }
             #shop-crypt-grid .shop-crypt-source { position: absolute !important; top: 4px !important; left: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 8px !important; line-height: 1 !important; color: #d1d5db; background: rgba(15,23,42,.88); border: 1px solid #6b7280; border-radius: 4px; }
-            #shop-crypt-grid .shop-crypt-name { width: 100%; text-align: center; font-size: 10px !important; line-height: 1.2 !important; height: 26px !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
-            #shop-crypt-grid .shop-crypt-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: end !important; gap: 2px !important; height: 32px !important; margin-top: 0 !important; overflow: hidden; }
+            #shop-crypt-grid .shop-crypt-name { width: 100%; text-align: center; font-size: 10px !important; line-height: 1.2 !important; height: 24px !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
+            #shop-crypt-grid .shop-crypt-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: start !important; gap: 2px !important; height: auto !important; margin-top: 1px !important; overflow: hidden; }
             #shop-crypt-grid .shop-crypt-tags > * { font-size: 8px !important; padding: 1px 2px !important; white-space: nowrap !important; }
             #shop-crypt-grid .shop-crypt-desc { height: 33px !important; font-size: 8px !important; line-height: 1.2 !important; margin-top: 1px !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
             #shop-owned-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; }
             #shop-owned-grid .shop-owned-card { padding: 5px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
             #shop-owned-grid .shop-owned-card > img { width: 86px !important; height: 86px !important; }
             #shop-owned-grid .shop-owned-card .min-w-0 { width: 100%; }
-            #shop-owned-grid .shop-owned-name { width: 100%; text-align: center; font-size: 10px !important; line-height: 1.2 !important; height: 26px !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
+            #shop-owned-grid .shop-owned-name { width: 100%; text-align: center; font-size: 10px !important; line-height: 1.2 !important; height: 24px !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
             #shop-owned-grid .shop-owned-rarity { position: absolute !important; top: 4px !important; right: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 8px !important; line-height: 1 !important; }
             #shop-owned-grid .shop-owned-source { position: absolute !important; top: 4px !important; left: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 8px !important; line-height: 1 !important; background: rgba(15,23,42,.88); }
-            #shop-owned-grid .shop-owned-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: end !important; gap: 2px !important; height: 32px !important; margin-top: 1px !important; overflow: hidden; }
+            #shop-owned-grid .shop-owned-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: start !important; gap: 2px !important; height: auto !important; margin-top: 1px !important; overflow: hidden; }
             #shop-owned-grid .shop-owned-tags > * { font-size: 8px !important; padding: 1px 2px !important; white-space: nowrap !important; }
             #shop-owned-grid .shop-owned-status { font-size: 8px !important; line-height: 1.15 !important; height: 20px !important; overflow: hidden; margin-top: 1px !important; }
             #shop-owned-grid .shop-owned-desc { height: 33px !important; font-size: 8px !important; line-height: 1.2 !important; margin-top: 1px !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
@@ -249,10 +249,10 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #shop-inventory-grid .shop-inventory-card .shrink-0.text-right button { align-self: center !important; text-align: center !important; }
             #shop-inventory-grid .shop-inventory-rarity { position: absolute !important; top: 4px !important; right: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 9px !important; line-height: 1 !important; }
             #shop-inventory-grid .shop-inventory-price { position: absolute !important; top: 5px !important; left: 5px !important; z-index: 2; font-size: 10px !important; line-height: 1 !important; font-weight: 900 !important; color: #fde047 !important; }
-            #shop-inventory-grid .shop-inventory-name { flex: 1 1 100%; width: 100%; height: 26px !important; font-size: 10px !important; line-height: 1.2 !important; white-space: normal !important; overflow: hidden !important; text-overflow: clip !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-            #shop-inventory-grid .shop-inventory-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: end !important; gap: 2px !important; height: 32px !important; margin-top: 0 !important; overflow: hidden; }
+            #shop-inventory-grid .shop-inventory-name { flex: 1 1 100%; width: 100%; height: 24px !important; font-size: 10px !important; line-height: 1.2 !important; white-space: normal !important; overflow: hidden !important; text-overflow: clip !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+            #shop-inventory-grid .shop-inventory-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: start !important; gap: 2px !important; height: auto !important; min-height: 0 !important; margin-top: 1px !important; overflow: hidden; }
             #shop-inventory-grid .shop-inventory-tags > * { font-size: 8px !important; padding: 1px 2px !important; white-space: nowrap !important; max-width: 100% !important; }
-            #shop-inventory-grid .shop-inventory-desc { height: 33px !important; font-size: 9px !important; line-height: 1.2 !important; margin-top: 0 !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+            #shop-inventory-grid .shop-inventory-desc { height: 33px !important; font-size: 9px !important; line-height: 1.2 !important; margin-top: 1px !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
             /* 顶栏固定两行：5 项资源一行，人口/黄金时代/回合操作一行 */
             #top-bar {
@@ -10945,7 +10945,7 @@ function renderShopStore() {
     `;
     grid.appendChild(card);
   });
-  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 28, 87);
+  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 24, 87);
   equalizeShopCardHeights(grid);
 }
 
