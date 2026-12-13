@@ -217,15 +217,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #shop-content-scroll::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
             #shop-owned-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; }
             #shop-owned-grid .shop-owned-card { padding: 5px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
-            #shop-owned-grid .shop-owned-card > img { width: 60px !important; height: 60px !important; }
+            #shop-owned-grid .shop-owned-card > img { width: 86px !important; height: 86px !important; }
             #shop-owned-grid .shop-owned-card .min-w-0 { width: 100%; }
-            #shop-owned-grid .shop-owned-name { font-size: 9px !important; line-height: 1.2 !important; height: 22px !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
+            #shop-owned-grid .shop-owned-name { width: 100%; text-align: center; font-size: 10px !important; line-height: 1.2 !important; height: 26px !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
             #shop-owned-grid .shop-owned-rarity { position: absolute !important; top: 4px !important; right: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 8px !important; line-height: 1 !important; }
             #shop-owned-grid .shop-owned-source { position: absolute !important; top: 4px !important; left: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 8px !important; line-height: 1 !important; background: rgba(15,23,42,.88); }
-            #shop-owned-grid .shop-owned-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: center !important; gap: 2px !important; height: 32px !important; overflow: hidden; }
+            #shop-owned-grid .shop-owned-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: start !important; gap: 2px !important; height: 32px !important; margin-top: 1px !important; overflow: hidden; }
             #shop-owned-grid .shop-owned-tags > * { font-size: 8px !important; padding: 1px 2px !important; white-space: nowrap !important; }
             #shop-owned-grid .shop-owned-status { font-size: 8px !important; line-height: 1.15 !important; height: 20px !important; overflow: hidden; margin-top: 1px !important; }
-            #shop-owned-grid .shop-owned-desc { display: none !important; }
+            #shop-owned-grid .shop-owned-desc { height: 33px !important; font-size: 8px !important; line-height: 1.2 !important; margin-top: 1px !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
             #shop-owned-grid .shop-burn-btn { width: 100%; display: flex !important; flex-direction: column; align-items: center; line-height: 1.05; font-size: 10px !important; padding: 4px 2px !important; }
             #shop-inventory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; }
             #shop-inventory-grid .shop-inventory-card { padding: 5px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
@@ -235,7 +235,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #shop-inventory-grid .shop-inventory-rarity { position: absolute !important; top: 4px !important; right: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 9px !important; line-height: 1 !important; }
             #shop-inventory-grid .shop-inventory-price { position: absolute !important; top: 5px !important; left: 5px !important; z-index: 2; font-size: 10px !important; line-height: 1 !important; font-weight: 900 !important; color: #fde047 !important; }
             #shop-inventory-grid .shop-inventory-name { flex: 1 1 100%; width: 100%; height: 26px !important; font-size: 10px !important; line-height: 1.2 !important; white-space: normal !important; overflow: hidden !important; text-overflow: clip !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-            #shop-inventory-grid .shop-inventory-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: center !important; gap: 2px !important; height: 34px !important; margin-top: 2px !important; overflow: hidden; }
+            #shop-inventory-grid .shop-inventory-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: start !important; gap: 2px !important; height: 32px !important; margin-top: 0 !important; overflow: hidden; }
             #shop-inventory-grid .shop-inventory-tags > * { font-size: 8px !important; padding: 1px 2px !important; white-space: nowrap !important; max-width: 100% !important; }
             #shop-inventory-grid .shop-inventory-desc { height: 33px !important; font-size: 9px !important; line-height: 1.2 !important; margin-top: 2px !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
@@ -11077,11 +11077,11 @@ function renderShopOwned() {
       ? `<img src="assets/shop/${item.image}" alt="${item.name}" class="w-16 h-16 object-contain shrink-0 ${dimClass}">`
       : `<div class="w-16 h-16 flex items-center justify-center text-4xl shrink-0 ${dimClass}">${item.icon || '🎁'}</div>`;
     card.innerHTML = `
+      <span class="shop-owned-rarity text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</span>
+      <span class="shop-owned-source text-[10px] font-bold px-1.5 py-0.5 rounded-full border ${sourceColor}">${source}</span>
       ${visual}
       <div class="min-w-0 ${dimClass}">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="shop-owned-rarity text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</span>
-          <span class="shop-owned-source text-[10px] font-bold px-1.5 py-0.5 rounded-full border ${sourceColor}">${source}</span>
+        <div class="flex items-center justify-center gap-1.5 flex-wrap">
           <span class="shop-owned-name text-[12px] font-bold truncate" style="color:${rarity.color}">${item.name}</span>
           ${selectable ? `<span class="text-[10px] font-bold ${selected ? 'text-amber-300' : 'text-gray-400'}">${selected ? '✓ 已选' : '点击选择'}</span>` : ''}
         </div>
@@ -11091,6 +11091,14 @@ function renderShopOwned() {
         ${state.shop.pyreTongs && (state.shop.pyreCharges || 0) > 0 && !shopFurnaceMode && item.rarity === 'rare' && item.id !== 'vesta_tongs' ? `<button onclick="burnOwnedItemForGold('${item.id}')" class="shop-burn-btn mt-1.5 px-2 py-1 rounded text-[11px] font-bold border bg-orange-700 hover:bg-orange-600 text-white border-orange-400"><span>🔥 销毁换钱</span><span>（💰${Math.floor(getShopPrice(item) * 0.8)}）</span></button>` : ''}
       </div>
     `;
+    if (!shopFurnaceMode) {
+      card.dataset.shopItemId = item.id;
+      card.addEventListener('touchstart', event => shopItemLongPressStart(event, item.id), { passive: true });
+      card.addEventListener('touchmove', shopItemLongPressMove, { passive: true });
+      card.addEventListener('touchend', shopItemLongPressEnd, { passive: true });
+      card.addEventListener('touchcancel', shopItemLongPressEnd, { passive: true });
+      card.addEventListener('contextmenu', event => { event.preventDefault(); openShopItemDetail(item.id); });
+    }
     grid.appendChild(card);
   });
 }
