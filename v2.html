@@ -10921,7 +10921,7 @@ function renderShopStore() {
     if (!isBlind && discounted) extraBadges.push('优惠');
     const nameHtml = isBlind && !peeking
       ? `<span class="text-white">${formatShopCardName(item.name, rarity.color)}</span>`
-      : formatShopCardName(displayItem.name);
+      : formatShopCardName(displayItem.name, rarity.color);
     const descHtml = isBlind && !peeking
       ? `<span class="text-gray-400">${item.desc}</span>`
       : displayItem.desc;
