@@ -190,7 +190,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #faith-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
             #shop-modal > div { max-height: calc(100vh - 8px) !important; }
             #shop-store-pane > .sticky { margin-top: 4px !important; padding-top: 2px !important; padding-bottom: 0 !important; }
-            #shop-grid > div { height: 240px !important; min-height: 240px !important; }
+            #shop-grid > div { height: 290px !important; min-height: 290px !important; }
             #shop-nav-row { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
             #shop-tabs { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px !important; width: 100%; }
             #shop-tabs button { width: 100%; padding: 8px 2px !important; font-size: 11px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -211,7 +211,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-card-price { height: 15px !important; margin-top: 0 !important; }
             .shop-card-price > div { line-height: 1; }
             .shop-card-buy { margin-top: 1px !important; padding: 3px 2px !important; font-size: 10px !important; }
-            .shop-card-name { height: 26px !important; min-height: 26px !important; max-height: 26px !important; }
+            .shop-card-name { height: 28px !important; min-height: 28px !important; max-height: 28px !important; }
             .shop-rarity-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; max-height: 58px; overflow: hidden; }
             #shop-content-scroll { height: 66vh !important; flex: 0 0 66vh !important; min-height: 66vh !important; scrollbar-width: none; -ms-overflow-style: none; }
             #shop-content-scroll::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
@@ -10839,7 +10839,7 @@ function equalizeShopCardHeights(grid) {
     if (grid.dataset.heightToken !== token) return;
     const productCards = cards.filter(card => !card.classList.contains('shop-empty-card'));
     const source = productCards.length ? productCards : cards;
-    const fixedMobileHeight = window.innerWidth < 768 ? 240 : 0;
+    const fixedMobileHeight = window.innerWidth < 768 ? 290 : 0;
     const target = fixedMobileHeight || Math.max(...source.map(card => Math.ceil(card.getBoundingClientRect().height)));
     if (!target || target < 180) return;
     cards.forEach(card => {
@@ -10930,7 +10930,7 @@ function renderShopStore() {
     `;
     grid.appendChild(card);
   });
-  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 26, 42);
+  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 28, 87);
   equalizeShopCardHeights(grid);
 }
 
