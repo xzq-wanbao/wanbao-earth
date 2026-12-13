@@ -190,7 +190,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #faith-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
             #shop-modal > div { max-height: calc(100vh - 8px) !important; }
             #shop-store-pane > .sticky { margin-top: 8px !important; padding-top: 2px !important; padding-bottom: 0 !important; }
-            #shop-grid > div { height: 260px !important; min-height: 260px !important; }
+            #shop-grid > div { height: 263px !important; min-height: 263px !important; }
             #shop-nav-row { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
             #shop-tabs { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px !important; width: 100%; }
             #shop-tabs button { width: 100%; padding: 8px 2px !important; font-size: 11px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -208,7 +208,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-card-name { height: 24px !important; font-size: 10px !important; line-height: 1.15 !important; }
             .shop-card-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: start !important; height: auto !important; gap: 2px !important; margin-top: 0 !important; margin-bottom: 1px !important; }
             .shop-card-tags > * { max-width: 100% !important; overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; font-size: 7px !important; padding: 1px 1px !important; }
-            .shop-card-desc { height: 87px !important; margin-top: 1px !important; font-size: 9px !important; line-height: 1.2 !important; }
+            .shop-card-desc { height: 70px !important; margin-top: 1px !important; font-size: 9px !important; line-height: 1.2 !important; }
             .shop-card-price { height: 15px !important; margin-top: 0 !important; }
             .shop-card-price > div { line-height: 1; }
             .shop-card-bottom { width: 100%; margin-top: auto !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2px !important; }
@@ -10865,7 +10865,7 @@ function equalizeShopCardHeights(grid) {
     if (grid.dataset.heightToken !== token) return;
     const productCards = cards.filter(card => !card.classList.contains('shop-empty-card'));
     const source = productCards.length ? productCards : cards;
-    const fixedMobileHeight = window.innerWidth < 768 ? 290 : 0;
+    const fixedMobileHeight = window.innerWidth < 768 ? 263 : 0;
     const target = fixedMobileHeight || Math.max(...source.map(card => Math.ceil(card.getBoundingClientRect().height)));
     if (!target || target < 180) return;
     cards.forEach(card => {
@@ -10968,7 +10968,7 @@ function renderShopStore() {
     card.addEventListener('contextmenu', event => { event.preventDefault(); openShopItemDetail(item.id); });
     grid.appendChild(card);
   });
-  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 28, 87);
+  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 28, 70);
   equalizeShopCardHeights(grid);
 }
 
