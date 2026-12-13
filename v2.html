@@ -10109,6 +10109,7 @@ function openShopModal() {
   if (modal) {
     modal.classList.remove('hidden');
     modal.classList.add('flex');
+    bindShopSwipe(modal);
   }
 }
 
@@ -10122,9 +10123,26 @@ function closeShopModal() {
   modal.classList.remove('flex');
 }
 
+function bindShopSwipe(modal) {
+  const order = ['store', 'owned', 'inventory', 'crypt'];
+  bindSwipePager(modal,
+    () => {
+      const detail = document.getElementById('shop-item-detail');
+      if (detail && !detail.classList.contains('hidden')) return;
+      const index = order.indexOf(shopActiveTab);
+      if (index >= 0 && index < order.length - 1) switchShopTab(order[index + 1]);
+    },
+    () => {
+      const detail = document.getElementById('shop-item-detail');
+      if (detail && !detail.classList.contains('hidden')) return;
+      const index = order.indexOf(shopActiveTab);
+      if (index > 0) switchShopTab(order[index - 1]);
+    }
+  );
+}
+
 function switchShopTab(tab) {
-  shopActiveTab = ['owned', 'inventory', 'crypt'].includes(tab) ? tab : 'store';
-  if (shopActiveTab !== 'store' && state.shop.payWithFavor) state.shop.payWithFavor = false;
+  shopActiveTab = ['owned', 'inventory', 'crypt'].includes(tab) ? tab : 'store';  if (shopActiveTab !== 'store' && state.shop.payWithFavor) state.shop.payWithFavor = false;
   if (shopActiveTab !== 'owned') {
     shopFurnaceMode = null;
     shopFurnaceSelection = [];
@@ -13918,6 +13936,27 @@ function playNextTrack() {
 }
 
 
+function bindSwipePager(element, onNext, onPrev) {
+    if (!element || element.dataset.swipePagerBound === '1') return;
+    element.dataset.swipePagerBound = '1';
+    let start = null;
+    element.addEventListener('touchstart', event => {
+        if (event.touches.length !== 1) { start = null; return; }
+        start = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+    }, { passive: true });
+    element.addEventListener('touchend', event => {
+        if (!start) return;
+        const touch = event.changedTouches && event.changedTouches[0];
+        if (!touch) { start = null; return; }
+        const dx = touch.clientX - start.x;
+        const dy = touch.clientY - start.y;
+        start = null;
+        if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+        if (dx < 0) { if (typeof onNext === 'function') onNext(); }
+        else if (typeof onPrev === 'function') onPrev();
+    }, { passive: true });
+}
+
 function toggleMusicPlayback() {
     if (!isSystemReady || validTracks.length === 0) {
         showMsg('🎵 哈索尔还在准备音乐中....', 'warning');
@@ -16275,10 +16314,19 @@ function setFaithTab(tab) {
     renderFaithPanel();
 }
 
+function bindFaithSwipe(modal) {
+    bindSwipePager(modal,
+        () => { if (faithTab === 'gods') setFaithTab('miracles'); },
+        () => { if (faithTab === 'miracles') setFaithTab('gods'); }
+    );
+}
+
 function toggleFaith() {
     faithTab = 'gods';
     renderFaithPanel();
-    document.getElementById('faith-modal').classList.remove('hidden');
+    const modal = document.getElementById('faith-modal');
+    modal.classList.remove('hidden');
+    bindFaithSwipe(modal);
 }
 
 function getCultureExchangeCost() {
