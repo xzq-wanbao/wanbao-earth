@@ -19882,12 +19882,13 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
             } else {
                 state.resources.industry = 200;
                 state.resources.culture = 100;
+                state.resources.gold = 10000;
             }
         }
         if (typeof resizeCanvas === 'function') resizeCanvas();
         if (typeof updateUI === 'function') updateUI();
         if (typeof draw === 'function') draw();
-        if (typeof showMsg === 'function') showMsg(testMode ? '🧪 已进入测试模式尘世' : '🌍 已进入尘世', 'success');
+        if (typeof showMsg === 'function') showMsg(testMode ? '🧪 已进入光辉平原（测试模式）' : '🌍 已进入光辉平原', 'success');
     },
     applyTestResources() {
         state.gameMode = 'test';
@@ -20006,6 +20007,7 @@ function getExpeditionState() {
             difficultyDraft: 'normal',
             difficultyPromptOpen: false,
             testMode: false,
+            mortalIntroOpen: false,
             savePanelOpen: false,
             quickRepeatConfirmOpen: false,
             trialBattle: false,
@@ -20053,6 +20055,7 @@ function getExpeditionState() {
     if (!['easy', 'normal', 'hard'].includes(ex.difficultyDraft)) ex.difficultyDraft = 'normal';
     if (typeof ex.difficultyPromptOpen !== 'boolean') ex.difficultyPromptOpen = false;
     if (typeof ex.testMode !== 'boolean') ex.testMode = false;
+    if (typeof ex.mortalIntroOpen !== 'boolean') ex.mortalIntroOpen = false;
     if (typeof ex.savePanelOpen !== 'boolean') ex.savePanelOpen = false;
     if (typeof ex.quickRepeatConfirmOpen !== 'boolean') ex.quickRepeatConfirmOpen = false;
     if (typeof ex.trialBattle !== 'boolean') ex.trialBattle = false;
@@ -20787,6 +20790,18 @@ function ensureExpeditionStyle() {
         .exp-difficulty-option { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; width: 100%; padding: .7rem .8rem; border: 1px solid #334155; border-radius: .55rem; background: #0f172a; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
         .exp-difficulty-option:hover { transform: translateY(-1px); background: #162033; border-color: #22d3ee; }
         .exp-difficulty-option.selected { border-color: #22d3ee !important; background: #164e63; box-shadow: 0 0 0 1px rgba(34,211,238,.35), 0 0 18px rgba(34,211,238,.14); }
+        .exp-mortal-intro-mask { position: absolute; inset: 0; z-index: 140; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(2,6,23,.9); backdrop-filter: blur(6px); }
+        .exp-mortal-intro-card { width: min(27rem, 96%); max-height: 90vh; overflow-y: auto; padding: 1.1rem; border: 1px solid #0e7490; border-radius: .9rem; background: radial-gradient(circle at 50% 0%, #12324a, #0b1220 72%); box-shadow: 0 24px 70px rgba(0,0,0,.75); display: flex; flex-direction: column; gap: .55rem; }
+        .exp-mortal-intro-kicker { font-size: .58rem; letter-spacing: .16em; color: #67e8f9; font-weight: 900; text-align: center; }
+        .exp-mortal-intro-title { font-size: 1.25rem; font-weight: 900; color: #fef3c7; text-align: center; }
+        .exp-mortal-intro-text { font-size: .72rem; line-height: 1.65; color: #cbd5e1; }
+        .exp-mortal-intro-sub { margin-top: .2rem; text-align: center; font-size: .65rem; font-weight: 800; color: #94a3b8; }
+        .exp-mortal-mode { width: 100%; padding: .6rem .7rem; border-radius: .65rem; border: 1px solid #334155; background: rgba(15,23,42,.85); text-align: left; display: flex; flex-direction: column; gap: .15rem; }
+        .exp-mortal-mode.test { border-color: #a855f7; background: rgba(88,28,135,.3); }
+        .exp-mortal-mode.normal { border-color: #0e7490; background: rgba(8,47,73,.45); }
+        .exp-mortal-mode-name { font-size: .82rem; font-weight: 900; color: #f8fafc; }
+        .exp-mortal-mode-desc { font-size: .62rem; color: #cbd5e1; line-height: 1.4; }
+        .exp-mortal-back { margin-top: .2rem; width: 100%; }
         .exp-test-mode-btn { width: 100%; margin: .2rem 0 .55rem; border-color: #a855f7 !important; color: #f3e8ff; background: rgba(88,28,135,.45); }
         .exp-difficulty-actions { margin-top: .85rem; display: flex; flex-direction: row; gap: .5rem; }
         .exp-difficulty-actions .exp-btn { flex: 1 1 0; min-width: 0; }
@@ -21783,12 +21798,25 @@ function chooseExpeditionDifficulty(mode, options = {}) {
     expeditionNotify('远征难度：' + (mode === 'easy' ? '简单' : mode === 'hard' ? '困难' : '正常'), 'success');
 }
 
-function enterExpeditionMortalWorld() {
-    if (!document.body.classList.contains('exp-standalone')) return;
-    window.__expStandaloneMortalWorld = true;
+function openExpeditionMortalIntro() {
     const ex = getExpeditionState();
+    ex.mortalIntroOpen = true;
+    renderExpedition();
+}
+
+function closeExpeditionMortalIntro() {
+    const ex = getExpeditionState();
+    ex.mortalIntroOpen = false;
+    renderExpedition();
+}
+
+function chooseExpeditionMortalMode(mode) {
+    if (!document.body.classList.contains('exp-standalone')) return;
+    const ex = getExpeditionState();
+    ex.mortalIntroOpen = false;
+    window.__expStandaloneMortalWorld = true;
     closeExpedition();
-    EXPEDITION_MAIN_BRIDGE.enterMortalWorld(!!ex.testMode);
+    EXPEDITION_MAIN_BRIDGE.enterMortalWorld(mode === 'test');
 }
 
 function closeExpedition() {
@@ -28141,7 +28169,7 @@ function renderExpedition() {
     const battleMode = ex.phase === 'battle';
     expeditionModalEl.classList.toggle('exp-battle-open', battleMode);
     const footer = battleMode ? '' : `<div class="exp-footer">所有关卡通关增加2回合（第九关通关不增加回合），撤退或失败增加1回合</div>`;
-    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionResetConfirm() : ''}${ex.battleRetreatConfirmOpen ? renderExpeditionBattleRetreatConfirm() : ''}${ex.difficultyPromptOpen ? renderExpeditionDifficultyPrompt() : ''}${ex.savePanelOpen ? renderExpeditionSavePanel() : ''}${ex.quickRepeatConfirmOpen ? renderExpeditionQuickRepeatConfirm() : ''}</div>`;
+    expeditionModalEl.innerHTML = `<div class="exp-shell ${battleMode ? 'exp-battle-shell' : ''}">${header}<div class="exp-body">${body}</div>${footer}${ex.pickerSlot != null ? renderExpeditionHeroPicker() : ''}${ex.retreatConfirmOpen ? renderExpeditionResetConfirm() : ''}${ex.battleRetreatConfirmOpen ? renderExpeditionBattleRetreatConfirm() : ''}${ex.difficultyPromptOpen ? renderExpeditionDifficultyPrompt() : ''}${ex.savePanelOpen ? renderExpeditionSavePanel() : ''}${ex.mortalIntroOpen ? renderExpeditionMortalIntro() : ''}${ex.quickRepeatConfirmOpen ? renderExpeditionQuickRepeatConfirm() : ''}</div>`;
     const nextBody = canQueryExpedition ? expeditionModalEl.querySelector('.exp-body') : null;
     if (nextBody) nextBody.scrollTop = prevBodyScroll;
     const nextLog = canQueryExpedition ? expeditionModalEl.querySelector('.exp-log') : null;
@@ -28329,11 +28357,11 @@ function renderExpeditionBestiary() {
         <div class="exp-section-title exp-hall-title">
         <span>英灵殿 · 英雄管理 <span class="exp-hall-gold">💰${gold}</span></span>
         <span class="exp-hall-actions ${standalone ? 'exp-hall-actions-standalone' : ''}">
-            <button class="exp-btn" onclick="openExpeditionSavePanel()">💾 存档 / 读取</button>
-            <button class="exp-btn exp-reset-btn" onclick="openExpeditionResetConfirm()">金币花费重置</button>
-            <button class="exp-btn ${expeditionBgmEnabled ? 'exp-bgm-on' : ''}" onclick="toggleExpeditionBgm()">${expeditionBgmEnabled ? '🔊' : '🔇'} 战歌</button>
-            <button class="exp-btn primary" onclick="startExpeditionTrial()">试炼场</button>
-            ${standalone ? '<button class="exp-btn exp-mortal-btn" onclick="enterExpeditionMortalWorld()">🌍 进入尘世</button>' : ''}
+            <button class="exp-btn" onclick="openExpeditionSavePanel()">💾 石碑存档</button>
+            <button class="exp-btn exp-reset-btn" onclick="openExpeditionResetConfirm()">赏金重铸</button>
+            <button class="exp-btn ${expeditionBgmEnabled ? 'exp-bgm-on' : ''}" onclick="toggleExpeditionBgm()">${expeditionBgmEnabled ? '🔊' : '🔇'} 吟游战歌</button>
+            <button class="exp-btn primary" onclick="startExpeditionTrial()">英灵演武</button>
+            ${standalone ? '<button class="exp-btn exp-mortal-btn" onclick="openExpeditionMortalIntro()">🌍 光辉平原</button>' : ''}
         </span>
     </div>
         <div class="exp-prompt mb-2">升级神话消耗 💰2000，近战 +5 攻击 / +30 生命，远程 +3 攻击 / +20 生命</div>
@@ -28364,6 +28392,26 @@ function renderExpeditionResetConfirm() {
         '<button class="exp-btn danger" onclick="confirmExpeditionReset()">确认重置</button>' +
         '<button class="exp-btn" onclick="cancelExpeditionReset()">取消</button>' +
         '</div></div></div>';
+}
+
+function renderExpeditionMortalIntro() {
+    return `<div class="exp-mortal-intro-mask" onclick="closeExpeditionMortalIntro()">
+        <div class="exp-mortal-intro-card" onclick="event.stopPropagation()">
+            <div class="exp-mortal-intro-kicker">第二玩法</div>
+            <div class="exp-mortal-intro-title">光辉平原</div>
+            <div class="exp-mortal-intro-text">诸神黄昏之后，旧世界沉入长夜。光辉平原是新生的大陆——这里没有既定的诸神秩序，你将用全新的建设玩法开拓疆土、重建文明。</div>
+            <div class="exp-mortal-intro-sub">选择开局模式</div>
+            <button class="exp-mortal-mode test" onclick="chooseExpeditionMortalMode('test')">
+                <span class="exp-mortal-mode-name">测试模式</span>
+                <span class="exp-mortal-mode-desc">资源同主游戏测试版，适合快速体验新玩法</span>
+            </button>
+            <button class="exp-mortal-mode normal" onclick="chooseExpeditionMortalMode('normal')">
+                <span class="exp-mortal-mode-name">正常模式</span>
+                <span class="exp-mortal-mode-desc">工业 200 · 文化 100 · 金币 10000</span>
+            </button>
+            <button class="exp-btn exp-mortal-back" onclick="closeExpeditionMortalIntro()">返回英灵殿</button>
+        </div>
+    </div>`;
 }
 
 function renderExpeditionDifficultyPrompt() {
