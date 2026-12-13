@@ -19882,7 +19882,7 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
             } else {
                 state.resources.industry = 200;
                 state.resources.culture = 100;
-                state.resources.gold = 10000;
+                state.resources.gold = 200;
             }
         }
         if (typeof resizeCanvas === 'function') resizeCanvas();
@@ -20008,6 +20008,7 @@ function getExpeditionState() {
             difficultyPromptOpen: false,
             testMode: false,
             mortalIntroOpen: false,
+            mortalModeDraft: 'normal',
             savePanelOpen: false,
             quickRepeatConfirmOpen: false,
             trialBattle: false,
@@ -20056,6 +20057,7 @@ function getExpeditionState() {
     if (typeof ex.difficultyPromptOpen !== 'boolean') ex.difficultyPromptOpen = false;
     if (typeof ex.testMode !== 'boolean') ex.testMode = false;
     if (typeof ex.mortalIntroOpen !== 'boolean') ex.mortalIntroOpen = false;
+    if (!['normal', 'test'].includes(ex.mortalModeDraft)) ex.mortalModeDraft = 'normal';
     if (typeof ex.savePanelOpen !== 'boolean') ex.savePanelOpen = false;
     if (typeof ex.quickRepeatConfirmOpen !== 'boolean') ex.quickRepeatConfirmOpen = false;
     if (typeof ex.trialBattle !== 'boolean') ex.trialBattle = false;
@@ -20801,7 +20803,8 @@ function ensureExpeditionStyle() {
         .exp-mortal-mode.normal { border-color: #0e7490; background: rgba(8,47,73,.45); }
         .exp-mortal-mode-name { font-size: .82rem; font-weight: 900; color: #f8fafc; }
         .exp-mortal-mode-desc { font-size: .62rem; color: #cbd5e1; line-height: 1.4; }
-        .exp-mortal-back { margin-top: .2rem; width: 100%; }
+        .exp-mortal-enter { margin-top: .25rem; width: 100%; }
+        .exp-mortal-mode.selected { box-shadow: 0 0 0 1px rgba(103,232,249,.6), 0 0 18px rgba(34,211,238,.22); }
         .exp-test-mode-btn { width: 100%; margin: .2rem 0 .55rem; border-color: #a855f7 !important; color: #f3e8ff; background: rgba(88,28,135,.45); }
         .exp-difficulty-actions { margin-top: .85rem; display: flex; flex-direction: row; gap: .5rem; }
         .exp-difficulty-actions .exp-btn { flex: 1 1 0; min-width: 0; }
@@ -21801,6 +21804,13 @@ function chooseExpeditionDifficulty(mode, options = {}) {
 function openExpeditionMortalIntro() {
     const ex = getExpeditionState();
     ex.mortalIntroOpen = true;
+    if (!['normal', 'test'].includes(ex.mortalModeDraft)) ex.mortalModeDraft = 'normal';
+    renderExpedition();
+}
+
+function selectExpeditionMortalMode(mode) {
+    const ex = getExpeditionState();
+    ex.mortalModeDraft = mode === 'test' ? 'test' : 'normal';
     renderExpedition();
 }
 
@@ -28395,21 +28405,23 @@ function renderExpeditionResetConfirm() {
 }
 
 function renderExpeditionMortalIntro() {
+    const ex = getExpeditionState();
+    const draft = ex.mortalModeDraft === 'test' ? 'test' : 'normal';
     return `<div class="exp-mortal-intro-mask" onclick="closeExpeditionMortalIntro()">
         <div class="exp-mortal-intro-card" onclick="event.stopPropagation()">
             <div class="exp-mortal-intro-kicker">第二玩法</div>
             <div class="exp-mortal-intro-title">光辉平原</div>
             <div class="exp-mortal-intro-text">诸神黄昏之后，旧世界沉入长夜。光辉平原是新生的大陆——这里没有既定的诸神秩序，你将用全新的建设玩法开拓疆土、重建文明。</div>
             <div class="exp-mortal-intro-sub">选择开局模式</div>
-            <button class="exp-mortal-mode test" onclick="chooseExpeditionMortalMode('test')">
+            <button class="exp-mortal-mode test ${draft === 'test' ? 'selected' : ''}" onclick="selectExpeditionMortalMode('test')">
                 <span class="exp-mortal-mode-name">测试模式</span>
-                <span class="exp-mortal-mode-desc">资源同主游戏测试版，适合快速体验新玩法</span>
+                <span class="exp-mortal-mode-desc">工业 5000 · 文化 10000 · 金币 15000</span>
             </button>
-            <button class="exp-mortal-mode normal" onclick="chooseExpeditionMortalMode('normal')">
+            <button class="exp-mortal-mode normal ${draft === 'normal' ? 'selected' : ''}" onclick="selectExpeditionMortalMode('normal')">
                 <span class="exp-mortal-mode-name">正常模式</span>
-                <span class="exp-mortal-mode-desc">工业 200 · 文化 100 · 金币 10000</span>
+                <span class="exp-mortal-mode-desc">工业 200 · 文化 100 · 金币 200</span>
             </button>
-            <button class="exp-btn exp-mortal-back" onclick="closeExpeditionMortalIntro()">返回英灵殿</button>
+            <button class="exp-btn primary exp-mortal-enter" onclick="chooseExpeditionMortalMode('${draft}')">进入新世界</button>
         </div>
     </div>`;
 }
