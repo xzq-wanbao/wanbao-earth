@@ -189,12 +189,13 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
             #faith-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
             #shop-modal > div { max-height: calc(100vh - 8px) !important; }
-            #shop-store-pane > .sticky { margin-top: 4px !important; padding-top: 2px !important; padding-bottom: 0 !important; }
+            #shop-store-pane > .sticky { margin-top: 8px !important; padding-top: 2px !important; padding-bottom: 0 !important; }
             #shop-grid > div { height: 290px !important; min-height: 290px !important; }
             #shop-nav-row { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
             #shop-tabs { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px !important; width: 100%; }
             #shop-tabs button { width: 100%; padding: 8px 2px !important; font-size: 11px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-            #shop-balance-wrap { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+            #shop-balance-wrap { width: 100%; justify-content: flex-start; flex-wrap: wrap; }
+            #shop-balance { order: -1; margin-right: auto; }
             #shop-balance { font-size: 13px !important; }
             #shop-grid { gap: 5px !important; }
             #shop-grid > div { padding: 6px !important; border-radius: 10px !important; }
@@ -215,6 +216,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-rarity-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; max-height: 58px; overflow: hidden; }
             #shop-content-scroll { height: 66vh !important; flex: 0 0 66vh !important; min-height: 66vh !important; scrollbar-width: none; -ms-overflow-style: none; }
             #shop-content-scroll::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
+            #shop-crypt-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; }
+            #shop-crypt-grid .shop-crypt-card { padding: 5px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
+            #shop-crypt-grid .shop-crypt-card > img { width: 86px !important; height: 86px !important; }
+            #shop-crypt-grid .shop-crypt-card .min-w-0 { width: 100%; }
+            #shop-crypt-grid .shop-crypt-rarity { position: absolute !important; top: 4px !important; right: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 8px !important; line-height: 1 !important; border-radius: 999px; }
+            #shop-crypt-grid .shop-crypt-source { position: absolute !important; top: 4px !important; left: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 8px !important; line-height: 1 !important; color: #d1d5db; background: rgba(15,23,42,.88); border: 1px solid #6b7280; border-radius: 4px; }
+            #shop-crypt-grid .shop-crypt-name { width: 100%; text-align: center; font-size: 10px !important; line-height: 1.2 !important; height: 26px !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
+            #shop-crypt-grid .shop-crypt-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: start !important; gap: 2px !important; height: 32px !important; margin-top: 0 !important; overflow: hidden; }
+            #shop-crypt-grid .shop-crypt-tags > * { font-size: 8px !important; padding: 1px 2px !important; white-space: nowrap !important; }
+            #shop-crypt-grid .shop-crypt-desc { height: 33px !important; font-size: 8px !important; line-height: 1.2 !important; margin-top: 1px !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
             #shop-owned-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; }
             #shop-owned-grid .shop-owned-card { padding: 5px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
             #shop-owned-grid .shop-owned-card > img { width: 86px !important; height: 86px !important; }
@@ -237,7 +248,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #shop-inventory-grid .shop-inventory-name { flex: 1 1 100%; width: 100%; height: 26px !important; font-size: 10px !important; line-height: 1.2 !important; white-space: normal !important; overflow: hidden !important; text-overflow: clip !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
             #shop-inventory-grid .shop-inventory-tags { display: grid !important; grid-template-columns: repeat(4, auto) !important; justify-content: center !important; align-content: start !important; gap: 2px !important; height: 32px !important; margin-top: 0 !important; overflow: hidden; }
             #shop-inventory-grid .shop-inventory-tags > * { font-size: 8px !important; padding: 1px 2px !important; white-space: nowrap !important; max-width: 100% !important; }
-            #shop-inventory-grid .shop-inventory-desc { height: 33px !important; font-size: 9px !important; line-height: 1.2 !important; margin-top: 2px !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+            #shop-inventory-grid .shop-inventory-desc { height: 33px !important; font-size: 9px !important; line-height: 1.2 !important; margin-top: 0 !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
 
             /* 顶栏固定两行：5 项资源一行，人口/黄金时代/回合操作一行 */
             #top-bar {
@@ -11026,19 +11037,24 @@ function renderShopCrypt() {
       ? `<img src="assets/shop/${item.image}" alt="${item.name}" class="w-16 h-16 object-contain shrink-0 opacity-60 grayscale">`
       : `<div class="w-16 h-16 flex items-center justify-center text-4xl shrink-0 opacity-60 grayscale">${item.icon || '🎁'}</div>`;
     const card = document.createElement('div');
-    card.className = 'bg-slate-900/70 border rounded-xl p-3 flex gap-3 items-center opacity-90';
+    card.className = 'shop-crypt-card relative bg-slate-900/70 border rounded-xl p-3 flex gap-3 items-center opacity-90';
     card.style.borderColor = rarity.border;
     card.innerHTML = `
+      <span class="shop-crypt-rarity" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</span>
+      <span class="shop-crypt-source">☠️ ${entry.source || '销毁'}</span>
       ${visual}
       <div class="min-w-0 flex-1">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</span>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full border text-gray-300 border-gray-500">☠️ ${entry.source || '销毁'}</span>
-          <span class="text-[12px] font-bold truncate text-gray-300">${item.name}</span>
-        </div>
-        <div class="text-[10px] text-gray-400 mt-1 leading-snug">第 ${entry.turn || 1} 回合 · ${item.desc}</div>
+        <div class="shop-crypt-name" style="color:${rarity.color}">${item.name}</div>
+        <div class="shop-crypt-tags">${getShopItemTagChips(item)}</div>
+        <div class="shop-crypt-desc">第 ${entry.turn || 1} 回合 · ${item.desc}</div>
       </div>
     `;
+    card.dataset.shopItemId = item.id;
+    card.addEventListener('touchstart', event => shopItemLongPressStart(event, item.id), { passive: true });
+    card.addEventListener('touchmove', shopItemLongPressMove, { passive: true });
+    card.addEventListener('touchend', shopItemLongPressEnd, { passive: true });
+    card.addEventListener('touchcancel', shopItemLongPressEnd, { passive: true });
+    card.addEventListener('contextmenu', event => { event.preventDefault(); openShopItemDetail(item.id); });
     grid.appendChild(card);
   });
 }
