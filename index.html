@@ -10835,7 +10835,6 @@ function openShopItemDetail(itemId) {
     <div class="shop-detail-name" style="color:${rarity.color}">${item.name}</div>
     <div class="shop-detail-tags">${getShopItemTagChips(item)}</div>
     <div class="shop-detail-desc">${item.desc}</div>
-    <div class="shop-detail-price">${formatResourceAmount(getShopPrice(item), getShopPayIcon())}</div>
   `;
   detail.classList.remove('hidden');
 }
@@ -10950,6 +10949,12 @@ function renderShopStore() {
       <button onclick="buyShopItem(${index})" class="shop-card-buy mt-2 w-full py-1.5 rounded text-[11px] font-bold border ${affordable ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${affordable ? '' : 'disabled'}>${affordable ? (isBlind ? '开启盲盒' : '购买') : `${favorMode ? '声望' : isShopCulturePayment() ? '文化' : '金币'}不足`}</button>
       ${lockBtn || '<div class="h-[18px] mt-1"></div>'}
     `;
+    card.dataset.shopItemId = item.id;
+    card.addEventListener('touchstart', event => shopItemLongPressStart(event, item.id), { passive: true });
+    card.addEventListener('touchmove', shopItemLongPressMove, { passive: true });
+    card.addEventListener('touchend', shopItemLongPressEnd, { passive: true });
+    card.addEventListener('touchcancel', shopItemLongPressEnd, { passive: true });
+    card.addEventListener('contextmenu', event => { event.preventDefault(); openShopItemDetail(item.id); });
     grid.appendChild(card);
   });
   equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 28, 87);
