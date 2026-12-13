@@ -20009,6 +20009,7 @@ function getExpeditionState() {
             testMode: false,
             mortalIntroOpen: false,
             mortalModeDraft: 'normal',
+            mortalWorldStarted: false,
             savePanelOpen: false,
             quickRepeatConfirmOpen: false,
             trialBattle: false,
@@ -20058,6 +20059,7 @@ function getExpeditionState() {
     if (typeof ex.testMode !== 'boolean') ex.testMode = false;
     if (typeof ex.mortalIntroOpen !== 'boolean') ex.mortalIntroOpen = false;
     if (!['normal', 'test'].includes(ex.mortalModeDraft)) ex.mortalModeDraft = 'normal';
+    if (typeof ex.mortalWorldStarted !== 'boolean') ex.mortalWorldStarted = false;
     if (typeof ex.savePanelOpen !== 'boolean') ex.savePanelOpen = false;
     if (typeof ex.quickRepeatConfirmOpen !== 'boolean') ex.quickRepeatConfirmOpen = false;
     if (typeof ex.trialBattle !== 'boolean') ex.trialBattle = false;
@@ -20804,6 +20806,7 @@ function ensureExpeditionStyle() {
         .exp-mortal-mode-name { font-size: .82rem; font-weight: 900; color: #f8fafc; }
         .exp-mortal-mode-desc { font-size: .62rem; color: #cbd5e1; line-height: 1.4; }
         .exp-mortal-enter { margin-top: .25rem; width: 100%; }
+        .exp-mortal-back { margin-top: .2rem; width: 100%; }
         .exp-mortal-mode.selected { box-shadow: 0 0 0 1px rgba(103,232,249,.6), 0 0 18px rgba(34,211,238,.22); }
         .exp-test-mode-btn { width: 100%; margin: .2rem 0 .55rem; border-color: #a855f7 !important; color: #f3e8ff; background: rgba(88,28,135,.45); }
         .exp-difficulty-actions { margin-top: .85rem; display: flex; flex-direction: row; gap: .5rem; }
@@ -21803,6 +21806,10 @@ function chooseExpeditionDifficulty(mode, options = {}) {
 
 function openExpeditionMortalIntro() {
     const ex = getExpeditionState();
+    if (ex.mortalWorldStarted) {
+        chooseExpeditionMortalMode(ex.mortalModeDraft === 'test' ? 'test' : 'normal');
+        return;
+    }
     ex.mortalIntroOpen = true;
     if (!['normal', 'test'].includes(ex.mortalModeDraft)) ex.mortalModeDraft = 'normal';
     renderExpedition();
@@ -21824,6 +21831,8 @@ function chooseExpeditionMortalMode(mode) {
     if (!document.body.classList.contains('exp-standalone')) return;
     const ex = getExpeditionState();
     ex.mortalIntroOpen = false;
+    ex.mortalWorldStarted = true;
+    ex.mortalModeDraft = mode === 'test' ? 'test' : 'normal';
     window.__expStandaloneMortalWorld = true;
     closeExpedition();
     EXPEDITION_MAIN_BRIDGE.enterMortalWorld(mode === 'test');
@@ -28422,6 +28431,7 @@ function renderExpeditionMortalIntro() {
                 <span class="exp-mortal-mode-desc">工业 200 · 文化 100 · 金币 200</span>
             </button>
             <button class="exp-btn primary exp-mortal-enter" onclick="chooseExpeditionMortalMode('${draft}')">进入新世界</button>
+            <button class="exp-btn exp-mortal-back" onclick="closeExpeditionMortalIntro()">返回英灵殿</button>
         </div>
     </div>`;
 }
