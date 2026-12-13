@@ -171,6 +171,23 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #game-ui { padding: 30px 6px 6px !important; }
             #shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
             #faith-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+            #shop-nav-row { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
+            #shop-tabs { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px !important; width: 100%; }
+            #shop-tabs button { width: 100%; padding: 8px 2px !important; font-size: 11px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+            #shop-balance-wrap { width: 100%; justify-content: flex-end; flex-wrap: wrap; }
+            #shop-balance { font-size: 13px !important; }
+            #shop-grid { gap: 5px !important; }
+            #shop-grid > div { padding: 6px !important; border-radius: 10px !important; }
+            .shop-card-visual { height: 96px !important; margin-bottom: 2px !important; }
+            .shop-card-visual img { width: 88px !important; height: 88px !important; }
+            .shop-card-num { top: 4px !important; left: auto !important; right: 5px !important; z-index: 2; font-size: 12px !important; }
+            .shop-rarity-badge { margin-bottom: 2px !important; padding: 1px 6px !important; font-size: 9px !important; }
+            .shop-card-name { height: 28px !important; font-size: 10px !important; }
+            .shop-card-tags { height: 34px !important; gap: 3px !important; margin-bottom: 2px !important; }
+            .shop-card-tags > * { font-size: 8px !important; padding: 1px 3px !important; }
+            .shop-card-desc { height: 42px !important; margin-top: 2px !important; font-size: 9px !important; line-height: 1.25 !important; }
+            .shop-card-price { height: 34px !important; margin-top: 0 !important; }
+            .shop-card-buy { margin-top: 3px !important; padding: 5px 2px !important; font-size: 10px !important; }
 
             /* 顶栏固定两行：5 项资源一行，人口/黄金时代/回合操作一行 */
             #top-bar {
@@ -594,14 +611,14 @@ Check your Browserslist config to be sure that your targets are set up correctly
                 </div>
                 <button onclick="closeShopModal()" class="text-gray-400 hover:text-white text-xl leading-none px-1" title="关闭">✕</button>
             </div>
-            <div class="flex items-center justify-between mb-3">
-                <div class="flex gap-2">
+            <div id="shop-nav-row" class="flex items-center justify-between mb-3">
+                <div id="shop-tabs" class="flex gap-2">
                     <button id="shop-tab-store" onclick="switchShopTab('store')" class="py-1.5 px-3 rounded-lg text-xs font-bold border">🪽 商店</button>
                     <button id="shop-tab-owned" onclick="switchShopTab('owned')" class="py-1.5 px-3 rounded-lg text-xs font-bold border">🎒 已持有</button>
                     <button id="shop-tab-inventory" onclick="switchShopTab('inventory')" class="py-1.5 px-3 rounded-lg text-xs font-bold border">📦 宝库</button>
                     <button id="shop-tab-crypt" onclick="switchShopTab('crypt')" class="py-1.5 px-3 rounded-lg text-xs font-bold border">🏺 圣骸冢</button>
                 </div>
-                <div class="flex items-center gap-2">
+                <div id="shop-balance-wrap" class="flex items-center gap-2">
                     <button id="shop-pay-toggle" onclick="toggleShopPayCurrency()" class="hidden px-2 py-1 rounded-lg text-[10px] font-bold border border-cyan-600 bg-cyan-900/50 text-cyan-200">💰 金币支付</button>
                     <button id="shop-fides-toggle" onclick="toggleShopFavorPayment()" class="hidden px-2 py-1 rounded-lg text-[10px] font-bold border border-purple-600 bg-purple-900/50 text-purple-200">⚖️ 声望支付</button>
                     <div id="shop-balance" class="text-sm text-yellow-300 font-bold">持有金币：<span id="shop-gold" class="ml-1">💰0</span></div>
@@ -10734,22 +10751,22 @@ function renderShopStore() {
     card.style.borderColor = rarity.border;
     card.style.boxShadow = `inset 0 0 24px ${rarity.bg}`;
     card.innerHTML = `
-      <div class="absolute top-1 left-1 text-[11px] font-black ${index === 5 ? 'text-red-400' : 'text-amber-300'}">${['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'][index] || index + 1}</div>
-      <div class="w-full h-32 flex items-center justify-center mb-1">
+      <div class="absolute top-1 left-1 shop-card-num text-[11px] font-black ${index === 5 ? 'text-red-400' : 'text-amber-300'}">${['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'][index] || index + 1}</div>
+      <div class="w-full h-32 shop-card-visual flex items-center justify-center mb-1">
         ${visual}
       </div>
-      <div class="text-[10px] font-bold px-2 py-0.5 rounded-full mb-1" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${badge}</div>
-      <div class="text-[11px] font-bold leading-tight h-[34px] flex items-center justify-center overflow-hidden text-center" style="color:${rarity.color}">${nameHtml}</div>
-      <div class="flex flex-wrap gap-1 justify-center mb-1 overflow-hidden" style="height:44px;align-content:center">${isBlind && !peeking ? renderShopTagChips(['blind'], 'oneshot') : getShopItemTagChips(displayItem)}</div>
-      <div class="text-[10px] text-emerald-300 mt-1 leading-snug h-[54px] overflow-hidden">${descHtml}</div>
-      <div class="h-[46px] flex flex-col items-center justify-center text-xs font-bold text-yellow-300 mt-1">
+      <div class="shop-rarity-badge text-[10px] font-bold px-2 py-0.5 rounded-full mb-1" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${badge}</div>
+      <div class="shop-card-name text-[11px] font-bold leading-tight h-[34px] flex items-center justify-center overflow-hidden text-center" style="color:${rarity.color}">${nameHtml}</div>
+      <div class="shop-card-tags flex flex-wrap gap-1 justify-center mb-1 overflow-hidden" style="height:44px;align-content:center">${isBlind && !peeking ? renderShopTagChips(['blind'], 'oneshot') : getShopItemTagChips(displayItem)}</div>
+      <div class="shop-card-desc text-[10px] text-emerald-300 mt-1 leading-snug h-[54px] overflow-hidden">${descHtml}</div>
+      <div class="shop-card-price h-[46px] flex flex-col items-center justify-center text-xs font-bold text-yellow-300 mt-1">
         <div>
           ${discounted ? `<span class="line-through text-gray-500 mr-1">${formatResourceAmount(basePrice, payIcon)}</span>` : ''}
           <span class="${discounted ? 'text-emerald-300' : ''}">${formatResourceAmount(price, payIcon)}</span>
         </div>
         <div class="h-[13px] text-[9px] text-cyan-300 leading-none">${lockDiscount > 0 ? `锁降价 -${lockDiscount}${payIcon}` : ''}</div>
       </div>
-      <button onclick="buyShopItem(${index})" class="mt-2 w-full py-1.5 rounded text-[11px] font-bold border ${affordable ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${affordable ? '' : 'disabled'}>${affordable ? (isBlind ? '开启盲盒' : '购买') : `${favorMode ? '声望' : isShopCulturePayment() ? '文化' : '金币'}不足`}</button>
+      <button onclick="buyShopItem(${index})" class="shop-card-buy mt-2 w-full py-1.5 rounded text-[11px] font-bold border ${affordable ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${affordable ? '' : 'disabled'}>${affordable ? (isBlind ? '开启盲盒' : '购买') : `${favorMode ? '声望' : isShopCulturePayment() ? '文化' : '金币'}不足`}</button>
       ${lockBtn || '<div class="h-[18px] mt-1"></div>'}
     `;
     grid.appendChild(card);
