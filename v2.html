@@ -21733,12 +21733,27 @@ function openExpedition() {
 function selectExpeditionDifficultyDraft(mode) {
     if (!['easy', 'normal', 'hard'].includes(mode)) return;
     const ex = getExpeditionState();
+    ex.testMode = false;
     ex.difficultyDraft = mode;
+    renderExpedition();
+}
+
+function selectExpeditionTestModeDraft() {
+    if (!document.body.classList.contains('exp-standalone')) return;
+    const ex = getExpeditionState();
+    ex.testMode = true;
+    ex.difficultyDraft = 'easy';
     renderExpedition();
 }
 
 function confirmExpeditionDifficulty() {
     const ex = getExpeditionState();
+    if (ex.testMode) {
+        EXPEDITION_MAIN_BRIDGE.applyTestResources();
+        chooseExpeditionDifficulty('easy', { testMode: true });
+        expeditionNotify('🧪 测试模式：资源同主游戏测试版', 'success');
+        return;
+    }
     chooseExpeditionDifficulty(ex.difficultyDraft || 'normal');
 }
 
@@ -21753,13 +21768,6 @@ function chooseExpeditionDifficulty(mode, options = {}) {
     expeditionSaveSlot('auto', true);
     renderExpedition();
     expeditionNotify('远征难度：' + (mode === 'easy' ? '简单' : mode === 'hard' ? '困难' : '正常'), 'success');
-}
-
-function startExpeditionTestMode() {
-    if (!document.body.classList.contains('exp-standalone')) return;
-    EXPEDITION_MAIN_BRIDGE.applyTestResources();
-    chooseExpeditionDifficulty('normal', { testMode: true });
-    expeditionNotify('🧪 测试模式：资源同主游戏测试版', 'success');
 }
 
 function enterExpeditionMortalWorld() {
@@ -28355,9 +28363,12 @@ function renderExpeditionDifficultyPrompt() {
             <div class="exp-difficulty-sub">难度会影响本局远征的英雄属性，选定后不可更改</div>
             <div class="exp-difficulty-sub">远征不依赖主游戏进度：不玩主游戏也能正常通关；主游戏不提供战力加成，但金币可两边通用。</div>
             <img class="exp-difficulty-illustration" src="${illustration}" alt="芬布尔之冬 · ${draft === 'easy' ? '简单' : draft === 'hard' ? '困难' : '正常'}">
-            ${standalone ? '<button class="exp-btn exp-test-mode-btn" onclick="startExpeditionTestMode()">测试模式</button>' : ''}
             <div class="exp-difficulty-options">
-                <button class="exp-difficulty-option easy ${draft === 'easy' ? 'selected' : ''}" onclick="selectExpeditionDifficultyDraft('easy')">
+                ${standalone ? `<button class="exp-difficulty-option easy ${ex.testMode ? 'selected' : ''}" onclick="selectExpeditionTestModeDraft()">
+                    <span class="exp-difficulty-name">测试模式</span>
+                    <span class="exp-difficulty-desc">资源同主游戏测试版</span>
+                </button>` : ''}
+                <button class="exp-difficulty-option easy ${draft === 'easy' && !ex.testMode ? 'selected' : ''}" onclick="selectExpeditionDifficultyDraft('easy')">
                     <span class="exp-difficulty-name">简单</span>
                     <span class="exp-difficulty-desc">近战英雄 +4 攻击力，远程英雄 +2 攻击力</span>
                 </button>
