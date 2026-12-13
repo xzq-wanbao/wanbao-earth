@@ -10945,8 +10945,7 @@ function renderShopStore() {
       <div class="shop-card-desc text-[10px] text-emerald-300 mt-1 leading-snug h-[54px] overflow-hidden">${descHtml}</div>
       <div class="shop-card-bottom">
         <div class="shop-card-buy-row">
-          <div class="shop-card-real-price">${formatResourceAmount(price, payIcon)}</div>
-          <button onclick="buyShopItem(${index})" class="shop-card-buy w-full py-1.5 rounded text-[11px] font-bold border ${affordable ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${affordable ? '' : 'disabled'}>${affordable ? (isBlind ? '开启盲盒' : '购买') : `${favorMode ? '声望' : isShopCulturePayment() ? '文化' : '金币'}不足`}</button>
+          <button onclick="buyShopItem(${index})" class="shop-card-buy w-full py-1.5 rounded text-[11px] font-bold border ${affordable ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${affordable ? '' : 'disabled'}>${formatResourceAmount(price, payIcon)}${affordable ? (isBlind ? '开盒' : '购买') : '不足'}</button>
         </div>
         ${lockBtn || '<div class="h-[18px]"></div>'}
       </div>
