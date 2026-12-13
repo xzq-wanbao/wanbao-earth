@@ -178,15 +178,19 @@ Check your Browserslist config to be sure that your targets are set up correctly
         .shop-detail-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 8px; }
         .shop-detail-desc { margin-top: 10px; font-size: 13px; line-height: 1.6; color: #a7f3d0; text-align: left; }
         .shop-detail-price { margin-top: 12px; font-size: 18px; font-weight: 900; color: #fde047; }
-        .shop-bottom-btn { height: 52px !important; min-height: 52px !important; max-height: 52px !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; }
-        .shop-buy-all-save { font-size: 10px; margin-top: 2px; opacity: .92; }
+        .shop-btn-text { display: block; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .shop-bottom-btn { height: 52px !important; min-height: 52px !important; max-height: 52px !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; font-size: 12px !important; white-space: nowrap !important; overflow: hidden; }
+        .shop-buy-all-save { font-size: 11px; margin-top: 2px; opacity: .92; }
         .shop-card-badges { position: absolute; top: 4px; right: 5px; z-index: 2; display: flex; gap: 3px; align-items: flex-start; }
         .shop-rarity-badge { position: static !important; }
-        .shop-blind-badge { font-size: 8px; line-height: 1; color: #e9d5ff; background: rgba(88,28,135,.55); border: 1px solid #a855f7; border-radius: 4px; padding: 1px 3px; white-space: nowrap; }
+        .shop-extra-badge { font-size: 8px; line-height: 1; border: 1px solid; border-radius: 4px; padding: 1px 3px; white-space: nowrap; }
         @media (max-width: 767px) {
             #game-ui { padding: 30px 6px 6px !important; }
             #shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
             #faith-options { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8px !important; }
+            #shop-modal > div { max-height: calc(100vh - 8px) !important; }
+            #shop-store-pane > .sticky { margin-top: 4px !important; padding-top: 2px !important; padding-bottom: 0 !important; }
+            #shop-grid > div { height: 232px !important; min-height: 232px !important; }
             #shop-nav-row { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
             #shop-tabs { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px !important; width: 100%; }
             #shop-tabs button { width: 100%; padding: 8px 2px !important; font-size: 11px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -194,12 +198,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #shop-balance { font-size: 13px !important; }
             #shop-grid { gap: 5px !important; }
             #shop-grid > div { padding: 6px !important; border-radius: 10px !important; }
-            .shop-card-visual { height: 52px !important; margin-bottom: 1px !important; }
-            .shop-card-visual img { width: 48px !important; height: 48px !important; }
+            .shop-card-visual { height: 68px !important; margin-bottom: 1px !important; }
+            .shop-card-visual img { width: 64px !important; height: 64px !important; }
             .shop-card-num { top: 4px !important; left: 5px !important; right: auto !important; z-index: 2; font-size: 12px !important; }
             .shop-card-badges { top: 4px !important; right: 5px !important; display: flex !important; flex-direction: row !important; gap: 2px !important; }
             .shop-rarity-badge { position: static !important; margin: 0 !important; padding: 1px 3px !important; font-size: 8px !important; writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; }
-            .shop-blind-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; }
+            .shop-extra-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; }
             .shop-card-name { height: 24px !important; font-size: 10px !important; line-height: 1.15 !important; }
             .shop-card-tags { height: 22px !important; gap: 2px !important; margin-top: -2px !important; margin-bottom: 1px !important; }
             .shop-card-tags > * { font-size: 8px !important; padding: 1px 3px !important; }
@@ -209,7 +213,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-card-buy { margin-top: 1px !important; padding: 3px 2px !important; font-size: 10px !important; }
             .shop-card-name { height: 26px !important; min-height: 26px !important; max-height: 26px !important; }
             .shop-rarity-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; max-height: 58px; overflow: hidden; }
-            #shop-content-scroll { height: 66vh !important; flex: 0 0 66vh !important; min-height: 66vh !important; }
+            #shop-content-scroll { height: 63vh !important; flex: 0 0 63vh !important; min-height: 63vh !important; }
             #shop-inventory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; }
             #shop-inventory-grid .shop-inventory-card { padding: 5px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
             #shop-inventory-grid .shop-inventory-card > img { width: 86px !important; height: 86px !important; }
@@ -674,7 +678,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             <div id="shop-store-pane">
                 <div id="shop-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2"></div>
                 <div class="flex gap-2 mt-4 sticky bottom-0 z-10 bg-slate-900/95 pt-2 pb-1">
-                    <button id="shop-refresh-btn" onclick="refreshShop()" class="shop-bottom-btn flex-1 py-1.5 bg-amber-700 hover:bg-amber-600 text-white font-bold rounded-lg text-sm whitespace-nowrap overflow-hidden text-ellipsis px-1">🔄 刷新商店 (-💰100)</button>
+                    <button id="shop-refresh-btn" onclick="refreshShop()" class="shop-bottom-btn flex-1 py-1.5 bg-amber-700 hover:bg-amber-600 text-white font-bold rounded-lg text-sm whitespace-nowrap overflow-hidden text-ellipsis px-1"><span class="shop-btn-text">🔄 刷新商店 (-💰100)</span></button>
                     <button id="shop-buy-all-btn" onclick="buyAllShopStock()" class="shop-bottom-btn flex-1 py-1.5 bg-emerald-700 hover:bg-emerald-600 text-white font-bold rounded-lg text-sm">全部购买 (💰0)</button>
                 </div>
             </div>
@@ -10683,7 +10687,7 @@ function renderShopModal() {
       ? '有盲盒时不可全部购买'
       : discountLocked
       ? '折扣期间不可全部购买'
-      : count === 0 ? '暂无可购买圣物' : `<span>${formatResourceAmount(total, payIcon)} 全部购买</span><span class="shop-buy-all-save">节省${formatResourceAmount(saved, payIcon)}</span>`;
+      : count === 0 ? '暂无可购买圣物' : `<span>${formatResourceAmount(total, payIcon)} 全部购买</span><span class="shop-buy-all-save">（节省${formatResourceAmount(saved, payIcon)}）</span>`;
     const canBuy = count > 0 && canAffordShopPrice(total) && !discountLocked && !fateLocked && !favorLocked && !hasBlind;
     buyAllBtn.disabled = !canBuy;
     buyAllBtn.className = `shop-bottom-btn flex-1 py-1.5 font-bold rounded-lg text-sm ${canBuy ? 'bg-emerald-700 hover:bg-emerald-600 text-white' : 'bg-gray-800 text-gray-500 cursor-not-allowed'}`;
@@ -10723,7 +10727,7 @@ function renderShopModal() {
   const refreshBtn = document.getElementById('shop-refresh-btn');
   if (refreshBtn) {
     const fateBlocked = state.shop.fateGiftActive;
-    refreshBtn.textContent = getShopRefreshButtonText();
+    refreshBtn.innerHTML = '<span class="shop-btn-text">' + getShopRefreshButtonText() + '</span>';
     refreshBtn.disabled = fateBlocked;
     refreshBtn.classList.toggle('opacity-50', fateBlocked);
     refreshBtn.classList.toggle('cursor-not-allowed', fateBlocked);
@@ -10806,6 +10810,30 @@ function closeShopItemDetail() {
   if (detail) detail.classList.add('hidden');
 }
 
+function equalizeShopCardHeights(grid) {
+  if (!grid) return;
+  const cards = Array.from(grid.children);
+  if (cards.length === 0) return;
+  const token = String(Date.now()) + Math.random();
+  grid.dataset.heightToken = token;
+  cards.forEach(card => {
+    card.style.removeProperty('height');
+    card.style.removeProperty('min-height');
+  });
+  requestAnimationFrame(() => {
+    if (grid.dataset.heightToken !== token) return;
+    const productCards = cards.filter(card => !card.classList.contains('shop-empty-card'));
+    const source = productCards.length ? productCards : cards;
+    const fixedMobileHeight = window.innerWidth < 768 ? 232 : 0;
+    const target = fixedMobileHeight || Math.max(...source.map(card => Math.ceil(card.getBoundingClientRect().height)));
+    if (!target || target < 180) return;
+    cards.forEach(card => {
+      card.style.setProperty('height', target + 'px', 'important');
+      card.style.setProperty('min-height', target + 'px', 'important');
+    });
+  });
+}
+
 function renderShopStore() {
   const grid = document.getElementById('shop-grid');
   if (!grid) return;
@@ -10815,7 +10843,7 @@ function renderShopStore() {
     const item = getShopItem(id);
     const card = document.createElement('div');
     if (!item) {
-      card.className = 'relative bg-slate-800/60 border border-slate-700 rounded-xl p-2 flex flex-col items-center justify-center min-h-[260px] text-gray-500 text-xs';
+      card.className = 'shop-empty-card relative bg-slate-800/60 border border-slate-700 rounded-xl p-2 flex flex-col items-center justify-center min-h-0 text-gray-500 text-xs';
       card.innerHTML = `<div class="absolute top-1 left-1 text-[11px] font-black ${index === 5 ? 'text-red-400' : 'text-amber-300'}">${['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'][index] || index + 1}</div><div class="text-3xl mb-2 opacity-40">📦</div><div>已售罄</div><div class="text-[10px] mt-1">刷新补货</div>`;
       grid.appendChild(card);
       return;
@@ -10849,8 +10877,11 @@ function renderShopStore() {
       : displayItem.image
         ? `<img src="assets/shop/${displayItem.image}" alt="${displayItem.name}" class="w-28 h-28 object-contain drop-shadow-lg">`
         : `<div class="w-28 h-28 flex items-center justify-center text-6xl drop-shadow-lg">${displayItem.icon || '🎁'}</div>`;
-    const badge = `${rarity.label}${isBlind && peeking ? ' · 已看穿' : ''}${!isBlind && discounted ? ' · 优惠' : ''}`;
-    const blindBadge = isBlind ? `盲盒 ${getShopBlindBoxDiscountLabel(item.rarity)}` : '';
+    const badge = rarity.label;
+    const extraBadges = [];
+    if (isBlind) extraBadges.push(`盲盒 ${getShopBlindBoxDiscountLabel(item.rarity)}`);
+    if (isBlind && peeking) extraBadges.push('已看穿');
+    if (!isBlind && discounted) extraBadges.push('优惠');
     const nameHtml = isBlind && !peeking
       ? `<span class="text-gray-300">${item.name}</span>`
       : displayItem.name;
@@ -10866,7 +10897,7 @@ function renderShopStore() {
         ${visual}
       </div>
       <div class="shop-card-badges">
-        ${blindBadge ? `<div class="shop-blind-badge">${blindBadge}</div>` : ''}
+        ${extraBadges.map(text => `<div class="shop-extra-badge" style="color:${rarity.color};background:${rarity.bg};border-color:${rarity.border}">${text}</div>`).join('')}
         <div class="shop-rarity-badge text-[10px] font-bold px-2 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${badge}</div>
       </div>
       <div class="shop-card-name text-[11px] font-bold leading-tight h-[34px] flex items-center justify-center overflow-hidden text-center" style="color:${rarity.color}">${nameHtml}</div>
@@ -10885,6 +10916,7 @@ function renderShopStore() {
     grid.appendChild(card);
   });
   equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 28, 40);
+  equalizeShopCardHeights(grid);
 }
 
 
