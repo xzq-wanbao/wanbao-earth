@@ -28090,7 +28090,7 @@ function renderExpedition() {
     const header = ex.phase === 'battle'
         ? `<div class="exp-header exp-battle-header">
             <div class="exp-battle-round">主回合 ${mainTurn}/${mainTurnLimit} · 本场第 ${ex.battle ? ex.battle.round : 1} 回合</div>
-            <button class="exp-btn exp-instant-win" onclick="expeditionInstantWin()">🧪 一键获胜</button>
+            ${ex.testMode ? '<button class="exp-btn exp-instant-win" onclick="expeditionInstantWin()">🧪 一键获胜</button>' : ''}
             <button class="exp-close" onclick="closeExpedition()">×</button>
         </div>`
         : `
@@ -28366,7 +28366,7 @@ function renderExpeditionDifficultyPrompt() {
             <div class="exp-difficulty-options">
                 ${standalone ? `<button class="exp-difficulty-option easy ${ex.testMode ? 'selected' : ''}" onclick="selectExpeditionTestModeDraft()">
                     <span class="exp-difficulty-name">测试模式</span>
-                    <span class="exp-difficulty-desc">资源同主游戏测试版</span>
+                    <span class="exp-difficulty-desc">解锁一键获胜与开局大量金币</span>
                 </button>` : ''}
                 <button class="exp-difficulty-option easy ${draft === 'easy' && !ex.testMode ? 'selected' : ''}" onclick="selectExpeditionDifficultyDraft('easy')">
                     <span class="exp-difficulty-name">简单</span>
