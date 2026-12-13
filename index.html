@@ -7845,7 +7845,7 @@ function toggleShopFavorPayment() {
 }
 
 function getShopPrice(item, index = -1) {
-  if (state.shop.fateGiftActive) return 0;
+  if (state.shop.fateGiftActive && (index >= 0 || (state.shop.stock || []).includes(item.id))) return 0;
   if (isFidesFavorPayment()) {
     const favorCost = getFidesFavorCost(item);
     if (favorCost > 0) return favorCost;
