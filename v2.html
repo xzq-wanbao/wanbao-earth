@@ -28355,7 +28355,7 @@ function renderExpeditionDifficultyPrompt() {
             <div class="exp-difficulty-sub">难度会影响本局远征的英雄属性，选定后不可更改</div>
             <div class="exp-difficulty-sub">远征不依赖主游戏进度：不玩主游戏也能正常通关；主游戏不提供战力加成，但金币可两边通用。</div>
             <img class="exp-difficulty-illustration" src="${illustration}" alt="芬布尔之冬 · ${draft === 'easy' ? '简单' : draft === 'hard' ? '困难' : '正常'}">
-            ${standalone ? '<button class="exp-btn exp-test-mode-btn" onclick="startExpeditionTestMode()">🧪 测试模式（资源同主游戏测试版）</button>' : ''}
+            ${standalone ? '<button class="exp-btn exp-test-mode-btn" onclick="startExpeditionTestMode()">测试模式</button>' : ''}
             <div class="exp-difficulty-options">
                 <button class="exp-difficulty-option easy ${draft === 'easy' ? 'selected' : ''}" onclick="selectExpeditionDifficultyDraft('easy')">
                     <span class="exp-difficulty-name">简单</span>
