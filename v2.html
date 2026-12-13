@@ -212,6 +212,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-card-price { height: 15px !important; margin-top: 0 !important; }
             .shop-card-price > div { line-height: 1; }
             .shop-card-bottom { width: 100%; margin-top: auto !important; display: flex !important; flex-direction: column !important; align-items: center !important; gap: 2px !important; }
+            .shop-card-cuts { width: 100%; min-height: 10px; text-align: center; font-size: 8px !important; line-height: 1.1 !important; color: #67e8f9 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .shop-card-buy-row { width: 100%; margin-top: 0 !important; display: flex !important; align-items: center !important; gap: 4px !important; padding: 0 1px; }
             .shop-card-real-price { flex: 0 0 auto; font-size: 10px !important; font-weight: 900 !important; color: #fde047 !important; white-space: nowrap; line-height: 1; }
             .shop-card-buy { flex: 1 1 auto; min-width: 0; margin-top: 0 !important; padding: 4px 2px !important; font-size: 10px !important; }
@@ -10907,6 +10908,14 @@ function renderShopStore() {
     const lockBtn = lockTier > 0 && !isBlind
       ? `<button onclick="toggleShopLock('${item.id}')" class="mt-1 text-[10px] font-bold ${isLocked ? 'text-amber-300' : 'text-gray-400 hover:text-white'}">${isLocked ? `${lockColor} 已锁定` : `${lockColor} 锁定`}</button>`
       : '';
+    const blindCut = isBlind ? Math.max(0, Math.round(basePrice * (1 - (SHOP_BLIND_BOX_DISCOUNTS[item.rarity] || 1)))) : 0;
+    const lockCut = favorMode ? 0 : lockDiscount;
+    const saleCut = Math.max(0, basePrice - blindCut - lockCut - price);
+    const cutParts = [];
+    if (lockCut > 0) cutParts.push(`锁定减少${lockCut}`);
+    if (saleCut > 0) cutParts.push(`打折减少${saleCut}`);
+    if (blindCut > 0) cutParts.push(`盲盒减少${blindCut}`);
+    const cutsText = cutParts.length ? cutParts.join(' · ') : `原价${formatResourceAmount(basePrice, payIcon)}`;
     const visual = isBlind && !peeking
       ? (item.image
         ? `<img src="assets/shop/${item.image}" alt="${item.name}" class="w-28 h-28 object-contain drop-shadow-lg">`
@@ -10944,6 +10953,7 @@ function renderShopStore() {
       <div class="shop-card-tags flex flex-wrap gap-1 justify-center mb-1 overflow-hidden" style="height:44px;align-content:center">${isBlind && !peeking ? renderShopTagChips(['blind'], 'oneshot') : getShopItemTagChips(displayItem)}</div>
       <div class="shop-card-desc text-[10px] text-emerald-300 mt-1 leading-snug h-[54px] overflow-hidden">${descHtml}</div>
       <div class="shop-card-bottom">
+        <div class="shop-card-cuts">${cutsText}</div>
         <div class="shop-card-buy-row">
           <button onclick="buyShopItem(${index})" class="shop-card-buy w-full py-1.5 rounded text-[11px] font-bold border ${affordable ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${affordable ? '' : 'disabled'}>${formatResourceAmount(price, payIcon)}${affordable ? (isBlind ? '开盒' : '购买') : '不足'}</button>
         </div>
