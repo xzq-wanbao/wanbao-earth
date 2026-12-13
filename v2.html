@@ -19871,15 +19871,16 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
     refreshMainUI() {
         if (typeof updateUI === 'function') updateUI();
     },
-    enterMortalWorld(testMode = false) {
+    enterMortalWorld(testMode = false, initializeResources = true) {
         document.body.classList.remove('exp-standalone');
         const cover = document.getElementById('exp-loading-cover');
         if (cover) cover.remove();
-        if (state.resources) {
+        if (initializeResources && state.resources) {
             if (testMode) {
                 state.gameMode = 'test';
                 state.resources = { ...CONFIG.start, industry: 5000, culture: 10000, gold: 15000 };
             } else {
+                state.gameMode = 'normal';
                 state.resources.industry = 200;
                 state.resources.culture = 100;
                 state.resources.gold = 200;
@@ -19888,6 +19889,7 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
         if (typeof resizeCanvas === 'function') resizeCanvas();
         if (typeof updateUI === 'function') updateUI();
         if (typeof draw === 'function') draw();
+        if (typeof autoSave === 'function') autoSave();
         if (typeof showMsg === 'function') showMsg(testMode ? '🧪 已进入光辉平原（测试模式）' : '🌍 已进入光辉平原', 'success');
     },
     applyTestResources() {
@@ -21830,12 +21832,13 @@ function closeExpeditionMortalIntro() {
 function chooseExpeditionMortalMode(mode) {
     if (!document.body.classList.contains('exp-standalone')) return;
     const ex = getExpeditionState();
+    const firstEntry = !ex.mortalWorldStarted;
     ex.mortalIntroOpen = false;
     ex.mortalWorldStarted = true;
     ex.mortalModeDraft = mode === 'test' ? 'test' : 'normal';
     window.__expStandaloneMortalWorld = true;
     closeExpedition();
-    EXPEDITION_MAIN_BRIDGE.enterMortalWorld(mode === 'test');
+    EXPEDITION_MAIN_BRIDGE.enterMortalWorld(mode === 'test', firstEntry);
 }
 
 function closeExpedition() {
