@@ -19877,8 +19877,8 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
         if (cover) cover.remove();
         if (initializeResources && state.resources) {
             state.gameMode = testMode ? 'test' : 'normal';
-            state.resources.industry = 200;
-            state.resources.culture = 100;
+            state.resources.industry = testMode ? 5000 : 200;
+            state.resources.culture = testMode ? 10000 : 100;
         }
         if (typeof resizeCanvas === 'function') resizeCanvas();
         if (typeof updateUI === 'function') updateUI();
@@ -21808,8 +21808,7 @@ function openExpeditionMortalIntro() {
         return;
     }
     ex.mortalIntroOpen = true;
-    if (!['normal', 'test'].includes(ex.mortalModeDraft)) ex.mortalModeDraft = 'normal';
-    if (!ex.testMode) ex.mortalModeDraft = 'normal';
+    ex.mortalModeDraft = ex.testMode ? 'test' : 'normal';
     renderExpedition();
 }
 
@@ -21829,8 +21828,7 @@ function chooseExpeditionMortalMode(mode) {
     if (!document.body.classList.contains('exp-standalone')) return;
     const ex = getExpeditionState();
     const firstEntry = !ex.mortalWorldStarted;
-    const chosenMode = mode === 'test' && ex.testMode ? 'test' : 'normal';
-    ex.mortalIntroOpen = false;
+    const chosenMode = mode === 'test' && ex.testMode ? 'test' : 'normal';    ex.mortalIntroOpen = false;
     ex.mortalWorldStarted = true;
     ex.mortalModeDraft = chosenMode;
     window.__expStandaloneMortalWorld = true;
@@ -28415,23 +28413,23 @@ function renderExpeditionResetConfirm() {
 
 function renderExpeditionMortalIntro() {
     const ex = getExpeditionState();
-    const testAvailable = !!ex.testMode;
-    const draft = testAvailable && ex.mortalModeDraft === 'test' ? 'test' : 'normal';
+    const testMode = !!ex.testMode;
+    const draft = testMode ? 'test' : 'normal';
+    const resourceText = testMode ? '初始资源：工业 5000 · 文化 10000 · 金币沿用卡牌游戏' : '初始资源：工业 200 · 文化 100 · 金币沿用卡牌游戏';
     return `<div class="exp-mortal-intro-mask" onclick="closeExpeditionMortalIntro()">
         <div class="exp-mortal-intro-card" onclick="event.stopPropagation()">
             <div class="exp-mortal-intro-kicker">第二玩法</div>
             <div class="exp-mortal-intro-title">光辉平原</div>
             <div class="exp-mortal-intro-text">诸神黄昏之后，旧世界沉入长夜。光辉平原是新生的大陆——这里没有既定的诸神秩序，你将用全新的建设玩法开拓疆土、重建文明。</div>
-            <div class="exp-mortal-intro-res">初始资源：工业 200 · 文化 100 · 金币沿用卡牌游戏</div>
-            <div class="exp-mortal-intro-sub">选择开局模式</div>
-            ${testAvailable ? `<button class="exp-mortal-mode test ${draft === 'test' ? 'selected' : ''}" onclick="selectExpeditionMortalMode('test')">
+            <div class="exp-mortal-intro-res">${resourceText}</div>
+            <div class="exp-mortal-intro-sub">开局模式</div>
+            ${testMode ? `<button class="exp-mortal-mode test selected" onclick="selectExpeditionMortalMode('test')">
                 <span class="exp-mortal-mode-name">测试模式</span>
-                <span class="exp-mortal-mode-desc">工业 200 · 文化 100</span>
-            </button>` : ''}
-            <button class="exp-mortal-mode normal ${draft === 'normal' ? 'selected' : ''}" onclick="selectExpeditionMortalMode('normal')">
+                <span class="exp-mortal-mode-desc">工业 5000 · 文化 10000</span>
+            </button>` : `<button class="exp-mortal-mode normal selected" onclick="selectExpeditionMortalMode('normal')">
                 <span class="exp-mortal-mode-name">正常模式</span>
                 <span class="exp-mortal-mode-desc">工业 200 · 文化 100</span>
-            </button>
+            </button>`}
             <button class="exp-btn primary exp-mortal-enter" onclick="chooseExpeditionMortalMode('${draft}')">进入新世界</button>
             <button class="exp-btn exp-mortal-back" onclick="closeExpeditionMortalIntro()">返回英灵殿</button>
         </div>
