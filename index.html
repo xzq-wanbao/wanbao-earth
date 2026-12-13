@@ -21896,7 +21896,12 @@ function renderExpeditionSavePanel() {
         const label = isAuto ? '自动存档' : '手动存档 ' + slot;
         const when = payload && payload.savedAt ? new Date(payload.savedAt).toLocaleString() : '暂无存档';
         const summary = payload
-            ? ((payload.expedition.targetId && expeditionTargetById(payload.expedition.targetId) || {}).name || '远征') + ' · 💰' + (Number(payload.gold) || 0)
+            ? (() => {
+                const savedEx = payload.expedition || {};
+                const difficultyLabel = savedEx.testMode ? '测试' : savedEx.difficulty === 'easy' ? '简单' : savedEx.difficulty === 'hard' ? '困难' : '正常';
+                const targetName = (savedEx.targetId && expeditionTargetById(savedEx.targetId) || {}).name || '远征';
+                return difficultyLabel + '·' + targetName + '·💰' + (Number(payload.gold) || 0);
+            })()
             : '点击保存当前远征进度';
         return `<div class="exp-save-row">
             <div class="exp-save-info">
