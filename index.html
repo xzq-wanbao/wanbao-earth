@@ -227,7 +227,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #shop-crypt-grid .shop-crypt-tags > * { font-size: 8px !important; padding: 1px 2px !important; white-space: nowrap !important; }
             #shop-crypt-grid .shop-crypt-desc { height: 33px !important; font-size: 8px !important; line-height: 1.2 !important; margin-top: 1px !important; overflow: hidden !important; display: -webkit-box !important; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
             #shop-owned-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; align-items: start !important; }
-            #shop-owned-grid .shop-owned-card { align-self: start !important; height: 228px !important; min-height: 228px !important; max-height: 228px !important; overflow: hidden !important; padding: 5px 5px 2px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
+            #shop-owned-grid .shop-owned-card { align-self: start !important; height: auto !important; padding: 5px 5px 2px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
             #shop-owned-grid .shop-owned-card > img { width: 86px !important; height: 86px !important; }
             #shop-owned-grid .shop-owned-card .min-w-0 { width: 100%; }
             #shop-owned-grid .shop-owned-name { width: 100%; text-align: center; font-size: 10px !important; line-height: 1.2 !important; height: 24px !important; display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; }
@@ -11073,6 +11073,32 @@ function renderShopCrypt() {
 }
 
 
+function equalizeOwnedCardHeights(grid) {
+  try {
+    const item = getShopItem('fides_scale');
+    if (!item || !grid) return;
+    const firstCard = grid.querySelector('.shop-owned-card');
+    const width = firstCard ? firstCard.getBoundingClientRect().width : grid.getBoundingClientRect().width / 3;
+    if (!width) return;
+    const rarity = SHOP_RARITIES[item.rarity] || SHOP_RARITIES.legendary;
+    const probe = document.createElement('div');
+    probe.className = 'shop-owned-card';
+    probe.style.cssText = 'position:absolute;left:-9999px;top:0;width:' + width + 'px;height:auto!important;min-height:0!important;max-height:none!important;visibility:hidden;pointer-events:none;';
+    probe.innerHTML = `<div style="width:86px;height:86px"></div><div class="min-w-0"><div class="flex items-center justify-center gap-1.5 flex-wrap"><span class="shop-owned-name" style="color:${rarity.color}">${formatShopCardName(item.name, rarity.color)}</span></div><div class="shop-owned-tags">${getShopItemTagChips(item)}</div><div class="shop-owned-status">${getShopOwnedStatus(item)}</div><div class="shop-owned-desc">${item.desc}</div></div>`;
+    grid.appendChild(probe);
+    const measured = Math.ceil(probe.getBoundingClientRect().height);
+    probe.remove();
+    const minTarget = window.innerWidth <= 400 ? 226 : window.innerWidth <= 440 ? 216 : 202;
+    const target = Math.max(measured, minTarget);
+    if (!target) return;
+    grid.querySelectorAll('.shop-owned-card').forEach(card => {
+      card.style.setProperty('height', target + 'px', 'important');
+      card.style.setProperty('min-height', target + 'px', 'important');
+      card.style.setProperty('max-height', target + 'px', 'important');
+    });
+  } catch (err) {}
+}
+
 function renderShopOwned() {
   const grid = document.getElementById('shop-owned-grid');
   if (!grid) return;
@@ -11130,6 +11156,7 @@ function renderShopOwned() {
     }
     grid.appendChild(card);
   });
+  setTimeout(() => equalizeOwnedCardHeights(grid), 30);
 }
 
 
