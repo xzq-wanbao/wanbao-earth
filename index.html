@@ -10989,11 +10989,8 @@ function renderShopInventory() {
     } else if (canSteal) {
       actionHtml = `<button onclick="stealInventoryItem('${item.id}')" class="mt-1 px-2 py-1 rounded text-[11px] font-bold border bg-fuchsia-700 hover:bg-fuchsia-600 text-white border-fuchsia-400">偷取</button>`;
     } else if (!hidePurchase) {
-      actionHtml = `<button onclick="buyInventoryItem('${item.id}')" class="mt-1 px-2 py-1 rounded text-[11px] font-bold border ${canAffordShopPrice(price) ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAffordShopPrice(price) ? '' : 'disabled'}>${canAffordShopPrice(price) ? '购买' : '不足'}</button>`;
+      actionHtml = `<button onclick="buyInventoryItem('${item.id}')" class="mt-1 px-2 py-1 rounded text-[11px] font-bold border ${canAffordShopPrice(price) ? 'bg-amber-700 hover:bg-amber-600 text-white border-amber-400' : 'bg-gray-800 text-gray-500 border-gray-700 cursor-not-allowed'}" ${canAffordShopPrice(price) ? '' : 'disabled'}>${formatResourceAmount(price, getShopPayIcon())}购买</button>`;
     }
-    const inventoryPrice = (!hidePurchase && !item.antiTheft)
-      ? `<div class="shop-inventory-price">${formatResourceAmount(price, getShopPayIcon())}</div>`
-      : '';
     const card = document.createElement('div');
     card.className = 'shop-inventory-card relative bg-slate-800 border rounded-xl p-3 flex gap-3 items-center';
     card.style.borderColor = rarity.border;
@@ -11002,7 +10999,6 @@ function renderShopInventory() {
       : `<div class="w-16 h-16 flex items-center justify-center text-4xl shrink-0">${item.icon || '🎁'}</div>`;
     card.innerHTML = `
       ${visual}
-      ${inventoryPrice}
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="shop-inventory-rarity text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</span>
@@ -19862,18 +19858,30 @@ const EXPEDITION_MAIN_BRIDGE = Object.freeze({
     refreshMainUI() {
         if (typeof updateUI === 'function') updateUI();
     },
-    enterMortalWorld() {
+    enterMortalWorld(testMode = false) {
         document.body.classList.remove('exp-standalone');
         const cover = document.getElementById('exp-loading-cover');
         if (cover) cover.remove();
         if (state.resources) {
-            state.resources.industry = 200;
-            state.resources.culture = 100;
+            if (testMode) {
+                state.gameMode = 'test';
+                state.resources = { ...CONFIG.start, industry: 5000, culture: 10000, gold: 15000 };
+            } else {
+                state.resources.industry = 200;
+                state.resources.culture = 100;
+            }
         }
         if (typeof resizeCanvas === 'function') resizeCanvas();
         if (typeof updateUI === 'function') updateUI();
         if (typeof draw === 'function') draw();
-        if (typeof showMsg === 'function') showMsg('🌍 已进入尘世', 'success');
+        if (typeof showMsg === 'function') showMsg(testMode ? '🧪 已进入测试模式尘世' : '🌍 已进入尘世', 'success');
+    },
+    applyTestResources() {
+        state.gameMode = 'test';
+        state.resources = { ...CONFIG.start, industry: 5000, culture: 10000, gold: 15000 };
+        if (typeof updateUI === 'function') updateUI();
+        if (typeof autoSave === 'function') autoSave();
+        return state.resources;
     },
     saveMainGame() {
         if (typeof autoSave === 'function') autoSave();
@@ -19984,6 +19992,7 @@ function getExpeditionState() {
             difficulty: null,
             difficultyDraft: 'normal',
             difficultyPromptOpen: false,
+            testMode: false,
             savePanelOpen: false,
             quickRepeatConfirmOpen: false,
             trialBattle: false,
@@ -20030,6 +20039,7 @@ function getExpeditionState() {
     if (!['easy', 'normal', 'hard'].includes(ex.difficulty)) ex.difficulty = null;
     if (!['easy', 'normal', 'hard'].includes(ex.difficultyDraft)) ex.difficultyDraft = 'normal';
     if (typeof ex.difficultyPromptOpen !== 'boolean') ex.difficultyPromptOpen = false;
+    if (typeof ex.testMode !== 'boolean') ex.testMode = false;
     if (typeof ex.savePanelOpen !== 'boolean') ex.savePanelOpen = false;
     if (typeof ex.quickRepeatConfirmOpen !== 'boolean') ex.quickRepeatConfirmOpen = false;
     if (typeof ex.trialBattle !== 'boolean') ex.trialBattle = false;
@@ -20764,6 +20774,7 @@ function ensureExpeditionStyle() {
         .exp-difficulty-option { display: flex; flex-direction: column; align-items: flex-start; gap: .2rem; width: 100%; padding: .7rem .8rem; border: 1px solid #334155; border-radius: .55rem; background: #0f172a; text-align: left; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
         .exp-difficulty-option:hover { transform: translateY(-1px); background: #162033; border-color: #22d3ee; }
         .exp-difficulty-option.selected { border-color: #22d3ee !important; background: #164e63; box-shadow: 0 0 0 1px rgba(34,211,238,.35), 0 0 18px rgba(34,211,238,.14); }
+        .exp-test-mode-btn { width: 100%; margin: .2rem 0 .55rem; border-color: #a855f7 !important; color: #f3e8ff; background: rgba(88,28,135,.45); }
         .exp-difficulty-actions { margin-top: .85rem; display: flex; flex-direction: row; gap: .5rem; }
         .exp-difficulty-actions .exp-btn { flex: 1 1 0; min-width: 0; }
         .exp-difficulty-name { font-size: .86rem; font-weight: 900; color: #e2e8f0; }
@@ -21731,9 +21742,10 @@ function confirmExpeditionDifficulty() {
     chooseExpeditionDifficulty(ex.difficultyDraft || 'normal');
 }
 
-function chooseExpeditionDifficulty(mode) {
+function chooseExpeditionDifficulty(mode, options = {}) {
     if (!['easy', 'normal', 'hard'].includes(mode)) return;
     const ex = getExpeditionState();
+    ex.testMode = !!options.testMode;
     ex.difficulty = mode;
     ex.difficultyDraft = mode;
     ex.difficultyPromptOpen = false;
@@ -21743,11 +21755,19 @@ function chooseExpeditionDifficulty(mode) {
     expeditionNotify('远征难度：' + (mode === 'easy' ? '简单' : mode === 'hard' ? '困难' : '正常'), 'success');
 }
 
+function startExpeditionTestMode() {
+    if (!document.body.classList.contains('exp-standalone')) return;
+    EXPEDITION_MAIN_BRIDGE.applyTestResources();
+    chooseExpeditionDifficulty('normal', { testMode: true });
+    expeditionNotify('🧪 测试模式：资源同主游戏测试版', 'success');
+}
+
 function enterExpeditionMortalWorld() {
     if (!document.body.classList.contains('exp-standalone')) return;
     window.__expStandaloneMortalWorld = true;
+    const ex = getExpeditionState();
     closeExpedition();
-    EXPEDITION_MAIN_BRIDGE.enterMortalWorld();
+    EXPEDITION_MAIN_BRIDGE.enterMortalWorld(!!ex.testMode);
 }
 
 function closeExpedition() {
@@ -28322,6 +28342,7 @@ function renderExpeditionResetConfirm() {
 
 function renderExpeditionDifficultyPrompt() {
     const ex = getExpeditionState();
+    const standalone = typeof document !== 'undefined' && document.body.classList.contains('exp-standalone');
     const draft = ex.difficultyDraft || 'normal';
     const illustration = draft === 'easy'
         ? 'assets/expedition/difficulty_fimbulwinter_easy.png'
@@ -28334,6 +28355,7 @@ function renderExpeditionDifficultyPrompt() {
             <div class="exp-difficulty-sub">难度会影响本局远征的英雄属性，选定后不可更改</div>
             <div class="exp-difficulty-sub">远征不依赖主游戏进度：不玩主游戏也能正常通关；主游戏不提供战力加成，但金币可两边通用。</div>
             <img class="exp-difficulty-illustration" src="${illustration}" alt="芬布尔之冬 · ${draft === 'easy' ? '简单' : draft === 'hard' ? '困难' : '正常'}">
+            ${standalone ? '<button class="exp-btn exp-test-mode-btn" onclick="startExpeditionTestMode()">🧪 测试模式（资源同主游戏测试版）</button>' : ''}
             <div class="exp-difficulty-options">
                 <button class="exp-difficulty-option easy ${draft === 'easy' ? 'selected' : ''}" onclick="selectExpeditionDifficultyDraft('easy')">
                     <span class="exp-difficulty-name">简单</span>
