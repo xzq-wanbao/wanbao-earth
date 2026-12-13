@@ -198,12 +198,12 @@ Check your Browserslist config to be sure that your targets are set up correctly
             #shop-balance { font-size: 13px !important; }
             #shop-grid { gap: 5px !important; }
             #shop-grid > div { padding: 6px !important; border-radius: 10px !important; }
-            .shop-card-visual { height: 68px !important; margin-bottom: 1px !important; }
-            .shop-card-visual img { width: 64px !important; height: 64px !important; }
+            .shop-card-visual { height: 80px !important; margin-bottom: 1px !important; }
+            .shop-card-visual img { width: 84px !important; height: 84px !important; }
             .shop-card-num { top: 4px !important; left: 5px !important; right: auto !important; z-index: 2; font-size: 12px !important; }
             .shop-card-badges { top: 4px !important; right: 5px !important; display: flex !important; flex-direction: row !important; gap: 2px !important; }
             .shop-rarity-badge { position: static !important; margin: 0 !important; padding: 1px 3px !important; font-size: 8px !important; writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; }
-            .shop-extra-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; }
+            .shop-extra-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 0 !important; }
             .shop-card-name { height: 24px !important; font-size: 10px !important; line-height: 1.15 !important; }
             .shop-card-tags { height: 22px !important; gap: 2px !important; margin-top: -2px !important; margin-bottom: 1px !important; }
             .shop-card-tags > * { font-size: 8px !important; padding: 1px 3px !important; }
@@ -10738,13 +10738,13 @@ function renderShopModal() {
 
 function equalizeShopTextBlocks(grid, nameSelector, descSelector, minName = 0, minDesc = 0) {
   if (!grid) return;
-  const cards = Array.from(grid.children).filter(card => card.querySelector(nameSelector) || card.querySelector(descSelector));
+  const cards = Array.from(grid.children).filter(card => card && typeof card.querySelector === 'function' && (card.querySelector(nameSelector) || card.querySelector(descSelector)));
   if (cards.length === 0) return;
   cards.forEach(card => {
     const name = card.querySelector(nameSelector);
     const desc = card.querySelector(descSelector);
-    if (name) name.style.setProperty('height', 'auto', 'important');
-    if (desc) desc.style.setProperty('height', 'auto', 'important');
+    if (name && name.style && typeof name.style.setProperty === 'function') name.style.setProperty('height', 'auto', 'important');
+    if (desc && desc.style && typeof desc.style.setProperty === 'function') desc.style.setProperty('height', 'auto', 'important');
   });
   const maxName = Math.max(minName, ...cards.map(card => {
     const el = card.querySelector(nameSelector);
@@ -10757,8 +10757,8 @@ function equalizeShopTextBlocks(grid, nameSelector, descSelector, minName = 0, m
   cards.forEach(card => {
     const name = card.querySelector(nameSelector);
     const desc = card.querySelector(descSelector);
-    if (name && maxName > 0) name.style.setProperty('height', maxName + 'px', 'important');
-    if (desc && maxDesc > 0) desc.style.setProperty('height', maxDesc + 'px', 'important');
+    if (name && maxName > 0 && name.style && typeof name.style.setProperty === 'function') name.style.setProperty('height', maxName + 'px', 'important');
+    if (desc && maxDesc > 0 && desc.style && typeof desc.style.setProperty === 'function') desc.style.setProperty('height', maxDesc + 'px', 'important');
   });
 }
 
@@ -10812,13 +10812,15 @@ function closeShopItemDetail() {
 
 function equalizeShopCardHeights(grid) {
   if (!grid) return;
-  const cards = Array.from(grid.children);
+  const cards = Array.from(grid.children).filter(card => card && typeof card.getBoundingClientRect === 'function');
   if (cards.length === 0) return;
   const token = String(Date.now()) + Math.random();
   grid.dataset.heightToken = token;
   cards.forEach(card => {
-    card.style.removeProperty('height');
-    card.style.removeProperty('min-height');
+    if (card.style && typeof card.style.removeProperty === 'function') {
+      card.style.removeProperty('height');
+      card.style.removeProperty('min-height');
+    }
   });
   requestAnimationFrame(() => {
     if (grid.dataset.heightToken !== token) return;
@@ -10828,8 +10830,10 @@ function equalizeShopCardHeights(grid) {
     const target = fixedMobileHeight || Math.max(...source.map(card => Math.ceil(card.getBoundingClientRect().height)));
     if (!target || target < 180) return;
     cards.forEach(card => {
-      card.style.setProperty('height', target + 'px', 'important');
-      card.style.setProperty('min-height', target + 'px', 'important');
+      if (card.style && typeof card.style.setProperty === 'function') {
+        card.style.setProperty('height', target + 'px', 'important');
+        card.style.setProperty('min-height', target + 'px', 'important');
+      }
     });
   });
 }
@@ -10879,7 +10883,7 @@ function renderShopStore() {
         : `<div class="w-28 h-28 flex items-center justify-center text-6xl drop-shadow-lg">${displayItem.icon || '🎁'}</div>`;
     const badge = rarity.label;
     const extraBadges = [];
-    if (isBlind) extraBadges.push(`盲盒 ${getShopBlindBoxDiscountLabel(item.rarity)}`);
+    if (isBlind) extraBadges.push(`盲盒${getShopBlindBoxDiscountLabel(item.rarity)}`);
     if (isBlind && peeking) extraBadges.push('已看穿');
     if (!isBlind && discounted) extraBadges.push('优惠');
     const nameHtml = isBlind && !peeking
@@ -10915,7 +10919,7 @@ function renderShopStore() {
     `;
     grid.appendChild(card);
   });
-  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 28, 40);
+  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 26, 34);
   equalizeShopCardHeights(grid);
 }
 
