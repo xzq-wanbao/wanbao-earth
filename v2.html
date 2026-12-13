@@ -10912,9 +10912,9 @@ function renderShopStore() {
     const lockCut = favorMode ? 0 : lockDiscount;
     const saleCut = Math.max(0, basePrice - blindCut - lockCut - price);
     const cutParts = [];
-    if (lockCut > 0) cutParts.push(`锁定减少💰${lockCut}`);
-    if (saleCut > 0) cutParts.push(`打折减少💰${saleCut}`);
-    if (blindCut > 0) cutParts.push(`盲盒减少💰${blindCut}`);
+    if (lockCut > 0) cutParts.push(`锁定-${lockCut}💰`);
+    if (saleCut > 0) cutParts.push(`打折-${saleCut}💰`);
+    if (blindCut > 0) cutParts.push(`盲盒-${blindCut}💰`);
     const cutsText = cutParts.length ? cutParts.join(' · ') : '';
     const visual = isBlind && !peeking
       ? (item.image
