@@ -212,7 +212,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-card-price { height: 15px !important; margin-top: 0 !important; }
             .shop-card-price > div { line-height: 1; }
             .shop-card-buy { margin-top: 1px !important; padding: 3px 2px !important; font-size: 10px !important; }
-            .shop-card-name { height: 24px !important; min-height: 24px !important; max-height: 24px !important; }
+            .shop-card-name { display: block !important; height: 28px !important; min-height: 28px !important; max-height: 28px !important; text-align: center !important; }
             .shop-rarity-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; max-height: 58px; overflow: hidden; }
             #shop-content-scroll { height: 66vh !important; flex: 0 0 66vh !important; min-height: 66vh !important; scrollbar-width: none; -ms-overflow-style: none; }
             #shop-content-scroll::-webkit-scrollbar { width: 0 !important; height: 0 !important; display: none !important; }
@@ -9984,6 +9984,12 @@ function playShopStockSfx(stock) {
 }
 
 
+function formatShopCardName(name) {
+  const text = String(name || '');
+  const index = text.indexOf('「');
+  return index > 0 ? text.slice(0, index) + '<br>' + text.slice(index) : text;
+}
+
 function getShopBlindBoxDiscountLabel(rarity) {
   const discount = SHOP_BLIND_BOX_DISCOUNTS[rarity];
   if (!discount) return '';
@@ -10825,7 +10831,7 @@ function openShopItemDetail(itemId) {
     <button class="shop-detail-close" onclick="closeShopItemDetail()">×</button>
     ${visual}
     <div class="shop-detail-rarity" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</div>
-    <div class="shop-detail-name" style="color:${rarity.color}">${item.name}</div>
+    <div class="shop-detail-name" style="color:${rarity.color}">${formatShopCardName(item.name)}</div>
     <div class="shop-detail-tags">${getShopItemTagChips(item)}</div>
     <div class="shop-detail-desc">${item.desc}</div>
     <div class="shop-detail-price">${formatResourceAmount(getShopPrice(item), getShopPayIcon())}</div>
@@ -10914,8 +10920,8 @@ function renderShopStore() {
     if (isBlind && peeking) extraBadges.push('已看穿');
     if (!isBlind && discounted) extraBadges.push('优惠');
     const nameHtml = isBlind && !peeking
-      ? `<span class="text-gray-300">${item.name}</span>`
-      : displayItem.name;
+      ? `<span class="text-gray-300">${formatShopCardName(item.name)}</span>`
+      : formatShopCardName(displayItem.name);
     const descHtml = isBlind && !peeking
       ? `<span class="text-gray-400">${item.desc}</span>`
       : displayItem.desc;
@@ -10945,7 +10951,7 @@ function renderShopStore() {
     `;
     grid.appendChild(card);
   });
-  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 24, 87);
+  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 28, 87);
   equalizeShopCardHeights(grid);
 }
 
@@ -11002,7 +11008,7 @@ function renderShopInventory() {
       <div class="min-w-0 flex-1">
         <div class="flex items-center gap-1.5 flex-wrap">
           <span class="shop-inventory-rarity text-[10px] font-bold px-1.5 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${rarity.label}</span>
-          <span class="shop-inventory-name text-[12px] font-bold truncate" style="color:${rarity.color}">${item.name}</span>
+          <span class="shop-inventory-name text-[12px] font-bold truncate" style="color:${rarity.color}">${formatShopCardName(item.name)}</span>
         </div>
         <div class="shop-inventory-tags flex flex-wrap gap-1 mt-1">${getShopItemTagChips(item)}</div>
         <div class="shop-inventory-desc text-[10px] text-emerald-300 mt-1 leading-snug">${item.desc}</div>
@@ -11044,7 +11050,7 @@ function renderShopCrypt() {
       <span class="shop-crypt-source">☠️ ${entry.source || '销毁'}</span>
       ${visual}
       <div class="min-w-0 flex-1">
-        <div class="shop-crypt-name" style="color:${rarity.color}">${item.name}</div>
+        <div class="shop-crypt-name" style="color:${rarity.color}">${formatShopCardName(item.name)}</div>
         <div class="shop-crypt-tags">${getShopItemTagChips(item)}</div>
         <div class="shop-crypt-desc">第 ${entry.turn || 1} 回合 · ${item.desc}</div>
       </div>
@@ -11098,7 +11104,7 @@ function renderShopOwned() {
       ${visual}
       <div class="min-w-0 ${dimClass}">
         <div class="flex items-center justify-center gap-1.5 flex-wrap">
-          <span class="shop-owned-name text-[12px] font-bold truncate" style="color:${rarity.color}">${item.name}</span>
+          <span class="shop-owned-name text-[12px] font-bold truncate" style="color:${rarity.color}">${formatShopCardName(item.name)}</span>
           ${selectable ? `<span class="text-[10px] font-bold ${selected ? 'text-amber-300' : 'text-gray-400'}">${selected ? '✓ 已选' : '点击选择'}</span>` : ''}
         </div>
         <div class="shop-owned-tags flex flex-wrap gap-1 mt-1">${getShopItemTagChips(item)}</div>
