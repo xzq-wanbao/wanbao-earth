@@ -167,6 +167,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
         }
 
         /* ===== 手机端紧凑布局 ===== */
+        .shop-card-badges { position: absolute; top: 4px; right: 5px; z-index: 2; display: flex; gap: 3px; align-items: flex-start; }
+        .shop-rarity-badge { position: static !important; }
+        .shop-blind-badge { font-size: 8px; line-height: 1; color: #e9d5ff; background: rgba(88,28,135,.55); border: 1px solid #a855f7; border-radius: 4px; padding: 1px 3px; white-space: nowrap; }
         @media (max-width: 767px) {
             #game-ui { padding: 30px 6px 6px !important; }
             #shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
@@ -181,7 +184,9 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-card-visual { height: 52px !important; margin-bottom: 1px !important; }
             .shop-card-visual img { width: 48px !important; height: 48px !important; }
             .shop-card-num { top: 4px !important; left: 5px !important; right: auto !important; z-index: 2; font-size: 12px !important; }
-            .shop-rarity-badge { position: absolute !important; top: 4px !important; right: 5px !important; z-index: 2; margin: 0 !important; padding: 1px 4px !important; font-size: 8px !important; }
+            .shop-card-badges { top: 4px !important; right: 5px !important; display: flex !important; flex-direction: row !important; gap: 2px !important; }
+            .shop-rarity-badge { position: static !important; margin: 0 !important; padding: 1px 3px !important; font-size: 8px !important; writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; }
+            .shop-blind-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; }
             .shop-card-name { height: 24px !important; font-size: 10px !important; line-height: 1.15 !important; }
             .shop-card-tags { height: 22px !important; gap: 2px !important; margin-top: -2px !important; margin-bottom: 1px !important; }
             .shop-card-tags > * { font-size: 8px !important; padding: 1px 3px !important; }
@@ -191,15 +196,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
             .shop-card-buy { margin-top: 1px !important; padding: 3px 2px !important; font-size: 10px !important; }
             .shop-card-name { height: 26px !important; min-height: 26px !important; max-height: 26px !important; }
             .shop-rarity-badge { writing-mode: vertical-rl !important; text-orientation: upright !important; line-height: 1 !important; letter-spacing: 1px !important; max-height: 58px; overflow: hidden; }
-            #shop-content-scroll { height: 64vh !important; flex: 0 0 64vh !important; min-height: 64vh !important; }
+            #shop-content-scroll { height: 66vh !important; flex: 0 0 66vh !important; min-height: 66vh !important; }
             #shop-inventory-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 4px !important; }
             #shop-inventory-grid .shop-inventory-card { padding: 5px !important; gap: 3px !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
-            #shop-inventory-grid .shop-inventory-card > img { width: 60px !important; height: 60px !important; }
+            #shop-inventory-grid .shop-inventory-card > img { width: 86px !important; height: 86px !important; }
             #shop-inventory-grid .shop-inventory-card .min-w-0 { width: 100%; }
             #shop-inventory-grid .shop-inventory-card .shrink-0.text-right { width: 100%; text-align: center !important; }
-            #shop-inventory-grid .shop-inventory-rarity { position: absolute !important; top: 4px !important; right: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 8px !important; line-height: 1 !important; }
-            #shop-inventory-grid .shop-inventory-name { flex: 1 1 100%; width: 100%; font-size: 9px !important; line-height: 1.2 !important; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; }
-            #shop-inventory-grid .shop-inventory-desc { font-size: 8px !important; line-height: 1.2 !important; margin-top: 0 !important; }
+            #shop-inventory-grid .shop-inventory-rarity { position: absolute !important; top: 4px !important; right: 4px !important; z-index: 2; writing-mode: vertical-rl !important; text-orientation: upright !important; padding: 1px 3px !important; font-size: 9px !important; line-height: 1 !important; }
+            #shop-inventory-grid .shop-inventory-name { flex: 1 1 100%; width: 100%; font-size: 10px !important; line-height: 1.2 !important; white-space: normal !important; overflow: hidden !important; text-overflow: clip !important; }
+            #shop-inventory-grid .shop-inventory-desc { font-size: 9px !important; line-height: 1.2 !important; margin-top: 0 !important; overflow: hidden; }
 
             /* 顶栏固定两行：5 项资源一行，人口/黄金时代/回合操作一行 */
             #top-bar {
@@ -10707,7 +10712,7 @@ function renderShopModal() {
 }
 
 
-function equalizeShopTextBlocks(grid, nameSelector, descSelector) {
+function equalizeShopTextBlocks(grid, nameSelector, descSelector, minName = 0, minDesc = 0) {
   if (!grid) return;
   const cards = Array.from(grid.children).filter(card => card.querySelector(nameSelector) || card.querySelector(descSelector));
   if (cards.length === 0) return;
@@ -10717,11 +10722,11 @@ function equalizeShopTextBlocks(grid, nameSelector, descSelector) {
     if (name) name.style.setProperty('height', 'auto', 'important');
     if (desc) desc.style.setProperty('height', 'auto', 'important');
   });
-  const maxName = Math.max(0, ...cards.map(card => {
+  const maxName = Math.max(minName, ...cards.map(card => {
     const el = card.querySelector(nameSelector);
     return el ? Math.ceil(el.getBoundingClientRect().height) : 0;
   }));
-  const maxDesc = Math.max(0, ...cards.map(card => {
+  const maxDesc = Math.max(minDesc, ...cards.map(card => {
     const el = card.querySelector(descSelector);
     return el ? Math.ceil(el.getBoundingClientRect().height) : 0;
   }));
@@ -10776,9 +10781,8 @@ function renderShopStore() {
       : displayItem.image
         ? `<img src="assets/shop/${displayItem.image}" alt="${displayItem.name}" class="w-28 h-28 object-contain drop-shadow-lg">`
         : `<div class="w-28 h-28 flex items-center justify-center text-6xl drop-shadow-lg">${displayItem.icon || '🎁'}</div>`;
-    const badge = isBlind
-      ? `${rarity.label} · 盲盒 ${getShopBlindBoxDiscountLabel(item.rarity)}${peeking ? ' · 已看穿' : ''}`
-      : `${rarity.label}${discounted ? ' · 优惠' : ''}`;
+    const badge = `${rarity.label}${isBlind && peeking ? ' · 已看穿' : ''}${!isBlind && discounted ? ' · 优惠' : ''}`;
+    const blindBadge = isBlind ? `盲盒 ${getShopBlindBoxDiscountLabel(item.rarity)}` : '';
     const nameHtml = isBlind && !peeking
       ? `<span class="text-gray-300">${item.name}</span>`
       : displayItem.name;
@@ -10793,7 +10797,10 @@ function renderShopStore() {
       <div class="w-full h-32 shop-card-visual flex items-center justify-center mb-1">
         ${visual}
       </div>
-      <div class="shop-rarity-badge text-[10px] font-bold px-2 py-0.5 rounded-full mb-1" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${badge}</div>
+      <div class="shop-card-badges">
+        ${blindBadge ? `<div class="shop-blind-badge">${blindBadge}</div>` : ''}
+        <div class="shop-rarity-badge text-[10px] font-bold px-2 py-0.5 rounded-full" style="color:${rarity.color};background:${rarity.bg};border:1px solid ${rarity.border}">${badge}</div>
+      </div>
       <div class="shop-card-name text-[11px] font-bold leading-tight h-[34px] flex items-center justify-center overflow-hidden text-center" style="color:${rarity.color}">${nameHtml}</div>
       <div class="shop-card-tags flex flex-wrap gap-1 justify-center mb-1 overflow-hidden" style="height:44px;align-content:center">${isBlind && !peeking ? renderShopTagChips(['blind'], 'oneshot') : getShopItemTagChips(displayItem)}</div>
       <div class="shop-card-desc text-[10px] text-emerald-300 mt-1 leading-snug h-[54px] overflow-hidden">${descHtml}</div>
@@ -10809,7 +10816,7 @@ function renderShopStore() {
     `;
     grid.appendChild(card);
   });
-  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc');
+  equalizeShopTextBlocks(grid, '.shop-card-name', '.shop-card-desc', 28, 40);
 }
 
 
@@ -10875,7 +10882,7 @@ function renderShopInventory() {
     `;
     grid.appendChild(card);
   });
-  equalizeShopTextBlocks(grid, '.shop-inventory-name', '.shop-inventory-desc');
+  equalizeShopTextBlocks(grid, '.shop-inventory-name', '.shop-inventory-desc', 30, 60);
 }
 
 
